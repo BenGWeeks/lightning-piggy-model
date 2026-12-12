@@ -4,29 +4,44 @@ For one [Lightning Piggy](README.md), get the common parts, **one speaker option
 
 ## Where to buy in the UK
 
-For the fewest specialist orders, choose the **40 mm Adafruit speaker and amplifier** if you can configure I²S. The **66 mm Same Sky** is simpler to wire and uses fewer printed parts. Its exact driver and plug are easier to source through component distributors. Either build works with a covered eye. Decide on the camera before ordering the screen.
+The **66 mm Same Sky** has a manufacturer model and plugs into the board via a two-wire harness. Amazon UK sells a **66 mm Sourcing Map** alternative. Test its frame in the [seat sample](One/PrusaSlicer/Piggy-Seat.3mf) first. The **40 mm Adafruit** option uses an extra amplifier and requires I²S setup. Decide on the camera before ordering the screen.
+
+### Preferred suppliers
 
 | Supplier | Shopping list | Check before ordering |
 |---|---|---|
-| [Amazon UK](https://www.amazon.co.uk/) | [M4 × 50 screws](https://www.amazon.co.uk/gp/product/B071JGL964) and [M4 inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) from the original design | Original references only. Recheck the selected variants and availability. See [shared hardware](#shared-hardware) for the head, knurl and through-hole dimensions. |
-| [The Pi Hut](https://thepihut.com/) | [3DQF Daisy’s Pink PLA, 1 kg](https://thepihut.com/products/daisys-pink-pla-filament-1-75mm-1kg), [15 mm polyimide tape](https://thepihut.com/products/polyimide-tape), [wire and heat shrink](https://thepihut.com/collections/prototyping-wire-heat-shrink) | Trim tape to 5 mm and check total thickness. For the display, the [nylon kit](https://thepihut.com/products/adafruit-black-nylon-screw-and-stand-off-set-m2-5-thread) includes M2.5 × 6 screws. Check head size and grip before using nylon. |
-| The Pi Hut | [Ansmann UK USB supply](https://thepihut.com/products/ansmann-65w-usb-pd-travel-charger-uk-eu-us) if needed | One option for a USB-A to USB-C tail, rated 5 V / 3 A on USB-A. Check the complete build under load. |
-| [Adafruit](https://www.adafruit.com/) | [3968 speaker](https://www.adafruit.com/product/3968), [3006 amplifier](https://www.adafruit.com/product/3006) and [flexible hookup wire](https://www.adafruit.com/product/1877) | Only for the [40 mm option](#40-mm-adapter-mount). Measure the speaker before cutting the pad. Verify the amplifier pin assignments and wiring first. |
-| [Pimoroni](https://shop.pimoroni.com/) | [Adafruit 3006](https://shop.pimoroni.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [paired silicone wire](https://shop.pimoroni.com/products/dual-silicone-wire-per-metre) for speaker extensions | [The Pi Hut](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) also lists the amp. Buy one. Check stock and terminal size. |
+| [Amazon UK](https://www.amazon.co.uk/) | [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX), [M4 × 50 screws](https://www.amazon.co.uk/gp/product/B071JGL964), [M4 inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) and the optional [AVOLT New Pink 2 m lead](https://www.amazon.co.uk/dp/B0DMPC34WZ) | Check the [hardware dimensions](#shared-hardware). Use a straight USB-C plug for the detachable tail or a right-angle lead for the fixed tail. |
+| [Pimoroni](https://shop.pimoroni.com/) | [CAB0909 USB-C extension](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595), [Adafruit 3006](https://shop.pimoroni.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [paired silicone wire](https://shop.pimoroni.com/products/dual-silicone-wire-per-metre) | The extension is for the [detachable tail](One/Panel/) only. Choose the USB-C variant and test the fit. The amplifier is for the 40 mm speaker only. |
+| [The Pi Hut](https://thepihut.com/) | [3DQF Daisy’s Pink PLA, 1 kg](https://thepihut.com/products/daisys-pink-pla-filament-1-75mm-1kg), [15 mm polyimide tape](https://thepihut.com/products/polyimide-tape), [wire and heat shrink](https://thepihut.com/collections/prototyping-wire-heat-shrink), [nylon kit](https://thepihut.com/products/adafruit-black-nylon-screw-and-stand-off-set-m2-5-thread), [Adafruit 3006](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [Ansmann UK USB supply](https://thepihut.com/products/ansmann-65w-usb-pd-travel-charger-uk-eu-us) | Check the M2.5 × 6 nylon screws for grip. Trim camera tape to 5 mm. Match the supply to the lead and check the build under load. |
+| [Adafruit](https://www.adafruit.com/) | [3968 speaker](https://www.adafruit.com/product/3968), [3006 amplifier](https://www.adafruit.com/product/3006) and [flexible hookup wire](https://www.adafruit.com/product/1877) | For the [40 mm option](#40-mm-adapter-mount). Buy only one amplifier. Measure the speaker before cutting the pad and verify pin assignments. |
+
+### Other suppliers and alternatives
+
+| Supplier | Item | When to use |
+|---|---|---|
+| [Waveshare](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) | ESP32-P4-WIFI6-Touch-LCD-4.3 | Choose 33874 without camera or 33875 with the OV5647. |
+| [OpenELAB](https://openelab.io/products/waveshare-esp32-p4-wifi6-4) | Waveshare 33875 camera bundle | Alternative to ordering the same kit from Waveshare. Check UK delivery. |
+| [DigiKey UK](https://www.digikey.co.uk/en/products/detail/same-sky-formerly-cui-devices/GF0668/304440) | Same Sky GF0668 and [AGHGH28K305 pre-crimped leads](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/AGHGH28K305/6009450) | [66 mm option](#66-mm-direct-mount). Buy the leads only if making the harness. See the [Molex ribbon options](One/Camera.md#extension-for-the-kit-camera) separately for camera builds. |
+| [TME](https://www.tme.eu/gb/details/ghr-02v-s/raster-signal-connectors-1-25mm/jst/) | JST GHR-02V-S two-pin housing | Only if making the 66 mm speaker harness from individual leads. |
+| [RS](https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2732528) | RS PRO 273-2528 silicone tubing | Size reference for the fixed tail only. The detachable tail uses printed trays. |
+
+AVOLT and Same Sky provide the cable and speaker specifications. [Robotechy’s original kit](https://robotechy.com/products/lightning-piggy) is the reference for the case fasteners. No separate orders from those three are needed.
 
 **Amazon UK search terms** for remaining workshop items are [4 mm ID × 8 mm OD silicone tube](https://www.amazon.co.uk/s?k=4mm+ID+8mm+OD+silicone+tube), [foam gasket sheet](https://www.amazon.co.uk/s?k=soft+foam+gasket+sheet), [USB cable clips](https://www.amazon.co.uk/s?k=4mm+cable+clips), [thread-forming screws for plastic](https://www.amazon.co.uk/s?k=thread+forming+screws+for+plastic) and [insulating spacers](https://www.amazon.co.uk/s?k=M2+3mm+nylon+spacers). Use the sizes and quantities for your chosen speaker below. Cut pads and washers to the required **compressed** thickness. These searches do not establish fit or stock.
 
-**Still to source separately or check in hand** · The exact Waveshare kit, the [66 mm driver and GH harness](#66-mm-direct-mount), a [pink angled lead](https://www.amazon.co.uk/s?k=pink+right+angle+usb+c+cable) that passes the clamp trial, and the optional [camera and extension](One/Camera.md). No complete basket from the four preferred suppliers has been verified. A product listing alone cannot confirm a mechanical fit.
+**Still to source separately or check in hand** · The exact Waveshare kit, the [66 mm driver and GH harness](#66-mm-direct-mount), a fixed-tail [pink angled lead](https://www.amazon.co.uk/s?k=pink+right+angle+usb+c+cable) that passes the clamp trial, and the optional [camera and extension](One/Camera.md). No complete basket from the four preferred suppliers has been verified. A product listing alone cannot confirm a mechanical fit.
 
 ## Printed parts
 
 | When | Qty | Parts | PLA estimate |
 |---|---:|---|---:|
-| Every build | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
+| Fixed tail | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
+| Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.70 g for the rear fit sample. | 529.72 g |
 | 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.4 g |
+| Black eyes | 1 or 2 | [Pupil](One/Print/Pupil.stl) in black PLA. One opposite the camera or two without a camera. | 0.35 g each |
 | Camera only | 1 + 1 | [Reference](One/Print/Cradle.stl) or [adjustable](One/Print/CradleWide.stl) cradle, plus the same [key](One/Print/Key.stl) | 3.8 g or 3.7 g |
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
-| Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 60.4 g |
+| Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 61.6 g |
 
 One 1 kg spool of 1.75 mm PLA covers any of these builds and all four tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
 
@@ -38,25 +53,30 @@ One 1 kg spool of 1.75 mm PLA covers any of these builds and all four tests at t
 | 4 | M2.5 × 6 mm machine screws | Display standoffs. Head up to Ø5 × 2.4 mm. Check thread engagement. |
 | 4 | [M4 × 50 mm black countersunk hex socket screws](https://www.amazon.co.uk/gp/product/B071JGL964) | Shell joint. Length includes the head. Check Ø8 mm, 90° head geometry. |
 | 4 | [M4 brass heat-set inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) | Ø6 mm outside × 6 mm long, threaded through. Fit flush in the display half. Allow one spare for the [joint test](One/PrusaSlicer/Piggy-Joint.3mf). |
-| 1 | Pink right-angle USB-C lead | Trial envelope 14 × 13.4 × 11.6 mm, round Ø4.2 mm jacket and 20 mm bend radius. [Test](One/Print/Trial.stl) the actual lead. A pre-coiled section makes the curl. |
-| 1 | 8 mm length of silicone tubing, Ø4 mm inside × Ø8 mm outside | [RS PRO 273-2528](https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2732528) is a dimensional example. Slit lengthwise off the cable. [Test the grip](BUILD.md#usb-c-strain-relief) with the actual jacket. |
-| 1 | Compatible USB power source | One permanent USB connection. No battery or panel adapter. |
+| 1 | Fixed tail only · Pink right-angle USB-C lead | Trial envelope 14 × 13.4 × 11.6 mm, round Ø4.2 mm jacket and 20 mm bend radius. [Test](One/Print/Trial.stl) the actual lead. A pre-coiled section makes the curl. |
+| 1 | Fixed tail only · 8 mm length of silicone tubing, Ø4 mm inside × Ø8 mm outside | [RS PRO 273-2528](https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2732528) is a dimensional example. Slit lengthwise off the cable. [Test the grip](BUILD.md#usb-c-strain-relief) with the actual jacket. |
+| 1 | Compatible USB power source | Check startup and playback under load with the chosen lead. Leave BAT empty. |
 | 1 recommended | External cable clip sized for the lead | Anchor the lead at the desk with slack while testing the grip. |
 
-**Detachable tail experiment.** A [30 cm right-angle male to female USB-C lead](https://www.newegg.com/p/0TP-031J-000T4) illustrates the connector layout. Its bend direction, overmould and jacket are unverified. A smooth pink version remains unsourced. If testing this idea, leave the socket outside and put a split pink silicone cover on the exposed section only. Keep the original jacket in the clamp. Test both orientations of the detachable plug, the intended lead length, startup and playback under load. The extension is outside the standard [USB Type-C cable assemblies](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=37). Keep the single direct lead for the first build.
+**Detachable tail prototype** · Buy one [Pimoroni CAB0909, USB-C, 25 cm](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) and one external lead with a straight USB-C plug at the pig. Choose your own length and colour. The 18 × 11 mm opening has 4 mm corner radii. Aim for a rounded 14 × 8 mm plug housing. The [split trial and trays](One/Panel/) replace the fixed lead grip. Set the supplied M3 bolts aside. Thin nonconductive shims are optional. Check the actual fit and elbow before printing both halves. The extension is outside the standard [USB Type-C cable assemblies](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=37). Check the chosen combination in both orientations under load.
 
-The [Waveshare packing list](https://www.waveshare.com/product/iot-communication/short-range-wireless/esp32-p4-wifi6-touch-lcd-4.3.htm) includes a small 8 Ω speaker with a short lead. Keep it for bench testing. Both larger drivers below are separate purchases. The silicone sleeve slips on sideways. The two shell halves act as the clamp. No separate clamp screws, USB adapter, battery or external microphones are required.
+**Smooth pink lead, optional** · [AVOLT Cable 1, New Pink, 2 m on Amazon UK](https://www.amazon.co.uk/dp/B0DMPC34WZ). Choose USB-C to USB-C. Check for SKU `C1CCI1002OP` or EAN `7350103843985` if the listing offers multiple variants. The [manufacturer’s dimensions](https://avolt.com/en-ie/products/new-cable-1-usb-c-usb-c-new-pink) informed the [CAD clearance check](One/Panel/#digital-checks-and-rebuild). Amazon UK stock and physical fit are unconfirmed. Any compatible lead that passes the trial can be used.
+
+The [Waveshare packing list](https://www.waveshare.com/product/iot-communication/short-range-wireless/esp32-p4-wifi6-touch-lcd-4.3.htm) includes a small 8 Ω speaker with a short lead. Keep it for bench testing. The replacement drivers below are separate purchases. On the fixed tail, the silicone sleeve slips on sideways. The two shell halves act as the clamp. No separate clamp screws, USB adapter, battery or external microphones are required.
 
 [Robotechy’s original kit](https://robotechy.com/products/lightning-piggy) lists two screws, two pre-installed inserts and the key. The links above are the shop’s original hardware references. Check the selected variants before ordering. You can reuse the two original screws and add two matching ones. Use four fresh inserts for a new print. The [section drawing](Renders/One-joint.svg) shows why the Ø6 mm insert uses a Ø5.8 mm printed hole.
 
 ## 66 mm direct mount
 
+Choose **one** 8 Ω driver. Both use the onboard amplifier and the same wiring. The power rating describes what the driver can handle. Loudness at a given volume setting depends on sensitivity and the enclosure. No comparable sensitivity measurement was available for the Amazon driver.
+
 | Qty | Item | Fit and wiring |
 |---:|---|---|
-| 1 | [Same Sky GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/same-sky-formerly-cui-devices/GF0668/304440) | 8 Ω, 3 W. Uses the board amplifier. |
-| 4 | 3 × 10 mm thread-forming screws for plastic | Heads up to Ø6.2 mm. |
-| 4 | Compliant ear washers | Ø3.6 mm clearance, about Ø7.5 mm outside. Allow **2.5 mm compressed** with the 1.5 mm rim gasket. Check the 1 mm ear setback on the actual driver. |
-| 1 | Soft rim gasket | Ø60.4 mm inside, Ø64.8 mm outside, about 1.5 mm compressed. Check the stationary rim. |
+| 1 | [Same Sky GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/same-sky-formerly-cui-devices/GF0668/304440) | 8 Ω, 3 W nominal, 5 W maximum. Marked GF0668 on the back. |
+| 1 alternative | [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX) · Amazon UK, pack of two | 8 Ω, 5 W rated, 33 mm high, Ø37.5 mm magnet. Marked SM66 on the back. [Check the ears and washers](BUILD.md#66-mm-direct-mount) before printing either shell. |
+| 4 | 3 × 10 mm thread-forming screws for plastic | Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
+| 4 | Compliant ear washers | Ø3.6 mm clearance, about Ø7.5 mm outside. For GF0668 allow **2.5 mm compressed** with the 1.5 mm rim gasket. For SM66 add the measured ear setback to the compressed rim thickness. |
+| 1 | Soft rim gasket | GF0668 starting size Ø60.4 mm inside, Ø64.8 mm outside, about 1.5 mm compressed. Size to the fixed rim of your driver. |
 | 1 | **Two-wire speaker harness** with a 2-pin locking GH 1.25 mm plug | Board SPK / H4 to the speaker tabs. Allow about 220 mm including slack, then check against the assembled route. |
 | 2 | Short heat-shrink sleeves | Insulate the two speaker terminations separately. Mark the positive wire. |
 
@@ -69,8 +89,8 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 | 1 | [Adafruit 3968](https://www.adafruit.com/product/3968) | 4 Ω, 5 W. Use the attached pair of approximately 90 mm wires to the amplifier. Allow two insulated extensions and heat shrink if needed. |
 | 1 | [Adafruit 3006 MAX98357A](https://www.adafruit.com/product/3006) | Current version includes the speaker terminal block and optional header. Verify clearance before fitting the header. Leave SPK empty. |
 | 1 set | Five insulated leads with terminations to suit the selected board connections | Power, ground, BCLK, LRC and DIN. [Confirm the I²S pins and power budget](BUILD.md#40-mm-amplifier-wiring) before buying a finished loom. |
-| 4 | 3 × 12 mm thread-forming screws | Adapter to shell. Heads up to Ø6.2 mm. |
-| 2 | 3 × 35 mm thread-forming screws | Strap to adapter. Heads up to Ø6.2 mm. |
+| 4 | 3 × 12 mm thread-forming screws | Adapter to shell. Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
+| 2 | 3 × 35 mm thread-forming screws | Strap to adapter. Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
 | 2 each | M2 × 10 mm thread-forming screws and 3 mm insulating spacers | Amplifier mounts. |
 | 1 | Soft rim gasket | Ø35.2 mm inside, Ø39.6 mm outside, about 1.5 mm compressed. |
 | 1 | Compliant magnet pad | Adafruit lists 20 mm height. The reference STEP is 25 mm deep. Measure the driver and strap gap first. Keep any vent clear. |
@@ -80,9 +100,11 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 
 The [Pi Hut Mini 104802 experiment](One/PiMini/) needs a custom PCB, two FPC sockets, a shorter lead and a modified display half. It is excluded from the standard shopping list.
 
-**Without a camera**, use one opaque black patch inside the open pupil. The camera parts below can all be omitted.
+**For the [black inserts](BUILD.md#black-eye-inserts)** allow a short length of black PLA, a strip of low-tack tape and a small amount of flexible adhesive suitable for PLA. Check adhesion on scrap first. Use a peelable adhesive on the display side for later camera installation.
 
-**With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. The [adjustable option](BUILD.md#choose-the-cradle) uses a wider pocket and three shims. Both mounts are provisional for the 4.3-inch kit. Confirm the supplied module and print a fit sample before committing to the shells.
+**Without a camera**, fit two inserts. Omit all camera parts below.
+
+**With a camera**, fit one insert on the grille side and use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. The [adjustable option](BUILD.md#choose-the-cradle) uses a wider pocket and three shims. Both mounts are provisional for the 4.3-inch kit. Confirm the supplied module and print a fit sample before committing to the shells.
 
 For a new build, the [Waveshare 33875 bundle at OpenELAB](https://openelab.io/products/waveshare-esp32-p4-wifi6-4) includes the 4.3-inch display and camera. Check shipping to your address and test the supplied camera in the eye sample. If you already have the board, a compatible standalone replacement remains unconfirmed.
 
@@ -97,7 +119,7 @@ See [camera sourcing and cable checks](One/Camera.md) for the two Molex contact 
 | 1 | One 15-way, 0.5 mm FFC | [102 mm Molex candidates](One/Camera.md#extension-for-the-kit-camera) or the 100 mm trial length. Verify contact side, stiffeners and insertion depths. |
 | 1 | Two-socket 15-pin, 0.5 mm pitch flex coupler | Trial envelope 15 × 13 × 4.4 mm. Verify latch access and pin mapping. |
 | 1 | Insulating adhesive pad | Retain the coupler below the eye, clear of the ribbon. |
-| 1 optional | Removable opaque cover | Cover the eye when unused. |
+| 1 optional | External privacy cover | Cover the lens when unused. Always remove the printed insert before fitting a camera. |
 
 ## Tools and consumables
 

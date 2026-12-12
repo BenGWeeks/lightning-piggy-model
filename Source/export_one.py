@@ -9,15 +9,32 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "--wide-cradle", action="store_true", help="Export from CradleWide.sc"
 )
+parser.add_argument(
+    "--panel", action="store_true", help="Export the CAB0909 shells and assembly trays"
+)
+parser.add_argument("--pupil", action="store_true", help="Export from Pupil.sc")
+args = parser.parse_args()
+if sum([args.panel, args.pupil, args.wide_cradle]) > 1:
+    parser.error("Choose one source document")
 parts = (
-    ("CradleWide",)
-    if parser.parse_args().wide_cradle
+    ("Pupil",)
+    if args.pupil
+    else ("Display", "Back", "Lower", "Upper")
+    if args.panel
+    else ("CradleWide",)
+    if args.wide_cradle
     else ("Display", "Back", "Adapter", "Strap", "Cradle", "Key")
 )
 commands = []
-for folder, bed in [(root / "One/Print", True), (root / ".vendor/One", False)]:
+name_root = "Panel" if args.panel else "One"
+output = root / ("One/Panel" if args.panel else "One")
+for folder, bed in [(output / "Print", True), (root / ".vendor" / name_root, False)]:
     folder.mkdir(exist_ok=True, parents=True)
     for name in parts:
+        if not bed and name == "Pupil":
+            continue  # Reuse the print mesh in both eyes
+        if bed and name in ("Lower", "Upper"):
+            continue  # panel_trial.py lays out the two identical trays together
         commands.append(
             {
                 "command": "file.export",

@@ -1,11 +1,13 @@
 # Building Lightning Piggy
 
-Use the two halves from [One](One/) for either speaker. The [bill of materials](BOM.md) lists the screws separately for the case, display and speaker. The case screw holes are visible on the grille side. The speaker screws are hidden inside.
+Use the two halves from [One](One/) for any speaker option. The [bill of materials](BOM.md) lists the screws separately for the case, display and speaker. The case screw holes are visible on the grille side. The speaker screws are hidden inside.
 
 ## Print and test
 
+**Detachable USB-C option** · Follow the [socket trial and print order](One/Panel/) in place of the standard tail trial, sleeve and shell files below. Test the board elbow separately. Use the same case inserts, display and speaker instructions.
+
 1. Print the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf). The short block is the display side. The tall block is the back. Remove the brim and check that both bed faces meet flat. Test the insert and screw as described below.
-2. Open the [seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) separately as projects. The seat reproduces the shoulder, 84 mm bay entrance at the shoulder and four pilots. Try the speaker, gasket and screws before printing a shell. The seat has no grille and only the last 6 mm of the bay wall.
+2. Open the [seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) separately as projects. The seat reproduces the shoulder, Ø84 mm opening with rounded corner reliefs and four pilots. Try the speaker, gasket and screws before printing a shell. The seat has no grille and only the last 6 mm of the bay wall.
 3. Try the unplugged USB elbow in the taller trial piece. Look for droop at the 9 mm bridge. Check that the moulding slides into place. Use the [grip test](#usb-c-strain-relief) below before committing to the shells. The trial omits the board.
 4. For a camera build, [test the eye](#test-at-the-bench) before printing either shell.
 5. Print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, pilots, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/).
@@ -28,13 +30,17 @@ The [original Robotechy hardware](https://robotechy.com/products/lightning-piggy
 
 [![Inside of the shared back, with the larger and smaller driver assemblies](Renders/One-speakers.png)](Renders/One-speakers.png)
 
-The **GF0668** engraving above the round well identifies the direct mount. Both speakers use this back. The smaller speaker needs the two separate parts engraved **3968**. Work with the back half open, grille towards the bench. Both cones face the grille. All speaker fasteners enter from the open seam. The four internal Ø2.6 mm pilots on a **52.2 mm square** are separate from the four outer shell fasteners. Test thread engagement in the sample first. The pilots take thread-forming screws for plastic.
+The **GF0668 SM66** marking identifies the shared 66 mm seat. SM66 is our short label for the Amazon Sourcing Map driver. The smaller speaker needs the two separate parts engraved **3968**. Work with the back half open, grille towards the bench. The cone faces the grille. All speaker fasteners enter from the open seam. The four internal Ø2.6 mm pilots on a **52.2 mm square** are separate from the four outer shell fasteners. Test thread engagement in the sample first. The pilots take thread-forming screws for plastic.
 
 The [exploded assembly](Renders/One-assembly.png) shows the two-wire lead for the **66 mm** driver. The wire spans the gaps between exploded parts. Measure the route inside the assembled case and leave a service loop. The supplied model represents the H4 housing, and the mating plug and cable are illustrative.
 
 ### 66 mm direct mount
 
-1. Dry-fit the [GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) through the 84 mm opening, with its terminals towards the tail. The internal shoulder is 51 mm from the seam. The driver has four mounting ears. Check hole alignment on the actual driver before applying force.
+**Amazon trial** — [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX) lists 52 mm hole spacing. Verify this in both directions. The pilots are 0.14 mm off each nominal hole centre on a centred 52 mm square. Test all four screws together in the [seat sample](One/PrusaSlicer/Piggy-Seat.3mf). Check that the heads bear on metal, the corners drop freely into the reliefs and the terminals and insulated wires clear the wall. The sample omits the grille. Check the moving surround against the Ø60.2 mm throat and the full cone travel in the final shell.
+
+Measure from the fixed front rim to each ear. Add that setback to the compressed gasket thickness for the ear washer. The GF0668 measurements below are specific to that driver. Subtract the ear, compressed washer and any head washer thicknesses from the screw length. Keep penetration below the 9 mm pilot depth with room for the tip. Test grip on the sample, using shorter screws if necessary. Stop if the rim cannot seal without touching the suspension or the frame needs forcing.
+
+1. Dry-fit the [GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) or the SM66 through the relieved opening, with its terminals towards the tail. The internal shoulder is 51 mm from the seam. The driver has four mounting ears. Check hole alignment on the actual driver before applying force.
 2. Place a soft gasket on the stationary rim. On the GF0668 STEP, the ears sit **1 mm behind the rim**. The seat is 51 mm from the seam, the rim is at 49.5 mm and the ears are at 48.5 mm. Use **1.5 mm compressed at the rim and 2.5 mm compressed under each ear**. Measure the actual setback and add it to the compressed gasket thickness. All four ears should be supported before tightening. Keep the cone and surround clear. Connect and insulate the two-wire harness with the driver out, then lower it into the well.
 3. Install four **3 × 10 mm** screws through the ears into the pilots, tightening evenly across opposite corners. Stop if the frame bows. Check that the leads cannot rattle against the basket. Connect the two speaker terminals to the Waveshare **SPK / H4** socket using a 2-pin GH 1.25 mm harness. Check the pinout before connecting. Pin 1 is positive and pin 2 negative. Keep both wires separate from ground. See the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf).
 
@@ -62,7 +68,9 @@ This is a proposed connection. Check available GPIOs against the [board schemati
 
 Insert the screen from outside. With the seam open, fit four M2.5 × 6 mm screws through the mounting ribs into the threaded board standoffs. Check the screw length against the board and avoid pressure on the glass.
 
-Use the USB TO UART port with the elbow pointing towards the seam. The model allows a 14 × 13.4 × 11.6 mm plug body, 7 mm of insertion travel and a 4.2 mm cable following a 20 mm centreline bend. A removable silicone sleeve grips the straight jacket just inside the 5.3 mm split outlet. A pre-coiled pink section gives the illustrated curl. The power lead connects directly to the board. Leave BAT empty.
+For the [rear socket](One/Panel/#install), fit the trays and extension after mounting the display. Skip the sleeve instructions.
+
+For the fixed tail, use the USB TO UART port with the elbow pointing towards the seam. The model allows a 14 × 13.4 × 11.6 mm plug body, 7 mm of insertion travel and a 4.2 mm cable following a 20 mm centreline bend. A removable silicone sleeve grips the straight jacket just inside the 5.3 mm split outlet. A pre-coiled pink section gives the illustrated curl. The power lead connects directly to the board. Leave BAT empty.
 
 ## USB-C strain relief
 
@@ -75,13 +83,24 @@ The two printed halves form the clamp. Neither plug passes through the sleeve. T
 3. **Check for slip.** Mark the jacket at the exit. Apply a gentle, gradual pull to the external lead, straight and then at an angle. Watch the mark and the loose plug. Reject the fit if the mark moves, the plug shifts, the sleeve escapes, or the seam lifts. Reopen and inspect the jacket for lasting dents, cuts or flattening. Repeat after the sleeve has been compressed for a while. Never test by pulling on a connected USB port.
 4. **Fit in the pig.** With power disconnected, seat the plug fully, leave a relaxed bend inside and place the sleeve in the matching pockets. Make sure its edges stay inside the recess as the halves meet. If the grip is loose or the seam resists closing, adjust the sleeve or [pocket dimensions](One/#change-a-dimension) and retest. Do not use the case screws to force the seam shut. Opening the shell releases the grip, so support the lead when servicing.
 
+## Black eye inserts
+
+Use the same [Pupil STL](One/Print/Pupil.stl) in either Ø10 mm recess. Each insert is Ø9.6 × 4 mm with a 0.9 mm round on the visible edge. The grille-side recess has a floor. The display-side recess opens into the camera bay. Install inserts before fitting any electronics.
+
+1. **Without a camera**, print two [black pupils](One/PrusaSlicer/Piggy-Pupil.3mf). **With a camera**, print one for the grille side. Leave the display-side opening completely clear. A black cradle helps the lens blend in.
+2. Print flat back down. Remove any first-layer flare. Dry-fit the insert in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first. Aim for a sliding fit. Use a strip of low-tack tape across the rounded front as a handle and temporary depth stop. The rear goes in first. Hold the front level with the pink lip. Pushing it to the bottom would leave one side deeply recessed and could drop the other insert into the camera bay.
+3. Secure the **side wall** with two small dots of flexible adhesive tested on scrap PLA. Choose a peelable adhesive on the camera side if you plan to upgrade. Keep the adhesive out of the camera channel. Tape across the lip while it cures. Remove the tape and check each insert for movement from both directions where accessible. These are small parts. Leave them out if they can come loose during use.
+4. To add a camera later, unplug and open the pig. Remove the display-side insert from behind with a blunt plastic tool before fitting the cradle. Clean away all adhesive, then check the sight line. Never push against an installed lens.
+
+The [camera comparison](Renders/One-optic.png) shows the 3.5-inch kit reference. The real lens may sit at a different depth. Check the image for clipped corners before closing the case.
+
 ## Optional camera
 
 For the [Pi Hut Mini 104802 prototype](One/PiMini/) use the dedicated cutaway and adapter checks before printing. The instructions below refer to the stock Waveshare camera path.
 
 **Choose one of two interchangeable cradles.** Both use the same display half and key. The [4.3-inch kit](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) specifies an OV5647 option. Its mechanical archive omits the module. The **OV REF / 5647** marking identifies a fit based on [Waveshare’s 3.5-inch camera STEP](One/#camera-comparison). The same sensor can come on different flex assemblies. Check the actual 33875 part before printing the shells.
 
-**Without a camera**, cover the pupil from inside with an opaque black patch. Omit the cradle, key and wiring. Both speaker options take the same display half.
+**Without a camera**, fit [two inserts](#black-eye-inserts) and omit the cradle, key and wiring.
 
 [![Section views showing the two movements into the eye and the retaining key](Renders/One-eye.svg)](Renders/One-eye.svg)
 
@@ -114,7 +133,7 @@ The adjustable cradle assumes a square head with a centred lens, a 2.07 mm rigid
 
 ## Close and service
 
-Route the harness through the open centre of the case, away from the tail, speaker cone and shell screws. Close the halves around the seated USB sleeve. Start all four **M4 × 50 mm** screws through the holes around the grille into the brass inserts. Tighten gradually by hand in a diagonal pattern. Check for a flat seam and four planted feet. The screen interface and music controls are illustrative. Test sound at low volume and confirm the microphones work with the case closed.
+Route the harness through the open centre of the case, away from the tail, speaker cone and shell screws. Close the halves around the seated USB sleeve or the captured socket trays. Start all four **M4 × 50 mm** screws through the holes around the grille into the brass inserts. Tighten gradually by hand in a diagonal pattern. Check for a flat seam and four planted feet. The screen interface and music controls are illustrative. Test sound at low volume and confirm the microphones work with the case closed.
 
 To service either driver, unplug the supply, remove the four case screws and open the seam slowly. Disconnect the harness before separating the halves fully. The grille stays with the back.
 

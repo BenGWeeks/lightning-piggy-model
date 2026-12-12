@@ -6,25 +6,26 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 
 | Project | When to print | PLA | Normal mode |
 |---|---|---:|---:|
-| [Joint](Piggy-Joint.3mf) | Test one M4 × 50 screw and one brass insert | 15.2 g | 1 h 30 min |
-| [Seat](Piggy-Seat.3mf) | Test either speaker and the four pilot holes | 19.1 g | 1 h 22 min |
+| [Joint](Piggy-Joint.3mf) | Test one M4 × 50 screw and one brass insert | 15.4 g | 1 h 29 min |
+| [Seat](Piggy-Seat.3mf) | Test any speaker option and the four pilot holes | 20.2 g | 1 h 24 min |
 | [Trial](Piggy-Trial.3mf) | Test the USB elbow and split silicone grip | 26.0 g | 2 h 00 min |
 | [Eye](Piggy-Eye.3mf) | Optional fit test for the camera channel and key | 20.1 g | 1 h 36 min |
 | [Display](Piggy-Display.3mf) | All builds | 242.8 g | 14 h 09 min |
-| [Back](Piggy-Back.3mf) | All builds, includes the grille | 279.8 g | 15 h 33 min |
+| [Back](Piggy-Back.3mf) | All builds, includes the grille | 280.3 g | 15 h 40 min |
 | [Adapter](Piggy-Adapter.3mf) | 40 mm speaker only | 14.1 g | 55 min |
 | [Strap](Piggy-Strap.3mf) | 40 mm speaker only | 4.2 g | 37 min |
+| [Pupil](Piggy-Pupil.3mf) | One black insert, flat face down. Duplicate for two eyes without a camera. | 0.35 g | 3 min |
 | [Cradle](Piggy-Cradle.3mf) | OV REF for the 8.5 mm reference head | 0.8 g | 9 min |
 | [CradleWide](Piggy-CradleWide.3mf) | OV ADJ alternative with shims | 0.74 g | 8 min |
 | [Key](Piggy-Key.3mf) | Camera only | 3.0 g | 15 min |
 
-The two main shells take about **523 g and 29 h 42 min** including supports. Slicer estimates can vary by a few minutes. Each row is rounded independently. Allow extra for trials. The projects retain the original Generic PLA temperatures of 215 °C on layer one, then 210 °C, on a 60 °C bed. Use 1.75 mm PLA, 0.20 mm layers, and 10% grid infill. Display, Back, Joint, Trial and Eye use three perimeters for reinforcement around the fasteners and cable pockets. The other projects use two. The nozzle material is recorded in the project notes. Check actual flow with your nozzle and filament.
+The two main shells take about **523 g and 29 h 49 min** including supports. Slicer estimates can vary by a few minutes. Each row is rounded independently. Allow extra for trials. The projects retain the original Generic PLA temperatures of 215 °C on layer one, then 210 °C, on a 60 °C bed. Use 1.75 mm PLA, 0.20 mm layers, and 10% grid infill. Display, Back, Joint, Trial and Eye use three perimeters for reinforcement around the fasteners and cable pockets. The other projects use two. The nozzle material is recorded in the project notes. Check actual flow with your nozzle and filament.
 
 Both shells use build-plate-only snug supports at 35°, 6 mm spacing, two interface layers and 0.2 mm contact distance. The USB and eye samples retain 4 mm spacing. Print one [camera cradle](../../BUILD.md#choose-the-cradle) and the common key without supports. Use the flared opening on the bed for the cradle and the broad flat rear face for the key. Check the camera bay, elbow, speaker shoulder and underside of the grille in preview. Remove material through the open seam and clear the vents. The USB trial uses about 2.1 g of supports to address a floating bridge anchor warning. Clear the sleeve pockets and outlet before trial assembly. The eye sample needs support removal from the seam side, especially at the key channel. The remaining projects slice without supports. The USB and joint trials each use a 4 mm brim. Remove the brim before testing the fit.
 
 ### Support comparison
 
-The final marked projects use an estimated **35.3 g of supports** in total, 10.5 g for Display and 24.8 g for Back. The 3MF for Back includes painted blockers only on the shallow floors of the GF0668 letters. The bare STL has no support settings. If slicing it yourself, block the engraving to avoid picking support out of the digits. The strap and back use open stencil digits so the centres stay attached on the first layer.
+The final marked projects use an estimated **35.9 g of supports** in total, 10.5 g for Display and 25.4 g for Back. The 3MF for Back includes painted blockers only on the shallow floors of the GF0668 SM66 letters. The bare STL has no support settings. If slicing it yourself, block the engraving to avoid picking support out of the digits. The strap and back use open stencil digits so the centres stay attached on the first layer.
 
 A spacing change from 4 mm to 6 mm kept the same dense contact paths in the comparison slices. The largest contact areas in the back sit below the speaker shoulder and grille. The pocket must pass an 82 mm adapter through an 84 mm opening. Adding an inward slope or ribs there would obstruct the assembly. Inspect the underside of the grille and the flat gasket seat after removing supports. If sparse supports wobble or the interface sags, retry with 4 mm spacing.
 
@@ -38,6 +39,8 @@ Values come from support and interface extrusion moves with relative E, 1.75 mm 
 ### Trial pieces
 
 The [joint test](../../BUILD.md#shell-inserts) reproduces both halves of a complete screw path. Print with the same PLA and settings as the shells. Use the short piece for the heat-set insert and feed the screw through the tall piece.
+
+The [black insert](../../BUILD.md#black-eye-inserts) project contains a single part. Load black PLA and use 100% scale. Print another copy for a build without the camera. No multi-material unit is required.
 
 The seat sample prints on its flat cut face. The resulting ring is a fit gauge and stays out of the finished build. Test grip again on the final part. Layer direction, support cleanup and actual hardware can affect the fit.
 

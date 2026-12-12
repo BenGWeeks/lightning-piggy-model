@@ -6,9 +6,15 @@ The native document and STEP assembly contain six solids at a common origin. Pri
 
 [![Two speaker installations seen from the centre seam](../Renders/One-speakers.png)](../BUILD.md#speaker-installation)
 
+### Pupil insert
+
+[Pupil.sc](Pupil.sc) and [Pupil.step](Pupil.step) contain one optional part in print orientation. For SolidWorks, rotate it −90° about Y and place the flat rear centre at (−95.112, ±31.395, 28.397) mm. Use positive Y on the grille side. Fit the negative Y copy only without a camera. The rounded front sits at the pink lip. The [STEP check](../Source/check_pupil.py) tests insertion and 0.20 mm radial clearance in both shells of both tail variants. Retention depends on [adhesive](../BUILD.md#black-eye-inserts) and needs a physical test.
+
+Adjust PupilDiameter, PupilDepth or PupilRound in the separate file. A deeper part could enter the camera bay. Keep the current shells and reprint just the small part for fit adjustments.
+
 ## Change a dimension
 
-Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 129 entries and 43 user parameters. Distances are millimetres.
+Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 131 entries and 45 user parameters. Distances are millimetres.
 
 | Change | Parameters and dependencies |
 |---|---|
@@ -20,7 +26,7 @@ Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and 
 | Display side of joint | InsertBore 5.8, InsertDepth 6, TipBore 4.5 and TipDepth 20. Both depths start at the seam. |
 | Back side of joint | ShellClearance 4.75, HeadDiameter 8, HeadPlane 40 and ToolDiameter 10. The 90° countersink follows the two diameters. |
 | Camera | SensorWidth 9.1 sets the pocket width and top clearance. HeadDepth 2.07 sets the shoulder from the taped back. LensRadius 4 sets the narrow bore. Keep a bearing surface under each head corner. |
-| Speaker | WellRadius 42, FixingPitch 52.2 and GrilleWeb 4.5. Pilot 1.3 sets the radius of the four internal speaker pilots shared with the adapter. Its outside diameter, the pocket for the small driver and the strap are specific to this hardware. |
+| Speaker | WellRadius 42 plus a rounded square cut with EarSpan 65 and EarRound 5. FixingPitch 52.2 and GrilleWeb 4.5. Pilot 1.3 sets the radius of the four internal speaker pilots shared with the adapter. Its outside diameter, the pocket for the small driver and the strap are specific to this hardware. |
 | Vents | SlotWidth 2.45 and SlotPitch 4.05. The Lightning grille sketch leaves the bolt in the wall. Check the webs after changing either value. |
 
 Recheck all purchased parts and cable paths after edits. The camera holder, coupler bay, amplifier, USB relief and trial cuts use the stock hardware coordinates.
@@ -45,6 +51,8 @@ The original meshes show no separate fillet or chamfer at the pocket mouth, shou
 
 ## Tail grip
 
+For a detachable lead, use the [alternative rear socket shells and trays](Panel/). The following dimensions describe the standard fixed lead.
+
 The [sleeve](../BUILD.md#usb-c-strain-relief) sits in the straight run from X = 87 to 95.6 mm. A nominal 8 mm cut rests against the outward shoulder with 0.6 mm spare at the bend end. The 7.6 mm closed jaw spacing around a Ø4.2 jacket leaves 1.7 mm per side for a 2 mm silicone wall. That gives **0.3 mm nominal squeeze per side** across most of the sleeve. The bend relief adds about 0.09 mm on the display side at the inner end. The three sampled sections of the retaining shoulder on each half were at least 2.89 mm thick. Reduce GripDepth to increase squeeze or increase it to reduce squeeze. If the cable diameter changes, check the entire path and confirm that the outlet still retains the sleeve.
 
 The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse with the same cross-sectional area as the tube plus the cable. It checks that the envelope fits and hits the retaining shoulder when translated 1 mm outwards. This geometric check cannot determine grip, compression set or a rated pull force. Recheck with the [actual lead and test pieces](PrusaSlicer/Piggy-Trial.3mf).
@@ -57,7 +65,8 @@ The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse wit
 - The bezel is cut into the shell. At the four samples just outside the glass corners the body sits 2.3–3.7 mm beyond the Y = −55 glass reference. The sampled USB elbow roof and end walls were at least 2.0 and 3.1 mm. The 7 mm insertion envelope and 4.2 mm lead cleared the plastic.
 - The display glass and four standoffs from the [20260411 Waveshare model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip) cleared the display half. These checks cover five selected solids. Other board components, moulded connectors, wire bends and battery hardware were outside this check.
 - All four M4 shaft and countersunk head envelopes cleared the shell. The checks probe both sides of the steps and the 90° seat. The installed insert grip, heat displacement and tightening force need a physical test.
-- Both speaker installations passed the [hardware checks](../Source/fit_one.py) with less than 0.001 mm³ intersection per test. The maximum sampled radius for the GF0668 was 40.69 mm in the 42 mm well. The adapter radius is 41 mm. The tool checks use straight cylinders. Verify actual heads, driver shafts, solder joints and leads. The amplifier STEP omits the connector block and header.
+- The [shared seat check](../Source/check_speakers.py) sweeps a Ø67 mm disc combined with a 64 mm square with 5 mm corner radii from the seam to the gasket plane in both STEPs. The 65 mm relief leaves at least 0.5 mm around the trial corners and about 2.1 mm of plastic to the Ø10 case access. With a 1.5 mm gasket and 33 mm speaker depth, 16.5 mm remains to the seam. The trial outline is an allowance for the squarer ears seen in the Amazon photo. The actual corner radii, terminal shape, holes, setback and suspension need checking on a sample. No supplier STEP was available for SM66.
+- The GF0668 and Adafruit installations passed the [hardware checks](../Source/fit_one.py) with less than 0.001 mm³ intersection per test. The maximum sampled radius for the GF0668 was 40.69 mm in the 42 mm well. The adapter radius is 41 mm. The tool checks use straight cylinders. Verify actual heads, driver shafts, solder joints and leads. The amplifier STEP omits the connector block and header.
 - The [camera guide](../Renders/One-eye.svg) uses sections of the assembly meshes. The cradle and key passed the STEP travel checks. The compliant pad and actual optical path still need physical checks.
 - The [camera loop](Loop.csv) has a minimum sampled centreline distance of 4.85 mm to the printed shell. This leaves about 0.85 mm beyond a nominal 4 mm half-width. The coupler and extension are trial envelopes. Check connector orientation, streaming and twist physically.
 - For the [102 mm extension alternative](Camera.md#extension-for-the-kit-camera), run `python Source/check_camera_leads.py` after exporting the assembly meshes. This checks the coupler against the shell STEP, samples three lead lengths against the printed parts and writes [Loop102.csv](Loop102.csv) in assembly coordinates.
@@ -91,6 +100,8 @@ Run from the repository root with Python 3.12, the packages in [requirements.txt
     work=$(mktemp -d)
     python Source/solidcraft_build.py --save "$work/Piggy.sc" --cache > "$work/build.json"
     solidcraft-cli run "$work/build.json" --out "$work/Piggy.step"
+    python Source/solidcraft_build.py --pupil --save "$work/Pupil.sc" --cache > "$work/pupil.json"
+    solidcraft-cli run "$work/pupil.json" --out "$work/Pupil.step"
     python Source/solidcraft_build.py --wide-cradle --save "$work/CradleWide.sc" --cache > "$work/wide.json"
     solidcraft-cli run "$work/wide.json" --out "$work/CradleWide.step"
 
@@ -105,7 +116,11 @@ Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc
     solidcraft-cli run "$work/export.json" --in One/Piggy.sc --results
     python Source/export_one.py --wide-cradle > "$work/export-wide.json"
     solidcraft-cli run "$work/export-wide.json" --in One/CradleWide.sc --results
+    python Source/export_one.py --pupil > "$work/export-pupil.json"
+    solidcraft-cli run "$work/export-pupil.json" --in One/Pupil.sc --results
+    python Source/check_pupil.py
     python Source/check_one.py
+    python Source/check_speakers.py
     python Source/check_camera_leads.py
     python Source/check_eye.py
     python Source/eye_guide.py
@@ -127,9 +142,11 @@ For hardware tests, obtain the [66 mm driver](https://www.sameskydevices.com/pro
     python Source/check_camera_leads.py --board
     python Source/fit_one.py GF0668.step 3968.step 3006.step Waveshare.stp
 
-The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded view also requires the [reference extraction](#camera-comparison) for the local camera mesh. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
+The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded and optic views also require the [reference extraction](#camera-comparison) for the local camera mesh. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
 
     python Source/studio.py front 1770 10
+    python Source/studio.py pupils 1000 5
+    python Source/studio.py optic 1000 5
     python Source/studio.py social 1280 32
     python Source/studio.py back 1770 10
     python Source/studio.py assembly 2400 7

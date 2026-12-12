@@ -13,12 +13,14 @@ Please include the details you have.
 
 For a tail fit report, print the [USB trial](One/Print/Trial.stl). Check whether the plug seats fully, the halves close flat and the sleeve holds the jacket without slipping or damaging it. For the speaker, print the [seat trial](One/Print/Seat.stl) and check the driver rim, screws and pads.
 
+For the [detachable tail](One/Panel/), report flange span, height and depth, neck width, external plug housing size and any difference in insertion depth with the trays fitted. Include the supplier and batch if known.
+
 Crop wallet details, QR codes, personal information and private keys out of public screenshots.
 
 ## Change the model
 
 1. Fork the repository, create a branch and follow the [build guide](BUILD.md#print-and-test). Install the CAD dependencies with `python -m pip install -r requirements.txt` in a Python 3.12 virtual environment.
-2. Change the source in [Source](Source/). Follow the [SolidCraft rebuild steps](One/#rebuild). Check both speakers and the optional eye against the same two halves.
+2. Change the source in [Source](Source/). Follow the [SolidCraft rebuild steps](One/#rebuild). Check both speaker sizes and the SM66 trial envelope and the optional eye against the same two halves.
 3. Regenerate the affected native, STEP, STL and 3MF files. Update the corresponding images, plate estimates and BOM. Preserve millimetres, the common assembly origin and split-face-down STL orientation. Use the supplier files listed in the [hardware checks](One/#hardware-and-renders).
 4. Run the applicable checks from the repository root. For purchased parts, include the exact order code and a supplier STEP link. Record the model revision, placement and clearance result. Keep the supplier downloads and combined assemblies local. Inspect the first layers, bridges and any new overhangs in your slicer.
 5. Open a pull request describing the problem, the changed dimensions and how you checked the result. Include a before-and-after image for visible changes. Distinguish CAD checks from physical tests and mention anything you could not verify.
