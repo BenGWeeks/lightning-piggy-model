@@ -28,7 +28,17 @@ parser.add_argument(
     action="store_true",
     help="Build only the interchangeable, shim-adjustable camera carrier",
 )
+parser.add_argument(
+    "--panel", action="store_true", help="Capture the CAB0909 socket in the rear seam"
+)
+parser.add_argument(
+    "--pupil", action="store_true", help="Build the standalone black eye insert"
+)
 args = parser.parse_args()
+if args.pupil and (args.wide_cradle or args.finish_only or args.panel):
+    parser.error("The pupil is a standalone part")
+if args.panel and args.wide_cradle:
+    parser.error("The panel option requires the main assembly")
 if args.finish_only and args.wide_cradle:
     parser.error("Choose either the full assembly finishing pass or the wide cradle")
 metadata = json.loads((ROOT / "One" / "design.json").read_text())
@@ -331,6 +341,148 @@ def shell_joints(fasteners):
             )
 
 
+def direct_tail(panel):
+    sketch("Cable path", "XY", "TailHeight-3.25")
+    line([["ScreenX+70", -23], ["ScreenX+73", -23]])
+    arc("l1.end", ["ScreenX+77", -9], ["ScreenX+89", -3])
+    line(["a1.end", ["ScreenX+89", 1], ["ScreenX+70", 1], "l1.start"])
+    extrude("Bend relief", panel, "cut", 6.5)
+    sketch("Tail clearance", "YZ", "ScreenX+73")
+    # Flat crown leaves a shoulder behind the sleeve. Both halves print
+    # seam down, with a short bridge between the 45 degree corners.
+    line(
+        [
+            [y, f"TailHeight+({z})"]
+            for y, z in [
+                ("TailRadius", "TailRadius-1"),
+                ("TailRadius-1", "TailRadius"),
+                ("1-TailRadius", "TailRadius"),
+                ("-TailRadius", "TailRadius-1"),
+                ("-TailRadius", "1-TailRadius"),
+                ("1-TailRadius", "-TailRadius"),
+                ("TailRadius-1", "-TailRadius"),
+                ("TailRadius", "1-TailRadius"),
+            ]
+        ],
+        True,
+    )
+    finish()
+    cmd(
+        "solid.extrude",
+        name="Split tail exit",
+        distance=62,
+        operation="cut",
+        targets=[panel, "Back"],
+    )
+    # Split silicone tube wraps the jacket at the end of the bend.
+    # Its outer end bears against the step down to the 5.3 mm opening.
+    param("GripLength", 8.6)
+    param("GripDepth", 3.8)
+    param("GripWidth", 9.5)
+    for target in (panel, "Back"):
+        box(
+            target + " sleeve pocket",
+            target,
+            "cut",
+            ["ScreenX+84", "-GripDepth", "TailHeight-GripWidth/2"],
+            "GripLength",
+            "GripDepth*2",
+            "GripWidth",
+        )
+
+
+def socket_tail():
+    """Two identical open trays, one turned over around the socket axis."""
+    for key, value in (
+        ("SocketSetback", 4),
+        ("WingSpan", 25.6),
+        ("WingHeight", 9.4),
+        ("WingDepth", 6.6),
+        ("RootDepth", 2.5),
+        ("RootWidth", 19.4),
+        ("NeckWidth", 15.6),
+        ("NeckHeight", 10.8),
+        ("PlugWidth", 18),
+        ("PlugHeight", 11),
+    ):
+        param(key, value)
+    face = "LengthRadius-SocketSetback"
+    sketch("Shroud outline", "YZ", face)
+    cmd(
+        "sketch.rectangle.rounded",
+        p0=["-PlugWidth/2", "TailHeight-PlugHeight/2"],
+        p1=["PlugWidth/2", "TailHeight+PlugHeight/2"],
+        radius=4,
+    )
+    finish()
+    cmd(
+        "solid.extrude",
+        name="Detachable lead access",
+        distance="SocketSetback+1",
+        operation="cut",
+        targets=["Display", "Back"],
+    )
+    # Keep the shell interface independent of the purchased connector.
+    for body in ("Display", "Back"):
+        box(
+            body + " socket stem",
+            body,
+            "cut",
+            [55, -9, "TailHeight-6.5"],
+            face + "-69",
+            18,
+            13,
+        )
+        box(
+            body + " tray seat",
+            body,
+            "cut",
+            [face + "-14.5", -17.25, "TailHeight-8.75"],
+            14.5,
+            34.5,
+            17.5,
+        )
+    box("Loop return", "Back", "cut", [38, -1, "TailHeight-11"], 20, 5, 16)
+
+    def slot(body, name, start, length, w, h):
+        box(
+            body + " " + name,
+            body,
+            "cut",
+            [start, f"-{w}/2", f"TailHeight-{h}/2"],
+            length,
+            w,
+            h,
+        )
+
+    mouth = face + "-2.4"
+    wing = mouth + "-WingDepth"
+    for tray, offset, bed in (("Lower", -8.5, 0.098), ("Upper", 0, 17.098)):
+        box(
+            tray + " blank",
+            tray,
+            "new",
+            [face + "-14.3", -17, f"TailHeight+({offset})"],
+            14.1,
+            34,
+            8.5,
+        )
+        slot(
+            tray,
+            "neck",
+            face + "-15",
+            "12.6-WingDepth-RootDepth",
+            "NeckWidth",
+            "NeckHeight",
+        )
+        slot(tray, "root", wing + "-RootDepth", "RootDepth", "RootWidth", "NeckHeight")
+        slot(tray, "flange", wing, "WingDepth", "WingSpan", "WingHeight")
+        # Continue into the seat to admit a plug even with a thin flange.
+        slot(tray, "plug", mouth + "-2", 5, "PlugWidth", "PlugHeight")
+        cmd("appearance.assign", bodies=[tray], color="#454d67")
+        cmd("body.print_face", body=tray, point=[87, 0, bed])
+
+
 def display():
     param("ScreenX", C)
     param("Recess", inset)
@@ -382,53 +534,10 @@ def display():
         True,
     )
     extrude("USB plug travel", panel, "cut", "17+USBTravel")
-    sketch("Cable path", "XY", "TailHeight-3.25")
-    line([["ScreenX+70", -23], ["ScreenX+73", -23]])
-    arc("l1.end", ["ScreenX+77", -9], ["ScreenX+89", -3])
-    line(["a1.end", ["ScreenX+89", 1], ["ScreenX+70", 1], "l1.start"])
-    extrude("Bend relief", panel, "cut", 6.5)
-    sketch("Tail clearance", "YZ", "ScreenX+73")
-    # Flat crown leaves a shoulder behind the sleeve. Both halves print
-    # seam down, with a short bridge between the 45 degree corners.
-    line(
-        [
-            [y, f"TailHeight+({z})"]
-            for y, z in [
-                ("TailRadius", "TailRadius-1"),
-                ("TailRadius-1", "TailRadius"),
-                ("1-TailRadius", "TailRadius"),
-                ("-TailRadius", "TailRadius-1"),
-                ("-TailRadius", "1-TailRadius"),
-                ("1-TailRadius", "-TailRadius"),
-                ("TailRadius-1", "-TailRadius"),
-                ("TailRadius", "1-TailRadius"),
-            ]
-        ],
-        True,
-    )
-    finish()
-    cmd(
-        "solid.extrude",
-        name="Split tail exit",
-        distance=62,
-        operation="cut",
-        targets=[panel, "Back"],
-    )
-    # Split silicone tube wraps the jacket at the end of the bend.
-    # Its outer end bears against the step down to the 5.3 mm opening.
-    param("GripLength", 8.6)
-    param("GripDepth", 3.8)
-    param("GripWidth", 9.5)
-    for target in (panel, "Back"):
-        box(
-            target + " sleeve pocket",
-            target,
-            "cut",
-            ["ScreenX+84", "-GripDepth", "TailHeight-GripWidth/2"],
-            "GripLength",
-            "GripDepth*2",
-            "GripWidth",
-        )
+    if args.panel:
+        socket_tail()
+    else:
+        direct_tail(panel)
     fasteners = [
         (x, z) for x in ["-BoltSpan/2", "BoltSpan/2"] for z in ["-BoltDrop", "BoltDrop"]
     ]
@@ -554,6 +663,8 @@ def inside_audio():
     # All seats are measured back from the same internal mounting plane.
     param("FixingPitch", 52.2)
     param("WellRadius", 42)
+    param("EarSpan", 65)
+    param("EarRound", 5)
     param("GrilleWeb", 4.5)
     param("SlotWidth", 2.45)
     param("SlotPitch", 4.05)
@@ -565,6 +676,9 @@ def inside_audio():
         for z in ("-FixingPitch/2", "FixingPitch/2")
     ]
     cyl("Inside speaker bay", back, "cut", "Y", [0, -1, 0], "WellRadius", seat + "+1")
+    # Allow squarer speaker ears without thinning the whole circular wall.
+    rect("Speaker corners", -1, 0, "EarSpan", "EarSpan", "EarRound")
+    extrude("Frame clearance", back, "cut", seat + "+1")
     cyl("Cone clearance", back, "cut", "Y", [0, -1, 0], 30.1, "Depth-GrilleWeb+1")
     for i, (x, z) in enumerate(screws, 1):
         cyl(f"Inside pilot {i}", back, "cut", "Y", [x, seat + "-1", z], "Pilot", 10)
@@ -621,6 +735,9 @@ def inside_audio():
 # Simple closed outlines keep the part IDs editable without a font install.
 # Coordinates run left to right, top to bottom on a 3 x 5 grid.
 GLYPHS = {
+    "S": ("0,0 3,0 3,1 1,1 1,2 3,2 3,5 0,5 0,4 2,4 2,3 0,3",),
+    "M": ("0,0 1,0 2,1.6 3,0 4,0 4,5 3,5 3,1.8 2,3.4 1,1.8 1,5 0,5",),
+    " ": (),
     "A": ("0,0 3,0 3,5 2,5 2,3 1,3 1,5 0,5", "1,1 1,2 2,2 2,1"),
     "D": ("0,0 2,0 3,1 3,4 2,5 0,5", "1,1 1,4 2,4 2,1"),
     "J": ("2,0 3,0 3,5 0,5 0,3 1,3 1,4 2,4",),
@@ -666,6 +783,8 @@ def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
                 for vertex in loop.split():
                     x, y = map(float, vertex.split(","))
                     u = (4 * i + x - (4 * len(row) - 1) / 2) * pitch
+                    if "M" in row:
+                        u += (0.5 if i > row.index("M") else -0.5) * pitch
                     if row in ("OVREF", "OVADJ"):
                         u += 0.3 if i >= 2 else -0.3
                     v = (6 * j + y - (6 * len(rows) - 1) / 2) * pitch
@@ -680,7 +799,7 @@ def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
 
 def markings():
     # XZ looks into the open shell. Avoid the gasket, screw seats and strap pad.
-    engrave("Back", ["GF0668"], 1.2, "XZ", -0.2, (0, 52))
+    engrave("Back", ["GF0668 SM66"], 1, "XZ", -0.2, (0, 52))
     engrave("Adapter", ["3968"], 1.2, "XZ", "Depth-18.2", (0, 31))
     engrave("Strap", ["3968"], 1.2, "XZ", "Depth-48.7", (0, 0))
     engrave("Cradle", ["OVREF", "5647"], 0.6, "XY", ez + 6.05, (-90.55, ey), 0.4)
@@ -717,14 +836,39 @@ def finish_design(wide=False):
         if name in ("Display side", "Lens"):
             cmd("view.set_home", camera=cam)
     cmd("body.print_faces")
-    if args.save:
-        cmd("file.save", path=str(args.save.resolve()), cache=args.cache)
+
+
+def pupil():
+    param("PupilDiameter", 9.6)
+    param("PupilDepth", 4)
+    param("PupilRound", 0.9)
+    cyl("Pupil blank", "Pupil", "new", "Z", [0, 0, 0], "PupilDiameter/2", "PupilDepth")
+    round_edges("Soft front edge", "Pupil", [[4.8, 0, 4]], "PupilRound")
+    cmd("appearance.assign", bodies=["Pupil"], color="#141720")
+    cmd("body.print_face", body="Pupil", point=[0, 0, 0])
+    cmd("body.print_faces")
+    cmd(
+        "view.set_home",
+        camera={
+            "target": [0, 0, 2],
+            "yaw": 0.7,
+            "pitch": 0.55,
+            "distance": 18,
+            "fov": 0.79,
+            "up": "z",
+        },
+    )
 
 
 if __name__ == "__main__":
-    if args.wide_cradle:
-        camera(wide=True)
-    elif not args.finish_only:
-        build()
-    finish_design(args.wide_cradle)
+    if args.pupil:
+        pupil()
+    else:
+        if args.wide_cradle:
+            camera(wide=True)
+        elif not args.finish_only:
+            build()
+        finish_design(args.wide_cradle)
+    if args.save:
+        cmd("file.save", path=str(args.save.resolve()), cache=args.cache)
     print(json.dumps({"commands": cmds}))
