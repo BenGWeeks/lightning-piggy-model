@@ -13,7 +13,7 @@ The original tail opening becomes a USB-C socket centred on the same seam. Choos
 
 ## Print order
 
-Use the two shell files here as a matched pair. Keep the standard [display, speaker, camera and case hardware](../../BOM.md). Skip the silicone sleeve and fixed lead. The standard halves cannot accept this socket.
+For [yellow forehead and grille bolts](../Bolt/), use the [two-colour panel shells](../Bolt/Panel/) with the trays and trial below. For single colour, use the two shell files here as a matched pair. Keep the standard [display, speaker, camera and case hardware](../../BOM.md). Skip the silicone sleeve and fixed lead. The standard halves cannot accept this socket.
 
 | Project | Contents | PLA | Normal time |
 |---|---|---:|---:|

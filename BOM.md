@@ -43,7 +43,7 @@ AVOLT and Same Sky provide the cable and speaker specifications. [Robotechy’s 
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
 | Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 61.6 g |
 
-For the [two-colour forehead bolt](One/Bolt/), replace the two shell projects with their MMU versions. Allow about **532 g pink and 21 g yellow PLA** for the pair, including the test profile’s purge towers. Allow extra for loading and tuning. There is no separate badge or glue.
+For the [matching yellow forehead and grille bolts](One/Bolt/), replace the two shell projects with their MMU versions. Allow about **542 g pink and 22.3 g yellow PLA** for the fixed shells or **544.2 g pink and 22.5 g yellow PLA** for the detachable shells, including purge towers. Add the socket trays for the detachable tail. Allow extra for loading and tuning. There is no separate badge or glue.
 
 One 1 kg spool of 1.75 mm PLA covers any of the single-colour builds and all four tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
 

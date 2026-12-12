@@ -12,11 +12,11 @@ from mathutils import Matrix, Vector
 panel_views = ("fixed", "panel", "socket", "capture", "connected", "trays")
 root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
+output_view = view
 forehead = view in ("bolt", "plain")
-bolt = view in ("bolt","grille","both")
-if view in ("grille","both"):
-    view="back"
-output_view = sys.argv[-3]
+bolt = view in ("bolt", "grille", "both")
+if view in ("grille", "both"):
+    view = "back"
 if forehead:
     view = "front"
 if view not in (
@@ -119,6 +119,8 @@ inlays = []
 for name, rot in [("Display", 90), ("Back", -90)]:
     if bolt:
         path = root / ".vendor/Bolt"
+        if os.getenv("PIGGY_PANEL"):
+            path = path / "Panel"
         b.ops.wm.stl_import(filepath=str(path / (name + "Yellow.stl")))
         inset_part = put(mat("Golden yellow PLA", (0.88, 0.70, 0.001), 0.5))
         inlays.append(inset_part)
@@ -417,10 +419,10 @@ else:
         o.location = (-427, -300, 239)
         aim(o, (6, 0, 0))
         o.data.lens = 60
-    elif output_view=="both":
-        o.location=(-409,370,229)
-        aim(o,(10,0,0))
-        o.data.lens=60
+    elif output_view == "both":
+        o.location = (-383, 406, 218)
+        aim(o, (8, 0, -10))
+        o.data.lens = 60
 if view in ("pupils", "optic"):
     o.data.type = "ORTHO"
     o.data.ortho_scale = 123

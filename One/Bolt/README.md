@@ -1,36 +1,75 @@
-# Yellow forehead bolt
+# Matching yellow lightning bolts
 
-[![Two-colour print shown with the integrated display and curled pink cable](../../Renders/One-bolt.png)](../../Renders/One-bolt.png)
+[![The same bolt on the curved forehead and speaker grille](../../Renders/One-both.png)](../../Renders/One-both.png)
 
-The [mascot’s forehead mark](https://lightningpiggy.com/images/mascot-head.png) wraps around the crown. Each half contains a pink shell and a flush yellow region. The bolt is approximately 30 × 36 mm on the sketch plane, with 1.4 mm colour depth along the projection direction. The tips are slightly blunted for a 0.4 mm nozzle. There are no extra assembly parts.
+Both marks use the [Lightning Piggy mascot](https://lightningpiggy.com/images/mascot-head.png) outline. The forehead bolt splits at the existing seam. The second bolt sits inside the vents and prints as part of the back. Both are flush. There is no loose badge, glue or separate grille.
 
 ## Choose one pair
 
-- **MK3S or MK3S+ with MMU3** · Open [Display.3mf](Display.3mf) and [Back.3mf](Back.3mf) separately as projects. Print both seam down, at 100%. Use pink PLA in slot 1 and yellow PLA in slot 2. Leave slots 3–5 unused. Check the printer preset, PLA temperatures, wipe tower and purge amounts before printing. The test used 140 mm³ per switch. Tune to the actual filaments, particularly pink into yellow.
-- **Another multi-colour printer** · Import [DisplayPink.stl](DisplayPink.stl) with [DisplayYellow.stl](DisplayYellow.stl) as one object with two parts. Repeat with [BackPink.stl](BackPink.stl) and [BackYellow.stl](BackYellow.stl). Keep the shared origin and assign the colours in your printer profile. Moving the two parts independently will break their alignment.
-- **[Single colour](../../Renders/One-plain.png)** · Use the [original unbroken shell projects](../PrusaSlicer/). The pink parts here have spaces for the yellow material.
+| Tail | Screen side | Speaker side | Other parts |
+|---|---|---|---|
+| Fixed pink lead | [Display.3mf](Display.3mf) | [Back.3mf](Back.3mf) | [Split sleeve](../../BUILD.md#usb-c-strain-relief) |
+| Detachable USB-C | [Display.3mf](Panel/Display.3mf) | [Back.3mf](Panel/Back.3mf) | [Socket trays and fit trial](../Panel/) |
 
-These files replace the stock Display and Back only. Use the original [small parts](../PrusaSlicer/) and [assembly guide](../../BUILD.md). The experimental [Pi Mini modified display](../PiMini/) has a different internal pocket. This colour split uses the stock eye bay.
+Keep both halves from the same row. These files replace only the two shell projects. Use the original [small parts](../PrusaSlicer/) and [assembly guide](../../BUILD.md). Both versions use the same speaker seat and eye recesses. The separate [Pi Hut Mini camera experiment](../PiMini/) requires a different display pocket.
 
-## Slicer checks
+**MK3S or MK3S+ with MMU3** · Open each 3MF as a project. Print seam down at 100% with pink PLA in slot 1 and yellow PLA in slot 2. Leave slots 3–5 unused. Check the wipe tower, PLA settings and supports in preview. Keep the tower enabled between the two yellow regions. The test used 140 mm³ per switch. Tune it for the actual filaments, particularly pink into yellow.
 
-PrusaSlicer 2.9.4, MK3S+ MMU3, 0.4 mm nozzle, 0.20 mm PLA, three walls, 10% infill. Estimates include supports and purging.
+**Other multi-colour printers** · Import both STL files for each half together as one object with two parts. Keep their shared origin. BackYellow includes two separate regions. Keep the grille bolt at its original height, supported by the pink shell below. Dropping it to the bed or auto-arranging the parts will break the alignment.
 
-| Half | Pink | Yellow | Tool changes | Normal mode |
+| Shell | Pink | Yellow | SolidWorks |
+|---|---|---|---|
+| Fixed display | [Body](DisplayPink.stl) | [Forehead](DisplayYellow.stl) | [STEP](Display.step) |
+| Fixed back | [Body](BackPink.stl) | [Forehead and grille](BackYellow.stl) | [STEP](Back.step) |
+| Detachable display | [Body](Panel/DisplayPink.stl) | [Forehead](Panel/DisplayYellow.stl) | [STEP](Panel/Display.step) |
+| Detachable back | [Body](Panel/BackPink.stl) | [Forehead and grille](Panel/BackYellow.stl) | [STEP](Panel/Back.step) |
+
+**Single colour** · Use the unbroken [fixed](../PrusaSlicer/) or [detachable](../Panel/) shells. The pink STLs above have pockets for the yellow material.
+
+## Print checks
+
+PrusaSlicer 2.9.4 estimates include support material and purging on an MK3S+ MMU3 with a 0.4 mm nozzle, 0.20 mm layers, three walls and 10% grid infill.
+
+| Tail and half | Pink | Yellow | Tool changes | Normal mode |
 |---|---:|---:|---:|---:|
-| Display | 248.17 g | 9.62 g | 74 | 16 h 11 min |
-| Back | 283.55 g | 11.14 g | 74 | 17 h 48 min |
+| Fixed display | 247.97 g | 9.55 g | 74 | 16 h 10 min |
+| Fixed back | 294.05 g | 12.68 g | 81 | 18 h 41 min |
+| Detachable display | 248.32 g | 9.61 g | 74 | 16 h 13 min |
+| Detachable back | 295.85 g | 12.88 g | 81 | 18 h 57 min |
 
-Both plates sliced with two active tools. The yellow model paths ran from the first layer to 14.8 mm. The 65 mm wipe tower including its brim stayed behind the part on the 250 × 210 mm bed. Together the towers account for about 29 g of PLA. No physical print or colour bleed test has been performed.
+Allow about **564 g and 34 h 51 min** for the fixed shells or **566.7 g and 35 h 11 min** for the detachable shells, before small parts. Each pair uses about 41.5 g of the total in wipe towers. Estimates are rounded independently.
 
-## CAD and rebuild
+The forehead uses yellow from the first layer to 14.8 mm. The grille uses the final seven 0.20 mm layers of the back. Check the preview by tool, including the top of the grille. After printing, clear the vents and dry-fit the seam. Print quality, colour bleed, speaker performance and fit still need physical checks.
 
-Import [Display.step](Display.step) and [Back.step](Back.step) in SolidWorks at the original assembly origin. Each contains two solids. Assign pink to the large body and yellow to the small one. The editable [SolidCraft master](../Piggy.sc) retains the single-colour bodies. [forehead.py](../../Source/forehead.py) cuts the two regions from its exported STEP and checks that the halves meet. Edit the outline and depth there.
+## Geometry
 
-From the repository root, use the [CAD environment](../README.md#rebuild) for the first and last commands. For the optional rendering commands use the [Blender environment and local assets](../README.md#hardware-and-renders). Substitute the path to PrusaSlicer's PrusaResearch.ini for the installed version.
+The [shared outline](../../Source/flash.py) spans 29.8 × 36.2 mm on its sketch plane. It has slightly blunt tips for printing. The forehead follows the curved skin to a depth of 1.4 mm along the projection. The grille colour starts at 62.6 mm from the seam, leaving 3.1 mm of continuous pink plastic beneath it. The 22 open slots are 2.9 mm wide on a 4.3 mm pitch, with 1.4 mm between rows. The closest slot clears the bolt by 0.65 mm.
 
-    python Source/forehead.py
-    python Source/studio.py plain 1200 16
-    python Source/studio.py bolt 1800 28
-    PIGGY_THUMBNAILS="$PWD/.vendor/Bolt" python Source/studio.py bolt 256 8
+[STEP checks](../../Source/check_bolts.py) measure 1,277 mm² of open vent area on both versions, compared with 1,313 mm² on the single-colour shell. This retains 97.3% of the opening area. Loudness and tone have not been measured.
+
+## Rebuild
+
+Use the [CAD environment](../README.md#rebuild) from the repository root. The SolidCraft option changes the slot layout before the [colour split](../../Source/forehead.py). The display STEP has two solids. The back STEP has three. Assign pink to the largest solid and yellow to the remaining solids. Both STEP files use the assembly origin.
+
+    work=$(mktemp -d)
+    python Source/solidcraft_build.py --bolt-grille > "$work/fixed.json"
+    solidcraft-cli run "$work/fixed.json" --out "$work/fixed.step"
+    python Source/forehead.py "$work/fixed.step"
+    python Source/solidcraft_build.py --panel --bolt-grille > "$work/panel.json"
+    solidcraft-cli run "$work/panel.json" --out "$work/panel.step"
+    python Source/forehead.py --panel "$work/panel.step"
+    python Source/check_bolts.py
+
+Use the [Blender environment and local assets](../README.md#hardware-and-renders) for these renders.
+
+    python Source/studio.py plain 1600 6
+    python Source/studio.py bolt 1600 6
+    python Source/studio.py grille 1770 7
+    python Source/studio.py both 1770 7
+    PIGGY_THUMBNAILS="$PWD/.vendor/Bolt" python Source/studio.py bolt 256 4
+    PIGGY_PANEL=1 PIGGY_THUMBNAILS="$PWD/.vendor/Bolt/Panel" python Source/studio.py bolt 256 4
+
+Return to the CAD environment to write the aligned print STLs and 3MF projects. Supply the path to the installed PrusaResearch.ini file.
+
     python Source/bolt_project.py /path/to/PrusaResearch.ini
+    python Source/bolt_project.py --panel /path/to/PrusaResearch.ini

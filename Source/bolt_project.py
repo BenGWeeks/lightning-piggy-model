@@ -1,7 +1,7 @@
 """Build separate seam-down PrusaSlicer 2.9.4 MMU3 projects for the two shells."""
 
+import argparse
 import re
-import sys
 from pathlib import Path
 from xml.etree import ElementTree as et
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -12,7 +12,6 @@ from prusa import block_engraving
 
 ROOT = Path(__file__).resolve().parents[1]
 ONE = ROOT / "One"
-OUT = ONE / "Bolt"
 PRINTER = "Original Prusa i3 MK3S & MK3S+ MMU3"
 FILAMENT = "Generic PLA @MMU"
 COLORS = "#FF779C;#FFCC18;#E8E8E8;#E8E8E8;#E8E8E8"
@@ -73,15 +72,19 @@ def settings(data, profile):
     return "".join(f"; {k} = {v}\n" for k, v in cfg.items()).encode()
 
 
-def project(name, profile):
-    with ZipFile(ONE / "PrusaSlicer" / f"Piggy-{name}.3mf") as f:
+def project(name, profile, panel):
+    stock = ONE / "Panel" if panel else ONE
+    variant = Path("Bolt/Panel" if panel else "Bolt")
+    out = ONE / variant
+    mesh = ROOT / ".vendor" / variant
+    with ZipFile(stock / "PrusaSlicer" / f"Piggy-{name}.3mf") as f:
         data = {n: f.read(n) for n in f.namelist()}
     data[CFG] = settings(data[CFG], profile)
-    thumb = ROOT / ".vendor/Bolt" / (name + ".png")
+    thumb = mesh / (name + ".png")
     if thumb.exists():
         data["Metadata/thumbnail.png"] = thumb.read_bytes()
-    elif (OUT / (name + ".3mf")).exists():
-        with ZipFile(OUT / (name + ".3mf")) as previous:
+    elif (out / (name + ".3mf")).exists():
+        with ZipFile(out / (name + ".3mf")) as previous:
             data["Metadata/thumbnail.png"] = previous.read("Metadata/thumbnail.png")
     tower = et.fromstring(data[TOWER])
     tower.attrib.update(position_x="90", position_y="172")
@@ -89,13 +92,18 @@ def project(name, profile):
     config = et.Element("config")
     obj = et.SubElement(config, "object", id="1", instances_count="1")
     et.SubElement(
-        obj, "metadata", type="object", key="name", value=name + " with forehead bolt"
+        obj,
+        "metadata",
+        type="object",
+        key="name",
+        value=name + (" with both bolts" if name == "Back" else " with forehead bolt"),
     )
     vertices = []
     faces = []
     for tool, color in enumerate(["Pink", "Yellow"], 1):
-        m = tm.load(ROOT / ".vendor/Bolt" / (name + color + ".stl"))
-        assert m.is_volume and m.body_count == 1
+        m = tm.load(mesh / (name + color + ".stl"))
+        count = 2 if name == "Back" and tool == 2 else 1
+        assert m.is_volume and m.body_count == count
         m.apply_transform(
             tm.transformations.rotation_matrix(
                 np.pi / 2 if name == "Back" else -np.pi / 2, [1, 0, 0]
@@ -103,7 +111,7 @@ def project(name, profile):
         )
         m.vertices[np.abs(m.vertices) < 1e-6] = 0
         assert abs(m.bounds[0, 2]) < 0.001
-        m.export(OUT / (name + color + ".stl"))
+        m.export(out / (name + color + ".stl"))
         vol = et.SubElement(
             obj,
             "volume",
@@ -111,7 +119,10 @@ def project(name, profile):
             lastid=str(len(faces) + len(m.faces) - 1),
         )
         for k, v in [
-            ("name", color + (" body" if tool == 1 else " bolt")),
+            (
+                "name",
+                color + (" body" if tool == 1 else " bolts" if count == 2 else " bolt"),
+            ),
             ("volume_type", "ModelPart"),
             ("extruder", str(tool)),
         ]:
@@ -138,7 +149,7 @@ def project(name, profile):
         'transform="[^"]+"', 'transform="1 0 0 0 1 0 0 0 1 129.5 87 0"', xml
     ).encode()
     data[MODEL] = et.tostring(config, encoding="utf-8", xml_declaration=True)
-    target = OUT / (name + ".3mf")
+    target = out / (name + ".3mf")
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as z:
         for key, value in data.items():
             z.writestr(key, value)
@@ -148,5 +159,9 @@ def project(name, profile):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("profile", type=Path)
+    parser.add_argument("--panel", action="store_true")
+    args = parser.parse_args()
     for shell in ["Display", "Back"]:
-        project(shell, Path(sys.argv[1]).read_text())
+        project(shell, args.profile.read_text(), args.panel)

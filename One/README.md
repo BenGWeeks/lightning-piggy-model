@@ -2,7 +2,7 @@
 
 [SolidCraft 0.61](Piggy.sc) · [STEP for SolidWorks](Piggy.step) · [Print STLs](Print/) · [PLA projects](PrusaSlicer/) · [Build guide](../BUILD.md)
 
-The [optional yellow bolt](Bolt/) is a separate colour split derived from the stock STEP. It keeps the shape and mounting points of the two original halves.
+The [optional two-colour shells](Bolt/) use the same mounting points. The SolidCraft build spaces the speaker vents around the full forehead outline. Each bolt prints flush in yellow PLA.
 
 The native document and STEP assembly contain six solids at a common origin. Print **Display** and **Back** once. Hide **Adapter** and **Strap** for the 66 mm speaker. Hide **Cradle** and **Key** without the camera. For the [adjustable camera mount](../BUILD.md#choose-the-cradle), hide only the original Cradle and insert [CradleWide.step](CradleWide.step) at the shared assembly origin. Its [standalone SolidCraft file](CradleWide.sc) keeps the alternate part out of the default assembly. The plastic parts contain no supplier models. The STEP file imports as solids with no SolidWorks feature history.
 

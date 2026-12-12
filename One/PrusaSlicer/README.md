@@ -1,6 +1,6 @@
 # PrusaSlicer · 0.4 mm hardened nozzle · PLA
 
-For a yellow forehead bolt, replace just the two shell projects below with the [two-colour projects](../Bolt/). The standard projects here are for a single filament.
+For matching yellow forehead and grille bolts, replace just the two shell projects below with the [two-colour projects](../Bolt/). The standard projects here are for a single filament.
 
 Open each 3MF **as a project** to load the settings. Verify your printer and material before slicing. These were sliced in PrusaSlicer 2.9.4 for an Original Prusa i3 MK3S or MK3S+ with a 250 × 210 mm bed. Use 100% scale.
 
