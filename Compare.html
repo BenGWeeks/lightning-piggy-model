@@ -1,45 +1,76 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lightning Piggy | The pink tail</title>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightning Piggy • 4.3″ model gallery</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;padding:3vw 4vw;max-width:1560px;font:16px/1.53 system-ui,sans-serif;background:#10152a;color:#fff}
-h1,h2,p,figure{margin:0}h1{font-size:clamp(42px,5vw,76px);letter-spacing:-.06em;line-height:1.15}small,b{color:#ffbad0;letter-spacing:.08em;font-weight:700}
-h2{font-size:clamp(24px,2.1vw,34px);letter-spacing:-.035em;margin-top:12px}
-p{color:#d5dcf5;max-width:72ch;margin:8px 0 16px}a{color:#ffc56a;text-underline-offset:4px}main{display:grid;gap:22px;grid-template-columns:repeat(3,1fr);margin:28px 0 40px}img{display:block;width:100%;border-radius:15px}
-aside{display:grid;grid-template-columns:1.3fr 1fr;gap:3vw;align-items:center;border-top:1px solid #424866;padding:30px 0}
-nav{display:flex;gap:15px;flex-wrap:wrap;font-size:15px}footer{border-top:1px solid #424866;margin-top:30px;padding-top:12px;font-size:14px}strong{color:#fff}
-button{font:inherit;border:0;border-radius:22px;background:#263252;color:white;margin-right:5px;padding:8px 16px;cursor:pointer;margin-top:8px}button[aria-pressed=true]{color:#121831;background:#ffb0c1}
-@media(max-width:860px){main,aside{grid-template-columns:1fr}body{padding:6vw}main{gap:38px}}
+* { box-sizing:border-box }
+body { margin:auto; max-width:1520px; padding:clamp(16px,3vw,48px); font:16px/1.5 system-ui,sans-serif; color:#f9fbff; background:#071427 }
+header, footer, figcaption { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap }
+header { margin-bottom:24px }
+h1, p, figure { margin:0 }
+h1 { font-size:clamp(32px,4vw,62px); letter-spacing:-.055em; line-height:1.15 }
+small { font-size:13px; font-weight:700; letter-spacing:.12em; color:#ff98b4 }
+a { color:#f4c869; text-underline-offset:4px }
+#full { display:grid; background:#091d3a; border-radius:16px; overflow:hidden }
+#full img { width:100%; height:clamp(250px,55vh,800px); object-fit:contain }
+figcaption { margin:18px 0 24px }
+p { color:#c8d6ea; max-width:80ch }
+strong { font-size:21px; letter-spacing:-.02em }
+nav { display:grid; grid-template-columns:repeat(9,1fr); gap:clamp(6px,1vw,14px) }
+nav a { padding:4px 4px 7px; border-radius:10px; border:2px solid transparent; background:#102541; color:#dfedff; text-decoration:none; font-weight:650; font-size:14px; text-align:center }
+nav img { display:block; width:100%; aspect-ratio:1.95; object-fit:contain; border-radius:5px; background:#081c39; margin-bottom:6px }
+nav a:hover, a:focus-visible { outline:2px solid #ffe6a1 }
+nav a[aria-current] { color:#ffb3c7; border-color:#ff88a9 }
+footer { font-size:14px; margin-top:28px; padding-top:18px; border-top:1px solid #234064 }
+@media(max-width:820px) { nav { grid-template-columns:repeat(4,1fr) } #full img { height:auto; aspect-ratio:1.5 } }
+@media(max-width:520px) { nav { grid-template-columns:repeat(3,1fr) } nav a { font-size:12px } figcaption { gap:6px } }
 </style>
-<header><small>ROBOTECHY &nbsp; / &nbsp; ESP32-P4 &nbsp; / &nbsp; 4.3″ TOUCH</small><h1>Lightning Piggy</h1><p>Rounded feet, a recessed screen and a pink USB-C tail.</p></header>
-<aside><a id="big" href="Renders/B-hero.png"><img id="hero" src="Renders/B-hero.png" alt="Revised Classic"></a><section>
-<small>B &nbsp; / &nbsp; CLASSIC</small><h2 id="headline">The revised Classic</h2>
-<p id="copy">At 217 mm long, this is 8 mm longer than the first Classic. Its glass sits inside the body and the curved feet follow the original Robotechy profile.</p>
-<div><button aria-pressed="true" data-view="hero">Updated</button><button aria-pressed="false" data-view="before">Previous</button><button aria-pressed="false" data-view="side">Side</button><button aria-pressed="false" data-view="cable">Rear</button><button aria-pressed="false" data-view="exploded">Assembly</button><button aria-pressed="false" data-view="mounts">Mounts</button></div>
-<p style="margin-top:24px"><a href="P4/B-Classic/Piggy.step">Classic assembly</a> &nbsp; <a href="P4/B-Classic/Hardware.step">Hardware layout</a></p>
-</section></aside>
-<aside><a href="Renders/B-section.svg"><img src="Renders/B-section.svg" alt="Horizontal section through the upper USB socket"></a><section>
-<small>INSIDE THE PIG</small><h2>One cable from board to desk</h2>
-<p>A slim right-angle USB-C lead plugs into the board inside the pig. The cable turns towards the rump and exits through a groove in each half. Both sockets stay inside. Use a pre-coiled pink lead to keep the curl.</p>
-<p>Check your connector on the two small sections before committing to the full print. The cable exit guides the lead. Leave slack at the desk.</p>
-<nav><a href="Fit-tests/B-Classic-TailDisplay.stl">Display test</a><a href="Fit-tests/B-Classic-TailBack.stl">Back test</a><a href="Fit-tests/Speaker-display.stl">Nose left</a><a href="Fit-tests/Speaker-back.stl">Nose right</a></nav></section></aside>
-<aside><a href="Renders/B-nose.svg"><img src="Renders/B-nose.svg" alt="Classic speaker and wire section"></a><section><small>INSIDE THE NOSE</small><h2>One seat for both halves</h2><p>The Same Sky CMS-28588N-L152 sits behind both nostrils. The two shells capture its rim. The wires turn beneath the speaker and run back towards the board.</p></section></aside>
-<h2>Choose a size</h2><p>Each size uses the same 94.4 mm wide visible display and the same seat for a 28 mm Same Sky speaker. Both halves print with the centre seam down.</p>
+<header>
+  <div><small>ESP32-P4 &nbsp; / &nbsp; 4.3″ TOUCH</small><h1>Lightning Piggy</h1></div>
+  <p>207 × 128 × 144 mm &nbsp; · &nbsp; USB-C power</p>
+</header>
 <main>
-<figure><a href="Renders/A-hero.png"><img src="Renders/A-hero.png" alt="Pocket with curled pink cable"></a><h2>A &nbsp; Pocket</h2><b>207 × 128 × 144 mm</b><p>The smallest print. Its screen spans 46% of the body length.</p><nav><a href="P4/A-Pocket/Piggy.step">STEP</a><a href="P4/A-Pocket/Display.stl">Display STL</a><a href="P4/A-Pocket/Back.stl">Back STL</a></nav></figure>
-<figure><a href="Renders/B-hero.png"><img src="Renders/B-hero.png" alt="Classic with curled pink cable"></a><h2>B &nbsp; Classic</h2><b>217 × 138 × 154 mm</b><p>Closest to the original proportions. The screen spans 43.5% of the length.</p><nav><a href="P4/B-Classic/Piggy.step">STEP</a><a href="P4/B-Classic/Display.stl">Display STL</a><a href="P4/B-Classic/Back.stl">Back STL</a></nav></figure>
-<figure><a href="Renders/C-hero.png"><img src="Renders/C-hero.png" alt="Plump with curled pink cable"></a><h2>C &nbsp; Plump</h2><b>227 × 146 × 163 mm</b><p>The most generous curves. The screen spans 42% of the length. Check your bed size.</p><nav><a href="P4/C-Plump/Piggy.step">STEP</a><a href="P4/C-Plump/Display.stl">Display STL</a><a href="P4/C-Plump/Back.stl">Back STL</a></nav></figure>
+  <figure>
+    <a id="full" href="Renders/One-front.png"><img src="Renders/One-front.png" alt="Lightning Piggy seen from the display side"></a>
+    <figcaption>
+      <div aria-live="polite"><strong>Display side</strong><p id="caption">The inset Waveshare touchscreen sits below the curved flank. The pink USB-C power lead curls into the tail.</p></div>
+      <a id="open" href="Renders/One-front.png">View full size ↗</a>
+    </figcaption>
+  </figure>
+  <nav aria-label="Model views">
+    <a href="Renders/One-front.png" aria-current="true"><img src="Renders/One-front.png" alt="">Display side</a>
+    <a href="Renders/One-back.png" data-caption="The grille prints as part of the back. The four access holes around it lead to the recessed shell screws."><img src="Renders/One-back.png" alt="">Grille side</a>
+    <a href="Renders/One-assembly.png" data-caption="Follow the two-wire speaker lead to SPK / H4 on the board. The optional camera detail shows the printed cradle and key with illustrative electronics."><img src="Renders/One-assembly.png" alt="">Exploded view</a>
+    <a href="Renders/One-inside.png" data-caption="The back has four Ø4.75 mm through holes. Fit the four M4 brass inserts flush in the Ø5.8 × 6 mm pockets of the display half."><img src="Renders/One-inside.png" alt="">Shell halves</a>
+    <a href="Renders/One-speakers.png" data-caption="Both drivers install from inside. The 66 mm driver mounts directly. The 40 mm driver uses an adapter, padded strap and amplifier."><img src="Renders/One-speakers.png" alt="">Speaker options</a>
+    <a href="Renders/One-eye.svg" data-caption="Enter from the seam through the slot above the ribbon bay. Slide the loaded cradle towards the snout, then insert the key. Check the real lens and pad before closing."><img src="Renders/One-eye.svg" alt="">Camera eye</a>
+    <a href="Renders/One-tail.svg" data-caption="A slit silicone sleeve fits around the 4.2 mm jacket. The halves grip it behind a narrow outlet. Test for slip with the board disconnected."><img src="Renders/One-tail.svg" alt="">Cable grip</a>
+    <a href="Renders/One-joint.svg" data-caption="The countersunk head sits 40 mm from the seam. The screw passes through the 6 mm insert and extends 4 mm into the clearance bore."><img src="Renders/One-joint.svg" alt="">Shell joint</a>
+    <a href="Renders/One-beds.png" data-caption="Print each half with the centre seam against the bed. The MK3S PLA projects use a 0.4 mm nozzle and removable supports."><img src="Renders/One-beds.png" alt="">Print plates</a>
+  </nav>
 </main>
-<footer>Digital prototypes • Hardware dimensions and printing notes are in the <a href="BUILD.md">build guide</a>. The illustrated interface is a mock-up. Physical assembly and operation still need testing.</footer>
+<footer>
+  <a href="Previous-Compare.html">Compare earlier designs</a>
+  <p>Digital prototype · Physical fit and cable grip still need testing.</p>
+  <a href="https://github.com/BenGWeeks/lightning-piggy-model">CAD, print files and build guide ↗</a>
+</footer>
 <script>
-const views={exploded:['Inside the pig','The two halves capture the round speaker and USB lead.'],mounts:['Four standoffs','Four M2.5 screws pass through the printed mounts into the Waveshare board. The board geometry comes from the manufacturer’s STEP file.'],hero:['The revised Classic',document.getElementById('copy').textContent],before:['First Classic proposal','The previous design had a raised bezel, straight feet and two USB tunnels alongside the screen. This view is here for comparison.'],side:['A flatter side','The visible screen spans 43.5% of the body length. The shallow slope around the glass is part of the shell.'],cable:['The power lead becomes the tail','A 5.3 mm split bore guides the pink lead out through the centre of the rump. The hidden plug is accessible with the two halves apart.']};
-for (const button of document.querySelectorAll('button')) button.onclick=()=>{
-const v=button.dataset.view, pic='Renders/B-'+v+'.png'
-for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
-document.getElementById('big').href=pic
-document.getElementById('hero').src=pic
-document.getElementById('hero').alt=views[v][0]
-document.getElementById('headline').textContent=views[v][0]
-document.getElementById('copy').textContent=views[v][1]
+const views = [...document.querySelectorAll('nav a')];
+const caption = document.querySelector('#caption');
+const full = document.querySelector('#full');
+views[0].dataset.caption = caption.textContent;
+for (const view of views) {
+  view.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    for (const other of views) other.removeAttribute('aria-current');
+    view.setAttribute('aria-current','true');
+    full.href = document.querySelector('#open').href = view.href;
+    full.firstElementChild.src = view.href;
+    full.firstElementChild.alt = document.querySelector('strong').textContent = view.textContent;
+    caption.textContent = view.dataset.caption;
+  });
 }
-</script></html>
+</script>
+</html>

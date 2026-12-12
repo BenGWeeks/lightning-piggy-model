@@ -4,7 +4,7 @@
 
 The native document and STEP assembly contain six solids at a common origin. Print **Display** and **Back** once. Hide **Adapter** and **Strap** for the 66 mm speaker. Hide **Cradle** and **Key** without the camera. The plastic parts contain no supplier models. The STEP file imports as solids with no SolidWorks feature history.
 
-[![Two speaker installations seen from the centre seam](../Renders/One-inside.png)](../BUILD.md#speaker-installation)
+[![Two speaker installations seen from the centre seam](../Renders/One-speakers.png)](../BUILD.md#speaker-installation)
 
 ## Change a dimension
 
@@ -25,6 +25,8 @@ Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and 
 Recheck all purchased parts and cable paths after edits. The camera holder, coupler bay, amplifier, USB relief and trial cuts use the stock hardware coordinates.
 
 ## Shell joint geometry
+
+[![Screw passages on the back and installed brass inserts on the display half](../Renders/One-inside.png)](../BUILD.md#shell-inserts)
 
 [![M4 shell joint section](../Renders/One-joint.svg)](../BUILD.md#shell-inserts)
 
@@ -54,6 +56,7 @@ The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse wit
 - The display glass and four standoffs from the [20260411 Waveshare model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip) cleared the display half. These checks cover five selected solids. Other board components, moulded connectors, wire bends and battery hardware were outside this check.
 - All four M4 shaft and countersunk head envelopes cleared the shell. The checks probe both sides of the steps and the 90° seat. The installed insert grip, heat displacement and tightening force need a physical test.
 - Both speaker installations passed the [hardware checks](../Source/fit_one.py) with less than 0.001 mm³ intersection per test. The maximum sampled radius for the GF0668 was 40.69 mm in the 42 mm well. The adapter radius is 41 mm. The tool checks use straight cylinders. Verify actual heads, driver shafts, solder joints and leads. The amplifier STEP omits the connector block and header.
+- The [camera guide](../Renders/One-eye.svg) uses sections of the assembly meshes. The cradle and key passed the STEP travel checks. The compliant pad and actual optical path still need physical checks.
 - The [camera loop](Loop.csv) has a minimum sampled centreline distance of 4.85 mm to the printed shell. This leaves about 0.85 mm beyond a nominal 4 mm half-width. The camera and coupler are trial envelopes. Check connector orientation, streaming and twist physically.
 - The footprint spans about 114.5 mm in both axes at the bed. A uniform-density calculation for the two shell solids puts their combined centre projection about 53 mm inside the nearest footprint edge. This excludes actual infill distribution, hardware and cable loads. Test the assembled unit for rocking and tipping.
 
@@ -69,6 +72,8 @@ The following updates the distributed print meshes and local meshes in assembly 
     python Source/export_one.py > export.json
     solidcraft-cli run export.json --in One/Piggy.sc --results
     python Source/check_one.py
+    python Source/check_eye.py
+    python Source/eye_guide.py
     python Source/usb_trial.py --one
     python Source/seat_trial.py
     python Source/joint_trial.py
@@ -84,5 +89,12 @@ The studio uses the local [vendor meshes](../Previous-BUILD.md#studio-renders) a
     python Source/studio.py B front 1770 10
     python Source/studio.py B back 1770 10
     python Source/studio.py B assembly 2400 7
-    python Source/studio.py B inside 2048 8
+    python Source/studio.py B inside 2400 8
+    python Source/studio.py B speakers 2048 8
     python Source/studio.py B beds 1420 6
+
+To refresh the embedded 3MF previews with the current STLs, render the thumbnails in the Blender Python environment. Pass the same folder to the PrusaSlicer export using the build environment. Omitting `--images` keeps the existing previews.
+
+    mkdir -p /tmp/piggy-previews
+    PIGGY_THUMBNAILS=/tmp/piggy-previews python Source/studio.py B beds 600 3
+    python Source/prusa.py --one --images /tmp/piggy-previews --slice-dir /tmp/piggy-slices

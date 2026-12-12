@@ -12,7 +12,7 @@ from mathutils import Matrix, Vector
 root = Path(__file__).resolve().parents[1]
 key, view, width, samples = sys.argv[-4:]
 music = view in ("night66", "reverse66")
-one = view in ("front", "back", "assembly", "beds","inside")
+one = view in ("front", "back", "assembly", "beds", "inside", "speakers")
 native = one or view in ("sunrise66", "coral66", "parts66", "plates66")
 diagram = view in ("assembly66", "parts66", "assembly")
 audio_parts = view == "speaker66"
@@ -239,6 +239,13 @@ for group, material in palette.items():
         raise FileNotFoundError("Run Source/board.py on the Waveshare STEP first.")
     b.ops.wm.stl_import(filepath=str(path))
     device = put(material)
+    if one and group == "chip":
+        # Colour the SPK housing separately from the surrounding ICs.
+        device.data.materials.append(palette["nylon"])
+        for face in device.data.polygons:
+            x, y, z = face.center
+            if -28.95 < x < -24.13 and 28.35 < y < 34.13 and -11.51 < z < -7.14:
+                face.material_index = 1
     device.matrix_world = Matrix(
         ((0, 1, 0, C), (0, 0, -1, cy), (-1, 0, 0, 0), (0, 0, 0, 1))
     )
@@ -664,9 +671,10 @@ if view == "assembly":
     from camera_detail import detail
 
     detail(o, *assembly_coords, mat, cube, light, ink)
-if view == "inside":
+if view in ("inside", "speakers"):
     from inside import arrange
-    arrange(root,o,shells[1],pink,ink,metal,bpyFont,mat,cube,light,aim)
+
+    arrange(root, o, shells, view, ink, metal, bpyFont, mat, cube, light, aim)
 if view in ("plates66", "beds"):
     from plates import arrange
 

@@ -96,9 +96,15 @@ def arrange(
             part.hide_render = False
             camera.location = (x - 140, -360, 690)
             aim(camera, (x, 0, part.dimensions.z * 0.33))
-            camera.data.ortho_scale = max(part.dimensions) * (
-                1.7 if name == "Trial" else 1.22
-            )
+            # Fit the projected geometry, including tall or angled test pieces.
+            b.context.view_layer.update()
+            into_view = camera.matrix_world.inverted() @ part.matrix_world
+            points = [into_view @ v.co for v in part.data.vertices]
+            lo = [min(p[i] for p in points) for i in range(2)]
+            hi = [max(p[i] for p in points) for i in range(2)]
+            offset = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0))
+            camera.location += camera.rotation_euler.to_quaternion() @ offset
+            camera.data.ortho_scale = 1.16 * max(hi[i] - lo[i] for i in range(2))
             scene.render.filepath = str(Path(thumb_dir) / (name + ".png"))
             b.ops.render.render(write_still=True)
             part.hide_render = True

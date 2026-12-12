@@ -1,4 +1,4 @@
-"""View the two possible assemblies through the open seam of the same back."""
+"""Mating shell faces and separate internal speaker installation views."""
 
 import math
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import bpy as b
 
 
-def arrange(root, camera, shell, pink, ink, metal, fonts, mat, cube, light, aim):
+def arrange(root, camera, shells, view, ink, metal, fonts, mat, cube, light, aim):
     scene = b.context.scene
     for obj in list(scene.objects):
         if obj != camera:
@@ -63,6 +63,78 @@ def arrange(root, camera, shell, pink, ink, metal, fonts, mat, cube, light, aim)
         for angle in (0.24, 1.81):
             cube((x, y - 2.44, z), (r * 1.3, 0.12, 0.72), ink).rotation_euler.y = angle
 
+    if view == "inside":
+        from assembly66 import brass_insert
+
+        # Face the two real seam planes towards the viewer, with tails together.
+        camera.location = (0, -700, 0)
+        aim(camera, (0, 0, 0))
+        brass = mat("Brass", (0.98, 0.48, 0.035), 0.31, 0.15, 0.48)
+        gold = mat("Gold lettering", (1, 0.61, 0.11), 0.6, 0.9)
+        ring = mat("Registration rings", (0.018, 0.04, 0.10), 0.7)
+        for body, x, heading, caption, colour in (
+            (shells[1], -110, "Back half", "4 × Ø4.75 mm screw passages", mint),
+            (
+                shells[0],
+                110,
+                "Display half",
+                "4 × M4 brass inserts installed flush",
+                gold,
+            ),
+        ):
+            body.hide_render = False
+            body.location = (x, 0, 0)
+            if x > 0:
+                body.rotation_euler.z = math.pi
+            centre = x + (4.5 if x > 0 else -4.5)
+            label(centre, 98, 12, heading, white)
+            label(centre, 84, 7.7, caption, colour)
+            label(
+                centre,
+                -93,
+                7.2,
+                "Screws enter from the grille side"
+                if x < 0
+                else "Ø5.8 × 6 mm pockets before insertion",
+                white,
+            )
+            for dx in (-35, 35):
+                for z in (-37, 37):
+                    if x > 0:
+                        brass_insert(x + dx, 3, z, brass)
+                    # Thin outlines float in front of the seam without filling holes.
+                    for radius, width, material in [
+                        (5.65, 0.55, ring),
+                        (5.65, 0.32, colour),
+                    ]:
+                        b.ops.mesh.primitive_torus_add(
+                            major_radius=radius,
+                            minor_radius=width,
+                            location=(x + dx, -2 if material == ring else -3, z),
+                            rotation=(math.pi / 2, 0, 0),
+                        )
+                        b.context.object.data.materials.append(material)
+            light((x - 60, -260, 85), 98, 155, (1, 0.87, 0.8), (x, 0, 0))
+            light((x + 63, -155, -40), 30, 118, (0.66, 0.81, 1), (x, 42, 0))
+        # The cradle enters from the seam at this slot. The pupil is around
+        # the corner, so it cannot be seen from the direction of this view.
+        label(192, 63, 7.3, "Camera entry", white)
+        for a, end in [
+            ((190, 56), (190, 37)),
+            ((186, 41), (190, 37)),
+            ((194, 41), (190, 37)),
+        ]:
+            dx, dz = end[0] - a[0], end[1] - a[1]
+            for y, width, colour in [(-4, 1.7, ring), (-6, 0.9, mint)]:
+                bar = cube(
+                    (a[0] + dx / 2, y, a[1] + dz / 2),
+                    (width, 0.5, math.hypot(dx, dz)),
+                    colour,
+                )
+                bar.rotation_euler.y = math.atan2(dx, dz)
+        return
+
+    shell = shells[1]
     for x in (-110, 116):
         obj = shell.copy()
         obj.hide_render = False
@@ -90,7 +162,9 @@ def arrange(root, camera, shell, pink, ink, metal, fonts, mat, cube, light, aim)
             x - 3,
             92,
             11,
-            "66 mm   /   Same Sky GF0668" if direct else "40 mm   /   Adafruit 3968",
+            "Back half   /   66 mm GF0668"
+            if direct
+            else "Back half   /   40 mm Adafruit 3968",
             white,
         )
         label(

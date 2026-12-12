@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightning Piggy | The pink tail</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw 4vw;max-width:1560px;font:16px/1.53 system-ui,sans-serif;background:#10152a;color:#fff}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(42px,5vw,76px);letter-spacing:-.06em;line-height:1.15}small,b{color:#ffbad0;letter-spacing:.08em;font-weight:700}
+h2{font-size:clamp(24px,2.1vw,34px);letter-spacing:-.035em;margin-top:12px}
+p{color:#d5dcf5;max-width:72ch;margin:8px 0 16px}a{color:#ffc56a;text-underline-offset:4px}main{display:grid;gap:22px;grid-template-columns:repeat(3,1fr);margin:28px 0 40px}img{display:block;width:100%;border-radius:15px}
+aside{display:grid;grid-template-columns:1.3fr 1fr;gap:3vw;align-items:center;border-top:1px solid #424866;padding:30px 0}
+nav{display:flex;gap:15px;flex-wrap:wrap;font-size:15px}footer{border-top:1px solid #424866;margin-top:30px;padding-top:12px;font-size:14px}strong{color:#fff}
+button{font:inherit;border:0;border-radius:22px;background:#263252;color:white;margin-right:5px;padding:8px 16px;cursor:pointer;margin-top:8px}button[aria-pressed=true]{color:#121831;background:#ffb0c1}
+@media(max-width:860px){main,aside{grid-template-columns:1fr}body{padding:6vw}main{gap:38px}}
+</style>
+<header><small>ROBOTECHY &nbsp; / &nbsp; ESP32-P4 &nbsp; / &nbsp; 4.3″ TOUCH</small><h1>Lightning Piggy</h1><p>Rounded feet, a recessed screen and a pink USB-C tail.</p></header>
+<aside><a id="big" href="Renders/B-hero.png"><img id="hero" src="Renders/B-hero.png" alt="Revised Classic"></a><section>
+<small>B &nbsp; / &nbsp; CLASSIC</small><h2 id="headline">The revised Classic</h2>
+<p id="copy">At 217 mm long, this is 8 mm longer than the first Classic. Its glass sits inside the body and the curved feet follow the original Robotechy profile.</p>
+<div><button aria-pressed="true" data-view="hero">Updated</button><button aria-pressed="false" data-view="before">Previous</button><button aria-pressed="false" data-view="side">Side</button><button aria-pressed="false" data-view="cable">Rear</button><button aria-pressed="false" data-view="exploded">Assembly</button><button aria-pressed="false" data-view="mounts">Mounts</button></div>
+<p style="margin-top:24px"><a href="P4/B-Classic/Piggy.step">Classic assembly</a> &nbsp; <a href="P4/B-Classic/Hardware.step">Hardware layout</a></p>
+</section></aside>
+<aside><a href="Renders/B-section.svg"><img src="Renders/B-section.svg" alt="Horizontal section through the upper USB socket"></a><section>
+<small>INSIDE THE PIG</small><h2>One cable from board to desk</h2>
+<p>A slim right-angle USB-C lead plugs into the board inside the pig. The cable turns towards the rump and exits through a groove in each half. Both sockets stay inside. Use a pre-coiled pink lead to keep the curl.</p>
+<p>Check your connector on the two small sections before committing to the full print. The cable exit guides the lead. Leave slack at the desk.</p>
+<nav><a href="Fit-tests/B-Classic-TailDisplay.stl">Display test</a><a href="Fit-tests/B-Classic-TailBack.stl">Back test</a><a href="Fit-tests/Speaker-display.stl">Nose left</a><a href="Fit-tests/Speaker-back.stl">Nose right</a></nav></section></aside>
+<aside><a href="Renders/B-nose.svg"><img src="Renders/B-nose.svg" alt="Classic speaker and wire section"></a><section><small>INSIDE THE NOSE</small><h2>One seat for both halves</h2><p>The Same Sky CMS-28588N-L152 sits behind both nostrils. The two shells capture its rim. The wires turn beneath the speaker and run back towards the board.</p></section></aside>
+<h2>Choose a size</h2><p>Each size uses the same 94.4 mm wide visible display and the same seat for a 28 mm Same Sky speaker. Both halves print with the centre seam down.</p>
+<main>
+<figure><a href="Renders/A-hero.png"><img src="Renders/A-hero.png" alt="Pocket with curled pink cable"></a><h2>A &nbsp; Pocket</h2><b>207 × 128 × 144 mm</b><p>The smallest print. Its screen spans 46% of the body length.</p><nav><a href="P4/A-Pocket/Piggy.step">STEP</a><a href="P4/A-Pocket/Display.stl">Display STL</a><a href="P4/A-Pocket/Back.stl">Back STL</a></nav></figure>
+<figure><a href="Renders/B-hero.png"><img src="Renders/B-hero.png" alt="Classic with curled pink cable"></a><h2>B &nbsp; Classic</h2><b>217 × 138 × 154 mm</b><p>Closest to the original proportions. The screen spans 43.5% of the length.</p><nav><a href="P4/B-Classic/Piggy.step">STEP</a><a href="P4/B-Classic/Display.stl">Display STL</a><a href="P4/B-Classic/Back.stl">Back STL</a></nav></figure>
+<figure><a href="Renders/C-hero.png"><img src="Renders/C-hero.png" alt="Plump with curled pink cable"></a><h2>C &nbsp; Plump</h2><b>227 × 146 × 163 mm</b><p>The most generous curves. The screen spans 42% of the length. Check your bed size.</p><nav><a href="P4/C-Plump/Piggy.step">STEP</a><a href="P4/C-Plump/Display.stl">Display STL</a><a href="P4/C-Plump/Back.stl">Back STL</a></nav></figure>
+</main>
+<footer>Digital prototypes • Hardware dimensions and printing notes are in the <a href="Previous-BUILD.md">build guide</a>. The illustrated interface is a mock-up. Physical assembly and operation still need testing.</footer>
+<script>
+const views={exploded:['Inside the pig','The two halves capture the round speaker and USB lead.'],mounts:['Four standoffs','Four M2.5 screws pass through the printed mounts into the Waveshare board. The board geometry comes from the manufacturer’s STEP file.'],hero:['The revised Classic',document.getElementById('copy').textContent],before:['First Classic proposal','The previous design had a raised bezel, straight feet and two USB tunnels alongside the screen. This view is here for comparison.'],side:['A flatter side','The visible screen spans 43.5% of the body length. The shallow slope around the glass is part of the shell.'],cable:['The power lead becomes the tail','A 5.3 mm split bore guides the pink lead out through the centre of the rump. The hidden plug is accessible with the two halves apart.']};
+for (const button of document.querySelectorAll('button')) button.onclick=()=>{
+const v=button.dataset.view, pic='Renders/B-'+v+'.png'
+for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+document.getElementById('big').href=pic
+document.getElementById('hero').src=pic
+document.getElementById('hero').alt=views[v][0]
+document.getElementById('headline').textContent=views[v][0]
+document.getElementById('copy').textContent=views[v][1]
+}
+</script></html>

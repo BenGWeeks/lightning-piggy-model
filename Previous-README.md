@@ -41,7 +41,7 @@ Each size fits the standard [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://doc
 
 **Optional camera eye** · The [Classic camera prototype](Camera/) adds a removable holder and space for a 100 mm ribbon extension. Try the small eye sample first.
 
-For a closer comparison, download the ZIP and open **Compare.html** in a browser. The interactive view includes the previous Classic, the revised side profile and the rear cable exit.
+For a closer comparison, download the ZIP and open **Previous-Compare.html** in a browser. The interactive view includes the previous Classic, the revised side profile and the rear cable exit.
 
 ## Assembly with a nose speaker
 

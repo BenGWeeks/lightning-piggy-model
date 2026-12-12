@@ -11,25 +11,31 @@ Use the two halves from [One](One/) for either speaker. The [bill of materials](
 
 ## Shell inserts
 
+[![Back on the left with through holes and display half on the right with brass inserts installed](Renders/One-inside.png)](Renders/One-inside.png)
+
+The two **mating faces** are shown with their tails towards each other. The four outer holes on the left pass the screws. Install the brass only in the four highlighted pockets on the right.
+
 [![Section showing the screw, brass insert, tip clearance and countersink](Renders/One-joint.svg)](Renders/One-joint.svg)
 
 The [original Robotechy hardware](https://robotechy.com/products/lightning-piggy) fits the nominal geometry. This case uses four fastening points around the speaker. Each **M4 × 50 mm** screw crosses 40 mm of the back, spans the 6 mm brass insert and projects 4 mm into the relief. The 3 × 16 mm plastic screws from the earlier revision cannot reach the seam. Use the updated back and display half together.
 
 1. With the electronics out, check the insert turns freely on the screw. The **Ø6 × 6 mm** knurled insert has a **Ø5.8 × 6 mm** pocket in the flat mating face of the short test block. Follow the insert supplier’s heat-setting instructions for PLA. Seat it square and flush, keeping the thread clear. Let it cool before loading it.
 2. Put the flat faces together. Feed the screw from the curved side of the tall block and use the long arm of a **2.5 mm hex key**. Check that the countersunk head seats, the seam closes and the insert stays put when the screw is removed. Stop if the screw binds or the plastic bulges. Check the insert specification and printed hole before adjusting the CAD.
-3. Repeat on the **four outer pockets of the display half** before fitting the screen. Leave the four internal speaker pilots in the back clear of brass. The [inside view](Renders/One-inside.png) shows the back half only.
+3. Repeat on the **four outer pockets of the display half** before fitting the screen. Leave the four internal speaker pilots in the back clear of brass. The [speaker comparison](Renders/One-speakers.png) shows two installations in the same back half.
 
 ## Speaker installation
 
-[![Inside of the shared back, with the larger and smaller driver assemblies](Renders/One-inside.png)](Renders/One-inside.png)
+[![Inside of the shared back, with the larger and smaller driver assemblies](Renders/One-speakers.png)](Renders/One-speakers.png)
 
 Work with the back half open, grille towards the bench. Both cones face the grille. All speaker fasteners enter from the open seam. The four internal Ø2.6 mm pilots on a **52.2 mm square** are separate from the four outer shell fasteners. Test thread engagement in the sample first. The pilots take thread-forming screws for plastic.
+
+The [exploded assembly](Renders/One-assembly.png) shows the two-wire lead for the **66 mm** driver. The wire spans the gaps between exploded parts. Measure the route inside the assembled case and leave a service loop. The supplied model represents the H4 housing, and the mating plug and cable are illustrative.
 
 ### 66 mm direct mount
 
 1. Dry-fit the [GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) through the 84 mm opening, with its terminals towards the tail. The internal shoulder is 51 mm from the seam. The driver has four mounting ears. Check hole alignment on the actual driver before applying force.
 2. Place a soft gasket on the stationary rim and equal-height pads under the four ears. The model allows 1.5 mm compressed. Keep the cone and surround clear. Connect and insulate the two-wire harness with the driver out, then lower it into the well.
-3. Install four **3 × 10 mm** screws through the ears into the pilots, tightening evenly across opposite corners. Stop if the frame bows. Check that the leads cannot rattle against the basket. Connect to the Waveshare SPK header with the correct polarity. See the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf).
+3. Install four **3 × 10 mm** screws through the ears into the pilots, tightening evenly across opposite corners. Stop if the frame bows. Check that the leads cannot rattle against the basket. Connect the two speaker terminals to the Waveshare **SPK / H4** socket using a 2-pin GH 1.25 mm harness. Check the pinout before connecting. Pin 1 is positive and pin 2 negative. Keep both wires separate from ground. See the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf).
 
 ### 40 mm adapter mount
 
@@ -49,20 +55,26 @@ Use the USB TO UART port with the elbow pointing towards the seam. The model all
 
 [![How the sleeve wraps the jacket and sits behind the tail stop](Renders/One-tail.svg)](Renders/One-tail.svg)
 
-The two printed halves form the clamp. The reduced opening catches the sleeve and the silicone grips the cable by friction. There are no extra fasteners. **The cable can still slip.** Until tested, use an external desk cable clip as a second anchor with slack between the clip and the pig.
+The two printed halves form the clamp. Neither plug passes through the sleeve. The reduced opening catches the sleeve and the silicone grips the cable by friction. There are no extra fasteners. **The cable can still slip.** Until tested, use an external desk cable clip as a second anchor with slack between the clip and the pig.
 
-1. **Prepare the sleeve.** Check the jacket diameter on the straight section of your actual lead. The starting dimensions assume a round 4.2 mm jacket. Cut 8 mm from loose soft silicone tube with a 4 mm bore and 8 mm outside diameter. Slit one wall lengthwise while the tube is off the cable. Wrap the sleeve around the jacket. Keep it off the moulded boot and the curved section.
+1. **Prepare the sleeve.** Check the jacket diameter on the straight section of your actual lead. The starting dimensions assume a round 4.2 mm jacket. Cut 8 mm from loose soft silicone tube with a 4 mm bore and 8 mm outside diameter. Slit one wall lengthwise while the tube is off the cable. Flex the slit open and press the jacket in sideways. Both moulded plugs stay on the lead. Keep it off the moulded boot and the curved section.
 2. **Try the [USB sample](One/PrusaSlicer/Piggy-Trial.3mf) first.** Clear support residue, bridge droop and the brim. Seat the sleeve against the outer stop in the taller piece, slit facing sideways along the seam. Leave the inner lead relaxed. Check the plug stays seated without spring pressure. Hold the two sample halves together with a padded clamp on the flat faces. The faces must meet without forcing them. Keep the plug free of the board.
 3. **Check for slip.** Mark the jacket at the exit. Apply a gentle, gradual pull to the external lead, straight and then at an angle. Watch the mark and the loose plug. Reject the fit if the mark moves, the plug shifts, the sleeve escapes, or the seam lifts. Reopen and inspect the jacket for lasting dents, cuts or flattening. Repeat after the sleeve has been compressed for a while. Never test by pulling on a connected USB port.
 4. **Fit in the pig.** With power disconnected, seat the plug fully, leave a relaxed bend inside and place the sleeve in the matching pockets. Make sure its edges stay inside the recess as the halves meet. If the grip is loose or the seam resists closing, adjust the sleeve or [pocket dimensions](One/#change-a-dimension) and retest. Do not use the case screws to force the seam shut. Opening the shell releases the grip, so support the lead when servicing.
 
 ## Optional camera
 
+Find the **Camera entry** arrow in the [open halves](Renders/One-inside.png). With the snout pointing right, the small rectangular opening above the larger cable bay leads to the eye. The lens looks out to the right, around the corner from this slot.
+
+[![Three horizontal sections through the eye and a vertical section showing the ribbon](Renders/One-eye.svg)](Renders/One-eye.svg)
+
 The [exploded view](Renders/One-assembly.png) shows the optional camera parts enlarged below the main assembly. The eye opening, cradle seat, cable bay and key channel are in every display shell. Without a camera, cover the opening from inside with an opaque black patch. With a camera, use the [cradle](One/Print/Cradle.stl) and [key](One/Print/Key.stl).
 
 1. Bench-test the Waveshare OV5647 kit first. Verify sensor size, lens clearance, 15-pin 0.5 mm pitch, contact sides, coupler mapping, latch clearance and extension compatibility. The camera head and coupler were modelled from trial envelopes. The board STEP omits them.
-2. Load the sensor facing the snout, flex down. Insert the carrier from the seam and move it towards the nose by about 9 mm. Slide the key behind the carrier with a compliant pad in its recess. Check the closing half traps the key without compressing the lens or flex.
-3. Secure the coupler on an insulating pad in the bay. Its proposed centre is (−86.8, −31.395, 4.5) mm. The [short route](One/Route.csv) is 73.9 mm. The [service loop](One/Loop.csv) uses 94 mm plus two assumed 3 mm insertions. A 100 mm extension is a trial length. Check twist, strain and video before closing. Keep the camera covered when unused.
+2. Put the sensor into the cradle from the open rear, with the lens centred in the Ø6.8 mm hole. The short flex exits through the bottom slot towards the feet. Check that the printed lip clears the lens and the image corners.
+3. Slide the loaded cradle straight into the display half from the flat centre seam. When the cradle reaches the far end of the slot, slide it **9 mm towards the snout** into the eye pocket. Keep the flex in the wider bay below.
+4. Slide the blue key straight down the now-empty entry channel, with its recess towards the sensor. The closed back stops the key from sliding out. Test without a pad first. The nominal clearance from the sensor back to the key is 1.75 mm at the passing edge and 2.85 mm inside the recess. A thick pad attached to the key can snag the entry. Trial a compliant pad on the rigid sensor back before loading the cradle. Check that it compresses past the key edge without loading the lens, flex or components. Stop if the key binds or the camera moves.
+5. Secure the coupler on an insulating pad in the bay. Its proposed centre is (−86.8, −31.395, 4.5) mm. The [short route](One/Route.csv) is 73.9 mm. The [service loop](One/Loop.csv) uses 94 mm plus two assumed 3 mm insertions. A 100 mm extension is a trial length. Check twist, strain and video before closing. Keep the camera covered when unused.
 
 ## Close and service
 

@@ -1,38 +1,81 @@
 # Bill of materials
 
-For one [Lightning Piggy](README.md), print the same [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) for either driver. Choose one speaker kit. Add the camera independently.
+For one [Lightning Piggy](README.md), get the common parts, **one speaker option** and **one eye option**. The [exploded view](Renders/One-assembly.png) shows the 66 mm build with the optional camera parts below it.
+
+## Printed parts
+
+| When | Qty | Parts | PLA estimate |
+|---|---:|---|---:|
+| Every build | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 533 g |
+| 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.2 g |
+| Camera only | 1 each | [Cradle](One/Print/Cradle.stl) and [Key](One/Print/Key.stl) | 3.9 g |
+| Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 60.4 g |
+
+One 1 kg spool of 1.75 mm PLA covers any of these builds and the three tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
+
+## Shared hardware
 
 | Qty | Shared component | Fit notes |
 |---:|---|---|
-| 1 | [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) | 33874 or 33875 with camera. Check the glass, standoffs and USB port orientation. The rectangular speaker supplied in some kits is spare. |
+| 1 | [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) | Choose **33874** without camera or **33875** with OV5647. Check the four rear standoffs. Both microphones and the 8 Ω speaker amplifier are onboard. |
 | 4 | M2.5 × 6 mm machine screws | Display standoffs. Head up to Ø5 × 2.4 mm. Check thread engagement. |
 | 4 | [M4 × 50 mm black countersunk hex socket screws](https://www.amazon.co.uk/gp/product/B071JGL964) | Shell joint. Length includes the head. Check Ø8 mm, 90° head geometry. |
 | 4 | [M4 brass heat-set inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) | Ø6 mm outside × 6 mm long, threaded through. Fit flush in the display half. Allow one spare for the [joint test](One/PrusaSlicer/Piggy-Joint.3mf). |
-| 1 | 2.5 mm hex key | Use the long arm through the four recessed access holes on the back. |
-| 1 | Pink right-angle USB-C lead | Slim moulding and 4.2 mm jacket in the [trial](One/Print/Trial.stl). A pre-coiled section makes the curl. |
+| 1 | Pink right-angle USB-C lead | Trial envelope 14 × 13.4 × 11.6 mm, round Ø4.2 mm jacket and 20 mm bend radius. [Test](One/Print/Trial.stl) the actual lead. A pre-coiled section makes the curl. |
 | 1 | 8 mm length of silicone tubing, Ø4 mm inside × Ø8 mm outside | [RS PRO 273-2528](https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2732528) is a dimensional example. Slit lengthwise off the cable. [Test the grip](BUILD.md#usb-c-strain-relief) with the actual jacket. |
 | 1 | Compatible USB power source | One permanent USB connection. No battery or panel adapter. |
-| As needed | Soft foam, insulated wire and heat shrink | Keep foam on rigid surfaces only. Insulate exposed terminals. |
+| 1 recommended | External cable clip sized for the lead | Anchor the lead at the desk with slack while testing the grip. |
+
+The [Waveshare packing list](https://www.waveshare.com/product/iot-communication/short-range-wireless/esp32-p4-wifi6-touch-lcd-4.3.htm) includes a small 8 Ω speaker with a short lead. Keep it for bench testing. Both larger drivers below are separate purchases. The silicone sleeve slips on sideways. The two shell halves act as the clamp. No separate clamp screws, USB adapter, battery or external microphones are required.
 
 [Robotechy’s original kit](https://robotechy.com/products/lightning-piggy) lists two screws, two pre-installed inserts and the key. The links above are the shop’s original hardware references. Check the selected variants before ordering. You can reuse the two original screws and add two matching ones. Use four fresh inserts for a new print. The [section drawing](Renders/One-joint.svg) shows why the Ø6 mm insert uses a Ø5.8 mm printed hole.
 
 ## 66 mm direct mount
 
-- One [Same Sky GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf), 8 Ω, 3 W. [DigiKey UK](https://www.digikey.co.uk/en/products/detail/same-sky-formerly-cui-devices/GF0668/304440).
-- Four 3 × 10 mm thread-forming screws, head up to Ø6.2 mm.
-- Four compliant ear washers with a 3.6 mm clearance hole, about 7.5 mm outside diameter. Use a foam gasket on the fixed rim only, nominal Ø60.4 mm inside and Ø64.8 mm outside. Aim for about 1.5 mm compressed thickness at both the ears and rim. Confirm with the actual speaker.
-- One two-wire locking GH 1.25 mm harness for the SPK header. Allow about 220 mm and check polarity. No external amplifier.
+| Qty | Item | Fit and wiring |
+|---:|---|---|
+| 1 | [Same Sky GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/same-sky-formerly-cui-devices/GF0668/304440) | 8 Ω, 3 W. Uses the board amplifier. |
+| 4 | 3 × 10 mm thread-forming screws for plastic | Heads up to Ø6.2 mm. |
+| 4 | Compliant ear washers | Ø3.6 mm clearance, about Ø7.5 mm outside. Match compressed gasket thickness. |
+| 1 | Soft rim gasket | Ø60.4 mm inside, Ø64.8 mm outside, about 1.5 mm compressed. Check the stationary rim. |
+| 1 | **Two-wire speaker harness** with a 2-pin locking GH 1.25 mm plug | Board SPK / H4 to the speaker tabs. Allow about 220 mm including slack, then check against the assembled route. |
+| 2 | Short heat-shrink sleeves | Insulate the two speaker terminations separately. Mark the positive wire. |
+
+Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https://www.tme.eu/gb/details/ghr-02v-s/raster-signal-connectors-1-25mm/jst/) and two [AGHGH28K305 pre-crimped leads](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/AGHGH28K305/6009450). Each lead is one black conductor with contacts at both ends. Keep one contact per wire and trim the speaker ends to suit. Identify polarity against the supplied plug and [schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf). Verify latch fit and pin order on the actual board.
 
 ## 40 mm adapter mount
 
-- One [Adafruit 3968](https://www.adafruit.com/product/3968), 4 Ω, 5 W. One [Adafruit 3006 MAX98357A](https://www.adafruit.com/product/3006) with appropriate power and I²S wiring.
-- One each of [Adapter.stl](One/Print/Adapter.stl) and [Strap.stl](One/Print/Strap.stl).
-- Four 3 × 12 mm thread-forming screws to attach the adapter and two 3 × 35 mm screws for the strap. Head up to Ø6.2 mm.
-- Two M2 × 10 mm thread-forming screws with 3 mm insulating spacers for the amplifier.
-- Soft rim gasket, nominal Ø35.2 mm inside and Ø39.6 mm outside, about 1.5 mm compressed. Fit a separate magnet pad after measuring the driver depth. For a 25 mm deep driver, allow for two matching spacer washers under the strap feet to provide pad clearance. See the [assembly guide](BUILD.md#speaker-installation).
+| Qty | Item | Fit and wiring |
+|---:|---|---|
+| 1 | [Adafruit 3968](https://www.adafruit.com/product/3968) | 4 Ω, 5 W. Use the attached pair of approximately 90 mm wires to the amplifier. Allow two insulated extensions and heat shrink if needed. |
+| 1 | [Adafruit 3006 MAX98357A](https://www.adafruit.com/product/3006) | Current version includes the speaker terminal block and optional header. Verify clearance before fitting the header. Leave SPK empty. |
+| 1 set | Five insulated leads with terminations to suit the selected board connections | Power, ground, BCLK, LRC and DIN. [Confirm the I²S pins and power budget](Rear-40/#how-the-audio-connects) before buying a finished loom. |
+| 4 | 3 × 12 mm thread-forming screws | Adapter to shell. Heads up to Ø6.2 mm. |
+| 2 | 3 × 35 mm thread-forming screws | Strap to adapter. Heads up to Ø6.2 mm. |
+| 2 each | M2 × 10 mm thread-forming screws and 3 mm insulating spacers | Amplifier mounts. |
+| 1 | Soft rim gasket | Ø35.2 mm inside, Ø39.6 mm outside, about 1.5 mm compressed. |
+| 1 | Compliant magnet pad | Measure the driver depth first. Keep any vent clear. |
+| 2 if needed | Matching strap spacer washers | For a 25 mm deep driver, provide room for the pad and check screw engagement. |
 
 ## Optional camera
 
-Use the 33875 kit, [Cradle](One/Print/Cradle.stl), [Key](One/Print/Key.stl), soft backing pad and insulating coupler pad. The provisional interconnect uses a 100 mm, 15-conductor, 0.5 mm pitch FFC and matching coupler. [Verify the camera and extension](BUILD.md#optional-camera) before ordering. Without a camera, use an opaque black patch on the inside of the open pupil.
+**Without a camera**, use one opaque black patch inside the open pupil. The camera parts below can all be omitted.
 
-[Print projects](One/PrusaSlicer/) · [Older parts and supplier notes](Previous-BOM.md)
+**With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. Confirm them before ordering.
+
+| Qty | Item | Fit notes |
+|---:|---|---|
+| 1 | OV5647 camera with integral flex | Included with the 33875 option. The trial head envelope is 8 × 8 × 5.2 mm. |
+| 1 | Soft backing pad | Trim to the rigid sensor back. Verify that the key can slide past it without forcing the optics. |
+| 1 | 100 mm FFC extension, 15 conductors, 0.5 mm pitch | Trial length. Verify contact side, stiffeners and insertion depths. |
+| 1 | Two-socket 15-pin, 0.5 mm pitch flex coupler | Trial envelope 15 × 13 × 4.4 mm. Verify latch access and pin mapping. |
+| 1 | Insulating adhesive pad | Retain the coupler below the eye, clear of the ribbon. |
+| 1 optional | Removable opaque cover | Cover the eye when unused. |
+
+## Tools and consumables
+
+- 2.5 mm hex key, long slim drivers to match the selected screws, and an insert-setting iron with a suitable M4 tip. Allow **five brass inserts** if printing the joint test.
+- Calipers, cutters, wire stripper, soldering equipment and solder for the chosen connections. Use a continuity tester to check the leads and any camera extension.
+- Padded clamp for the two USB trial pieces. Allow spare tubing and foam for fit checks.
+
+[Assembly guide](BUILD.md) · [Print projects](One/PrusaSlicer/) · [Earlier versions](Previous-BOM.md)

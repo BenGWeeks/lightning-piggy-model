@@ -39,41 +39,90 @@ def shell_hardware(exploded, ink):
                 b.context.object.data.materials.append(material)
             if not exploded:
                 continue
-            # Two ridged bands and a through hole, in line with the display pocket.
-            rings = [
-                (-3, 1.75),
-                (-3, 2.75),
-                (-2.75, 3),
-                (-0.55, 3),
-                (-0.45, 2.65),
-                (0.45, 2.65),
-                (0.55, 3),
-                (2.75, 3),
-                (3, 2.75),
-                (3, 1.75),
-            ]
-            vertices, faces = [], []
-            count = 64
-            for i, (offset, radius) in enumerate(rings):
-                for j in range(count):
-                    angle = 2 * math.pi * j / count + (
-                        abs(offset) * 0.06 if radius == 3 else 0
-                    )
-                    r = radius - (0.2 if radius == 3 and j % 2 else 0)
-                    vertices.append(
-                        (
-                            x + r * math.cos(angle),
-                            -150 + offset,
-                            z + r * math.sin(angle),
-                        )
-                    )
-                    row, nxt = i * count, (i + 1) % len(rings) * count
-                    k = (j + 1) % count
-                    faces.append((row + j, nxt + j, nxt + k, row + k))
-            mesh = b.data.meshes.new("M4 brass insert")
-            mesh.from_pydata(vertices, [], faces)
-            mesh.materials.append(brass)
-            b.context.scene.collection.objects.link(b.data.objects.new(mesh.name, mesh))
+            brass_insert(x, -150, z, brass)
+
+
+def brass_insert(x, y, z, brass):
+    # Two ridged bands and a through hole, in line with the display pocket.
+    rings = [
+        (-3, 1.75),
+        (-3, 2.75),
+        (-2.75, 3),
+        (-0.55, 3),
+        (-0.45, 2.65),
+        (0.45, 2.65),
+        (0.55, 3),
+        (2.75, 3),
+        (3, 2.75),
+        (3, 1.75),
+    ]
+    vertices, faces = [], []
+    count = 64
+    for i, (offset, radius) in enumerate(rings):
+        for j in range(count):
+            angle = 2 * math.pi * j / count + (abs(offset) * 0.06 if radius == 3 else 0)
+            r = radius - (0.2 if radius == 3 and j % 2 else 0)
+            vertices.append(
+                (
+                    x + r * math.cos(angle),
+                    y + offset,
+                    z + r * math.sin(angle),
+                )
+            )
+            row, nxt = i * count, (i + 1) % len(rings) * count
+            k = (j + 1) % count
+            faces.append((row + j, nxt + j, nxt + k, row + k))
+    mesh = b.data.meshes.new("M4 brass insert")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(brass)
+    b.context.scene.collection.objects.link(b.data.objects.new(mesh.name, mesh))
+
+
+def speaker_harness(ink):
+    """Diagram route across the exploded offsets. Dimensions are not cut lengths."""
+    # H4 is solid 11 on the 20260411 board. Its mouth faces down at Z=24.142.
+    # Keep the housing and cable in the diagram only, outside the printable CAD.
+    red = b.data.materials.new("Speaker lead")
+    red.use_nodes = True
+    shader = red.node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Base Color"].default_value = (1, 0.028, 0.012, 1)
+    shader.inputs["Emission Color"].default_value = (0.66, 0.015, 0.004, 1)
+    shader.inputs["Emission Strength"].default_value = 0.47
+    plug = b.data.materials.new("Two-pin plug")
+    plug.diffuse_color = (0.98, 0.92, 0.78, 1)
+    b.ops.mesh.primitive_cube_add(size=1, location=(34.246, -445.67, 23.12))
+    obj = b.context.object
+    obj.dimensions = (4.25, 3.2, 3.2)
+    b.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    obj.data.materials.append(plug)
+    obj.modifiers.new("Moulding", "BEVEL").width = 0.28
+    for side, material in [(-1, ink), (1, red)]:
+        points = [
+            (31, 89.2, side * 8),
+            (33, 77, side * 6),
+            (30, 50, side * 1.4 - 3),
+            (23, 10, side * 1.2 - 7),
+            (10, -72, side * 1.2 - 14),
+            (3, -142, side * 1.2 - 8),
+            (6, -216, side * 1.2 + 1),
+            (9, -292, side * 1.2 + 3),
+            (16, -380, side * 1.2 - 3),
+            (31 + side, -437, side * 1.2 + 4),
+            (34.246 + side * 0.625, -445.67, 14),
+            (34.246 + side * 0.625, -445.67, 21.7),
+        ]
+        cable = b.data.curves.new("GF0668 to H4", "CURVE")
+        cable.dimensions = "3D"
+        cable.bevel_depth = 0.89
+        cable.bevel_resolution = 4
+        cable.resolution_u = 18
+        curve = cable.splines.new("BEZIER")
+        curve.bezier_points.add(len(points) - 1)
+        for bp, xyz in zip(curve.bezier_points, points):
+            bp.co = xyz
+            bp.handle_left_type = bp.handle_right_type = "AUTO"
+        cable.materials.append(material)
+        b.context.scene.collection.objects.link(b.data.objects.new(cable.name, cable))
 
 
 def arrange(
@@ -122,6 +171,7 @@ def arrange(
             screw(x, 251, -45, 1.5, 16)
     if inside:
         shell_hardware(True, ink)
+        speaker_harness(ink)
         for x in (-26.1, 26.1):
             for z in (-26.1, 26.1):
                 screw(x, 4, z, 1.5, 10, -1)
@@ -179,6 +229,8 @@ def arrange(
         link(x, y - math.copysign(19, y), point)
 
     if inside:
+        label(33, -78, "Speaker lead", "Two wires to SPK", (10, -72, -14))
+        label(276, 111, "SPK  /  H4", "2-pin · 1.25 mm", (34.246, -445.67, 23.1))
         label(-354, 111, "Shell screws", "4 × M4 × 50 mm", (-35, 456, 37))
         label(172, -126, "Brass inserts", "4 × M4 · Ø6 × 6 mm", (-35, -150, -37))
         label(-201, 159, "Back half", "Integral grille", (0, 304, 24))
