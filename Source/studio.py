@@ -119,8 +119,15 @@ def cylinder(x, y, z, r, l, m):
     b.ops.object.shade_smooth_by_angle(angle=0.6)
 
 
+def speaker(location):
+    b.ops.wm.stl_import(filepath=str(root / ".vendor/speaker.stl"))
+    driver = put(mat("PET driver", (0.13, 0.14, 0.18), 0.32, 0, 0.48))
+    driver.location = location
+    b.ops.object.shade_smooth_by_angle(angle=0.6)
+
+
 if not exploded:
-    cylinder(front + 8.5, 0, 0, 18, 10, ink)
+    speaker((front + 17.5, 0, 0))
 for side in [-1, 1]:
     cylinder(eye[0] - E + 4.5, side * abs(eye[1]), eye[2], 4.8, 0.14, ink)
 before_screen = set(s.objects)
@@ -259,11 +266,7 @@ if exploded:
         part.location.y -= 250
     for part in cable_parts:
         part.location.z += 107
-    # Turned rim, basket and diaphragm of the sample driver.
-    cylinder(-174, 10, -42, 17, 9, ink)
-    cylinder(-178, 10, -42, 18, 1.4, metal)
-    cylinder(-179, 10, -42, 15.8, 1, ink)
-    cylinder(-180, 10, -42, 6, 1.2, metal)
+    speaker((-174, 10, -42))
     for x in (-35, 35):
         for y, r, l, m in [
             (280, 1.5, 16, metal),
@@ -420,7 +423,7 @@ if exploded:
     else:
         annotate(-267, 95, "2 × M3 screws", -244, 17)
         annotate(-152, 158, "Back half", -128, 95)
-        annotate(-155, -157, "36 mm speaker option", -113, -94)
+        annotate(-155, -157, "Same Sky 28 mm", -113, -94)
         annotate(18, 84, "Right-angle USB-C", 76, 112)
         annotate(63, -165, "Display half", 73, -84)
         annotate(244, 37, "4.3 inch touchscreen", 252, -42)

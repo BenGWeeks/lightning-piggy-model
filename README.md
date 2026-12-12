@@ -16,7 +16,7 @@ A 3D-printable home for a [Lightning Piggy](https://www.lightningpiggy.com/) Bit
 
 [![Classic in coral pink with a recessed side screen, rounded feet and a curly USB-C tail](Renders/B-hero.png)](Renders/B-hero.png)
 
-**Prototype status** — All three sizes have passed [digital clearance checks](Checks/Interference.txt) against the Waveshare board model. Physical fit, printing and powered operation still need testing. The balance on the screen is an illustrative mock-up. This repository contains enclosure files only.
+**Prototype status** — All three sizes have passed [digital clearance checks](Checks/Interference.txt) against the Waveshare board model. The [supplier speaker STEP](Checks/Speaker.txt) was checked separately. The USB elbow, fasteners and optional camera still need exact part checks. Physical fit, printing and powered operation remain untested. The balance on the screen is an illustrative mock-up. This repository contains enclosure files only.
 
 ## Choose your pig
 
@@ -39,7 +39,7 @@ For a closer comparison, download the ZIP and open **Compare.html** in a browser
 
 [![Rear exploded view showing the Waveshare PCB, four threaded standoffs, screw holes and driver access](Renders/B-mounts.png)](Renders/B-mounts.png)
 
-The rear view uses [Waveshare’s 11 April 2026 STEP model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip). Colours and screen graphics are illustrative. The round nose speaker is an alternative to the rectangular speaker in the kit.
+The rear view uses [Waveshare’s 11 April 2026 STEP model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip). Colours and screen graphics are illustrative. The nose now holds the [Same Sky CMS-28588N-L152](BOM.md#fit-evidence). The exploded view uses the manufacturer’s 28 mm speaker geometry. Its wires point towards the feet.
 
 1. **Check the fit first.** Try the [display mount gauge](Fit-tests/Display-mounts.stl), [cable and speaker samples](Fit-tests/) with your own hardware.
 2. **Print the two halves.** Both STLs sit centre seam down. Keep the scale at 100% and inspect the bridges over the nose pocket and cable channels in your slicer.
@@ -57,7 +57,7 @@ The plug sits inside the body. A 20 mm bend guides the lead to the centre of the
 
 ## Edit the design
 
-Open the **Piggy.step** assembly in SolidWorks. Add **Hardware.step** at the same origin to see the simplified component layout. For dimensional changes, edit the [CadQuery source](Source/pig.py) and [regenerate the parts](BUILD.md#files-and-checks).
+Open the **Piggy.step** assembly in SolidWorks. Add **Hardware.step** at the same origin to see the simplified component layout. For a full board and speaker, [assemble the two supplier models locally](BUILD.md#supplier-models-in-solidworks). For dimensional changes, edit the [CadQuery source](Source/pig.py) and [regenerate the parts](BUILD.md#files-and-checks).
 
 The shape follows the original Robotechy Lightning Piggy by Isaac Weeks, Ben Weeks and family. The title adapts the pink lettering from [Lightning Piggy Mobile](https://github.com/LightningPiggy/lightning-piggy-mobile). See [CONTRIBUTE.md](CONTRIBUTE.md) to share a print, propose a change or report a fit problem.
 

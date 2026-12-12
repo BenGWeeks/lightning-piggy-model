@@ -71,9 +71,9 @@ for path in sorted((root / "P4").glob("?-*")):
         print(
             name, mesh.extents.round(3), round(mesh.volume / 1000, 1), "cm3", flush=True
         )
-        tests = [("driver", X(front + 3.5, 0, 0, 10, 18).val())]
+        tests = [("speaker max Ø28.2 x 5.7", X(front + 11.9, 0, 0, 5.7, 14.1).val())]
         tests.append(("lead", lead(C, port).val()))
-        tests.append(("speaker-wire", X(front + 14, 0, 0, -front - 45, 2.5).val()))
+        tests.append(("speaker-wire", X(front + 19, 0, 0, -front - 50, 2.5).val()))
         if name == "Display":
             tests.append(("plug with insertion travel", plug(C, port, 7).val()))
             y = port - 8.32 + STANDOFF_DEPTH

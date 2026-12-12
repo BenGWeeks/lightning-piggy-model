@@ -6,9 +6,9 @@ Nominal X,Z 48.25 -25 axis error mm 0.0092
 Nominal X,Z 48.25 25 axis error mm 0.0117
 Standoff faces from cover glass [11.15, 11.15, 11.15, 11.15]
 A-Pocket
-Display [207.    143.741  63.554] 780.0 cm3
+Display [207.    143.741  63.554] 780.9 cm3
 inside opening and clear of ribs 1215
-driver 0.0
+speaker max Ø28.2 x 5.7 0.0
 lead 0.0
 speaker-wire 0.0
 plug with insertion travel 0.0
@@ -25,14 +25,14 @@ vendor-1216 0.0
 vendor-1217 0.0
 vendor-1218 0.0
 vendor-1219 0.0
-Back [207.    143.741  64.   ] 1234.5 cm3
-driver 0.0
+Back [207.    143.741  64.   ] 1235.4 cm3
+speaker max Ø28.2 x 5.7 0.0
 lead 0.0
 speaker-wire 0.0
 B-Classic
-Display [217.   154.33  68.8 ] 990.5 cm3
+Display [217.   154.33  68.8 ] 991.4 cm3
 inside opening and clear of ribs 1215
-driver 0.0
+speaker max Ø28.2 x 5.7 0.0
 lead 0.0
 speaker-wire 0.0
 plug with insertion travel 0.0
@@ -49,14 +49,14 @@ vendor-1216 0.0
 vendor-1217 0.0
 vendor-1218 0.0
 vendor-1219 0.0
-Back [217.   154.33  69.  ] 1486.1 cm3
-driver 0.0
+Back [217.   154.33  69.  ] 1487.0 cm3
+speaker max Ø28.2 x 5.7 0.0
 lead 0.0
 speaker-wire 0.0
 C-Plump
-Display [227.   162.8   72.98] 1191.1 cm3
+Display [227.   162.8   72.98] 1192.0 cm3
 inside opening and clear of ribs 1215
-driver 0.0
+speaker max Ø28.2 x 5.7 0.0
 lead 0.0
 speaker-wire 0.0
 plug with insertion travel 0.0
@@ -73,7 +73,7 @@ vendor-1216 0.0
 vendor-1217 0.0
 vendor-1218 0.0
 vendor-1219 0.0
-Back [227.    162.8    73.016] 1721.4 cm3
-driver 0.0
+Back [227.    162.8    73.016] 1722.3 cm3
+speaker max Ø28.2 x 5.7 0.0
 lead 0.0
 speaker-wire 0.0

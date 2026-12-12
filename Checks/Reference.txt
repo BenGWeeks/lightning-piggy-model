@@ -1,0 +1,4 @@
+Loaded vendor models
+Unique board solids 212
+STEP bytes 30677661
+B-Classic-components.step round trip 1223 solids

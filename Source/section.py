@@ -31,7 +31,7 @@ out.append("""<rect x="-54.2" y="-59.5" width="114.4" height=".55" fill="#87f4eb
 <rect x="-46" y="-58.95" width="102" height="5" fill="#7188a0"/>
 <rect x="-46" y="-53.95" width="102.45" height="1.6" fill="#54d2ac"/>
 <rect x="50.5" y="-52.35" width="7.45" height="3.54" rx=".6" fill="#eceefa"/>
-<rect x="-109.5" y="-15.7" width="10" height="31.4" fill="#615471" rx="1"/>
+<rect x="-101" y="-11.05" width="5.5" height="22.1" fill="#615471" rx="1"/>
 <path d="M67 -39 V-20 A20 20 0 0 0 87 0 H171" stroke="#ce3168" stroke-width="4.2" fill="none"/>
 <path d="M67 -39 V-20 A20 20 0 0 0 87 0 H171" stroke="#ff83b2" stroke-width="2.6" fill="none"/>
 <rect x="58" y="-54.88" width="14" height="13.4" rx="1.5" fill="#e42c6b"/>

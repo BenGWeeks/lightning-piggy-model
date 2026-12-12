@@ -126,10 +126,17 @@ def make(key):
     ex, ey, ez = -0.747 * L, -0.455 * D, 0.389 * H
     body = body.union(W(origin=(ex, ey, ez)).sphere(E))
     body = body.cut(X(ex - E - 3, ey, ez, 10, 5.0).edges(">X").fillet(1.3))
-    # 36 mm driver behind twin nostrils. Closing bridge over the rim spans 12 mm.
-    body = body.cut(X(front + 2.5, 0, 0, 12, 18.55)).cut(X(front - 1, -9, 0, 5, 5.4))
-    # Single channel from the back of the driver to 30 mm ahead of origin.
-    start = front + 13
+    # Same Sky CMS-28588N-L152. Centreline split captures the 28 mm basket.
+    # The sound chamber feeds both nostrils. An annular land stops the rim.
+    body = body.cut(X(front + 2.5, 0, 0, 7, 14.5))
+    body = body.cut(X(front + 9, 0, 0, 3, 12.8))
+    body = body.cut(X(front + 11.4, 0, 0, 6.7, 14.5))
+    body = body.cut(X(front - 1, -9, 0, 5, 5.4))
+    # Leads leave the basket towards the feet. Leave the full vendor wire
+    # stubs clear and give the flexible pair space to return to the seam.
+    body = body.cut(box(front + 21.2, 0, -18.6, 11.6, 5.6, 13.2))
+    body = body.cut(box(front + 23.5, 0, -8, 7, 7, 18))
+    start = front + 18
     body = body.cut(box((start - 30) / 2, 0, 0, -30 - start, 7, 6))
     # Blind coin recess. Keep metal and debris out of the electronics.
     body = body.cut(

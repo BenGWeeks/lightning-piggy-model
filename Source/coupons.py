@@ -33,9 +33,8 @@ for p in sorted((root / "P4").glob("?-*")):
     back = t.load(p / "Back.stl")
     clip(back, [c + 41, -23, -1], [130, 19, 7], p.name + "-TailBack")
     if p.name[0] == "B":
-        clip(
-            m, [-120, -22, -2], [data["front"] + 19, 22, 23], "Speaker-half-print-twice"
-        )
+        clip(m, [-120, -31, -2], [data["front"] + 31, 22, 23], "Speaker-display")
+        clip(back, [-120, -22, -2], [data["front"] + 31, 31, 23], "Speaker-back")
         # A thin section of the actual display seat includes all four lands.
         # Start one millimetre behind the head bearing surface.
         depth = data["D"] - 2 - data["inset"]

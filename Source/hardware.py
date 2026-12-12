@@ -31,7 +31,11 @@ for folder in sorted((root / "P4").glob("?-*")):
         )
     add("Pink-elbow", plug(C, P), (0.97, 0.31, 0.57))
     add("Tail-lead", lead(C, P), (0.97, 0.31, 0.57))
-    add("Speaker-36x10", X(v["front"] + 3.5, 0, 0, 10, 18), (0.31, 0.29, 0.35))
+    add(
+        "CMS-28588N-L152-envelope",
+        X(v["front"] + 12, 0, 0, 5.5, 14),
+        (0.31, 0.29, 0.35),
+    )
     for n, (x, z) in enumerate(mounts(C), 1):
         y = f + STANDOFF_DEPTH
         post = Y(x, y - 4, z, 4, 2.75).cut(Y(x, y - 5, z, 6, 1.25))
