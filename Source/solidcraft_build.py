@@ -397,8 +397,8 @@ def socket_tail():
         ("RootWidth", 19.4),
         ("NeckWidth", 15.6),
         ("NeckHeight", 10.8),
-        ("PlugWidth", 19.4),
-        ("PlugHeight", 12),
+        ("PlugWidth", 18),
+        ("PlugHeight", 11),
     ):
         param(key, value)
     face = "LengthRadius-SocketSetback"
@@ -407,7 +407,7 @@ def socket_tail():
         "sketch.rectangle.rounded",
         p0=["-PlugWidth/2", "TailHeight-PlugHeight/2"],
         p1=["PlugWidth/2", "TailHeight+PlugHeight/2"],
-        radius=2.2,
+        radius=4,
     )
     finish()
     cmd(

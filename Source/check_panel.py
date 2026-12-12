@@ -33,6 +33,13 @@ for name, body in zip(("Display", "Back"), shells, strict=True):
     assert overlap(box(87.75, 0, Z, 14.1, 34, 17), body) < 0.001
     sign = 1 if name == "Back" else -1
     assert body.isInside((97, sign * 16.9, Z + 8.4))
+    # Probe the straight sides and 45 degree points on the R4 corners
+    # of the 18 x 11 opening, on a plane through the outer lip.
+    for delta in (-0.05, 0.05):
+        offset = (4 + delta) / np.sqrt(2)
+        for y, z in [(9 + delta, 0), (1, 5.5 + delta), (5 + offset, 1.5 + offset)]:
+            for direction in (-1, 1):
+                assert body.isInside((96, sign * y, Z + direction * z)) == (delta > 0)
     for dx in (-1, 1):
         assert (
             sum(
@@ -59,10 +66,13 @@ stem = (
 for name, body in zip(
     ("Display", "Back", "Lower", "Upper"), shells + trays, strict=True
 ):
-    # Rectangular external housing swept 2 mm past the trial face.
-    for side in (-1, 1):
-        for rise in (-0.7, 0.7):
-            assert overlap(box(105.6, side, Z + rise, 30, 16, 9), body) < 0.001
+    # Sweep the rounded plug housing 2 mm past the trial face. The larger
+    # gauge has less room for offset at the new corner radius.
+    for width, height, dx, dz in [(14, 8, 1, 0.7), (16, 9, 0.35, 0.35)]:
+        gauge = box(105.6, 0, Z, 30, width, height).edges("|X").fillet(2)
+        for side in (-dx, dx):
+            for rise in (-dz, dz):
+                assert overlap(gauge.translate((0, side, rise)), body) < 0.001
     for gauge in [flange, stem]:
         assert overlap(gauge, body) < 0.001
     if name in ("Lower", "Upper"):

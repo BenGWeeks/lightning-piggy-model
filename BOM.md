@@ -23,7 +23,7 @@ For the fewest specialist orders, choose the **40 mm Adafruit speaker and amplif
 | When | Qty | Parts | PLA estimate |
 |---|---:|---|---:|
 | Fixed tail | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
-| Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.58 g for the rear fit sample. | 529.25 g |
+| Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.70 g for the rear fit sample. | 529.29 g |
 | 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.4 g |
 | Camera only | 1 + 1 | [Reference](One/Print/Cradle.stl) or [adjustable](One/Print/CradleWide.stl) cradle, plus the same [key](One/Print/Key.stl) | 3.8 g or 3.7 g |
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
@@ -44,7 +44,7 @@ One 1 kg spool of 1.75 mm PLA covers any of these builds and all four tests at t
 | 1 | Compatible USB power source | Check startup and playback under load with the chosen lead. Leave BAT empty. |
 | 1 recommended | External cable clip sized for the lead | Anchor the lead at the desk with slack while testing the grip. |
 
-**Detachable tail prototype** · Buy one [Pimoroni CAB0909, USB-C, 25 cm](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) and one external lead with a straight USB-C plug at the pig. Choose your own length and colour. Test with a housing up to 16 × 9 mm. The [split trial and trays](One/Panel/) replace the fixed lead grip. Set the supplied M3 bolts aside. Thin nonconductive shims are optional. Check the actual fit and elbow before printing both halves. The extension is outside the standard [USB Type-C cable assemblies](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=37). Check the chosen combination in both orientations under load.
+**Detachable tail prototype** · Buy one [Pimoroni CAB0909, USB-C, 25 cm](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) and one external lead with a straight USB-C plug at the pig. Choose your own length and colour. The 18 × 11 mm opening has 4 mm corner radii. Aim for a rounded 14 × 8 mm plug housing. The [pink ASOMETECH lead](https://gadgman.co.uk/products/asometech-60w-type-c-to-type-c-fast-charging-and-data-cable) is a candidate. Its plug dimensions are unconfirmed. The [split trial and trays](One/Panel/) replace the fixed lead grip. Set the supplied M3 bolts aside. Thin nonconductive shims are optional. Check the actual fit and elbow before printing both halves. The extension is outside the standard [USB Type-C cable assemblies](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=37). Check the chosen combination in both orientations under load.
 
 The [Waveshare packing list](https://www.waveshare.com/product/iot-communication/short-range-wireless/esp32-p4-wifi6-touch-lcd-4.3.htm) includes a small 8 Ω speaker with a short lead. Keep it for bench testing. Both larger drivers below are separate purchases. On the fixed tail, the silicone sleeve slips on sideways. The two shell halves act as the clamp. No separate clamp screws, USB adapter, battery or external microphones are required.
 

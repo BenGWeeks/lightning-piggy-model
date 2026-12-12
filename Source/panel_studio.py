@@ -72,7 +72,7 @@ def arrange(root, view, camera, old_lead, shells, cube, mat, light, aim, ink, ru
         aim(camera, (31, 0, 0))
         light((95, 255, 110), 165, 200, (0.78, 0.92, 1))
     if view == "connected":
-        cube((103.6, 0, Z), (22, 16, 9), rubber, 2)
+        cube((103.6, 0, Z), (22, 14, 8), rubber, 2)
         cube((117.6, 0, Z), (10, 8, 7), rubber, 2.5)
         obj = next(p for p in old_lead if p.type == "CURVE")
         obj.hide_render = False

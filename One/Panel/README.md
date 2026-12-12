@@ -18,9 +18,9 @@ Use the two shell files here as a matched pair. Keep the standard [display, spea
 | Project | Contents | PLA | Normal time |
 |---|---|---:|---:|
 | [Tray](PrusaSlicer/Piggy-Tray.3mf) | Two identical pieces, open side up, supports off | 4.65 g | 27 min |
-| [Trial](PrusaSlicer/Piggy-Trial.3mf) | Both sides of the rear pocket, seam down | 14.58 g | 1 h 16 min |
-| [Display](PrusaSlicer/Piggy-Display.3mf) | Screen half | 242.85 g | 14 h 11 min |
-| [Back](PrusaSlicer/Piggy-Back.3mf) | Grille half | 281.75 g | 15 h 50 min |
+| [Trial](PrusaSlicer/Piggy-Trial.3mf) | Both sides of the rear pocket, seam down | 14.70 g | 1 h 17 min |
+| [Display](PrusaSlicer/Piggy-Display.3mf) | Screen half | 242.83 g | 14 h 11 min |
+| [Back](PrusaSlicer/Piggy-Back.3mf) | Grille half | 281.81 g | 15 h 50 min |
 
 These are PrusaSlicer 2.9.4 estimates for MK3S+ with a 0.4 mm nozzle, 0.20 mm layers, three walls and 10% infill. Open each as a project at 100%. The sample and shells use snug supports from the bed. Remove supports from the seam and clear the corners. Reuse the trays in the finished pig if they fit.
 
@@ -41,9 +41,9 @@ Measure with callipers in millimetres. Width runs across the seam, height runs v
 | Flange including rounded ends | Trial part 24.6 × 8.6 × 6.0. Seat 25.6 × 9.4 × 6.6 | Edit WingSpan, WingHeight and WingDepth. To take up small gaps, try thin captive shims at both ends or behind both wings. Keep the front face clear. |
 | Transition behind flange | 19.4 wide over 2.5 depth | RootWidth and RootDepth clear the moulded flare. Leave solid shoulders on both sides. |
 | Stem behind flare | 15.6 × 10.8 | Edit NeckWidth and NeckHeight. Check that the strain relief continues through the 18 × 13 shell passage. |
-| External plug | 19.4 × 12 opening, 2.2 corner radius in shell | The entire moulded end must fit through the opening to reach the socket about 6.4 mm inside. Test a slimmer lead first. PlugWidth and PlugHeight also change both shells. |
+| External plug | 18 × 11 opening, 4 mm corner radius in shell | The entire moulded end must fit through the opening to reach the socket about 6.4 mm inside. Start with a rounded 14 × 8 mm housing like the one shown in pink. PlugWidth and PlugHeight also change both shells. |
 
-A centred trial flange overlaps the 19.4 mm opening by 2.6 mm per side at its widest point. Keep positive overlap on both sides even when the socket shifts. Reprint the small parts if the socket rocks. A flange too narrow to catch, a larger housing, an incompatible elbow or a stiff lead can require a different cable or a shell change. Do not scale the pig to tune the fit.
+A centred trial flange overlaps the 18 mm opening by 3.3 mm per side at its widest point. Keep positive overlap on both sides even when the socket shifts. Reprint the small parts if the socket rocks. A flange too narrow to catch, a larger housing, an incompatible elbow or a stiff lead can require a different cable or a shell change. Do not scale the pig to tune the fit.
 
 ## Install
 
@@ -55,7 +55,9 @@ Pimoroni reports connected CC pins on its current batch. That alone does not est
 
 ## Digital checks and rebuild
 
-The STEP contains eight printed solids. The [checks](../../Source/check_panel.py) compare the two trays after rotation and test the nominal flange against both stops. Two additional flange gauges (23.6 × 8.2 × 5 and 25.2 × 9 × 6.4 mm) also caught on both shoulders in isolation. These test cases do not establish supplier tolerances. A 16 × 9 mm rectangular plug housing cleared the printed parts to 2 mm beyond the trial face at offsets of ±1 mm horizontally and ±0.7 mm vertically. This tests access to the face. It cannot establish electrical engagement.
+The STEP contains eight printed solids. The [checks](../../Source/check_panel.py) compare the two trays after rotation and test the nominal flange against both stops. Two additional flange gauges (23.6 × 8.2 × 5 and 25.2 × 9 × 6.4 mm) also caught on both shoulders in isolation. These test cases do not establish supplier tolerances.
+
+The plug tests use 2 mm corner radii on the housing. A 14 × 8 mm housing cleared the opening to 2 mm beyond the trial face at offsets of ±1 mm horizontally and ±0.7 mm vertically. A 16 × 9 mm housing cleared at ±0.35 mm on both axes but hit the curved corners at the larger offsets. These CAD checks cover access to the socket. Verify full engagement with the actual cable.
 
 The [route](../../Source/panel_route.py) tests 195 and 250 mm of flexible jacket at Ø5 mm with 15 mm minimum centreline radius. These bracket two interpretations of the catalogue length. The usable length and bend radius are unknown. The checks sample the two paths against both shells, the camera routes and, with local hardware meshes, both speaker options and the board. The right-angle end uses the [existing elbow gauge](../../Source/lead.py) with 7 mm insertion travel. The sample does not establish a rated pull force.
 
