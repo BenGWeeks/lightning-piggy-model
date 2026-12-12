@@ -36,7 +36,7 @@ The [Waveshare packing list](https://www.waveshare.com/product/iot-communication
 |---:|---|---|
 | 1 | [Same Sky GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/same-sky-formerly-cui-devices/GF0668/304440) | 8 Ω, 3 W. Uses the board amplifier. |
 | 4 | 3 × 10 mm thread-forming screws for plastic | Heads up to Ø6.2 mm. |
-| 4 | Compliant ear washers | Ø3.6 mm clearance, about Ø7.5 mm outside. Match compressed gasket thickness. |
+| 4 | Compliant ear washers | Ø3.6 mm clearance, about Ø7.5 mm outside. Allow **2.5 mm compressed** with the 1.5 mm rim gasket. Check the 1 mm ear setback on the actual driver. |
 | 1 | Soft rim gasket | Ø60.4 mm inside, Ø64.8 mm outside, about 1.5 mm compressed. Check the stationary rim. |
 | 1 | **Two-wire speaker harness** with a 2-pin locking GH 1.25 mm plug | Board SPK / H4 to the speaker tabs. Allow about 220 mm including slack, then check against the assembled route. |
 | 2 | Short heat-shrink sleeves | Insulate the two speaker terminations separately. Mark the positive wire. |
@@ -61,11 +61,11 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 
 **Without a camera**, use one opaque black patch inside the open pupil. The camera parts below can all be omitted.
 
-**With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. Confirm them before ordering.
+**With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves just 0.05 mm per side. Confirm the supplied module and print a fit sample before committing to the shells.
 
 | Qty | Item | Fit notes |
 |---:|---|---|
-| 1 | OV5647 camera with integral flex | Included with the 33875 option. The trial head envelope is 8 × 8 × 5.2 mm. |
+| 1 | OV5647 camera with integral flex | Included with the 33875 option. The original trial head was 8 × 8 × 5.2 mm. The 3.5-inch kit reference is 8.5 mm wide. Check the 33875 part against the 8.6 mm slot. |
 | 1 | Soft backing pad | Trim to the rigid sensor back. Verify that the key can slide past it without forcing the optics. |
 | 1 | 100 mm FFC extension, 15 conductors, 0.5 mm pitch | Trial length. Verify contact side, stiffeners and insertion depths. |
 | 1 | Two-socket 15-pin, 0.5 mm pitch flex coupler | Trial envelope 15 × 13 × 4.4 mm. Verify latch access and pin mapping. |

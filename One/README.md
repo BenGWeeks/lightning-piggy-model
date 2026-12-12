@@ -61,6 +61,22 @@ The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse wit
 - The [camera loop](Loop.csv) has a minimum sampled centreline distance of 4.85 mm to the printed shell. This leaves about 0.85 mm beyond a nominal 4 mm half-width. The camera and coupler are trial envelopes. Check connector orientation, streaming and twist physically.
 - The footprint spans about 114.5 mm in both axes at the bed. A uniform-density calculation for the two shell solids puts their combined centre projection about 53 mm inside the nearest footprint edge. This excludes actual infill distribution, hardware and cable loads. Test the assembled unit for rocking and tipping.
 
+## Camera comparison
+
+The [Waveshare 4.3-inch mechanical files](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3/Resources-And-Documents) omit the camera. A part named `CAMERA` is present in the [3.5-inch kit STEP](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-3.5/Resources-And-Documents). Both boards support an OV5647 and use 15 contacts at 0.5 mm pitch. The exact module supplied with 4.3-inch SKU 33875 remains unconfirmed.
+
+To reproduce the check, download the [3.5-inch mechanical ZIP](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-3.5/ESP32-P4-WIFI6-Touch-LCD-3.5.zip) and run these commands from the repository root with the [rebuild dependencies](#rebuild).
+
+    python Source/check_eye.py
+    python Source/camera_reference.py ESP32-P4-WIFI6-Touch-LCD-3.5.zip
+
+The [comparison script](../Source/camera_reference.py) checks the source revision and writes the isolated camera STEP, a four-solid eye assembly for SolidWorks and a seam-down eye sample STL to `.vendor/Camera/`. Keep these files local. Use the [Display settings](PrusaSlicer/) at 100% for the sample. Print the cradle and key separately. Check the cradle fit before seating the camera and sliding the key.
+
+The reference part measures 8.50 × 25.50 × 4.52 mm including the flex. With the back at X = −87.75 mm, the lens aligned with the pupil and the flex pointing towards the feet, the camera clears the display, cradle and key in CAD. The flex clears the shell during insertion and the 9 mm slide. Two details still need a physical test.
+
+- The 8.60 mm slot leaves **0.05 mm on each side**. The Ø7.2 mm barrel sits behind the Ø6.8 mm opening in this position. Check centring, image corners and pad compression before closing.
+- The flex tip reaches Z = 7.147 mm, 3.853 mm into the nominal coupler envelope from its upper edge. The coupler represents the outside of a proposed part. Its socket and latch have no verified geometry. Check insertion depth, contact side and streaming with the real extension. The CAD comparison excludes the coupler, pad and extension.
+
 ## Rebuild
 
 Run from the repository root with Python 3.12, the packages in [requirements.txt](../requirements.txt) and SolidCraft CLI 0.61. To reproduce the CAD, the generator reads [design.json](design.json). Work in a fresh directory so SolidCraft can create both files.

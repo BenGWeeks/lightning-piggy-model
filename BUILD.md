@@ -34,7 +34,7 @@ The [exploded assembly](Renders/One-assembly.png) shows the two-wire lead for th
 ### 66 mm direct mount
 
 1. Dry-fit the [GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) through the 84 mm opening, with its terminals towards the tail. The internal shoulder is 51 mm from the seam. The driver has four mounting ears. Check hole alignment on the actual driver before applying force.
-2. Place a soft gasket on the stationary rim and equal-height pads under the four ears. The model allows 1.5 mm compressed. Keep the cone and surround clear. Connect and insulate the two-wire harness with the driver out, then lower it into the well.
+2. Place a soft gasket on the stationary rim. On the GF0668 STEP, the ears sit **1 mm behind the rim**. The seat is 51 mm from the seam, the rim is at 49.5 mm and the ears are at 48.5 mm. Use **1.5 mm compressed at the rim and 2.5 mm compressed under each ear**. Measure the actual setback and add it to the compressed gasket thickness. All four ears should be supported before tightening. Keep the cone and surround clear. Connect and insulate the two-wire harness with the driver out, then lower it into the well.
 3. Install four **3 × 10 mm** screws through the ears into the pilots, tightening evenly across opposite corners. Stop if the frame bows. Check that the leads cannot rattle against the basket. Connect the two speaker terminals to the Waveshare **SPK / H4** socket using a 2-pin GH 1.25 mm harness. Check the pinout before connecting. Pin 1 is positive and pin 2 negative. Keep both wires separate from ground. See the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf).
 
 ### 40 mm adapter mount
@@ -42,7 +42,7 @@ The [exploded assembly](Renders/One-assembly.png) shows the two-wire lead for th
 1. Fit the [adapter](One/Print/Adapter.stl) against the same seat using four **3 × 12 mm** screws. The raised locating ring faces you. The two extra pilots lie horizontally. Check that the flat face seals against the shoulder.
 2. Place a thin gasket on the fixed rim and insert the [3968](https://www.adafruit.com/product/3968) into the 41.3 mm pocket. Route its leads clear of the two strap posts.
 3. Lay a compliant pad against the magnet, clear of any vent. The strap leaves **25 mm** from the nominal driver front to its inner surface. Measure the actual assembly before fitting the pad. The 25 mm STEP leaves no nominal gap and a 21 mm driver leaves 4 mm. For the deeper part use equal spacers under both posts to allow a compressible pad and check screw engagement. Avoid clamping the magnet hard.
-4. Fasten the [strap](One/Print/Strap.stl) with two **3 × 35 mm** screws through its posts. Check the driver stays centred without rocking or stressing the frame.
+4. Fasten the [strap](One/Print/Strap.stl) with two **3 × 35 mm** screws through its posts. The 30.5 mm posts leave 4.5 mm nominal engagement before adding spacers. Subtract the spacer thickness from that figure and test the stack on the adapter. Check the driver stays centred without rocking or stressing the frame.
 5. Fit the MAX98357A on 3 mm insulating spacers with two M2 × 10 mm screws in the rectangular bay. Its components face the display. Confirm connector height and wiring clearance. Wire it as described below.
 
 ### 40 mm amplifier wiring
@@ -76,6 +76,8 @@ The two printed halves form the clamp. Neither plug passes through the sleeve. T
 
 ## Optional camera
 
+**Check the camera before printing the full shell.** The 4.3-inch kit's mechanical archive omits the camera. The [3.5-inch kit comparison](One/#camera-comparison) shows why the 8.6 mm slot is a close fit. Try the actual module in the cradle first. Confirm that the cover clears the lens, the flex components clear the slot and the contacts seat in the coupler without tension. Stop if insertion requires force.
+
 Find the **Camera entry** arrow in the [open halves](Renders/One-inside.png). With the snout pointing right, the small rectangular opening above the larger cable bay leads to the eye. The lens looks out to the right, around the corner from this slot.
 
 [![Three horizontal sections through the eye and a vertical section showing the ribbon](Renders/One-eye.svg)](Renders/One-eye.svg)
@@ -85,7 +87,7 @@ The [exploded view](Renders/One-assembly.png) shows the optional camera parts en
 1. Bench-test the Waveshare OV5647 kit first. Verify sensor size, lens clearance, 15-pin 0.5 mm pitch, contact sides, coupler mapping, latch clearance and extension compatibility. The camera head and coupler were modelled from trial envelopes. The board STEP omits them.
 2. Put the sensor into the cradle from the open rear, with the lens centred in the Ø6.8 mm hole. The short flex exits through the bottom slot towards the feet. Check that the printed lip clears the lens and the image corners.
 3. Slide the loaded cradle straight into the display half from the flat centre seam. When the cradle reaches the far end of the slot, slide it **9 mm towards the snout** into the eye pocket. Keep the flex in the wider bay below.
-4. Slide the blue key straight down the now-empty entry channel, with its recess towards the sensor. The closed back stops the key from sliding out. Test without a pad first. The nominal clearance from the sensor back to the key is 1.75 mm at the passing edge and 2.85 mm inside the recess. A thick pad attached to the key can snag the entry. Trial a compliant pad on the rigid sensor back before loading the cradle. Check that it compresses past the key edge without loading the lens, flex or components. Stop if the key binds or the camera moves.
+4. Slide the blue key straight down the now-empty entry channel, with its recess towards the sensor. The closed back stops the key from sliding out. Test without a pad first. At the trial sensor position the gap to the key is 1.75 mm at the passing edge and 2.85 mm in the recess. Measure it again with the actual module seated. A thick pad attached to the key can snag the entry. Trial a compliant pad on the rigid sensor back before loading the cradle. Check that it compresses past the key edge without loading the lens, flex or components. Stop if the key binds or the camera moves.
 5. Secure the coupler on an insulating pad in the bay. Its proposed centre is (−86.8, −31.395, 4.5) mm. The [short route](One/Route.csv) is 73.9 mm. The [service loop](One/Loop.csv) uses 94 mm plus two assumed 3 mm insertions. A 100 mm extension is a trial length. Check twist, strain and video before closing. Keep the camera covered when unused.
 
 ## Close and service
