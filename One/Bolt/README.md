@@ -26,6 +26,19 @@ Keep both halves from the same row. These files replace only the two shell proje
 
 **Single colour** · Use the unbroken [fixed](../PrusaSlicer/) or [detachable](../Panel/) shells. The pink STLs above have pockets for the yellow material.
 
+## Add the red eye
+
+[![The two flush bolts and the red diffuser opposite the reference camera](../../Renders/One-feature.png)](../../Renders/One-feature.png)
+
+Print **one display and one LED back** from the same row. The back includes the internal wire path and both yellow inlays. Replace the grille-side black pupil with a separate [translucent red diffuser](../LED/PrusaSlicer/Piggy-RedEye.3mf). No third MMU filament is needed. Fit the [camera](../../BUILD.md#optional-camera) or a [black pupil](../PrusaSlicer/Piggy-Pupil.3mf) on the display side.
+
+| Tail | Display | LED back | SolidWorks back | Matched back STLs |
+|---|---|---|---|---|
+| Fixed | [Display.3mf](Display.3mf) | [BackLED.3mf](BackLED.3mf) | [STEP](BackLED.step) | [Pink](BackLEDPink.stl) + [yellow](BackYellow.stl) |
+| Detachable | [Display.3mf](Panel/Display.3mf) | [BackLED.3mf](Panel/BackLED.3mf) | [STEP](Panel/BackLED.step) | [Pink](Panel/BackLEDPink.stl) + [yellow](Panel/BackYellow.stl) |
+
+Start with the [LED trial](../LED/PrusaSlicer/Piggy-Trial.3mf) and [J3 wiring guide](../LED/#connect-to-the-board). Test the camera and cable choices separately before printing full shells. The original yellow STLs fit both pink backs for the corresponding tail. Keep their shared origin.
+
 ## Print checks
 
 PrusaSlicer 2.9.4 estimates include support material and purging on an MK3S+ MMU3 with a 0.4 mm nozzle, 0.20 mm layers, three walls and 10% grid infill.
@@ -36,8 +49,12 @@ PrusaSlicer 2.9.4 estimates include support material and purging on an MK3S+ MMU
 | Fixed back | 294.05 g | 12.68 g | 81 | 18 h 41 min |
 | Detachable display | 248.32 g | 9.61 g | 74 | 16 h 13 min |
 | Detachable back | 295.85 g | 12.88 g | 81 | 18 h 57 min |
+| Fixed LED back | 299.15 g | 12.89 g | 81 | 19 h 22 min |
+| Detachable LED back | 300.86 g | 13.17 g | 81 | 19 h 38 min |
 
-Allow about **564 g and 34 h 51 min** for the fixed shells or **566.7 g and 35 h 11 min** for the detachable shells, before small parts. Each pair uses about 41.5 g of the total in wipe towers. Estimates are rounded independently.
+With the LED pocket, the two shells use **569.56 g and 35 h 32 min** for a fixed tail or **571.96 g and 35 h 51 min** for a detachable tail. Add about 1.06 g and 11 minutes for the diffuser. Both LED backs passed the STEP insertion and sampled wire checks. Both sliced with a 1.99 mm minimum skirt-to-tower path clearance. No physical prints have been checked.
+
+Without the LED pocket, allow about **564 g and 34 h 51 min** for the fixed shells or **566.7 g and 35 h 11 min** for the detachable shells, before small parts. Each pair uses about 41.5 g of the total in wipe towers. Estimates are rounded independently.
 
 The forehead uses yellow from the first layer to 14.8 mm. The grille uses the final seven 0.20 mm layers of the back. Check the preview by tool, including the top of the grille. After printing, clear the vents and dry-fit the seam. Print quality, colour bleed, speaker performance and fit still need physical checks.
 
@@ -59,6 +76,9 @@ Use the [CAD environment](../README.md#rebuild) from the repository root. The So
     solidcraft-cli run "$work/panel.json" --out "$work/panel.step"
     python Source/forehead.py --panel "$work/panel.step"
     python Source/check_bolts.py
+    python Source/led_parts.py --bolt
+    python Source/led_parts.py --bolt --panel
+    python Source/check_led.py --bolt
 
 Use the [Blender environment and local assets](../README.md#hardware-and-renders) for these renders.
 
@@ -66,6 +86,9 @@ Use the [Blender environment and local assets](../README.md#hardware-and-renders
     python Source/studio.py bolt 1600 6
     python Source/studio.py grille 1770 7
     python Source/studio.py both 1770 7
+    python Source/studio.py feature 1840 10
+    PIGGY_THUMBNAILS="$PWD/.vendor/Bolt" python Source/studio.py feature 256 4
+    PIGGY_PANEL=1 PIGGY_THUMBNAILS="$PWD/.vendor/Bolt/Panel" python Source/studio.py feature 256 4
     PIGGY_THUMBNAILS="$PWD/.vendor/Bolt" python Source/studio.py bolt 256 4
     PIGGY_PANEL=1 PIGGY_THUMBNAILS="$PWD/.vendor/Bolt/Panel" python Source/studio.py bolt 256 4
 
@@ -73,3 +96,7 @@ Return to the CAD environment to write the aligned print STLs and 3MF projects. 
 
     python Source/bolt_project.py /path/to/PrusaResearch.ini
     python Source/bolt_project.py --panel /path/to/PrusaResearch.ini
+    python Source/bolt_project.py --led /path/to/PrusaResearch.ini
+    python Source/bolt_project.py --led --panel /path/to/PrusaResearch.ini
+
+With the [local assembly and board meshes](../#hardware-and-renders), run `python Source/check_led.py --bolt --route` to include the wire path. Slice the two BackLED projects and check the forehead layers, top seven grille layers, engraving blockers and wipe tower clearance.

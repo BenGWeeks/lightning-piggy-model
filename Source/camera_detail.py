@@ -7,8 +7,10 @@ from mathutils import Vector
 
 
 def detail(camera, pos, write, mat, cube, light, ink):
+    from led_detail import detail as led_detail
+
     scene = b.context.scene
-    scene.render.resolution_y = round(scene.render.resolution_x * 0.68)
+    scene.render.resolution_y = round(scene.render.resolution_x * 0.89)
     rotation = camera.rotation_euler.to_quaternion()
     root = Path(__file__).resolve().parents[1] / ".vendor" / "One"
     navy = mat("Carrier", (0.055, 0.11, 0.21))
@@ -77,4 +79,14 @@ def detail(camera, pos, write, mat, cube, light, ink):
         write(x, -333, name)
         write(x, -349, sub, True)
     light(pos(-20, -220, 980), 175, 320, (0.88, 0.93, 1), pos(0, -270, 1300))
-    camera.location += rotation @ Vector((0, -88, 0))
+    led_detail(
+        camera,
+        pos,
+        write,
+        mat,
+        cube,
+        light,
+        ink,
+        mat("Tinned leads", (0.68, 0.73, 0.84), 0.32, 0.15, 0.57),
+    )
+    camera.location += rotation @ Vector((0, -180, 0))

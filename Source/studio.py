@@ -14,13 +14,14 @@ root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
 output_view = view
 forehead = view in ("bolt", "plain")
-bolt = view in ("bolt", "grille", "both")
+bolt = view in ("bolt", "grille", "both", "feature", "social", "assembly")
 if view in ("grille", "both"):
     view = "back"
 if forehead:
     view = "front"
 if view not in (
     "front",
+    "feature",
     "back",
     "pupils",
     "optic",
@@ -38,7 +39,7 @@ if view not in (
         raise ValueError(f"Unknown view {view}")
 else:
     back_folder = root / ".vendor/One"
-lit_eye = view in ("led", "led-camera")
+lit_eye = view in ("led", "led-camera", "feature")
 if lit_eye:
     back_folder = root / ".vendor/LED"
 diagram = view == "assembly"
@@ -131,7 +132,8 @@ for name, rot in [("Display", 90), ("Back", -90)]:
         inlays.append(inset_part)
         inset_part.location.y = -0.072 if rot > 0 else 0.072
         b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
-        b.ops.wm.stl_import(filepath=str(path / (name + "Pink.stl")))
+        pink_name = "BackLEDPink" if lit_eye and name == "Back" else name + "Pink"
+        b.ops.wm.stl_import(filepath=str(path / (pink_name + ".stl")))
     else:
         b.ops.wm.stl_import(filepath=str(back_folder / (name + ".stl")))
     o = put(pink)
@@ -162,7 +164,7 @@ black.node_tree.nodes["Principled BSDF"].inputs[
     "Specular IOR Level"
 ].default_value = 0.16
 for i, shell in enumerate(shells):
-    if i == 0 and (diagram or view == "optic"):
+    if i == 0 and (diagram or view in ("optic", "feature")):
         continue
     if i == 1 and lit_eye:
         b.ops.wm.stl_import(filepath=str(folder / "LED/Print/RedEye.stl"))
@@ -201,7 +203,7 @@ for i, shell in enumerate(shells):
         pupil.location.x = -154
     b.ops.object.shade_smooth_by_angle(angle=0.6)
 
-if view == "optic":
+if view in ("optic", "feature"):
     # Same 3.5-inch kit reference and alignment as camera_reference.py.
     b.ops.wm.stl_import(filepath=str(root / ".vendor/One/Cradle.stl"))
     put(ink).parent = shells[0]
@@ -348,6 +350,22 @@ pts = [
     (L + 247, -11, base + 2.14),
     (L + 360, 18, base + 2.14),
 ]
+if view == "feature":
+    # Let the flexible tail curl clear of the rump and run off the left edge.
+    pts[5:] = [
+        (L + 28, 16, z + 6),
+        (L + 39, 40, z + 29),
+        (L + 49, 61, z + 37),
+        (L + 65, 78, z + 19),
+        (L + 61, 58, z - 5),
+        (L + 44, 37, z + 14),
+        (L + 54, 57, z + 37),
+        (L + 68, 81, z + 27),
+        (L + 86, 96, z - 13),
+        (L + 113, 101, base + 10),
+        (L + 173, 110, base + 2.14),
+        (L + 299, 144, base + 2.14),
+    ]
 if diagram:
     pts = pts[:5] + [(L + 28, 1, z + 5), (L + 45, 3, z + 15)]
 sp.bezier_points.add(len(pts) - 1)
@@ -415,7 +433,7 @@ if not diagram:
         0.44,
         1,
     )
-    side = 1 if view in ("back", "led") else -1
+    side = 1 if view in ("back", "led", "feature") else -1
     light((-250, side * 210, 360), 305, 240, (1, 0.84, 0.76))
     light((205, side * 215, 145), 115, 285, (0.72, 0.86, 1))
     light((60, -side * 270, 245), 430, 220, (1, 0.79, 0.69))
@@ -445,6 +463,12 @@ if diagram:
         metal,
         ink,
     )
+    for inlay, shell in zip(inlays, shells, strict=True):
+        inlay.location.y = shell.location.y
+elif view == "feature":
+    o.location = (-548, 325, 219)
+    aim(o, (9, 0, -7))
+    o.data.lens = 70
 elif view == "led":
     o.location = (-483, 373, 145)
     aim(o, (18, 0, -9))
@@ -501,6 +525,8 @@ if view == "beds":
 if view == "social":
     from social import arrange
 
+    o.location = (-417, -335, 218)
+    aim(o, (17, 0, -5))
     arrange(o, floor, bpyFont)
 if bolt and os.getenv("PIGGY_THUMBNAILS"):
     s.render.resolution_x = s.render.resolution_y = 256
@@ -517,6 +543,10 @@ if bolt and os.getenv("PIGGY_THUMBNAILS"):
             )
         o.location = (-270, side * 460, 215)
         aim(o, (-6, side * 22, 0))
+        if lit_eye:
+            if name == "Display":
+                continue
+            name = "BackLED"
         s.render.filepath = str(Path(os.environ["PIGGY_THUMBNAILS"]) / (name + ".png"))
         b.ops.render.render(write_still=True)
 else:

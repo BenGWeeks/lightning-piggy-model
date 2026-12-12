@@ -67,6 +67,10 @@ The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key 
 
 ## Optional red LED eye
 
+[![Piggy with matching yellow bolts, red indicator, reference camera and pink cable tail](Renders/One-feature.png)](One/Bolt/#add-the-red-eye)
+
+For the build shown here, choose the [two-colour LED back and matching display](One/Bolt/#add-the-red-eye). Print the [red diffuser](One/LED/PrusaSlicer/Piggy-RedEye.3mf) separately. The glow is illustrative.
+
 Use a [diffused red LED and printed lens](One/LED/) in the grille-side eye. The opposite eye takes a black pupil or the camera. Choose the LED back **before printing** and keep the matching display half. The [parts list](BOM.md#optional-red-led-eye) uses Adafruit for the electronics.
 
 | Black pupil opposite | Camera opposite |
@@ -75,9 +79,11 @@ Use a [diffused red LED and printed lens](One/LED/) in the grille-side eye. The 
 
 ## Assembly
 
-[![Exploded assembly with the integral grille, internal 66 mm driver, two-wire lead to SPK, screws, brass inserts, cable, display shell, Waveshare board and enlarged optional camera assembly](Renders/One-assembly.png)](Renders/One-assembly.png)
+[![Exploded assembly with the integral grille, internal 66 mm driver, two-wire lead to SPK, screws, brass inserts, cable, display shell, Waveshare board and enlarged camera and LED harness details](Renders/One-assembly.png)](Renders/One-assembly.png)
 
 [![Grille-side screw passages on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
+
+The top row shows the two-colour back with a black pupil. The enlarged rows show the [display-side camera](BUILD.md#optional-camera) and the [grille-side LED and J3 connection](One/LED/#connect-to-the-board). For the LED, substitute the back with the internal wire channel.
 
 Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **523 g of PLA and 29 h 49 min** for both single-colour shells, including support material. The fixed-tail [MMU3 option](One/Bolt/) takes about 564 g and 34 h 51 min including purging.
 
@@ -85,7 +91,7 @@ Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker sea
 
 **Prototype status** · The CAD and slicer checks are [documented here](One/#verification). The printed fit, screw grip, cable, camera, stability, microphone pickup and audio still need physical tests. The screen graphics are illustrative.
 
-Open **Compare.html** in the downloaded repository to browse all nine views offline.
+Open **Compare.html** in the downloaded repository to browse the renders, wiring and assembly diagrams offline.
 
 For an existing build, see the [archived sizes, removable grilles and instructions](https://github.com/BenGWeeks/lightning-piggy-model/tree/662f15c1f50efee2509fd2adffb12ded4be7b1c3). Keep those parts separate from this version.
 

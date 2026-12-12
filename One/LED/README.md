@@ -10,6 +10,8 @@ The grille-side eye lights up behind a closed red diffuser. Use a [black insert]
 
 The stock recess has a solid floor. The LED back opens that recess from inside, with a shoulder for the diffuser and a shallow wire channel into the display bay. **Only the back changes.** Use the matching display half and the normal speaker and tail hardware.
 
+**For yellow bolts**, use the [MMU3 display and LED back](../Bolt/#add-the-red-eye) for your tail. Use the same trial, diffuser and wiring below. The two pink shell projects in this table are for single-colour printing.
+
 | Print | MK3S / MK3S+ project | PLA | Normal time |
 |---|---|---:|---:|
 | Start here | [Eye trial](PrusaSlicer/Piggy-Trial.3mf) | 29.17 g | 2 h 04 min |
@@ -41,7 +43,7 @@ Use the 40-way female **J3** on the **Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3**. 
 
 For SolidWorks replace the original back at the assembly origin with [Back.step](Back.step) or [PanelBack.step](PanelBack.step). Rotate [RedEye.step](RedEye.step) −90° about Y and place the rear centre at (−85, 31.395, 28.397) mm. The Ø9.6 body has 0.20 mm nominal clearance per side. Edit the [diffuser](RedEye.sc) or [cut tool](EyeCut.sc) separately in SolidCraft.
 
-For a custom back, subtract [EyeCut.step](EyeCut.step) from the pink solid at the original assembly origin. [Subtract.stl](Subtract.stl) is the same **negative volume** in back print coordinates. Preserve its relative origin. Neither cutter is printable hardware. The supplied LED backs already include the cut. Subtraction cleared both yellow solids in each of the [colour variant](https://github.com/BenGWeeks/lightning-piggy-model/pull/1) backs at 279d055. Combined MMU plates have not been sliced.
+For a custom back, subtract [EyeCut.step](EyeCut.step) from the pink solid at the original assembly origin. [Subtract.stl](Subtract.stl) is the same **negative volume** in back print coordinates. Preserve its relative origin. Neither cutter is printable hardware. The supplied LED backs already include the cut. The [two-colour LED backs](../Bolt/#add-the-red-eye) use the same cut in the pink solid. Both yellow solids remain unchanged. Both projects have been sliced digitally.
 
 The [clearance check](../../Source/check_led.py) uses an envelope from the [Adafruit 4202 red LED drawing](https://cdn-shop.adafruit.com/product-files/4202/C176-001_Fedy____FD-3AR40-1.pdf). No supplier STEP was available for this part. The envelope uses a Ø3.2 × 5.5 mm cylinder and a Ø5 mm flange allowance including flash. At 5.85 mm insertion the minimum CAD gap is 0.177 mm. Check actual flash and print tolerances. Both backs passed the two insertion sweeps. The optional route check samples a wire centreline against local meshes, two camera paths and two panel lead lengths. It excludes plug and resistor geometry, slack, solder variation and wire bending forces.
 

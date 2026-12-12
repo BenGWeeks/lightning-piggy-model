@@ -73,7 +73,10 @@ def settings(data, profile):
     return "".join(f"; {k} = {v}\n" for k, v in cfg.items()).encode()
 
 
-def project(name, profile, panel):
+def project(name, profile, panel, led=False):
+    if led and name != "Back":
+        raise ValueError("The LED changes only the back")
+    stem = "BackLED" if led else name
     stock = ONE / "Panel" if panel else ONE
     variant = Path("Bolt/Panel" if panel else "Bolt")
     out = ONE / variant
@@ -81,11 +84,11 @@ def project(name, profile, panel):
     with ZipFile(stock / "PrusaSlicer" / f"Piggy-{name}.3mf") as f:
         data = {n: f.read(n) for n in f.namelist()}
     data[CFG] = settings(data[CFG], profile)
-    thumb = mesh / (name + ".png")
+    thumb = mesh / (stem + ".png")
     if thumb.exists():
         data["Metadata/thumbnail.png"] = thumb.read_bytes()
-    elif (out / (name + ".3mf")).exists():
-        with ZipFile(out / (name + ".3mf")) as previous:
+    elif (out / (stem + ".3mf")).exists():
+        with ZipFile(out / (stem + ".3mf")) as previous:
             data["Metadata/thumbnail.png"] = previous.read("Metadata/thumbnail.png")
     tower = et.fromstring(data[TOWER])
     tower.attrib.update(position_x="90", position_y="172")
@@ -97,12 +100,14 @@ def project(name, profile, panel):
         "metadata",
         type="object",
         key="name",
-        value=name + (" with both bolts" if name == "Back" else " with forehead bolt"),
+        value=stem + (" with both bolts" if name == "Back" else " with forehead bolt"),
     )
     vertices = []
     faces = []
     for tool, color in enumerate(["Pink", "Yellow"], 1):
-        m = tm.load(mesh / (name + color + ".stl"))
+        # The LED channel only changes the pink volume. Reuse both yellow inlays.
+        filename = (name if color == "Yellow" else stem) + color + ".stl"
+        m = tm.load(mesh / filename)
         count = 2 if name == "Back" and tool == 2 else 1
         assert m.is_volume and m.body_count == count
         m.apply_transform(
@@ -112,7 +117,11 @@ def project(name, profile, panel):
         )
         m.vertices[np.abs(m.vertices) < 1e-6] = 0
         assert abs(m.bounds[0, 2]) < 0.001
-        m.export(out / (name + color + ".stl"))
+        if led and color == "Yellow":
+            released = tm.load(out / filename)
+            assert np.allclose(m.triangles, released.triangles, atol=1e-5)
+        else:
+            m.export(out / filename)
         vol = et.SubElement(
             obj,
             "volume",
@@ -135,7 +144,7 @@ def project(name, profile, panel):
         vertices.extend(
             f'<vertex x="{x:.9g}" y="{y:.9g}" z="{z:.9g}"/>' for x, y, z in m.vertices
         )
-    xml = data[XML].decode().replace("Piggy-" + name, "Bolt-" + name)
+    xml = data[XML].decode().replace("Piggy-" + name, "Bolt-" + stem)
     xml = (
         xml.split("<vertices>")[0]
         + "<vertices>\n"
@@ -150,7 +159,7 @@ def project(name, profile, panel):
         'transform="[^"]+"', 'transform="1 0 0 0 1 0 0 0 1 129.5 87 0"', xml
     ).encode()
     data[MODEL] = et.tostring(config, encoding="utf-8", xml_declaration=True)
-    target = out / (name + ".3mf")
+    target = out / (stem + ".3mf")
     # Keep the previous plate if writing or painting the lettering fails.
     with tempfile.TemporaryDirectory(dir=out) as staging:
         staged = Path(staging) / target.name
@@ -167,6 +176,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path)
     parser.add_argument("--panel", action="store_true")
+    parser.add_argument("--led", action="store_true", help="Build only the LED back")
     args = parser.parse_args()
-    for shell in ["Display", "Back"]:
-        project(shell, args.profile.read_text(), args.panel)
+    for shell in ["Back"] if args.led else ["Display", "Back"]:
+        project(shell, args.profile.read_text(), args.panel, args.led)

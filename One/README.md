@@ -146,14 +146,15 @@ For hardware tests, obtain the [66 mm driver](https://www.sameskydevices.com/pro
     python Source/check_camera_leads.py --board
     python Source/fit_one.py GF0668.step 3968.step 3006.step Waveshare.stp
 
-The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded and optic views also require the [reference extraction](#camera-comparison) for the local camera mesh. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
+The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded and optic views also require the [reference extraction](#camera-comparison) for the local camera mesh. For the social preview and exploded diagram, generate the local [bolt meshes](Bolt/#rebuild) first. The feature view also needs the LED back mesh and extracted reference camera. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
 
     python Source/studio.py front 1770 10
     python Source/studio.py pupils 1000 5
     python Source/studio.py optic 1000 5
-    python Source/studio.py social 1280 32
+    python Source/studio.py social 1280 7
+    python Source/studio.py feature 1840 10
     python Source/studio.py back 1770 10
-    python Source/studio.py assembly 2400 7
+    python Source/studio.py assembly 2400 8
     python Source/studio.py inside 2400 8
     python Source/studio.py speakers 2048 8
     python Source/studio.py beds 1420 6

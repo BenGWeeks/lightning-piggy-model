@@ -61,7 +61,35 @@ def build(panel):
         mesh(bed(cutter), out / "Subtract.stl")
 
 
+def bolt_back(panel):
+    """Reuse the released MMU split so only the pink back needs a new mesh."""
+    sub = Path("Bolt/Panel" if panel else "Bolt")
+    folder = root / "One" / sub
+    mesh_dir = root / ".vendor" / sub
+    mesh_dir.mkdir(parents=True, exist_ok=True)
+    original = read(folder / "Back.step")
+    pink, *yellow = sorted(original.Solids(), key=lambda part: -part.Volume())
+    tool = read(out / "EyeCut.step")
+    assert len(yellow) == 2 and all(part.distance(tool) > 0 for part in yellow)
+    body = pink.cut(tool).clean()
+    assert body.isValid() and len(body.Solids()) == 1
+    assert all(abs(body.intersect(part).Volume()) < 0.001 for part in yellow)
+    target = folder / "BackLED.step"
+    model = cq.Compound.makeCompound([body, *yellow])
+    if model.exportStep(str(target)) != IFSelect_RetDone:
+        raise RuntimeError(target)
+    check = read(target)
+    assert check.isValid() and len(check.Solids()) == 3
+    assert abs(check.Volume() - model.Volume()) < 0.01
+    mesh(body, mesh_dir / "BackLEDPink.stl")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--panel", action="store_true")
-    build(parser.parse_args().panel)
+    parser.add_argument("--bolt", action="store_true", help="Cut the two-colour back")
+    args = parser.parse_args()
+    if args.bolt:
+        bolt_back(args.panel)
+    else:
+        build(args.panel)
