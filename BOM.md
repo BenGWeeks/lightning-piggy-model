@@ -10,9 +10,9 @@ The **66 mm Same Sky** has a manufacturer model and plugs into the board via a t
 
 | Supplier | Shopping list | Check before ordering |
 |---|---|---|
-| [Amazon UK](https://www.amazon.co.uk/) | [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX), [M4 × 50 screws](https://www.amazon.co.uk/gp/product/B071JGL964), [M4 inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) and the optional [AVOLT New Pink 2 m lead](https://www.amazon.co.uk/dp/B0DMPC34WZ) | Check the [hardware dimensions](#shared-hardware). Use a straight USB-C plug for the detachable tail or a right-angle lead for the fixed tail. |
+| [Amazon UK](https://www.amazon.co.uk/) | [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX), [Screws City M2.5 × 6 countersunk](https://www.amazon.co.uk/dp/B0FBMG9GWD), [M4 × 50 screws](https://www.amazon.co.uk/gp/product/B071JGL964), [M4 inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) and the optional [AVOLT New Pink 2 m lead](https://www.amazon.co.uk/dp/B0DMPC34WZ) | Check the [hardware dimensions](#shared-hardware). Use a straight USB-C plug for the detachable tail or a right-angle lead for the fixed tail. |
 | [Pimoroni](https://shop.pimoroni.com/) | [CAB0909 USB-C extension](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595), [Adafruit 3006](https://shop.pimoroni.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [paired silicone wire](https://shop.pimoroni.com/products/dual-silicone-wire-per-metre) | The extension is for the [detachable tail](One/Panel/) only. Choose the USB-C variant and test the fit. The amplifier is for the 40 mm speaker only. |
-| [The Pi Hut](https://thepihut.com/) | [3DQF Daisy’s Pink PLA, 1 kg](https://thepihut.com/products/daisys-pink-pla-filament-1-75mm-1kg), [15 mm polyimide tape](https://thepihut.com/products/polyimide-tape), [wire and heat shrink](https://thepihut.com/collections/prototyping-wire-heat-shrink), [nylon kit](https://thepihut.com/products/adafruit-black-nylon-screw-and-stand-off-set-m2-5-thread), [Adafruit 3006](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [Ansmann UK USB supply](https://thepihut.com/products/ansmann-65w-usb-pd-travel-charger-uk-eu-us) | Check the M2.5 × 6 nylon screws for grip. Trim camera tape to 5 mm. Match the supply to the lead and check the build under load. |
+| [The Pi Hut](https://thepihut.com/) | [3DQF Daisy’s Pink PLA, 1 kg](https://thepihut.com/products/daisys-pink-pla-filament-1-75mm-1kg), [15 mm polyimide tape](https://thepihut.com/products/polyimide-tape), [wire and heat shrink](https://thepihut.com/collections/prototyping-wire-heat-shrink), [Adafruit 3006](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [Ansmann UK USB supply](https://thepihut.com/products/ansmann-65w-usb-pd-travel-charger-uk-eu-us) | Trim camera tape to 5 mm. Match the supply to the lead and check the build under load. |
 | [Adafruit](https://www.adafruit.com/) | [3968 speaker](https://www.adafruit.com/product/3968), [3006 amplifier](https://www.adafruit.com/product/3006) and [flexible hookup wire](https://www.adafruit.com/product/1877) | For the [40 mm option](#40-mm-adapter-mount). Buy only one amplifier. Measure the speaker before cutting the pad and verify pin assignments. |
 
 ### Other suppliers and alternatives
@@ -35,15 +35,15 @@ AVOLT and Same Sky provide the cable and speaker specifications. [Robotechy’s 
 
 | When | Qty | Parts | PLA estimate |
 |---|---:|---|---:|
-| Fixed tail | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
-| Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.70 g for the rear fit sample. | 529.72 g |
+| Fixed tail | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 514 g |
+| Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.70 g for the rear fit sample. | 521.15 g |
 | 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.4 g |
 | Black eyes | 0–2 | [Pupil](One/Print/Pupil.stl) in black PLA. One per unoccupied eye. | 0.35 g each |
 | Camera only | 1 + 1 | [Reference](One/Print/Cradle.stl) or [adjustable](One/Print/CradleWide.stl) cradle, plus the same [key](One/Print/Key.stl) | 3.8 g or 3.7 g |
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
-| Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 61.6 g |
+| Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 61.2 g |
 
-For the [matching yellow forehead and grille bolts](One/Bolt/), replace the two shell projects with their MMU versions. Allow about **542 g pink and 22.3 g yellow PLA** for the fixed shells or **544.2 g pink and 22.5 g yellow PLA** for the detachable shells, including purge towers. Add the socket trays for the detachable tail. Allow extra for loading and tuning. There is no separate badge or glue.
+For the [matching yellow forehead and grille bolts](One/Bolt/), replace the two shell projects with their MMU versions. Allow about **534 g pink and 21.8 g yellow PLA** for the fixed shells or **535.9 g pink and 22.1 g yellow PLA** for the detachable shells, including purge towers. Add the socket trays for the detachable tail. Allow extra for loading and tuning. There is no separate badge or glue.
 
 One 1 kg spool of 1.75 mm PLA covers any of the single-colour builds and all four tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
 
@@ -52,7 +52,7 @@ One 1 kg spool of 1.75 mm PLA covers any of the single-colour builds and all fou
 | Qty | Shared component | Fit notes |
 |---:|---|---|
 | 1 | [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) | Choose **33874** without camera or **33875** with OV5647. Check the four rear standoffs. Both microphones and the 8 Ω speaker amplifier are onboard. |
-| 4 | M2.5 × 6 mm machine screws | Display standoffs. Head up to Ø5 × 2.4 mm. Check thread engagement. |
+| 4 | [Screws City G07B 2.5x6_20](https://www.amazon.co.uk/dp/B0FBMG9GWD), DIN 965 Phillips countersunk machine screws | Display ribs only. M2.5 × 0.45, **6 mm overall including head**, 90° seat, Ø4.4–4.7 mm head. One pack of 20. [Check the fit before tightening](BUILD.md#display-and-tail). |
 | 4 | [M4 × 50 mm black countersunk hex socket screws](https://www.amazon.co.uk/gp/product/B071JGL964) | Shell joint. Length includes the head. Check Ø8 mm, 90° head geometry. |
 | 4 | [M4 brass heat-set inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) | Ø6 mm outside × 6 mm long, threaded through. Fit flush in the display half. Allow one spare for the [joint test](One/PrusaSlicer/Piggy-Joint.3mf). |
 | 1 | Fixed tail only · Pink right-angle USB-C lead | Trial envelope 14 × 13.4 × 11.6 mm, round Ø4.2 mm jacket and 20 mm bend radius. [Test](One/Print/Trial.stl) the actual lead. A pre-coiled section makes the curl. |
@@ -139,7 +139,7 @@ See [camera sourcing and cable checks](One/Camera.md) for the two Molex contact 
 
 ## Tools and consumables
 
-- 2.5 mm hex key, long slim drivers to match the selected screws, and an insert-setting iron with a suitable M4 tip. Allow **five brass inserts** if printing the joint test.
+- 2.5 mm hex key, slim PH1 screwdriver for the display, drivers to match the selected screws, and an insert-setting iron with a suitable M4 tip. Allow **five brass inserts** if printing the joint test.
 - Blunt tweezers, calipers, cutters, wire stripper, soldering equipment and solder for the chosen connections. Use a continuity tester to check the leads and any camera extension.
 - Padded clamp for the two USB trial pieces. Allow spare tubing and foam for fit checks.
 

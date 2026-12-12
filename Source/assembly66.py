@@ -157,7 +157,26 @@ def arrange(camera, shells, screen, lead, driver, fonts, metal, ink):
 
     for x in [-40.75, 51.25]:
         for z in (-25, 25):
-            screw(x, -67, z, 1.25, 6)
+            # DIN 965, 6 mm overall including the 90 degree head.
+            for a, b_radius, start, end in [
+                (1.25, 1.25, -73, -68.1),
+                (1.25, 2.35, -68.1, -67),
+            ]:
+                b.ops.mesh.primitive_cone_add(
+                    vertices=48,
+                    radius1=a,
+                    radius2=b_radius,
+                    depth=end - start,
+                    location=(x, (start + end) / 2, z),
+                    rotation=(-math.pi / 2, 0, 0),
+                )
+                b.context.object.data.materials.append(metal)
+            for angle in (0, math.pi / 2):
+                b.ops.mesh.primitive_cube_add(size=1, location=(x, -66.99, z))
+                slot = b.context.object
+                slot.dimensions = (2.65, 0.05, 0.52)
+                slot.rotation_euler.y = angle
+                slot.data.materials.append(ink)
     shell_hardware(True, ink)
     speaker_harness(ink)
     for x in (-26.1, 26.1):
@@ -228,7 +247,7 @@ def arrange(camera, shells, screen, lead, driver, fonts, metal, ink):
     label(203, 163, "Display half", "Camera-ready eye", (-78, -241, 32))
     label(344, 163, "Waveshare ESP32-P4", "4.3-inch touchscreen", (1, -449, 23))
     label(-12, -135, "Speaker screws", "4 × 3 × 10 mm", (26.1, 4, -26.1))
-    label(108, -150, "Display screws", "4 × M2.5 × 6 mm", (-40.75, -67, -25))
+    label(108, -150, "Display · PH1", "4 × M2.5 × 6 CSK", (-40.75, -67, -25))
     label(283, -96, "Onboard microphones", "MIC1 and MIC2", (45.296, -447, -27.342))
     link(283, -77, (45.292, -447, 27.508))
     label(359, -51, "LED  /  J3", "Pins 39 and 40", (21.96, -442.65, -25.77))

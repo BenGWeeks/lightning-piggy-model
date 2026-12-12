@@ -1,8 +1,8 @@
 # Building Lightning Piggy
 
-**Choose the shell files before slicing.** Choose the [fixed cable](One/PrusaSlicer/) or [detachable USB-C tail](One/Panel/). For either tail you can substitute the matching [two-colour shell pair](One/Bolt/). Use pink PLA in slot 1 and yellow PLA in slot 2. Keep both yellow regions in the back project. Check the forehead alignment at the seam and clear supports from all 22 slots around the grille bolt.
+**Choose the shell files before slicing.** Choose the [fixed cable](One/PrusaSlicer/) or [detachable USB-C tail](One/Panel/). For either tail you can substitute the matching [two-colour shell pair](One/Bolt/). For the two-colour pair, use pink PLA in slot 1 and yellow PLA in slot 2. Keep both yellow regions in the back project. Check the forehead alignment at the seam and clear supports from the 22 slots around the yellow grille bolt or the 24 slots on the single-colour grille.
 
-Use the two halves from [One](One/) for any speaker option. The [bill of materials](BOM.md) lists the screws separately for the case, display and speaker. The case screw holes are visible on the grille side. The speaker screws are hidden inside.
+Either matched pair accepts all speaker options. The [bill of materials](BOM.md) lists the screws separately for the case, display and speaker. The case screw holes are visible on the grille side. The speaker screws are hidden inside.
 
 ## Print and test
 
@@ -14,7 +14,7 @@ Use the two halves from [One](One/) for any speaker option. The [bill of materia
 2. Open the [seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) separately as projects. The seat reproduces the shoulder, Ø84 mm opening with rounded corner reliefs and four pilots. Try the speaker, gasket and screws before printing a shell. The seat has no grille and only the last 6 mm of the bay wall.
 3. Try the unplugged USB elbow in the taller trial piece. Look for droop at the 9 mm bridge. Check that the moulding slides into place. Use the [grip test](#usb-c-strain-relief) below before committing to the shells. The trial omits the board.
 4. For a camera build, [test the eye](#test-at-the-bench) before printing either shell.
-5. Print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, pilots, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/).
+5. Print your chosen pair. For a single colour and fixed lead, print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, pilots, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/). Fit any [black eye inserts](#black-eye-inserts) before installing the electronics.
 
 ## Shell inserts
 
@@ -70,7 +70,11 @@ This is a proposed connection. Check available GPIOs against the [board schemati
 
 ## Display and tail
 
-Insert the screen from outside. With the seam open, fit four M2.5 × 6 mm screws through the mounting ribs into the threaded board standoffs. Check the screw length against the board and avoid pressure on the glass.
+The four short ribs have **90° countersinks** for [M2.5 × 6 mm Phillips machine screws](BOM.md#shared-hardware). Measure the full length including the head. Earlier prints with full-height posts and flat seats take the original flat-bearing screws. Check which shape you printed before choosing hardware.
+
+1. Clear the holes and dry-fit a screw in each rib. Expect about 3 mm of thread to project past the board seat. Check this against the actual standoff depth before assembly.
+2. Insert the display from outside and support its frame. Keep pressure off the glass. With the seam open, start all four screws by hand from inside using a slim PH1 driver.
+3. Tighten evenly in diagonal pairs, just enough to seat the board. Stop if a screw binds, the PLA spreads or the glass lifts. A tapered head can wedge the rib apart if overtightened.
 
 For the [rear socket](One/Panel/#install), fit the trays and extension after mounting the display. Skip the sleeve instructions.
 

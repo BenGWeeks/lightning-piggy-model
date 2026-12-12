@@ -81,11 +81,13 @@ Use a [diffused red LED and printed lens](One/LED/) in the grille-side eye. The 
 
 [![Exploded assembly with the integral grille, internal 66 mm driver, two-wire lead to SPK, screws, brass inserts, cable, display shell, Waveshare board and enlarged camera and LED harness details](Renders/One-assembly.png)](Renders/One-assembly.png)
 
-[![Grille-side screw passages on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
-
 The top row shows the two-colour back with a black pupil. The enlarged rows show the [display-side camera](BUILD.md#optional-camera) and the [grille-side LED and J3 connection](One/LED/#connect-to-the-board). For the LED, substitute the back with the internal wire channel.
 
-Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **523 g of PLA and 29 h 49 min** for both single-colour shells, including support material. The fixed-tail [MMU3 option](One/Bolt/) takes about 564 g and 34 h 51 min including purging.
+[![Grille-side screw passages on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
+
+The display half has four short, sloping ribs for [M2.5 × 6 mm countersunk screws](BUILD.md#display-and-tail). The four brass inserts take the longer M4 screws that join the case.
+
+Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **514 g of PLA and 28 h 43 min** for both single-colour shells, including support material. The fixed-tail [MMU3 option](One/Bolt/) takes about 556 g and 33 h 48 min including purging.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

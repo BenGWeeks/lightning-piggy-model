@@ -15,7 +15,7 @@ Keep both halves from the same row. These files replace only the two shell proje
 
 **MK3S or MK3S+ with MMU3** · Open each 3MF as a project. Print seam down at 100% with pink PLA in slot 1 and yellow PLA in slot 2. Leave slots 3–5 unused. Check the wipe tower, PLA settings and supports in preview. Keep the tower enabled between the two yellow regions. The test used 140 mm³ per switch. Tune it for the actual filaments, particularly pink into yellow.
 
-**Other multi-colour printers** · Import both STL files for each half together as one object with two parts. Keep their shared origin. BackYellow includes two separate regions. Keep the grille bolt at its original height, supported by the pink shell below. Dropping it to the bed or auto-arranging the parts will break the alignment.
+**Other multi-colour printers** · Import both STL files for each half together as one object with two parts. Keep their shared origin. Follow the [support guidance](../PrusaSlicer/#support-comparison) for the display pockets and back engraving when using STL files. BackYellow includes two separate regions. Keep the grille bolt at its original height, supported by the pink shell below. Dropping it to the bed or auto-arranging the parts will break the alignment.
 
 | Shell | Pink | Yellow | SolidWorks |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Print **one display and one LED back** from the same row. The back includes the 
 | Fixed | [Display.3mf](Display.3mf) | [BackLED.3mf](BackLED.3mf) | [STEP](BackLED.step) | [Pink](BackLEDPink.stl) + [yellow](BackYellow.stl) |
 | Detachable | [Display.3mf](Panel/Display.3mf) | [BackLED.3mf](Panel/BackLED.3mf) | [STEP](Panel/BackLED.step) | [Pink](Panel/BackLEDPink.stl) + [yellow](Panel/BackYellow.stl) |
 
-Start with the [LED trial](../LED/PrusaSlicer/Piggy-Trial.3mf) and [J3 wiring guide](../LED/#connect-to-the-board). Test the camera and cable choices separately before printing full shells. The original yellow STLs fit both pink backs for the corresponding tail. Keep their shared origin.
+Start with the [LED trial](../LED/PrusaSlicer/Piggy-Trial.3mf) and [J3 wiring guide](../LED/#connect-to-the-board). Test the camera and cable choices separately before printing full shells. The original yellow STLs fit both pink backs for the corresponding tail. Keep their shared origin. Follow the [support guidance](../PrusaSlicer/#support-comparison) for the display pockets and back engraving when using STL files.
 
 ## Print checks
 
@@ -45,16 +45,16 @@ PrusaSlicer 2.9.4 estimates include support material and purging on an MK3S+ MMU
 
 | Tail and half | Pink | Yellow | Tool changes | Normal mode |
 |---|---:|---:|---:|---:|
-| Fixed display | 247.97 g | 9.55 g | 74 | 16 h 10 min |
+| Fixed display | 239.99 g | 9.16 g | 74 | 15 h 07 min |
 | Fixed back | 294.05 g | 12.68 g | 81 | 18 h 41 min |
-| Detachable display | 248.32 g | 9.61 g | 74 | 16 h 13 min |
+| Detachable display | 240.03 g | 9.25 g | 74 | 15 h 09 min |
 | Detachable back | 295.85 g | 12.88 g | 81 | 18 h 57 min |
 | Fixed LED back | 299.15 g | 12.89 g | 81 | 19 h 22 min |
 | Detachable LED back | 300.86 g | 13.17 g | 81 | 19 h 38 min |
 
-With the LED pocket, the two shells use **569.56 g and 35 h 32 min** for a fixed tail or **571.96 g and 35 h 51 min** for a detachable tail. Add about 1.06 g and 11 minutes for the diffuser. Both LED backs passed the STEP insertion and sampled wire checks. Both sliced with a 1.99 mm minimum skirt-to-tower path clearance. No physical prints have been checked.
+With the LED pocket, the two shells use **561.2 g and 34 h 29 min** for a fixed tail or **563.3 g and 34 h 47 min** for a detachable tail. Add about 1.06 g and 11 minutes for the diffuser. Both LED backs passed the STEP insertion and sampled wire checks. Both sliced with a 1.99 mm minimum skirt-to-tower path clearance. No physical prints have been checked.
 
-Without the LED pocket, allow about **564 g and 34 h 51 min** for the fixed shells or **566.7 g and 35 h 11 min** for the detachable shells, before small parts. Each pair uses about 41.5 g of the total in wipe towers. Estimates are rounded independently.
+Without the LED pocket, allow about **555.9 g and 33 h 48 min** for the fixed shells or **558.0 g and 34 h 06 min** for the detachable shells, before small parts. Each display wipe tower uses about 14.6 g of the total. Estimates are rounded independently.
 
 The forehead uses yellow from the first layer to 14.8 mm. The grille uses the final seven 0.20 mm layers of the back. Check the preview by tool, including the top of the grille. After printing, clear the vents and dry-fit the seam. Print quality, colour bleed, speaker performance and fit still need physical checks.
 

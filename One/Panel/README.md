@@ -19,7 +19,7 @@ For [yellow forehead and grille bolts](../Bolt/), use the [two-colour panel shel
 |---|---|---:|---:|
 | [Tray](PrusaSlicer/Piggy-Tray.3mf) | Two identical pieces, open side up, supports off | 4.65 g | 27 min |
 | [Trial](PrusaSlicer/Piggy-Trial.3mf) | Both sides of the rear pocket, seam down | 14.70 g | 1 h 17 min |
-| [Display](PrusaSlicer/Piggy-Display.3mf) | Screen half | 242.83 g | 14 h 11 min |
+| [Display](PrusaSlicer/Piggy-Display.3mf) | Screen half | 234.26 g | 13 h 06 min |
 | [Back](PrusaSlicer/Piggy-Back.3mf) | Grille half | 282.24 g | 15 h 58 min |
 
 These are PrusaSlicer 2.9.4 estimates for MK3S+ with a 0.4 mm nozzle, 0.20 mm layers, three walls and 10% infill. Open each as a project at 100%. The sample and shells use snug supports from the bed. Remove supports from the seam and clear the corners. Reuse the trays in the finished pig if they fit.
