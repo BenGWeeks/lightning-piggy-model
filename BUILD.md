@@ -4,6 +4,8 @@ Use the two halves from [One](One/) for any speaker option. The [bill of materia
 
 ## Print and test
 
+**Light-up eye** · Start with the [LED trial and board connection](One/LED/). Replace only the chosen back and its black pupil. Install the wired insert before the speaker. Reserve GPIO48 for the indicator and keep J3 accessible until the LED test passes.
+
 **Detachable USB-C option** · Follow the [socket trial and print order](One/Panel/) in place of the standard tail trial, sleeve and shell files below. Test the board elbow separately. Use the same case inserts, display and speaker instructions.
 
 1. Print the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf). The short block is the display side. The tall block is the back. Remove the brim and check that both bed faces meet flat. Test the insert and screw as described below.
@@ -85,6 +87,8 @@ The two printed halves form the clamp. Neither plug passes through the sleeve. T
 
 ## Black eye inserts
 
+Skip the grille-side black insert for the [LED version](One/LED/). The counts below assume standard shells.
+
 Use the same [Pupil STL](One/Print/Pupil.stl) in either Ø10 mm recess. Each insert is Ø9.6 × 4 mm with a 0.9 mm round on the visible edge. The grille-side recess has a floor. The display-side recess opens into the camera bay. Install inserts before fitting any electronics.
 
 1. **Without a camera**, print two [black pupils](One/PrusaSlicer/Piggy-Pupil.3mf). **With a camera**, print one for the grille side. Leave the display-side opening completely clear. A black cradle helps the lens blend in.
@@ -100,7 +104,7 @@ For the [Pi Hut Mini 104802 prototype](One/PiMini/) use the dedicated cutaway an
 
 **Choose one of two interchangeable cradles.** Both use the same display half and key. The [4.3-inch kit](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) specifies an OV5647 option. Its mechanical archive omits the module. The **OV REF / 5647** marking identifies a fit based on [Waveshare’s 3.5-inch camera STEP](One/#camera-comparison). The same sensor can come on different flex assemblies. Check the actual 33875 part before printing the shells.
 
-**Without a camera**, fit [two inserts](#black-eye-inserts) and omit the cradle, key and wiring.
+**Without a camera**, fit [a black pupil](#black-eye-inserts) in each unused eye and omit the cradle, key and wiring.
 
 [![Section views showing the two movements into the eye and the retaining key](Renders/One-eye.svg)](Renders/One-eye.svg)
 

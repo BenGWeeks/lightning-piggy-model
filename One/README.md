@@ -8,6 +8,8 @@ The native document and STEP assembly contain six solids at a common origin. Pri
 
 ### Pupil insert
 
+For a light-up grille-side eye, see [LED variants, CAD and wiring](LED/). The standard back has a blind recess and needs replacing to use this option.
+
 [Pupil.sc](Pupil.sc) and [Pupil.step](Pupil.step) contain one optional part in print orientation. For SolidWorks, rotate it −90° about Y and place the flat rear centre at (−95.112, ±31.395, 28.397) mm. Use positive Y on the grille side. Fit the negative Y copy only without a camera. The rounded front sits at the pink lip. The [STEP check](../Source/check_pupil.py) tests insertion and 0.20 mm radial clearance in both shells of both tail variants. Retention depends on [adhesive](../BUILD.md#black-eye-inserts) and needs a physical test.
 
 Adjust PupilDiameter, PupilDepth or PupilRound in the separate file. A deeper part could enter the camera bay. Keep the current shells and reprint just the small part for fit adjustments.

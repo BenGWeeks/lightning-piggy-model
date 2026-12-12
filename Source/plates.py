@@ -8,7 +8,18 @@ from mathutils import Vector
 
 
 def arrange(
-    root, camera, pink, coral, mat, cube, light, aim, fonts, thumb_dir=None, panel=False
+    root,
+    camera,
+    pink,
+    coral,
+    mat,
+    cube,
+    light,
+    aim,
+    fonts,
+    thumb_dir=None,
+    panel=False,
+    led=False,
 ):
     scene = b.context.scene
     for obj in list(scene.objects):
@@ -48,7 +59,11 @@ def arrange(
         else ("Display", "Back")
     )
     model = root / "One"
-    if panel:
+    if led and thumb_dir:
+        model = model / "LED"
+        names = ("RedEye", "Trial", "Back", "PanelBack")
+        coral = mat("Red PLA", (0.66, 0.008, 0.016), 0.55)
+    elif panel:
         model = model / "Panel"
         if thumb_dir:
             names = ("Display", "Back", "Tray", "Trial")
@@ -63,7 +78,9 @@ def arrange(
         part = b.context.object
         centre = sum((Vector(v) for v in part.bound_box), Vector()) / 8
         part.location = (x - centre.x, -centre.y, 0)
-        part.data.materials.append(coral if i == 2 or name == "Pupil" else pink)
+        part.data.materials.append(
+            coral if (i == 2 and not led) or name in ("Pupil", "RedEye") else pink
+        )
         b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
         pieces.append((part, name, x))
         label = b.data.curves.new(name, "FONT")

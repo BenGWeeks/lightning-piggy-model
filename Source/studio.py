@@ -17,6 +17,8 @@ if view not in (
     "back",
     "pupils",
     "optic",
+    "led",
+    "led-camera",
     "assembly",
     "beds",
     "inside",
@@ -29,6 +31,9 @@ if view not in (
         raise ValueError(f"Unknown view {view}")
 else:
     back_folder = root / ".vendor/One"
+lit_eye = view in ("led", "led-camera")
+if lit_eye:
+    back_folder = root / ".vendor/LED"
 diagram = view == "assembly"
 folder = root / "One"
 M = json.loads((folder / "design.json").read_text())
@@ -128,6 +133,9 @@ nt.links.new(wave.outputs["Fac"], bump.inputs["Height"])
 nt.links.new(bump.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
 
 
+if view == "led-camera":
+    view = "optic"
+
 # Seat each black insert level with the lip of its Ø10 recess. The two
 # shell offsets make the seam visible in the assembled views.
 black = mat("Black PLA", (0.004, 0.005, 0.009), 0.52)
@@ -136,6 +144,32 @@ black.node_tree.nodes["Principled BSDF"].inputs[
 ].default_value = 0.16
 for i, shell in enumerate(shells):
     if i == 0 and (diagram or view == "optic"):
+        continue
+    if i == 1 and lit_eye:
+        b.ops.wm.stl_import(filepath=str(folder / "LED/Print/RedEye.stl"))
+        # Illustrative falloff from the diode behind the closed face.
+        resin = mat("Translucent red PLA", (0.28, 0.001, 0.003), 0.48)
+        graph = resin.node_tree
+        shader = graph.nodes["Principled BSDF"]
+        shader.inputs["Specular IOR Level"].default_value = 0.12
+        shader.inputs["Emission Color"].default_value = (1, 0.008, 0.002, 1)
+        radius = graph.nodes.new("ShaderNodeVectorMath")
+        radius.operation = "DISTANCE"
+        radius.inputs[1].default_value = (0, 0, 12.3)
+        graph.links.new(
+            graph.nodes.new("ShaderNodeTexCoord").outputs["Object"], radius.inputs[0]
+        )
+        power = graph.nodes.new("ShaderNodeMapRange")
+        power.interpolation_type = "SMOOTHSTEP"
+        for pin, value in zip(list(power.inputs)[1:5], (1.7, 4.3, 3.5, 0.02)):
+            pin.default_value = value
+        graph.links.new(radius.outputs["Value"], power.inputs[0])
+        graph.links.new(power.outputs[0], shader.inputs["Emission Strength"])
+        diffuser = put(resin)
+        diffuser.parent = shell
+        diffuser.rotation_euler.y = -math.pi / 2
+        diffuser.location = (-85, -eye[1], eye[2])
+        b.ops.object.shade_smooth_by_angle(angle=0.6)
         continue
     b.ops.wm.stl_import(filepath=str(folder / "Print/Pupil.stl"))
     pupil = put(black)
@@ -150,7 +184,7 @@ for i, shell in enumerate(shells):
 
 if view == "optic":
     # Same 3.5-inch kit reference and alignment as camera_reference.py.
-    b.ops.wm.stl_import(filepath=str(back_folder / "Cradle.stl"))
+    b.ops.wm.stl_import(filepath=str(root / ".vendor/One/Cradle.stl"))
     put(ink).parent = shells[0]
     b.ops.wm.stl_import(filepath=str(root / ".vendor/Camera/Camera.stl"))
     module = put(ink)
@@ -362,7 +396,7 @@ if not diagram:
         0.44,
         1,
     )
-    side = 1 if view == "back" else -1
+    side = 1 if view in ("back", "led") else -1
     light((-250, side * 210, 360), 305, 240, (1, 0.84, 0.76))
     light((205, side * 215, 145), 115, 285, (0.72, 0.86, 1))
     light((60, -side * 270, 245), 430, 220, (1, 0.79, 0.69))
@@ -392,6 +426,10 @@ if diagram:
         metal,
         ink,
     )
+elif view == "led":
+    o.location = (-483, 373, 145)
+    aim(o, (18, 0, -9))
+    o.data.lens = 65
 else:
     o.location = (-315, 555, 171) if view == "back" else (-325, -545, 143)
     aim(o, (31, 0, -10))
@@ -429,6 +467,7 @@ if view == "beds":
         bpyFont,
         thumbnails,
         panel=bool(os.getenv("PIGGY_PANEL")),
+        led=bool(os.getenv("PIGGY_LED")),
     )
     if thumbnails:
         sys.exit(0)
