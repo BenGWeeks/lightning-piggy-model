@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://www.lightningpiggy.com/">Lightning Piggy</a> ·
   <a href="BOM.md">Bill of materials</a> ·
+  <a href="Camera/">Camera eye</a> ·
   <a href="BUILD.md">Build guide</a> ·
   <a href="https://github.com/BenGWeeks/lightning-piggy-model/archive/refs/heads/main.zip">Download ZIP</a> ·
   <a href="CONTRIBUTE.md">Contribute</a> ·
@@ -27,6 +28,8 @@ Each size fits the standard [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://doc
 | 207 × 128 × 144 | 217 × 138 × 154 | 227 × 146 × 163 |
 | Smallest footprint | Closest to the original | Deepest screen recess |
 | [STEP](P4/A-Pocket/Piggy.step) · [Front STL](P4/A-Pocket/Display.stl) · [Back STL](P4/A-Pocket/Back.stl) | [STEP](P4/B-Classic/Piggy.step) · [Front STL](P4/B-Classic/Display.stl) · [Back STL](P4/B-Classic/Back.stl) | [STEP](P4/C-Plump/Piggy.step) · [Front STL](P4/C-Plump/Display.stl) · [Back STL](P4/C-Plump/Back.stl) |
+
+**Optional camera eye** · The [Classic camera prototype](Camera/) adds a removable holder and space for a 100 mm ribbon extension. Try the small eye sample first.
 
 For a closer comparison, download the ZIP and open **Compare.html** in a browser. The interactive view includes the previous Classic, the revised side profile and the rear cable exit.
 
