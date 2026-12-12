@@ -3,7 +3,7 @@
 import json
 
 from lead import lead, plug
-from pig import X, Y, box, q, root, slab
+from pig import STANDOFF_DEPTH, WEB, X, Y, box, mounts, q, root, slab
 
 for folder in sorted((root / "P4").glob("?-*")):
     v = json.loads((folder / "design.json").read_text())
@@ -32,6 +32,12 @@ for folder in sorted((root / "P4").glob("?-*")):
     add("Pink-elbow", plug(C, P), (0.97, 0.31, 0.57))
     add("Tail-lead", lead(C, P), (0.97, 0.31, 0.57))
     add("Speaker-36x10", X(v["front"] + 3.5, 0, 0, 10, 18), (0.31, 0.29, 0.35))
+    for n, (x, z) in enumerate(mounts(C), 1):
+        y = f + STANDOFF_DEPTH
+        post = Y(x, y - 4, z, 4, 2.75).cut(Y(x, y - 5, z, 6, 1.25))
+        screw = Y(x, y + WEB - 6, z, 6, 1.25).union(Y(x, y + WEB, z, 2.4, 2.5))
+        add(f"Board-standoff-{n}", post, (0.76, 0.62, 0.29))
+        add(f"Display-M2_5x6-{n}", screw, (0.43, 0.47, 0.53))
     for x in [-35, 35]:
         add(
             "Screw-" + str(x),
@@ -42,4 +48,4 @@ for folder in sorted((root / "P4").glob("?-*")):
     asm.export(str(path))
     obj = q.importers.importStep(str(path)).val()
     print(folder.name, len(obj.Solids()), obj.isValid(), flush=True)
-    assert obj.isValid() and len(obj.Solids()) == 12
+    assert obj.isValid() and len(obj.Solids()) == 20

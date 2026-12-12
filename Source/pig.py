@@ -34,6 +34,32 @@ def slab(x, y, z, l, d, h, r):
     return box(x, y, z, l, d, h).edges("|Y").fillet(r)
 
 
+# From Waveshare drawing and the four SMTSO-M2_5-4ET parts in the 20260411 STEP.
+# The hole pattern is offset 2.25 mm towards the USB edge of the glass.
+STANDOFF_DEPTH = 11.15
+WEB = 3.0
+CLEARANCE = 3.1
+ACCESS = 7.0
+
+
+def mounts(C):
+    return [(C + dx, z) for dx in (-43.75, 48.25) for z in (-25, 25)]
+
+
+def retain_display(face, C, glass):
+    """Four integral ribs, printed from the split face. Access before closing."""
+    y = glass + STANDOFF_DEPTH
+    ribs = []
+    for x, z in mounts(C):
+        # D-section ribs tie into the closest long wall of the opening.
+        # Leave 3 mm of material under the head at the standoff end.
+        rib = Y(x, y, z, -y, 5.25).union(box(x, y / 2, z + np.sign(z) * 4, 10.5, -y, 8))
+        rib = rib.cut(Y(x, y - 1, z, WEB + 2, CLEARANCE / 2))
+        rib = rib.cut(Y(x, y + WEB, z, -y + 1, ACCESS / 2))
+        ribs.append(rib.val())
+    return face.union(q.Compound.makeCompound(ribs))
+
+
 def make(key):
     L, H, D, E, F, N, C = sizes[key]
     path = root / "P4" / key
@@ -162,6 +188,7 @@ def make(key):
     for x in [-35, 35]:
         face = face.cut(Y(x, -14, -45, 15, 1.30))
         back = back.cut(Y(x, -1, -45, 9, 1.8)).cut(Y(x, 6, -45, 90, 4))
+    face = retain_display(face, C, seat - 1.05)
     # assembly and print outputs
     assembly = q.Assembly(name="Piggy-" + key)
     for name, part, rot in [("Display", face, -90), ("Back", back, 90)]:

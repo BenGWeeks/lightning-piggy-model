@@ -6,10 +6,12 @@ import sys
 from pathlib import Path
 
 import bpy as b
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[1]
 key, view, width, samples = sys.argv[-4:]
+rear = view == "mounts"
+exploded = view in ("exploded", "mounts")
 folder = next((root / "P4").glob(key + "-*"))
 M = json.loads((folder / "design.json").read_text())
 C, D, E, H, L, inset, front, eye, portY = (
@@ -26,7 +28,7 @@ s.cycles.diffuse_bounces = 2
 s.cycles.use_denoising = True
 s.cycles.sample_clamp_indirect = 3
 s.render.resolution_x = int(width)
-s.render.resolution_y = int(int(width) * (0.57 if view == "exploded" else 0.72))
+s.render.resolution_y = int(int(width) * (0.57 if exploded else 0.72))
 s.render.resolution_percentage = 100
 s.render.image_settings.file_format = "PNG"
 s.render.filepath = str(root / "Renders" / (key + "-" + view + ".png"))
@@ -117,14 +119,32 @@ def cylinder(x, y, z, r, l, m):
     b.ops.object.shade_smooth_by_angle(angle=0.6)
 
 
-if view != "exploded":
+if not exploded:
     cylinder(front + 8.5, 0, 0, 18, 10, ink)
 for side in [-1, 1]:
     cylinder(eye[0] - E + 4.5, side * abs(eye[1]), eye[2], 4.8, 0.14, ink)
 before_screen = set(s.objects)
 cy = -D + 2 + inset
-cube((C, cy + 3.75, 0), (108, 6, 62), ink, 0.7)
-cube((C, cy + 0.52, 0), (114.4, 1.04, 66.8), glass, 0.5)
+# Use the manufacturer's full board for all new renders.
+palette = {
+    "glass": glass,
+    "silver": metal,
+    "pcb": mat("Solder mask", (0.016, 0.108, 0.12), 0.38),
+    "posts": mat("Insert", (0.86, 0.57, 0.23), 0.24, 0, 0.68),
+    "pins": mat("Contacts", (0.84, 0.58, 0.21), 0.31, 0, 0.65),
+    "chip": mat("Components", (0.04, 0.052, 0.07), 0.37),
+    "nylon": mat("Connector", (0.81, 0.84, 0.79), 0.35),
+}
+for group, material in palette.items():
+    path = root / ".vendor" / (group + ".stl")
+    if not path.exists():
+        raise FileNotFoundError("Run Source/board.py on the Waveshare STEP first.")
+    b.ops.wm.stl_import(filepath=str(path))
+    device = put(material)
+    device.matrix_world = Matrix(
+        ((0, 1, 0, C), (0, 0, -1, cy), (-1, 0, 0, 0), (0, 0, 0, 1))
+    )
+    b.ops.object.shade_smooth_by_angle(angle=0.5)
 cube((C, cy - 0.05, 0), (94.4, 0.10, 56.96), lcd)
 
 
@@ -182,9 +202,6 @@ text("sats", 19, -3, 10.3, amber)
 poly([(-41, -12), (41, -12), (41, -12.3), (-41, -12.3)], plum)
 text("+ 2,500 sats", -41, -19.7, 6.6, green)
 text("just now", 15, -19.7, 6.2, plum, False)
-for z in (8.598, -8.602):
-    cube((C + 51, portY, z), (7.8, 4.1, 9.6), metal, 1.65)
-    cube((C + 54.95, portY, z), (0.2, 3.1, 8.5), ink, 0.08)
 screen_parts = set(s.objects) - before_screen
 before_cable = set(s.objects)
 z = 8.598
@@ -218,7 +235,7 @@ pts = [
     (L + 247, -11, base + 2.14),
     (L + 360, 18, base + 2.14),
 ]
-if view == "exploded":
+if exploded:
     pts = pts[:5] + [(L + 36, 0, z), (L + 59, 5, z - 8), (L + 74, 12, z - 30)]
 sp.bezier_points.add(len(pts) - 1)
 for p, xyz in zip(sp.bezier_points, pts):
@@ -228,7 +245,7 @@ sp.bezier_points[0].handle_right_type = "VECTOR"
 obj = b.data.objects.new("Permanent lead", curve)
 s.collection.objects.link(obj)
 obj.data.materials.append(rubber)
-if view == "exploded":
+if exploded:
     cable_parts = set(s.objects) - before_cable
     shells[0].location.y = -75
     shells[1].location.y = 115
@@ -269,6 +286,51 @@ if view == "exploded":
                 rotation=(math.pi / 2, 0, 0),
             )
             put(ink)
+    if rear:
+        # Rear detail shows only the components used in the first assembly step.
+        for piece in s.objects:
+            piece.hide_render = piece not in screen_parts and piece != shells[0]
+        shells[0].location.y = 0
+    # Both views show the four rear-loaded machine screws.
+    for dx in (-43.75, 48.25):
+        for z in (-25, 25):
+            y = 259 if rear else 2
+            if rear:
+                # Dotted centre lines show the insertion axes in the rear view.
+                for start, stop in [(7, 253), (-285, -62)]:
+                    line = b.data.curves.new("Screw axis", "CURVE")
+                    line.dimensions = "3D"
+                    line.bevel_depth = 0.24
+                    line.bevel_resolution = 1
+                    for u in range(start, stop - 4, 10):
+                        segment = line.splines.new("POLY")
+                        segment.points.add(1)
+                        for j, point in enumerate(segment.points):
+                            point.co = (C + dx, u + 4 * j, z, 1)
+                    obj = b.data.objects.new("Guide", line)
+                    s.collection.objects.link(obj)
+                    obj.data.materials.append(plum)
+            for offset, radius, length, finish in [
+                (0, 1.25, 6, metal),
+                (4.2, 2.5, 2.4, metal),
+                (5.42, 1.3, 0.08, ink),
+            ]:
+                b.ops.mesh.primitive_cylinder_add(
+                    vertices=40,
+                    radius=radius,
+                    depth=length,
+                    location=(C + dx, y + offset, z),
+                    rotation=(math.pi / 2, 0, 0),
+                )
+                put(finish)
+            for t in range(10):
+                b.ops.mesh.primitive_torus_add(
+                    major_radius=1.25,
+                    minor_radius=0.11,
+                    location=(C + dx, y - 2.7 + t * 0.55, z),
+                    rotation=(math.pi / 2, 0, 0),
+                )
+                put(ink)
     # A level backdrop keeps the exploded view legible.
     nt = s.world.node_tree
     bg = nt.nodes["Background"]
@@ -302,16 +364,18 @@ light((230, -105, 220), 113, 230, (0.73, 0.86, 1))
 light((35, 195, 235), 295, 210, (0.95, 0.69, 1))
 light((-280, 120, 45), 96, 140, (1, 0.47, 0.33))
 light((-30, -170, 45), 14, 130, (1, 0.84, 0.94))
+if rear:
+    light((20, 140, 230), 145, 215, (1, 0.91, 0.83), (0, -215, 0))
 b.ops.object.camera_add()
 o = b.context.object
 s.camera = o
 o.data.lens = 66
 o.data.clip_end = 5000
-if view == "exploded":
-    o.location = (-810, -585, 450)
+if exploded:
+    o.location = (620, 855, 295) if rear else (-810, -585, 450)
     aim(o, (0, 0, 0))
     o.data.type = "ORTHO"
-    o.data.ortho_scale = 690
+    o.data.ortho_scale = 506 if rear else 690
     b.context.view_layer.update()
     R = o.rotation_euler.to_quaternion()
     labelmat = mat("Labels", (0.8, 0.9, 1), 0.5, 1)
@@ -324,7 +388,7 @@ if view == "exploded":
         f = b.data.curves.new(t, "FONT")
         f.font = bpyFont[True]
         f.body = t
-        f.size = 13.4
+        f.size = 10 if rear else 13.4
         f.align_x = "CENTER"
         f.align_y = "CENTER"
         obj = b.data.objects.new(t, f)
@@ -341,12 +405,26 @@ if view == "exploded":
         b.ops.mesh.primitive_uv_sphere_add(radius=1.7, location=w)
         put(amber)
 
-    annotate(-267, 95, "2 × M3 screws", -244, 17)
-    annotate(-152, 158, "Back half", -128, 95)
-    annotate(-155, -157, "36 mm speaker", -113, -94)
-    annotate(18, 84, "Right-angle USB-C", 76, 112)
-    annotate(63, -165, "Display half", 73, -84)
-    annotate(244, 37, "4.3 inch touchscreen", 252, -42)
+    if rear:
+
+        def mark(x, y, t, point):
+            v = R.inverted() @ Vector(point)
+            annotate(x, y, t, v.x, v.y)
+
+        mark(-188, 120, "Waveshare ESP32-P4", (0, cy - 242, 26))
+        mark(-182, -34, "M2.5 standoff", (C - 43.75, cy - 250 + 11.15, -25))
+        mark(8, 117, "Display half", (-10, -10, 66))
+        mark(-33, -113, "7 mm driver access", (C + 48.25, 0, -25))
+        mark(165, -119, "4 × M2.5 × 6 mm", (C - 43.75, 263, -25))
+        mark(153, 60, "3.1 mm hole at base", (C - 43.75, 0, 25))
+    else:
+        annotate(-267, 95, "2 × M3 screws", -244, 17)
+        annotate(-152, 158, "Back half", -128, 95)
+        annotate(-155, -157, "36 mm speaker option", -113, -94)
+        annotate(18, 84, "Right-angle USB-C", 76, 112)
+        annotate(63, -165, "Display half", 73, -84)
+        annotate(244, 37, "4.3 inch touchscreen", 252, -42)
+        annotate(-25, -109, "4 × M2.5 screws", -25, -36)
 elif view == "cable":
     o.location = (375, -347, 136)
     aim(o, (70, -6, -2))

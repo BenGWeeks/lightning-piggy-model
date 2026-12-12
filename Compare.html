@@ -15,7 +15,7 @@ button{font:inherit;border:0;border-radius:22px;background:#263252;color:white;m
 <aside><a id="big" href="Renders/B-hero.png"><img id="hero" src="Renders/B-hero.png" alt="Revised Classic"></a><section>
 <small>B &nbsp; / &nbsp; CLASSIC</small><h2 id="headline">The revised Classic</h2>
 <p id="copy">At 217 mm long, this is 8 mm longer than the first Classic. Its glass sits inside the body and the curved feet follow the original Robotechy profile.</p>
-<div><button aria-pressed="true" data-view="hero">Updated</button><button aria-pressed="false" data-view="before">Previous</button><button aria-pressed="false" data-view="side">Side</button><button aria-pressed="false" data-view="cable">Rear</button></div>
+<div><button aria-pressed="true" data-view="hero">Updated</button><button aria-pressed="false" data-view="before">Previous</button><button aria-pressed="false" data-view="side">Side</button><button aria-pressed="false" data-view="cable">Rear</button><button aria-pressed="false" data-view="exploded">Assembly</button><button aria-pressed="false" data-view="mounts">Mounts</button></div>
 <p style="margin-top:24px"><a href="P4/B-Classic/Piggy.step">Classic assembly</a> &nbsp; <a href="P4/B-Classic/Hardware.step">Hardware layout</a></p>
 </section></aside>
 <aside><a href="Renders/B-section.svg"><img src="Renders/B-section.svg" alt="Horizontal section through the upper USB socket"></a><section>
@@ -31,7 +31,7 @@ button{font:inherit;border:0;border-radius:22px;background:#263252;color:white;m
 </main>
 <footer>Digital prototypes • Hardware dimensions and printing notes are in the <a href="BUILD.md">build guide</a>. The illustrated interface is a mock-up. Physical assembly and operation still need testing.</footer>
 <script>
-const views={hero:['The revised Classic',document.getElementById('copy').textContent],before:['First Classic proposal','The previous design had a raised bezel, straight feet and two USB tunnels alongside the screen. This view is here for comparison.'],side:['A flatter side','The visible screen spans 43.5% of the body length. The shallow slope around the glass is part of the shell.'],cable:['The power lead becomes the tail','A 5.3 mm split bore guides the pink lead out through the centre of the rump. The hidden plug is accessible with the two halves apart.']};
+const views={exploded:['Inside the pig','The two halves capture the round speaker and USB lead.'],mounts:['Four standoffs','Four M2.5 screws pass through the printed mounts into the Waveshare board. The board geometry comes from the manufacturer’s STEP file.'],hero:['The revised Classic',document.getElementById('copy').textContent],before:['First Classic proposal','The previous design had a raised bezel, straight feet and two USB tunnels alongside the screen. This view is here for comparison.'],side:['A flatter side','The visible screen spans 43.5% of the body length. The shallow slope around the glass is part of the shell.'],cable:['The power lead becomes the tail','A 5.3 mm split bore guides the pink lead out through the centre of the rump. The hidden plug is accessible with the two halves apart.']};
 for (const button of document.querySelectorAll('button')) button.onclick=()=>{
 const v=button.dataset.view, pic='Renders/B-'+v+'.png'
 for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))

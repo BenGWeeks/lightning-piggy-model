@@ -36,3 +36,9 @@ for p in sorted((root / "P4").glob("?-*")):
         clip(
             m, [-120, -22, -2], [data["front"] + 19, 22, 23], "Speaker-half-print-twice"
         )
+        # A thin section of the actual display seat includes all four lands.
+        # Start one millimetre behind the head bearing surface.
+        depth = data["D"] - 2 - data["inset"]
+        clip(
+            m, [c - 62, -37, depth - 15.15], [c + 62, 37, depth + 1.3], "Display-mounts"
+        )

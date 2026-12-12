@@ -34,9 +34,14 @@ For a closer comparison, download the ZIP and open **Compare.html** in a browser
 
 [![Exploded Classic assembly showing two screws, back half, speaker, USB-C plug, display half and touchscreen](Renders/B-exploded.png)](Renders/B-exploded.png)
 
-1. **Check the fit first.** Print the [small test pieces](Fit-tests/) for your size and try the actual cable and speaker. The Classic uses a slim 90° USB-C lead, a 36 × 10 mm round speaker, two 3 × 16 mm screws and thin display tape.
-2. **Print the two halves.** Both STLs are oriented with their centre seam down. Keep the scale at 100% and inspect the bridges over the nose pocket and cable channels in your slicer.
-3. **Fit the electronics.** Route the speaker wire, seat the screen and connect the cable to the upper USB-to-UART port. Close the two halves around the lead and speaker. Follow the [assembly guide](BUILD.md) for dimensions, connector orientation and print settings.
+[![Rear exploded view showing the Waveshare PCB, four threaded standoffs, screw holes and driver access](Renders/B-mounts.png)](Renders/B-mounts.png)
+
+The rear view uses [Waveshare’s 11 April 2026 STEP model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip). Colours and screen graphics are illustrative. The round nose speaker is an alternative to the rectangular speaker in the kit.
+
+1. **Check the fit first.** Try the [display mount gauge](Fit-tests/Display-mounts.stl), [cable and speaker samples](Fit-tests/) with your own hardware.
+2. **Print the two halves.** Both STLs sit centre seam down. Keep the scale at 100% and inspect the bridges over the nose pocket and cable channels in your slicer.
+3. **Secure the display.** Insert the module from the outside. With the shell open, drive four M2.5 × 6 mm screws through the integral mounts into the board’s rear standoffs. No screen adhesive is required.
+4. **Close the pig.** Connect the slim right-angle USB-C lead to the upper USB-to-UART port. Close the halves around the lead and speaker with two 3 × 16 mm screws. See the [assembly guide](BUILD.md) for the sequence.
 
 ## A tail that powers the pig
 
