@@ -36,7 +36,17 @@ def arrange(
     )
     if one:
         names = (
-            ("Display", "Back", "Adapter", "Strap", "Cradle", "Key", "Trial", "Seat")
+            (
+                "Display",
+                "Back",
+                "Adapter",
+                "Strap",
+                "Cradle",
+                "Key",
+                "Trial",
+                "Seat",
+                "Joint",
+            )
             if thumb_dir
             else ("Display", "Back")
         )

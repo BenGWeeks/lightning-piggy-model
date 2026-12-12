@@ -24,7 +24,7 @@ One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.
 
 [![Rear view with a lightning bolt formed directly by the speaker slots](Renders/One-back.png)](Renders/One-back.png)
 
-The grille is part of the back. Both speakers load from the open centre seam. The four small holes around the grille give access to the screws that join the halves.
+The grille is part of the back. Both speakers load from the open centre seam. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
 
 [![Inside views of the 66 mm driver screwed directly into the shell and the 40 mm driver in its adapter](Renders/One-inside.png)](BUILD.md#speaker-installation)
 
@@ -37,9 +37,9 @@ The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key 
 
 ## Assembly
 
-[![Exploded assembly with the integral grille, internal 66 mm driver, screws, cable, camera-ready display shell and Waveshare board](Renders/One-assembly.png)](Renders/One-assembly.png)
+[![Exploded assembly with the integral grille, internal 66 mm driver, screws, brass inserts, cable, display shell, Waveshare board and enlarged optional camera assembly](Renders/One-assembly.png)](Renders/One-assembly.png)
 
-Start with the [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **477 g of PLA and 27 h 06 min** for both shells, including support material.
+Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **532 g of PLA and 30 h 16 min** for both shells, including support material.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

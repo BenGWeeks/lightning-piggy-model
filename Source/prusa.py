@@ -23,7 +23,17 @@ def generate(cli, source, slices, images, one=False, only=None):
     dest = folder / "PrusaSlicer"
     dest.mkdir(exist_ok=True)
     names = (
-        ("Display", "Back", "Trial", "Adapter", "Strap", "Cradle", "Key", "Seat")
+        (
+            "Display",
+            "Back",
+            "Trial",
+            "Adapter",
+            "Strap",
+            "Cradle",
+            "Key",
+            "Seat",
+            "Joint",
+        )
         if one
         else ("Trial", "Display", "Back", "Grille")
     )
@@ -49,7 +59,9 @@ def generate(cli, source, slices, images, one=False, only=None):
             )
             if name in ("Key", "Cradle", "Strap", "Adapter"):
                 overrides["filament_colour"] = "#394665"
-            if name == "Trial":
+            if name in ("Display", "Back", "Joint"):
+                overrides["perimeters"] = "3"
+            if name in ("Trial", "Joint"):
                 overrides.update(brim_width="4", brim_separation="0")
             if supports:
                 overrides.update(

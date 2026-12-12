@@ -8,18 +8,36 @@ The native document and STEP assembly contain six solids at a common origin. Pri
 
 ## Change a dimension
 
-Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 113 entries and 31 user parameters. Distances are millimetres.
+Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 117 entries and 39 user parameters. Distances are millimetres.
 
 | Change | Parameters and dependencies |
 |---|---|
 | Body | LengthRadius 99, HeightRadius 68, Depth 64. The eye location is fixed to the camera holder. The original sole curves use FootScale 26. |
 | Screen | GlassWidth 114.4, GlassHeight 66.8, GlassGap 0.5 and Recess 7. The bezel follows the glass. The PCB opening and plug shape are board-specific. |
 | Display mounting | MountPitchX 92 and MountPitchZ 50 drive all four holes, ribs and driver clearances. |
-| Case | BoltSpan 70, BoltDrop 37. Four screws are spread above and below the speaker. Pilot 1.3 is the radius of the nominal screw pilot. |
-| Speaker | WellRadius 42, FixingPitch 52.2 and GrilleWeb 4.5. The adapter shares the four pilot centres. Its outside diameter, the pocket for the small driver and the strap are specific to this hardware. |
+| Case | BoltSpan 70, BoltDrop 37. Four screws are spread above and below the speaker. |
+| Display side of joint | InsertBore 5.8, InsertDepth 6, TipBore 4.5 and TipDepth 20. Both depths start at the seam. |
+| Back side of joint | ShellClearance 4.75, HeadDiameter 8, HeadPlane 40 and ToolDiameter 10. The 90° countersink follows the two diameters. |
+| Speaker | WellRadius 42, FixingPitch 52.2 and GrilleWeb 4.5. Pilot 1.3 sets the radius of the four internal speaker pilots shared with the adapter. Its outside diameter, the pocket for the small driver and the strap are specific to this hardware. |
 | Vents | SlotWidth 2.45 and SlotPitch 4.05. The Lightning grille sketch leaves the bolt in the wall. Check the webs after changing either value. |
 
 Recheck all purchased parts and cable paths after edits. The camera holder, coupler bay, amplifier, USB relief and trial cuts use the stock hardware coordinates.
+
+## Shell joint geometry
+
+[![M4 shell joint section](../Renders/One-joint.svg)](../BUILD.md#shell-inserts)
+
+Both fastener axes on the original Robotechy left and right STLs were measured at X ≈ −50 and +49.95 mm, Z = 0. The new four axes are at X = ±35 and Z = ±37 mm. All depths below are measured from the centre seam into the respective half. The [kit listing](https://robotechy.com/products/lightning-piggy) identifies the hardware.
+
+| Original feature | Profile reproduced at all four locations |
+|---|---|
+| Insert pocket | Ø5.8 to 6 mm deep with a square shoulder. The nominal Ø6 knurls displace plastic during installation. |
+| Tip clearance | Ø4.5 from 6 to 20 mm deep, then a 118° drill point ending at 21.35 mm. |
+| Screw clearance | Ø4.75 to 38.375 mm deep. |
+| Screw seat | 90° countersink to Ø8 at 40 mm, then a flat 1 mm radial ledge. |
+| Driver access | Ø10 from 40 mm to the curved exterior. The deeper body changes the length of this opening. |
+
+The original meshes show no separate fillet or chamfer at the pocket mouth, shoulder or access rim. The countersink is conical. Very small edge breaks below mesh resolution cannot be ruled out. The [joint sample](Print/Joint.stl) is a cut through the upper front joint of the current STEP.
 
 ## Verification
 
@@ -27,6 +45,7 @@ Recheck all purchased parts and cable paths after edits. The camera holder, coup
 - Both sides use the same smooth cross-sections with an even radius function across the seam. The previous forehead dipped about 3.2 mm at X = −60 near the joint. In the new mesh the height falls only about 0.05 mm over the first 5 mm there. There is no decorative coin recess. A printed joint line can still show.
 - The bezel is cut into the shell. At the four samples just outside the glass corners the body sits 2.3–3.7 mm beyond the Y = −55 glass reference. The sampled USB elbow roof and end walls were at least 2.0 and 3.1 mm. The 7 mm insertion envelope and 4.2 mm lead cleared the plastic.
 - The display glass and four standoffs from the [20260411 Waveshare model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip) cleared the display half. These checks cover five selected solids. Other board components, moulded connectors, wire bends and battery hardware were outside this check.
+- All four M4 shaft and countersunk head envelopes cleared the shell. The checks probe both sides of the steps and the 90° seat. The installed insert grip, heat displacement and tightening force need a physical test.
 - Both speaker installations passed the [hardware checks](../Source/fit_one.py) with less than 0.001 mm³ intersection per test. The maximum sampled radius for the GF0668 was 40.69 mm in the 42 mm well. The adapter radius is 41 mm. The tool checks use straight cylinders. Verify actual heads, driver shafts, solder joints and leads. The amplifier STEP omits the connector block and header.
 - The [camera loop](Loop.csv) has a minimum sampled centreline distance of 4.85 mm to the printed shell. This leaves about 0.85 mm beyond a nominal 4 mm half-width. The camera and coupler are trial envelopes. Check connector orientation, streaming and twist physically.
 - The footprint spans about 114.5 mm in both axes at the bed. A uniform-density calculation for the two shell solids puts their combined centre projection about 53 mm inside the nearest footprint edge. This excludes actual infill distribution, hardware and cable loads. Test the assembled unit for rocking and tipping.
@@ -45,6 +64,7 @@ The following updates the distributed print meshes and local meshes in assembly 
     python Source/check_one.py
     python Source/usb_trial.py --one
     python Source/seat_trial.py
+    python Source/joint_trial.py
     mkdir -p /tmp/piggy-slices
     python Source/prusa.py --one --slice-dir /tmp/piggy-slices
 
@@ -56,6 +76,6 @@ The studio uses the local [vendor meshes](../Previous-BUILD.md#studio-renders) a
 
     python Source/studio.py B front 1770 10
     python Source/studio.py B back 1770 10
-    python Source/studio.py B assembly 2350 8
-    python Source/studio.py B inside 2048 9
+    python Source/studio.py B assembly 2560 9
+    python Source/studio.py B inside 2048 8
     python Source/studio.py B beds 1420 6

@@ -6,10 +6,14 @@ For one [Lightning Piggy](README.md), print the same [Display](One/Print/Display
 |---:|---|---|
 | 1 | [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) | 33874 or 33875 with camera. Check the glass, standoffs and USB port orientation. The rectangular speaker supplied in some kits is spare. |
 | 4 | M2.5 × 6 mm machine screws | Display standoffs. Head up to Ø5 × 2.4 mm. Check thread engagement. |
-| 4 | 3 × 16 mm thread-forming screws for plastic | Shell joint. Use heads up to Ø6.2 mm and a slim driver with at least 60 mm reach. |
+| 4 | [M4 × 50 mm black countersunk hex socket screws](https://www.amazon.co.uk/gp/product/B071JGL964) | Shell joint. Length includes the head. Check Ø8 mm, 90° head geometry. |
+| 4 | [M4 brass heat-set inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) | Ø6 mm outside × 6 mm long, threaded through. Fit flush in the display half. Allow one spare for the [joint test](One/PrusaSlicer/Piggy-Joint.3mf). |
+| 1 | 2.5 mm hex key | Use the long arm through the four recessed access holes on the back. |
 | 1 | Pink right-angle USB-C lead | Slim moulding and 4.2 mm jacket in the [trial](One/Print/Trial.stl). A pre-coiled section makes the curl. |
 | 1 | Compatible USB power source | One permanent USB connection. No battery or panel adapter. |
 | As needed | Soft foam, insulated wire and heat shrink | Keep foam on rigid surfaces only. Insulate exposed terminals. |
+
+[Robotechy’s original kit](https://robotechy.com/products/lightning-piggy) lists two screws, two pre-installed inserts and the key. The links above are the shop’s original hardware references. Check the selected variants before ordering. You can reuse the two original screws and add two matching ones. Use four fresh inserts for a new print. The [section drawing](Renders/One-joint.svg) shows why the Ø6 mm insert uses a Ø5.8 mm printed hole.
 
 ## 66 mm direct mount
 

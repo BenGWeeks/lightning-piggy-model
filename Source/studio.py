@@ -163,16 +163,9 @@ if one:
     if not diagram:
         # A dark backing behind the open camera eye when no optic is fitted.
         cylinder(eye[0] - E + 5.5, eye[1], eye[2], 5.6, 0.2, ink)
-        for x in (-35, 35):
-            for z in (-37, 37):
-                b.ops.mesh.primitive_cylinder_add(
-                    vertices=32,
-                    radius=3,
-                    depth=2.5,
-                    location=(x, 7.25, z),
-                    rotation=(math.pi / 2, 0, 0),
-                )
-                put(metal)
+        from assembly66 import shell_hardware
+
+        shell_hardware(False, ink)
 elif grille:
     b.ops.wm.stl_import(filepath=str(back_folder / "Grille.stl"))
     cover = put(mat("Coral grille", (0.84, 0.135, 0.23), 0.42))
@@ -622,7 +615,7 @@ elif music:
 elif diagram:
     from assembly66 import arrange
 
-    arrange(
+    assembly_coords = arrange(
         o,
         shells,
         eyes,
@@ -656,6 +649,10 @@ else:
     o.location = (-350 * f, -568 * f, 174 * f)
     aim(o, (30, -6, -6))
     o.data.lens = 66
+if view == "assembly":
+    from camera_detail import detail
+
+    detail(o, *assembly_coords, mat, cube, light, ink)
 if view == "inside":
     from inside import arrange
     arrange(root,o,shells[1],pink,ink,metal,bpyFont,mat,cube,light,aim)

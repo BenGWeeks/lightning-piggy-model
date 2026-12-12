@@ -393,6 +393,61 @@ def rect(name, offset, x, w, h, r):
     )
 
 
+def shell_joints(fasteners):
+    """Robotechy v19 radial sections. Positive Y runs from the seam to the back."""
+    param("InsertBore", 5.8)
+    param("InsertDepth", 6)
+    param("TipBore", 4.5)
+    param("TipDepth", 20)
+    param("ShellClearance", 4.75)
+    param("HeadDiameter", 8)
+    param("HeadPlane", 40)
+    param("ToolDiameter", 10)
+    # Each step is explicit. The 118 degree drill point is at the blind end.
+    # The rear profile has a 90 degree countersink below a flat annular ledge.
+    sections = [
+        (
+            "Display",
+            "Insert",
+            [
+                ("0", 1),
+                ("InsertBore/2", 1),
+                ("InsertBore/2", "-InsertDepth"),
+                ("TipBore/2", "-InsertDepth"),
+                ("TipBore/2", "-TipDepth"),
+                ("0", "-TipDepth-TipBore*0.30043030951"),
+            ],
+        ),
+        (
+            "Back",
+            "Countersink",
+            [
+                ("0", -1),
+                ("ShellClearance/2", -1),
+                ("ShellClearance/2", "HeadPlane-(HeadDiameter-ShellClearance)/2"),
+                ("HeadDiameter/2", "HeadPlane"),
+                ("ToolDiameter/2", "HeadPlane"),
+                ("ToolDiameter/2", "Depth+3"),
+                ("0", "Depth+3"),
+            ],
+        ),
+    ]
+    for i, (x, z) in enumerate(fasteners, 1):
+        for body, name, profile in sections:
+            section = f"{name} profile {i}"
+            sketch(section, "XY", z)
+            line([[f"{x}+{r}", y] for r, y in profile], True)
+            finish()
+            cmd(
+                "solid.revolve",
+                name=f"{name} {i}",
+                sketch=section,
+                axis={"origin": [x, 0, z], "dir": [0, 1, 0]},
+                angle=360,
+                **op("cut", body),
+            )
+
+
 def display():
     param("ScreenX", C)
     param("Recess", inset)
@@ -472,10 +527,13 @@ def display():
         for x in ["-BoltSpan/2", "BoltSpan/2"]
         for z in (["-BoltDrop", "BoltDrop"] if one else ["-BoltDrop"])
     ]
-    for i, (x, z) in enumerate(fasteners, 1):
-        cyl(f"Pilot {i}", panel, "cut", "Y", [x, -14, z], "Pilot", 15)
-        cyl(f"Fastener {i}", "Back", "cut", "Y", [x, -1, z], 1.8, 9)
-        cyl(f"Access {i}", "Back", "cut", "Y", [x, 6, z], 3.55 if one else 4, 90)
+    if one:
+        shell_joints(fasteners)
+    else:
+        for i, (x, z) in enumerate(fasteners, 1):
+            cyl(f"Pilot {i}", panel, "cut", "Y", [x, -14, z], "Pilot", 15)
+            cyl(f"Fastener {i}", "Back", "cut", "Y", [x, -1, z], 1.8, 9)
+            cyl(f"Access {i}", "Back", "cut", "Y", [x, 6, z], 4, 90)
     y = "-Depth+Recess+13.15"
     h = "Depth-Recess-13.15"
     columns = ["ScreenX+2.25-MountPitchX/2", "ScreenX+2.25+MountPitchX/2"]

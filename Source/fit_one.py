@@ -76,9 +76,29 @@ for x in (-28, 28):
     check(strap, Y(x, 15.49, 0, 30.52, 1.5).val(), "strap screw")
 for x in (-35, 35):
     for z in (-37, 37):
-        check(rear, Y(x, 6.01, z, 65, 3.2).val(), "shell access")
-        check(rear, Y(x, -0.1, z, 6.3, 1.5).val(), "shell passage")
-        check(face, Y(x, -10, z, 10, 1.29).val(), "shell pilot")
+        check(rear, Y(x, 40.001, z, 30, 4.999).val(), "shell access")
+        check(rear, Y(x, -0.1, z, 38.475, 2.374).val(), "shell passage")
+        check(face, Y(x, -6, z, 6, 2.899).val(), "insert pocket")
+        check(face, Y(x, -20, z, 14, 2.249).val(), "tip relief")
+        shaft = Y(x, -10, z, 48, 2).val()
+        head = q.Solid.makeCone(2, 4, 2, (x, 38, z), (0, 1, 0))
+        check(rear, head, "90 degree seat")
+        for part in (face, rear, amp, gf, sm, plate, strap, key):
+            check(part, shaft, "M4 x 50 shaft")
+        # Probe both sides of each wall, including the 1 mm flat ledge.
+        for part, y, radius in [
+            (face, -0.01, 2.9),
+            (face, -5.99, 2.9),
+            (face, -6.01, 2.25),
+            (face, -19.99, 2.25),
+            (rear, 0.01, 2.375),
+            (rear, 38.37, 2.375),
+            (rear, 39, 3),
+            (rear, 39.99, 3.99),
+            (rear, 40.01, 5),
+        ]:
+            assert part.isInside((x + radius + 0.005, y, z))
+            assert not part.isInside((x + radius - 0.005, y, z))
 for x in (46.15, 58.85):
     check(rear, Y(x, -14, -8.49, 19, 2.4).val(), "amp driver")
     check(amp, Y(x, -10, -8.49, 24, 1).val(), "amp screw")

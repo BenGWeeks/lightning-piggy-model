@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 490" width="1340" height="490">
+  <title>Lightning Piggy shell joint in section, dimensions in millimetres</title>
+  <desc>A 50 mm screw crosses 40 mm of back shell, a 6 mm brass insert and 4 mm of clearance in the display shell. The head is recessed inside the 10 mm driver access hole.</desc>
+  <defs>
+    <pattern id="knurl" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <rect width="8" height="8" fill="#ffca59"/>
+      <rect width="2" height="8" fill="#bc7c1f"/>
+    </pattern>
+    <style>
+      text{font-family:DejaVu Sans,sans-serif;font-size:21px;fill:#f6faff}
+      .minor{font-size:18px;fill:#c2d4eb}
+      .dim{fill:none;stroke:#a5c6da;stroke-width:1.6}
+      .tag{font-size:18px;fill:#3d1936;font-weight:bold;letter-spacing:2px}
+    </style>
+  </defs>
+  <rect width="1340" height="490" rx="20" fill="#081c39"/>
+  <text x="50" y="48" style="font-size:28px;font-weight:bold">Shell joint</text>
+  <text x="1290" y="47" text-anchor="end" class="minor">M4 × 50  /  section through one of four screws  /  mm</text>
+  <!-- 15 units/mm, origin at the seam (440,245). The outer wall is cropped. -->
+  <path fill="#ffa6b8" d="M50 130H440V201.5H350V211.25H140L119.72 245 140 278.75H350V288.5H440V360H50Z"/>
+  <path fill="#f4809e" d="M440 130H1290V170H1040V185L1015.625 209.375H440ZM440 360H1290V320H1040V305L1015.625 280.625H440Z"/>
+  <path stroke="#54243d" stroke-width="3" d="M440 130V201.5M440 288.5V360"/>
+  <text class="tag" x="75" y="174">DISPLAY</text>
+  <text class="tag" x="477" y="174">BACK</text>
+  <path fill="url(#knurl)" d="M350 200H440V215H350ZM350 275H440V290H350Z"/>
+  <path d="M290 215H1010L1040 185V305L1010 275H290Z" fill="#354965" stroke="#708aaa" stroke-width="1.5"/>
+  <path fill="#081c39" d="M1041 226.25H1018V263.75H1041Z"/>
+  <path class="dim" d="M290 207V85M1040 172V85M290 97H1040M283 104l14 -14M1033 104l14 -14"/>
+  <rect x="532" y="77" width="266" height="36" fill="#081c39"/>
+  <text x="665" y="104" text-anchor="middle">50 including head</text>
+  <text x="665" y="252" text-anchor="middle">Ø4 screw</text>
+  <text x="218" y="251" text-anchor="middle" class="minor">Ø4.5</text>
+  <text x="1165" y="239" text-anchor="middle">Ø10 access</text>
+  <text x="1165" y="268" text-anchor="middle" class="minor">2.5 hex key</text>
+  <text x="630" y="336" class="tag" text-anchor="middle">Ø4.75 PASSAGE</text>
+  <text x="978" y="336" class="tag" text-anchor="end">90° SEAT</text>
+  <path class="dim" d="M440 364V407M1040 364V407M440 391H1040M433 398l14 -14M1033 398l14 -14"/>
+  <rect x="580" y="375" width="320" height="30" fill="#081c39"/>
+  <text x="740" y="398" text-anchor="middle">40 from seam to head</text>
+  <path d="M395 285V397L362 430H310" stroke="#ffca59" stroke-width="2" fill="none"/>
+  <text x="50" y="429" style="fill:#ffca59">Ø6 × 6 brass insert</text>
+  <text x="50" y="458" class="minor">Ø5.8 × 6 printed pocket</text>
+  <text x="1290" y="457" text-anchor="end" class="minor">The tip extends 4 mm beyond the insert. Threads omitted.</text>
+</svg>

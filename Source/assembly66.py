@@ -6,6 +6,76 @@ import bpy as b
 from mathutils import Vector
 
 
+def shell_hardware(exploded, ink):
+    """Show the nominal M4 x 50 profile and the four hollow knurled inserts."""
+
+    def finish(name, colour, metallic):
+        material = b.data.materials.new(name)
+        material.use_nodes = True
+        shader = material.node_tree.nodes.get("Principled BSDF")
+        shader.inputs["Base Color"].default_value = (*colour, 1)
+        shader.inputs["Metallic"].default_value = metallic
+        shader.inputs["Roughness"].default_value = 0.32
+        return material
+
+    black = finish("Black oxide", (0.062, 0.073, 0.092), 0.6)
+    brass = finish("Brass", (0.95, 0.48, 0.075), 0.58)
+    y = 456 if exploded else 40
+    for x in (-35, 35):
+        for z in (-37, 37):
+            for top, bottom, depth, dy, sides, material in (
+                (2, 2, 48, -26, 48, black),
+                (4, 2, 2, -1, 64, black),
+                (2.5 / math.sqrt(3), 2.5 / math.sqrt(3), 0.04, 0, 6, ink),
+            ):
+                b.ops.mesh.primitive_cone_add(
+                    vertices=sides,
+                    radius1=bottom,
+                    radius2=top,
+                    depth=depth,
+                    location=(x, y + dy, z),
+                    rotation=(-math.pi / 2, 0, 0),
+                )
+                b.context.object.data.materials.append(material)
+            if not exploded:
+                continue
+            # Two ridged bands and a through hole, in line with the display pocket.
+            rings = [
+                (-3, 1.75),
+                (-3, 2.75),
+                (-2.75, 3),
+                (-0.55, 3),
+                (-0.45, 2.65),
+                (0.45, 2.65),
+                (0.55, 3),
+                (2.75, 3),
+                (3, 2.75),
+                (3, 1.75),
+            ]
+            vertices, faces = [], []
+            count = 64
+            for i, (offset, radius) in enumerate(rings):
+                for j in range(count):
+                    angle = 2 * math.pi * j / count + (
+                        abs(offset) * 0.06 if radius == 3 else 0
+                    )
+                    r = radius - (0.2 if radius == 3 and j % 2 else 0)
+                    vertices.append(
+                        (
+                            x + r * math.cos(angle),
+                            -150 + offset,
+                            z + r * math.sin(angle),
+                        )
+                    )
+                    row, nxt = i * count, (i + 1) % len(rings) * count
+                    k = (j + 1) % count
+                    faces.append((row + j, nxt + j, nxt + k, row + k))
+            mesh = b.data.meshes.new("M4 brass insert")
+            mesh.from_pydata(vertices, [], faces)
+            mesh.materials.append(brass)
+            b.context.scene.collection.objects.link(b.data.objects.new(mesh.name, mesh))
+
+
 def arrange(
     camera, shells, eyes, screen, lead, driver, grille, hardware, fonts, metal, ink
 ):
@@ -47,13 +117,11 @@ def arrange(
     for x in [-40.75, 51.25]:
         for z in (-25, 25):
             screw(x, -67, z, 1.25, 6)
-    for x in (-35, 35):
-        if inside:
-            for z in (-37, 37):
-                screw(x, 456, z, 1.5, 16)
-        else:
+    if not inside:
+        for x in (-35, 35):
             screw(x, 251, -45, 1.5, 16)
     if inside:
+        shell_hardware(True, ink)
         for x in (-26.1, 26.1):
             for z in (-26.1, 26.1):
                 screw(x, 4, z, 1.5, 10, -1)
@@ -111,7 +179,8 @@ def arrange(
         link(x, y - math.copysign(19, y), point)
 
     if inside:
-        label(-354, 111, "Shell screws", "4 × 3 × 16 mm", (-35, 456, 37))
+        label(-354, 111, "Shell screws", "4 × M4 × 50 mm", (-35, 456, 37))
+        label(172, -126, "Brass inserts", "4 × M4 · Ø6 × 6 mm", (-35, -150, -37))
         label(-201, 159, "Back half", "Integral grille", (0, 304, 24))
         label(-64, 104, "66 mm speaker", "Same Sky GF0668", (0, 105, 29))
         label(67, 163, "USB-C tail", "Right-angle plug", (65, -154, 87))
@@ -121,7 +190,7 @@ def arrange(
         label(108, -150, "Display screws", "4 × M2.5 × 6 mm", (-40.75, -67, -25))
         label(283, -96, "Onboard microphones", "MIC1 and MIC2", (45.296, -447, -27.342))
         link(283, -77, (45.292, -447, 27.508))
-        return
+        return pos, write
     label(-371, 106, "Grille screws", "4 × 3 × 16 mm", (-26.1, 507, 26.1))
     label(-253, 106, "66 mm driver", "Same Sky GF0668", (0, 339, 26))
     label(-105, 163, "Back half", "Speaker recess", (0, 154, 39))
