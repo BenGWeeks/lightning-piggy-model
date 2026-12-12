@@ -2,6 +2,7 @@
 
 import argparse
 import re
+import tempfile
 from pathlib import Path
 from xml.etree import ElementTree as et
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -150,11 +151,15 @@ def project(name, profile, panel):
     ).encode()
     data[MODEL] = et.tostring(config, encoding="utf-8", xml_declaration=True)
     target = out / (name + ".3mf")
-    with ZipFile(target, "w", compression=ZIP_DEFLATED) as z:
-        for key, value in data.items():
-            z.writestr(key, value)
-    if name == "Back":
-        block_engraving(target)
+    # Keep the previous plate if writing or painting the lettering fails.
+    with tempfile.TemporaryDirectory(dir=out) as staging:
+        staged = Path(staging) / target.name
+        with ZipFile(staged, "w", compression=ZIP_DEFLATED) as z:
+            for key, value in data.items():
+                z.writestr(key, value)
+        if name == "Back":
+            block_engraving(staged)
+        staged.replace(target)
     print(target, flush=True)
 
 
