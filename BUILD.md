@@ -1,5 +1,7 @@
 # Building Lightning Piggy
 
+**Choose the shell files before slicing.** Choose the [fixed cable](One/PrusaSlicer/) or [detachable USB-C tail](One/Panel/). For either tail you can substitute the matching [two-colour shell pair](One/Bolt/). Use pink PLA in slot 1 and yellow PLA in slot 2. Keep both yellow regions in the back project. Check the forehead alignment at the seam and clear supports from all 22 slots around the grille bolt.
+
 Use the two halves from [One](One/) for any speaker option. The [bill of materials](BOM.md) lists the screws separately for the case, display and speaker. The case screw holes are visible on the grille side. The speaker screws are hidden inside.
 
 ## Print and test

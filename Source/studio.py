@@ -12,6 +12,13 @@ from mathutils import Matrix, Vector
 panel_views = ("fixed", "panel", "socket", "capture", "connected", "trays")
 root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
+output_view = view
+forehead = view in ("bolt", "plain")
+bolt = view in ("bolt", "grille", "both")
+if view in ("grille", "both"):
+    view = "back"
+if forehead:
+    view = "front"
 if view not in (
     "front",
     "back",
@@ -54,7 +61,7 @@ s.render.resolution_x = int(width)
 s.render.resolution_y = round(int(width) * 0.49) if diagram else int(int(width) * 0.72)
 s.render.resolution_percentage = 100
 s.render.image_settings.file_format = "PNG"
-s.render.filepath = str(root / "Renders" / f"One-{view}.png")
+s.render.filepath = str(root / "Renders" / f"One-{output_view}.png")
 s.view_settings.view_transform = "Khronos PBR Neutral"
 s.world = b.data.worlds.new("Sky")
 s.world.use_nodes = True
@@ -113,8 +120,20 @@ def cube(loc, dims, m, r=0):
 
 
 shells = []
+inlays = []
 for name, rot in [("Display", 90), ("Back", -90)]:
-    b.ops.wm.stl_import(filepath=str(back_folder / (name + ".stl")))
+    if bolt:
+        path = root / ".vendor/Bolt"
+        if os.getenv("PIGGY_PANEL"):
+            path = path / "Panel"
+        b.ops.wm.stl_import(filepath=str(path / (name + "Yellow.stl")))
+        inset_part = put(mat("Golden yellow PLA", (0.88, 0.70, 0.001), 0.5))
+        inlays.append(inset_part)
+        inset_part.location.y = -0.072 if rot > 0 else 0.072
+        b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
+        b.ops.wm.stl_import(filepath=str(path / (name + "Pink.stl")))
+    else:
+        b.ops.wm.stl_import(filepath=str(back_folder / (name + ".stl")))
     o = put(pink)
     shells.append(o)
     o.location.y = -0.072 if rot > 0 else 0.072
@@ -434,6 +453,14 @@ else:
     o.location = (-315, 555, 171) if view == "back" else (-325, -545, 143)
     aim(o, (31, 0, -10))
     o.data.lens = 65
+    if forehead:
+        o.location = (-427, -300, 239)
+        aim(o, (6, 0, 0))
+        o.data.lens = 60
+    elif output_view == "both":
+        o.location = (-383, 406, 218)
+        aim(o, (8, 0, -10))
+        o.data.lens = 60
 if view in ("pupils", "optic"):
     o.data.type = "ORTHO"
     o.data.ortho_scale = 123
@@ -475,4 +502,22 @@ if view == "social":
     from social import arrange
 
     arrange(o, floor, bpyFont)
-b.ops.render.render(write_still=True)
+if bolt and os.getenv("PIGGY_THUMBNAILS"):
+    s.render.resolution_x = s.render.resolution_y = 256
+    s.render.film_transparent = True
+    o.data.type = "ORTHO"
+    o.data.ortho_scale = 240
+    for name, side, shell, inlay in zip(
+        ("Display", "Back"), (-1, 1), shells, inlays, strict=True
+    ):
+        for part in s.objects:
+            part.hide_render = part.type not in ("LIGHT", "CAMERA") and part not in (
+                shell,
+                inlay,
+            )
+        o.location = (-270, side * 460, 215)
+        aim(o, (-6, side * 22, 0))
+        s.render.filepath = str(Path(os.environ["PIGGY_THUMBNAILS"]) / (name + ".png"))
+        b.ops.render.render(write_still=True)
+else:
+    b.ops.render.render(write_still=True)

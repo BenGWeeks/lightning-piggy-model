@@ -34,7 +34,14 @@ parser.add_argument(
 parser.add_argument(
     "--pupil", action="store_true", help="Build the standalone black eye insert"
 )
+parser.add_argument(
+    "--bolt-grille",
+    action="store_true",
+    help="Space the vents around the full mascot outline for MMU printing",
+)
 args = parser.parse_args()
+if args.bolt_grille and (args.pupil or args.wide_cradle or args.finish_only):
+    parser.error("The lightning grille requires a shell build")
 if args.pupil and (args.wide_cradle or args.finish_only or args.panel):
     parser.error("The pupil is a standalone part")
 if args.panel and args.wide_cradle:
@@ -666,8 +673,9 @@ def inside_audio():
     param("EarSpan", 65)
     param("EarRound", 5)
     param("GrilleWeb", 4.5)
-    param("SlotWidth", 2.45)
-    param("SlotPitch", 4.05)
+    width, pitch = (2.9, 4.3) if args.bolt_grille else (2.45, 4.05)
+    param("SlotWidth", width)
+    param("SlotPitch", pitch)
     seat = "Depth-13"
     back = "Back"
     screws = [
@@ -701,6 +709,10 @@ def inside_audio():
             4: (-8, 0),
             5: (-9, -5),
         }.get(row)
+        if args.bolt_grille:
+            from flash import grille_gap
+
+            gap = grille_gap(row, pitch, width)
         intervals = (
             [("-" + length, length)]
             if not gap

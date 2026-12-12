@@ -17,7 +17,9 @@
 
 One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3. The two halves share a smooth crown, curved feet and a recessed glass seat. The pink power lead curls into the tail. The case measures **207 × 126 × 144 mm** to the nearest millimetre, excluding the cable.
 
-[![Piggy with the 4.3-inch display, smooth forehead and pink USB-C tail](Renders/One-front.png)](Renders/One-front.png)
+[![Lightning Piggy with a flush yellow forehead bolt and pink USB-C tail](Renders/One-bolt.png)](One/Bolt/)
+
+Print [matching yellow bolts](One/Bolt/) on the forehead and speaker grille with a multi-colour printer. Both are flush with the shell. Choose the fixed lead or detachable USB-C tail. For a single-colour printer use the original [all-pink shells](One/PrusaSlicer/) shown in the [side view](Renders/One-front.png).
 
 **Download** · [SolidCraft](One/Piggy.sc) · [SolidWorks STEP](One/Piggy.step) · [PrusaSlicer PLA projects](One/PrusaSlicer/) · [STLs](One/Print/) · [Assembly instructions](BUILD.md)
 
@@ -33,7 +35,7 @@ Allow **78% more desk space** for the rectangle around the shell, plus room for 
 
 ## One back, two speaker sizes
 
-[![Rear view with a lightning bolt formed directly by the speaker slots](Renders/One-back.png)](Renders/One-back.png)
+[![Matching yellow bolt inside the speaker slots](Renders/One-grille.png)](One/Bolt/)
 
 The grille is part of the back. All speakers load from the open centre seam. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
 
@@ -77,7 +79,7 @@ Use a [diffused red LED and printed lens](One/LED/) in the grille-side eye. The 
 
 [![Grille-side screw passages on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
 
-Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **523 g of PLA and 29 h 49 min** for both shells, including support material.
+Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **523 g of PLA and 29 h 49 min** for both single-colour shells, including support material. The fixed-tail [MMU3 option](One/Bolt/) takes about 564 g and 34 h 51 min including purging.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

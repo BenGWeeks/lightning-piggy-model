@@ -1,5 +1,7 @@
 # PrusaSlicer · 0.4 mm hardened nozzle · PLA
 
+For matching yellow forehead and grille bolts, replace just the two shell projects below with the [two-colour projects](../Bolt/). The standard projects here are for a single filament.
+
 Open each 3MF **as a project** to load the settings. Verify your printer and material before slicing. These were sliced in PrusaSlicer 2.9.4 for an Original Prusa i3 MK3S or MK3S+ with a 250 × 210 mm bed. Use 100% scale.
 
 [![Display and back, both seam down](../../Renders/One-beds.png)](../../Renders/One-beds.png)
@@ -10,8 +12,8 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 | [Seat](Piggy-Seat.3mf) | Test any speaker option and the four pilot holes | 20.2 g | 1 h 24 min |
 | [Trial](Piggy-Trial.3mf) | Test the USB elbow and split silicone grip | 26.0 g | 2 h 00 min |
 | [Eye](Piggy-Eye.3mf) | Optional fit test for the camera channel and key | 20.1 g | 1 h 36 min |
-| [Display](Piggy-Display.3mf) | All builds | 242.8 g | 14 h 09 min |
-| [Back](Piggy-Back.3mf) | All builds, includes the grille | 280.3 g | 15 h 40 min |
+| [Display](Piggy-Display.3mf) | Single colour | 242.8 g | 14 h 09 min |
+| [Back](Piggy-Back.3mf) | Single colour, includes the grille | 280.3 g | 15 h 40 min |
 | [Adapter](Piggy-Adapter.3mf) | 40 mm speaker only | 14.1 g | 55 min |
 | [Strap](Piggy-Strap.3mf) | 40 mm speaker only | 4.2 g | 37 min |
 | [Pupil](Piggy-Pupil.3mf) | One black insert, flat face down. Duplicate for two eyes without a camera. | 0.35 g | 3 min |
