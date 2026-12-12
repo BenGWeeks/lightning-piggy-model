@@ -1,5 +1,7 @@
 # Building Lightning Piggy
 
+**Choose the shell files before slicing.** Use the standard [single-colour pair](One/PrusaSlicer/) or the [two-colour pair](One/Bolt/). On the latter, pink is tool 1 and yellow is tool 2 in PrusaSlicer. Both colours print together on each half. Check that the two edges of the bolt line up when dry-fitting the seam.
+
 Use the two halves from [One](One/) for either speaker. The [bill of materials](BOM.md) lists the screws separately for the case, display and speaker. The case screw holes are visible on the grille side. The speaker screws are hidden inside.
 
 ## Print and test

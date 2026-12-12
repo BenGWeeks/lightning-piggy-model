@@ -17,7 +17,9 @@
 
 One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3. The two halves share a smooth crown, curved feet and a recessed glass seat. The pink power lead curls into the tail. The case measures **207 × 126 × 144 mm** to the nearest millimetre, excluding the cable.
 
-[![Piggy with the 4.3-inch display, smooth forehead and pink USB-C tail](Renders/One-front.png)](Renders/One-front.png)
+[![Lightning Piggy with a flush yellow forehead bolt and pink USB-C tail](Renders/One-bolt.png)](One/Bolt/)
+
+Print the [yellow lightning bolt](One/Bolt/) with pink and yellow PLA on a multi-colour printer. The bolt follows the curve of the forehead and splits at the seam. For a single-colour printer use the original [all-pink shells](One/PrusaSlicer/) shown in the [side view](Renders/One-front.png).
 
 **Download** · [SolidCraft](One/Piggy.sc) · [SolidWorks STEP](One/Piggy.step) · [PrusaSlicer PLA projects](One/PrusaSlicer/) · [STLs](One/Print/) · [Assembly instructions](BUILD.md)
 
@@ -56,7 +58,7 @@ The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key 
 
 [![Grille-side screw passages on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
 
-Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **523 g of PLA and 29 h 42 min** for both shells, including support material.
+Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **523 g of PLA and 29 h 42 min** for both single-colour shells, including support material. The [MMU3 option](One/Bolt/) takes about 552 g and 33 h 59 min including purging.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

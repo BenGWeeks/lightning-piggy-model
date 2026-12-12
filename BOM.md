@@ -28,7 +28,9 @@ For the fewest specialist orders, choose the **40 mm Adafruit speaker and amplif
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
 | Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 60.4 g |
 
-One 1 kg spool of 1.75 mm PLA covers any of these builds and all four tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
+For the [two-colour forehead bolt](One/Bolt/), replace the two shell projects with their MMU versions. Allow about **532 g pink and 21 g yellow PLA** for the pair, including the test profile’s purge towers. Allow extra for loading and tuning. There is no separate badge or glue.
+
+One 1 kg spool of 1.75 mm PLA covers any of the single-colour builds and all four tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
 
 ## Shared hardware
 
