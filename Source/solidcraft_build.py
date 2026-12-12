@@ -658,6 +658,8 @@ def inside_audio():
     # All seats are measured back from the same internal mounting plane.
     param("FixingPitch", 52.2)
     param("WellRadius", 42)
+    param("EarSpan", 65)
+    param("EarRound", 5)
     param("GrilleWeb", 4.5)
     param("SlotWidth", 2.45)
     param("SlotPitch", 4.05)
@@ -669,6 +671,9 @@ def inside_audio():
         for z in ("-FixingPitch/2", "FixingPitch/2")
     ]
     cyl("Inside speaker bay", back, "cut", "Y", [0, -1, 0], "WellRadius", seat + "+1")
+    # Allow squarer speaker ears without thinning the whole circular wall.
+    rect("Speaker corners", -1, 0, "EarSpan", "EarSpan", "EarRound")
+    extrude("Frame clearance", back, "cut", seat + "+1")
     cyl("Cone clearance", back, "cut", "Y", [0, -1, 0], 30.1, "Depth-GrilleWeb+1")
     for i, (x, z) in enumerate(screws, 1):
         cyl(f"Inside pilot {i}", back, "cut", "Y", [x, seat + "-1", z], "Pilot", 10)
@@ -725,6 +730,9 @@ def inside_audio():
 # Simple closed outlines keep the part IDs editable without a font install.
 # Coordinates run left to right, top to bottom on a 3 x 5 grid.
 GLYPHS = {
+    "S": ("0,0 3,0 3,1 1,1 1,2 3,2 3,5 0,5 0,4 2,4 2,3 0,3",),
+    "M": ("0,0 1,0 2,1.6 3,0 4,0 4,5 3,5 3,1.8 2,3.4 1,1.8 1,5 0,5",),
+    " ": (),
     "A": ("0,0 3,0 3,5 2,5 2,3 1,3 1,5 0,5", "1,1 1,2 2,2 2,1"),
     "D": ("0,0 2,0 3,1 3,4 2,5 0,5", "1,1 1,4 2,4 2,1"),
     "J": ("2,0 3,0 3,5 0,5 0,3 1,3 1,4 2,4",),
@@ -770,6 +778,8 @@ def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
                 for vertex in loop.split():
                     x, y = map(float, vertex.split(","))
                     u = (4 * i + x - (4 * len(row) - 1) / 2) * pitch
+                    if "M" in row:
+                        u += (0.5 if i > row.index("M") else -0.5) * pitch
                     if row in ("OVREF", "OVADJ"):
                         u += 0.3 if i >= 2 else -0.3
                     v = (6 * j + y - (6 * len(rows) - 1) / 2) * pitch
@@ -784,7 +794,7 @@ def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
 
 def markings():
     # XZ looks into the open shell. Avoid the gasket, screw seats and strap pad.
-    engrave("Back", ["GF0668"], 1.2, "XZ", -0.2, (0, 52))
+    engrave("Back", ["GF0668 SM66"], 1, "XZ", -0.2, (0, 52))
     engrave("Adapter", ["3968"], 1.2, "XZ", "Depth-18.2", (0, 31))
     engrave("Strap", ["3968"], 1.2, "XZ", "Depth-48.7", (0, 0))
     engrave("Cradle", ["OVREF", "5647"], 0.6, "XY", ez + 6.05, (-90.55, ey), 0.4)

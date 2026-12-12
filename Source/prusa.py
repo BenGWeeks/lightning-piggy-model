@@ -19,7 +19,7 @@ def settings(file):
 
 
 def block_engraving(target):
-    """Paint only the GF0668 letter floors as support blockers in PrusaSlicer."""
+    """Paint only the speaker ID letter floors as support blockers in PrusaSlicer."""
     model = "3D/3dmodel.model"
     with ZipFile(target) as z:
         files = {key: z.read(key) for key in z.namelist()}
@@ -34,13 +34,13 @@ def block_engraving(target):
             # Back.stl is seam-down. The 0.6 mm-deep lettering lies above
             # the speaker bay, outside its 42 mm radius.
             if all(
-                abs(z - 0.6) < 1e-5 and abs(x) < 19 and -60 < y < -48
+                abs(z - 0.6) < 1e-5 and abs(x) < 24 and -60 < y < -48
                 for x, y, z in corners
             ):
                 lines[i] = line.replace(b"/>", b' slic3rpe:custom_supports="8"/>')
                 marked += 1
     if not marked:
-        raise ValueError("Check GF0668 location and 3MF coordinates")
+        raise ValueError("Check speaker ID location and 3MF coordinates")
     files[model] = b"".join(lines)
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as z:
         for name, data in files.items():

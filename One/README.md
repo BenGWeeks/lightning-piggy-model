@@ -8,7 +8,7 @@ The native document and STEP assembly contain six solids at a common origin. Pri
 
 ## Change a dimension
 
-Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 129 entries and 43 user parameters. Distances are millimetres.
+Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 131 entries and 45 user parameters. Distances are millimetres.
 
 | Change | Parameters and dependencies |
 |---|---|
@@ -20,7 +20,7 @@ Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and 
 | Display side of joint | InsertBore 5.8, InsertDepth 6, TipBore 4.5 and TipDepth 20. Both depths start at the seam. |
 | Back side of joint | ShellClearance 4.75, HeadDiameter 8, HeadPlane 40 and ToolDiameter 10. The 90° countersink follows the two diameters. |
 | Camera | SensorWidth 9.1 sets the pocket width and top clearance. HeadDepth 2.07 sets the shoulder from the taped back. LensRadius 4 sets the narrow bore. Keep a bearing surface under each head corner. |
-| Speaker | WellRadius 42, FixingPitch 52.2 and GrilleWeb 4.5. Pilot 1.3 sets the radius of the four internal speaker pilots shared with the adapter. Its outside diameter, the pocket for the small driver and the strap are specific to this hardware. |
+| Speaker | WellRadius 42 plus a rounded square cut with EarSpan 65 and EarRound 5. FixingPitch 52.2 and GrilleWeb 4.5. Pilot 1.3 sets the radius of the four internal speaker pilots shared with the adapter. Its outside diameter, the pocket for the small driver and the strap are specific to this hardware. |
 | Vents | SlotWidth 2.45 and SlotPitch 4.05. The Lightning grille sketch leaves the bolt in the wall. Check the webs after changing either value. |
 
 Recheck all purchased parts and cable paths after edits. The camera holder, coupler bay, amplifier, USB relief and trial cuts use the stock hardware coordinates.
@@ -59,7 +59,8 @@ The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse wit
 - The bezel is cut into the shell. At the four samples just outside the glass corners the body sits 2.3–3.7 mm beyond the Y = −55 glass reference. The sampled USB elbow roof and end walls were at least 2.0 and 3.1 mm. The 7 mm insertion envelope and 4.2 mm lead cleared the plastic.
 - The display glass and four standoffs from the [20260411 Waveshare model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip) cleared the display half. These checks cover five selected solids. Other board components, moulded connectors, wire bends and battery hardware were outside this check.
 - All four M4 shaft and countersunk head envelopes cleared the shell. The checks probe both sides of the steps and the 90° seat. The installed insert grip, heat displacement and tightening force need a physical test.
-- Both speaker installations passed the [hardware checks](../Source/fit_one.py) with less than 0.001 mm³ intersection per test. The maximum sampled radius for the GF0668 was 40.69 mm in the 42 mm well. The adapter radius is 41 mm. The tool checks use straight cylinders. Verify actual heads, driver shafts, solder joints and leads. The amplifier STEP omits the connector block and header.
+- The [shared seat check](../Source/check_speakers.py) sweeps a Ø67 mm disc combined with a 64 mm square with 5 mm corner radii from the seam to the gasket plane in both STEPs. The 65 mm relief leaves at least 0.5 mm around the trial corners and about 2.1 mm of plastic to the Ø10 case access. With a 1.5 mm gasket and 33 mm speaker depth, 16.5 mm remains to the seam. The trial outline is an allowance for the squarer ears seen in the Amazon photo. The actual corner radii, terminal shape, holes, setback and suspension need checking on a sample. No supplier STEP was available for SM66.
+- The GF0668 and Adafruit installations passed the [hardware checks](../Source/fit_one.py) with less than 0.001 mm³ intersection per test. The maximum sampled radius for the GF0668 was 40.69 mm in the 42 mm well. The adapter radius is 41 mm. The tool checks use straight cylinders. Verify actual heads, driver shafts, solder joints and leads. The amplifier STEP omits the connector block and header.
 - The [camera guide](../Renders/One-eye.svg) uses sections of the assembly meshes. The cradle and key passed the STEP travel checks. The compliant pad and actual optical path still need physical checks.
 - The [camera loop](Loop.csv) has a minimum sampled centreline distance of 4.85 mm to the printed shell. This leaves about 0.85 mm beyond a nominal 4 mm half-width. The coupler and extension are trial envelopes. Check connector orientation, streaming and twist physically.
 - For the [102 mm extension alternative](Camera.md#extension-for-the-kit-camera), run `python Source/check_camera_leads.py` after exporting the assembly meshes. This checks the coupler against the shell STEP, samples three lead lengths against the printed parts and writes [Loop102.csv](Loop102.csv) in assembly coordinates.
@@ -108,6 +109,7 @@ Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc
     python Source/export_one.py --wide-cradle > "$work/export-wide.json"
     solidcraft-cli run "$work/export-wide.json" --in One/CradleWide.sc --results
     python Source/check_one.py
+    python Source/check_speakers.py
     python Source/check_camera_leads.py
     python Source/check_eye.py
     python Source/eye_guide.py
