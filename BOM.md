@@ -2,6 +2,22 @@
 
 For one [Lightning Piggy](README.md), get the common parts, **one speaker option** and **one eye option**. The [exploded view](Renders/One-assembly.png) shows the 66 mm build with the optional camera parts below it.
 
+## Where to buy in the UK
+
+For the fewest specialist orders, choose the **40 mm Adafruit speaker and amplifier** if you can configure I²S. The **66 mm Same Sky** is simpler to wire and uses fewer printed parts. Its exact driver and plug are easier to source through component distributors. Either build works with a covered eye. Decide on the camera before ordering the screen.
+
+| Supplier | Shopping list | Check before ordering |
+|---|---|---|
+| [Amazon UK](https://www.amazon.co.uk/) | [M4 × 50 screws](https://www.amazon.co.uk/gp/product/B071JGL964) and [M4 inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) from the original design | Original references only. Recheck the selected variants and availability. See [shared hardware](#shared-hardware) for the head, knurl and through-hole dimensions. |
+| [The Pi Hut](https://thepihut.com/) | [3DQF Daisy’s Pink PLA, 1 kg](https://thepihut.com/products/daisys-pink-pla-filament-1-75mm-1kg), [15 mm polyimide tape](https://thepihut.com/products/polyimide-tape), [wire and heat shrink](https://thepihut.com/collections/prototyping-wire-heat-shrink) | Trim tape to 5 mm and check total thickness. For the display, the [nylon kit](https://thepihut.com/products/adafruit-black-nylon-screw-and-stand-off-set-m2-5-thread) includes M2.5 × 6 screws. Check head size and grip before using nylon. |
+| The Pi Hut | [Ansmann UK USB supply](https://thepihut.com/products/ansmann-65w-usb-pd-travel-charger-uk-eu-us) if needed | One option for a USB-A to USB-C tail, rated 5 V / 3 A on USB-A. Check the complete build under load. |
+| [Adafruit](https://www.adafruit.com/) | [3968 speaker](https://www.adafruit.com/product/3968), [3006 amplifier](https://www.adafruit.com/product/3006) and [flexible hookup wire](https://www.adafruit.com/product/1877) | Only for the [40 mm option](#40-mm-adapter-mount). Measure the speaker before cutting the pad. Verify the amplifier pin assignments and wiring first. |
+| [Pimoroni](https://shop.pimoroni.com/) | [Adafruit 3006](https://shop.pimoroni.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [paired silicone wire](https://shop.pimoroni.com/products/dual-silicone-wire-per-metre) for speaker extensions | [The Pi Hut](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) also lists the amp. Buy one. Check stock and terminal size. |
+
+**Amazon UK search terms** for remaining workshop items are [4 mm ID × 8 mm OD silicone tube](https://www.amazon.co.uk/s?k=4mm+ID+8mm+OD+silicone+tube), [foam gasket sheet](https://www.amazon.co.uk/s?k=soft+foam+gasket+sheet), [USB cable clips](https://www.amazon.co.uk/s?k=4mm+cable+clips), [thread-forming screws for plastic](https://www.amazon.co.uk/s?k=thread+forming+screws+for+plastic) and [insulating spacers](https://www.amazon.co.uk/s?k=M2+3mm+nylon+spacers). Use the sizes and quantities for your chosen speaker below. Cut pads and washers to the required **compressed** thickness. These searches do not establish fit or stock.
+
+**Still to source separately or check in hand** · The exact Waveshare kit, the [66 mm driver and GH harness](#66-mm-direct-mount), a [pink angled lead](https://www.amazon.co.uk/s?k=pink+right+angle+usb+c+cable) that passes the clamp trial, and the optional [camera and extension](One/Camera.md). No complete basket from the four preferred suppliers has been verified. A product listing alone cannot confirm a mechanical fit.
+
 ## Printed parts
 
 | When | Qty | Parts | PLA estimate |
@@ -57,7 +73,7 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 | 2 | 3 × 35 mm thread-forming screws | Strap to adapter. Heads up to Ø6.2 mm. |
 | 2 each | M2 × 10 mm thread-forming screws and 3 mm insulating spacers | Amplifier mounts. |
 | 1 | Soft rim gasket | Ø35.2 mm inside, Ø39.6 mm outside, about 1.5 mm compressed. |
-| 1 | Compliant magnet pad | Measure the driver depth first. Keep any vent clear. |
+| 1 | Compliant magnet pad | Adafruit lists 20 mm height. The reference STEP is 25 mm deep. Measure the driver and strap gap first. Keep any vent clear. |
 | 2 if needed | Matching strap spacer washers | For a 25 mm deep driver, provide room for the pad and check screw engagement. |
 
 ## Optional camera
@@ -68,9 +84,7 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 
 For a new build, the [Waveshare 33875 bundle at OpenELAB](https://openelab.io/products/waveshare-esp32-p4-wifi6-4) includes the 4.3-inch display and camera. Check shipping to your address and test the supplied camera in the eye sample. If you already have the board, a compatible standalone replacement remains unconfirmed.
 
-[Pimoroni’s compact 5MP camera](https://shop.pimoroni.com/products/raspberry-pi-zero-camera-module) uses the [Pi Zero 22-pin interface](https://www.raspberrypi.com/documentation/accessories/camera.html#camera-connector-pinout-22-pin). The [Waveshare board](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) needs 15 pins at 0.5 mm pitch. Choose a module with confirmed pin mapping before trying either mount.
-
-The [Arducam Mini OV5647](https://www.arducam.com/b0033b0087-arducam-5mp-ov5647-mini-camera-video-module-with-15-pin-1-0mm-pitch-to-22-pin-0-5mm-and-15pin-to-15pin-1-0mm-ribbon-cable-for-raspberry-pi-model-a-b-b-pi-2-pi-3-pi-4-and-pi-zero.html) comes with a 15-pin 1 mm cable and a 22-pin 0.5 mm option. Neither matches the [Waveshare 15-pin 0.5 mm CSI socket](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3). The roughly 25 × 24 mm B0033 board is also too large for the 13 mm carrier. Neither cradle is for that module.
+See [camera sourcing and cable checks](One/Camera.md) for the two Molex contact orientations, coupler limits and backup cameras from The Pi Hut and Adafruit. **Hold the extension order until you know the socket orientation and pin mapping.**
 
 | Qty | Item | Fit notes |
 |---:|---|---|
@@ -78,7 +92,7 @@ The [Arducam Mini OV5647](https://www.arducam.com/b0033b0087-arducam-5mp-ov5647-
 | 3 for OV ADJ only | Nonconductive adhesive-backed shims | Cut to 5 × 2 mm. Match thickness to the measured pocket and head using the [shim guide](Renders/One-shims.svg). |
 | 1 strip | 5 mm wide thin insulating tape | Up to 0.1 mm thick, spanning both cradle rails and the head. |
 | 1 | Soft backing pad | Start with 5 × 5 × 2 mm. Trim to suit the measured gap. Verify that the key can slide past it without forcing the optics. |
-| 1 | 100 mm FFC extension, 15 conductors, 0.5 mm pitch | Trial length. Verify contact side, stiffeners and insertion depths. |
+| 1 | One 15-way, 0.5 mm FFC | [102 mm Molex candidates](One/Camera.md#extension-for-the-kit-camera) or the 100 mm trial length. Verify contact side, stiffeners and insertion depths. |
 | 1 | Two-socket 15-pin, 0.5 mm pitch flex coupler | Trial envelope 15 × 13 × 4.4 mm. Verify latch access and pin mapping. |
 | 1 | Insulating adhesive pad | Retain the coupler below the eye, clear of the ribbon. |
 | 1 optional | Removable opaque cover | Cover the eye when unused. |

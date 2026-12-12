@@ -7,6 +7,7 @@
   <a href="One/">SolidCraft files</a> ·
   <a href="One/PrusaSlicer/">PrusaSlicer PLA</a> ·
   <a href="BOM.md">Bill of materials</a> ·
+  <a href="BOM.md#where-to-buy-in-the-uk">UK suppliers</a> ·
   <a href="BUILD.md#optional-camera">Camera eye</a> ·
   <a href="BUILD.md">Build guide</a> ·
   <a href="https://github.com/BenGWeeks/lightning-piggy-model/archive/refs/heads/main.zip">Download ZIP</a> ·
@@ -47,7 +48,7 @@ The [exploded view](Renders/One-assembly.png) shows the 66 mm speaker wired to S
 
 The pink USB-C tail has a [split silicone sleeve](BUILD.md#usb-c-strain-relief) inside the case. The two halves clamp it behind a narrow outlet. Test the grip with the actual cable before fitting the electronics.
 
-The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. [See how the camera slides into place](Renders/One-eye.svg). Choose one [camera mount](BUILD.md#choose-the-cradle). **OV REF / 5647** follows the 3.5-inch kit reference. **OV ADJ / 5647** takes three shims for wider compact heads. Check the 4.3-inch module in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first. The back is marked **GF0668** for direct mounting. The **3968** adapter and strap fit that same back.
+The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. [See how the camera slides into place](Renders/One-eye.svg). Choose one [camera mount](BUILD.md#choose-the-cradle). **OV REF / 5647** follows the 3.5-inch kit reference. **OV ADJ / 5647** takes three shims for wider compact heads. Check the [camera and cable options](One/Camera.md) before ordering. Test the 4.3-inch module in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first. The back is marked **GF0668** for direct mounting. The **3968** adapter and strap fit that same back.
 
 ## Assembly
 

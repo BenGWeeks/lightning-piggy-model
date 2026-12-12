@@ -60,6 +60,7 @@ The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse wit
 - Both speaker installations passed the [hardware checks](../Source/fit_one.py) with less than 0.001 mm³ intersection per test. The maximum sampled radius for the GF0668 was 40.69 mm in the 42 mm well. The adapter radius is 41 mm. The tool checks use straight cylinders. Verify actual heads, driver shafts, solder joints and leads. The amplifier STEP omits the connector block and header.
 - The [camera guide](../Renders/One-eye.svg) uses sections of the assembly meshes. The cradle and key passed the STEP travel checks. The compliant pad and actual optical path still need physical checks.
 - The [camera loop](Loop.csv) has a minimum sampled centreline distance of 4.85 mm to the printed shell. This leaves about 0.85 mm beyond a nominal 4 mm half-width. The coupler and extension are trial envelopes. Check connector orientation, streaming and twist physically.
+- For the [102 mm extension alternative](Camera.md#extension-for-the-kit-camera), run `python Source/check_camera_leads.py` after exporting the assembly meshes. This checks the coupler against the shell STEP, samples three lead lengths against the printed parts and writes [Loop102.csv](Loop102.csv) in assembly coordinates.
 - The footprint spans about 114.5 mm in both axes at the bed. A uniform-density calculation for the two shell solids puts their combined centre projection about 53 mm inside the nearest footprint edge. This excludes actual infill distribution, hardware and cable loads. Test the assembled unit for rocking and tipping.
 
 ## Camera comparison
@@ -105,6 +106,7 @@ Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc
     python Source/export_one.py --wide-cradle > "$work/export-wide.json"
     solidcraft-cli run "$work/export-wide.json" --in One/CradleWide.sc --results
     python Source/check_one.py
+    python Source/check_camera_leads.py
     python Source/check_eye.py
     python Source/eye_guide.py
     python Source/eye_trial.py
@@ -122,6 +124,7 @@ For the [support comparison](PrusaSlicer/#support-comparison), slice each main p
 For hardware tests, obtain the [66 mm driver](https://www.sameskydevices.com/product/resource/3dmodel/gf0668), [40 mm driver](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3968%20Speaker%2040mm), [amplifier](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3006%20MAX98357) and [Waveshare 20260411 board](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip) STEP files locally. Substitute their actual paths below. Keep supplier geometry outside the public repository.
 
     python Source/board.py Waveshare.stp
+    python Source/check_camera_leads.py --board
     python Source/fit_one.py GF0668.step 3968.step 3006.step Waveshare.stp
 
 The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded view also requires the [reference extraction](#camera-comparison) for the local camera mesh. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
