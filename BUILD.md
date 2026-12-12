@@ -43,7 +43,19 @@ The [exploded assembly](Renders/One-assembly.png) shows the two-wire lead for th
 2. Place a thin gasket on the fixed rim and insert the [3968](https://www.adafruit.com/product/3968) into the 41.3 mm pocket. Route its leads clear of the two strap posts.
 3. Lay a compliant pad against the magnet, clear of any vent. The strap leaves **25 mm** from the nominal driver front to its inner surface. Measure the actual assembly before fitting the pad. The 25 mm STEP leaves no nominal gap and a 21 mm driver leaves 4 mm. For the deeper part use equal spacers under both posts to allow a compressible pad and check screw engagement. Avoid clamping the magnet hard.
 4. Fasten the [strap](One/Print/Strap.stl) with two **3 × 35 mm** screws through its posts. Check the driver stays centred without rocking or stressing the frame.
-5. Fit the MAX98357A on 3 mm insulating spacers with two M2 × 10 mm screws in the rectangular bay. Its components face the display. Confirm connector height and wiring clearance. Use its speaker terminals, leaving the board SPK header unused. See the [I²S wiring proposal](Rear-40/#how-the-audio-connects). Confirm power budget, pin selection and firmware on the bench.
+5. Fit the MAX98357A on 3 mm insulating spacers with two M2 × 10 mm screws in the rectangular bay. Its components face the display. Confirm connector height and wiring clearance. Wire it as described below.
+
+### 40 mm amplifier wiring
+
+Leave the Waveshare **SPK / H4** socket empty. It carries amplified audio. The [MAX98357A breakout](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts) needs digital I²S signals. Use a five-wire harness to the board and a separate pair to the speaker.
+
+| Source | Destination |
+|---|---|
+| Verified 5 V supply and common ground | VIN and GND |
+| ESP32-P4 I²S bit clock, word select and data out | BCLK, LRC and DIN respectively |
+| Amplifier + and − speaker terminals | 3968 + and − respectively. Keep both isolated from ground. |
+
+This is a proposed connection. Check available GPIOs against the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf) and your firmware before making the harness. Verify that USB power can handle the amplifier, display and radio together. The project includes no tested GPIO assignment or audio firmware.
 
 ## Display and tail
 
@@ -84,4 +96,4 @@ To service either driver, unplug the supply, remove the four case screws and ope
 
 ## Files and checks
 
-See the [current CAD, scripts and verification](One/). The [previous assembly guide](Previous-BUILD.md) covers retired nose-speaker and removable-grille designs.
+See the [CAD checks](One/#verification), [rebuild instructions](One/#rebuild) and [PrusaSlicer settings](One/PrusaSlicer/).

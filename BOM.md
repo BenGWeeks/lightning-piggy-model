@@ -49,7 +49,7 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 |---:|---|---|
 | 1 | [Adafruit 3968](https://www.adafruit.com/product/3968) | 4 Ω, 5 W. Use the attached pair of approximately 90 mm wires to the amplifier. Allow two insulated extensions and heat shrink if needed. |
 | 1 | [Adafruit 3006 MAX98357A](https://www.adafruit.com/product/3006) | Current version includes the speaker terminal block and optional header. Verify clearance before fitting the header. Leave SPK empty. |
-| 1 set | Five insulated leads with terminations to suit the selected board connections | Power, ground, BCLK, LRC and DIN. [Confirm the I²S pins and power budget](Rear-40/#how-the-audio-connects) before buying a finished loom. |
+| 1 set | Five insulated leads with terminations to suit the selected board connections | Power, ground, BCLK, LRC and DIN. [Confirm the I²S pins and power budget](BUILD.md#40-mm-amplifier-wiring) before buying a finished loom. |
 | 4 | 3 × 12 mm thread-forming screws | Adapter to shell. Heads up to Ø6.2 mm. |
 | 2 | 3 × 35 mm thread-forming screws | Strap to adapter. Heads up to Ø6.2 mm. |
 | 2 each | M2 × 10 mm thread-forming screws and 3 mm insulating spacers | Amplifier mounts. |
@@ -78,4 +78,4 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 - Calipers, cutters, wire stripper, soldering equipment and solder for the chosen connections. Use a continuity tester to check the leads and any camera extension.
 - Padded clamp for the two USB trial pieces. Allow spare tubing and foam for fit checks.
 
-[Assembly guide](BUILD.md) · [Print projects](One/PrusaSlicer/) · [Earlier versions](Previous-BOM.md)
+[Assembly guide](BUILD.md) · [Print projects](One/PrusaSlicer/) · [Exploded assembly](Renders/One-assembly.png)

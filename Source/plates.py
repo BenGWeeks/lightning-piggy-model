@@ -7,9 +7,7 @@ import bpy as b
 from mathutils import Vector
 
 
-def arrange(
-    root, camera, pink, coral, mat, cube, light, aim, fonts, thumb_dir=None, one=False
-):
+def arrange(root, camera, pink, coral, mat, cube, light, aim, fonts, thumb_dir=None):
     scene = b.context.scene
     for obj in list(scene.objects):
         if obj != camera:
@@ -30,38 +28,28 @@ def arrange(
     ].default_value = 0
     pieces = []
     names = (
-        ("Display", "Back", "Grille", "Trial")
-        if thumb_dir
-        else ("Display", "Back", "Grille")
-    )
-    if one:
-        names = (
-            (
-                "Display",
-                "Back",
-                "Adapter",
-                "Strap",
-                "Cradle",
-                "Key",
-                "Trial",
-                "Seat",
-                "Joint",
-            )
-            if thumb_dir
-            else ("Display", "Back")
+        (
+            "Display",
+            "Back",
+            "Adapter",
+            "Strap",
+            "Cradle",
+            "Key",
+            "Trial",
+            "Seat",
+            "Joint",
         )
+        if thumb_dir
+        else ("Display", "Back")
+    )
     for i, name in enumerate(names):
-        x = (i - (0.5 if one else 1)) * 268
+        x = (i - 0.5) * 268
         cube((x, 0, -2.5), (250, 210, 5), bed, 2)
         for k in range(-12, 13):
             cube((x + k * 10, 0, 0), (0.22, 202, 0.03), grid)
         for k in range(-10, 11):
             cube((x, k * 10, 0), (242, 0.22, 0.03), grid)
-        b.ops.wm.stl_import(
-            filepath=str(
-                root / ("One" if one else "SolidCraft") / "Print" / (name + ".stl")
-            )
-        )
+        b.ops.wm.stl_import(filepath=str(root / "One" / "Print" / (name + ".stl")))
         part = b.context.object
         centre = sum((Vector(v) for v in part.bound_box), Vector()) / 8
         part.location = (x - centre.x, -centre.y, 0)
@@ -80,12 +68,10 @@ def arrange(
         light((x - 123, -135, 345), 215, 210, (1, 0.82, 0.74), (x, 0, 0))
         light((x + 50, 180, 185), 114, 170, (0.74, 0.86, 1), (x, 0, 0))
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = 568 if one else 838
+    camera.data.ortho_scale = 568
     camera.location = (0, -445, 875)
     aim(camera, (0, -4, 0))
-    scene.render.resolution_y = round(
-        scene.render.resolution_x * (0.49 if one else 0.335)
-    )
+    scene.render.resolution_y = round(scene.render.resolution_x * 0.49)
     if thumb_dir:
         scene.render.resolution_x = scene.render.resolution_y = 256
         scene.render.film_transparent = True

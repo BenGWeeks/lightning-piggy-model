@@ -50,7 +50,8 @@ The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse wit
 
 ## Verification
 
-- SolidCraft evaluated the native timeline without warnings or imported base features. All six bodies stayed closed. Open Cascade read back six valid solids. Each main STL is watertight, on the bed and within 0.2% of the CAD volume.
+- SolidCraft evaluated the native timeline without warnings or imported base features. All six bodies stayed closed. STL export reports some triangles below its 25° target, down to 19.85° on the display half. Open Cascade read back six valid solids. Each main STL is watertight, on the bed and within 0.2% of the CAD volume.
+- [check_one.py](../Source/check_one.py) reports the combined minimum and maximum extents of the two assembled shell meshes. The result is 207.000 × 125.839 × 143.741 mm. The screen recess trims the display side to 61.839 mm from the seam. The back extends 64 mm. The same calculation on the original Robotechy left and right STLs gives 145.000 × 100.976 × 99.998 mm. The desk comparison multiplies length by width.
 - Both sides use the same smooth cross-sections with an even radius function across the seam. The previous forehead dipped about 3.2 mm at X = −60 near the joint. In the new mesh the height falls only about 0.05 mm over the first 5 mm there. There is no decorative coin recess. A printed joint line can still show.
 - The bezel is cut into the shell. At the four samples just outside the glass corners the body sits 2.3–3.7 mm beyond the Y = −55 glass reference. The sampled USB elbow roof and end walls were at least 2.0 and 3.1 mm. The 7 mm insertion envelope and 4.2 mm lead cleared the plastic.
 - The display glass and four standoffs from the [20260411 Waveshare model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip) cleared the display half. These checks cover five selected solids. Other board components, moulded connectors, wire bends and battery hardware were outside this check.
@@ -62,39 +63,48 @@ The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse wit
 
 ## Rebuild
 
-Run from the repository root with Python 3.12, the packages in [requirements.txt](../requirements.txt) and SolidCraft CLI 0.61. Use new output paths when changing the CAD. The generator's B argument selects the shared feature code. The one variant reads [design.json](design.json) and constructs its own contours directly.
+Run from the repository root with Python 3.12, the packages in [requirements.txt](../requirements.txt) and SolidCraft CLI 0.61. To reproduce the CAD, the generator reads [design.json](design.json). Work in a fresh directory so SolidCraft can create both files.
 
-    python Source/solidcraft_build.py B one --save test.sc --cache > test.json
-    solidcraft-cli run test.json --out test.step
+    work=$(mktemp -d)
+    python Source/solidcraft_build.py --save "$work/Piggy.sc" --cache > "$work/build.json"
+    solidcraft-cli run "$work/build.json" --out "$work/Piggy.step"
 
-The following updates the distributed print meshes and local meshes in assembly coordinates from the saved design. Keep Piggy.step in sync when changing the native file.
+Review the two outputs together. To adopt a change, copy both into `One/` and update the generating code or parameters in the same commit. To verify the checked-in model, skip generation and start here.
 
-    python Source/export_one.py > export.json
-    solidcraft-cli run export.json --in One/Piggy.sc --results
+### Meshes and print projects
+
+Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc) and writes the six print meshes and local assembly meshes under `.vendor/One/`. The three trial cutters use [Piggy.step](Piggy.step). PrusaSlicer 2.9.4 uses [PLA.ini](../Source/PLA.ini) as the base profile. [prusa.py](../Source/prusa.py) applies the per-part settings listed in the [print guide](PrusaSlicer/).
+
+    work=$(mktemp -d)
+    python Source/export_one.py > "$work/export.json"
+    solidcraft-cli run "$work/export.json" --in One/Piggy.sc --results
     python Source/check_one.py
     python Source/check_eye.py
     python Source/eye_guide.py
-    python Source/usb_trial.py --one
+    python Source/usb_trial.py
     python Source/seat_trial.py
     python Source/joint_trial.py
     mkdir -p /tmp/piggy-slices
-    python Source/prusa.py --one --slice-dir /tmp/piggy-slices
+    python Source/prusa.py --slice-dir /tmp/piggy-slices
 
-For hardware tests, obtain the [66 mm driver](https://www.sameskydevices.com/product/resource/3dmodel/gf0668), [40 mm driver](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3968%20Speaker%2040mm), [amplifier](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3006%20MAX98357) and board STEP files locally. Keep supplier geometry outside the public repository.
+### Hardware and renders
 
+For hardware tests, obtain the [66 mm driver](https://www.sameskydevices.com/product/resource/3dmodel/gf0668), [40 mm driver](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3968%20Speaker%2040mm), [amplifier](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3006%20MAX98357) and [Waveshare 20260411 board](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip) STEP files locally. Substitute their actual paths below. Keep supplier geometry outside the public repository.
+
+    python Source/board.py Waveshare.stp
     python Source/fit_one.py GF0668.step 3968.step 3006.step Waveshare.stp
 
-The studio uses the local [vendor meshes](../Previous-BUILD.md#studio-renders) and the two speaker meshes generated by [grille.py](../Source/grille.py) with the corresponding supplier files. The fit check prepares the local amplifier. With Blender Python 4.5.3 and Space Grotesk installed, run the following commands.
+The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
 
-    python Source/studio.py B front 1770 10
-    python Source/studio.py B back 1770 10
-    python Source/studio.py B assembly 2400 7
-    python Source/studio.py B inside 2400 8
-    python Source/studio.py B speakers 2048 8
-    python Source/studio.py B beds 1420 6
+    python Source/studio.py front 1770 10
+    python Source/studio.py back 1770 10
+    python Source/studio.py assembly 2400 7
+    python Source/studio.py inside 2400 8
+    python Source/studio.py speakers 2048 8
+    python Source/studio.py beds 1420 6
 
 To refresh the embedded 3MF previews with the current STLs, render the thumbnails in the Blender Python environment. Pass the same folder to the PrusaSlicer export using the build environment. Omitting `--images` keeps the existing previews.
 
     mkdir -p /tmp/piggy-previews
-    PIGGY_THUMBNAILS=/tmp/piggy-previews python Source/studio.py B beds 600 3
-    python Source/prusa.py --one --images /tmp/piggy-previews --slice-dir /tmp/piggy-slices
+    PIGGY_THUMBNAILS=/tmp/piggy-previews python Source/studio.py beds 600 3
+    python Source/prusa.py --images /tmp/piggy-previews --slice-dir /tmp/piggy-slices

@@ -1,6 +1,6 @@
 # Contributing to Lightning Piggy Model
 
-A photo of a real print, a measured clearance or a slicer preview can help as much as a CAD change. [Open an issue](https://github.com/BenGWeeks/lightning-piggy-model/issues/new) with the variant and the part you tested.
+A photo of a real print, a measured clearance or a slicer preview can help as much as a CAD change. [Open an issue](https://github.com/BenGWeeks/lightning-piggy-model/issues/new) with the speaker option and part you tested.
 
 ## Share a fit or print report
 
@@ -11,16 +11,16 @@ Please include the details you have.
 - **Print** — Printer, material, nozzle, layer height, orientation, supports and any slicer scaling.
 - **Result** — What fitted, where it rubbed or sagged, and the measured gap or interference in millimetres. A photo with a ruler helps.
 
-For a tail fit report, print the [USB trial](One/Print/Trial.stl). Check whether the plug seats fully, the halves close flat and the jacket moves without pinching. For the speaker, print the [seat trial](One/Print/Seat.stl) and check the driver rim, screws and pads.
+For a tail fit report, print the [USB trial](One/Print/Trial.stl). Check whether the plug seats fully, the halves close flat and the sleeve holds the jacket without slipping or damaging it. For the speaker, print the [seat trial](One/Print/Seat.stl) and check the driver rim, screws and pads.
 
 Crop wallet details, QR codes, personal information and private keys out of public screenshots.
 
 ## Change the model
 
-1. Fork the repository, create a branch and follow the [build guide](BUILD.md#files-and-checks). Install the CAD dependencies with `python -m pip install -r requirements.txt` in a Python 3.12 virtual environment.
-2. Change the source in [Source](Source/). Follow the [SolidCraft rebuild steps](One/). Check both speakers and the optional eye against the same two halves.
-3. Regenerate affected STEP, STL and fit-test files. Preserve millimetres, the common assembly origin and split-face-down STL orientation. Hardware.step contains only layout envelopes. Use the exact supplier files for fit checks.
-4. Run the applicable checks from the repository root. The STEP test takes the path to the manufacturer's unzipped board model. For purchased parts, include the exact order code and a supplier STEP link. Record the model revision, placement and clearance result. Keep the supplier downloads and combined assemblies local. Inspect the first layers, bridges and any new overhangs in your slicer.
+1. Fork the repository, create a branch and follow the [build guide](BUILD.md#print-and-test). Install the CAD dependencies with `python -m pip install -r requirements.txt` in a Python 3.12 virtual environment.
+2. Change the source in [Source](Source/). Follow the [SolidCraft rebuild steps](One/#rebuild). Check both speakers and the optional eye against the same two halves.
+3. Regenerate the affected native, STEP, STL and 3MF files. Update the corresponding images, plate estimates and BOM. Preserve millimetres, the common assembly origin and split-face-down STL orientation. Use the supplier files listed in the [hardware checks](One/#hardware-and-renders).
+4. Run the applicable checks from the repository root. For purchased parts, include the exact order code and a supplier STEP link. Record the model revision, placement and clearance result. Keep the supplier downloads and combined assemblies local. Inspect the first layers, bridges and any new overhangs in your slicer.
 5. Open a pull request describing the problem, the changed dimensions and how you checked the result. Include a before-and-after image for visible changes. Distinguish CAD checks from physical tests and mention anything you could not verify.
 
 Please leave printer-specific G-code, credentials and unrelated vendor assets out of the pull request. By contributing, you agree to share your changes under the project's [MIT licence](LICENSE).

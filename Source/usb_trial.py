@@ -1,17 +1,13 @@
 """Clip a two-part USB gauge from the stock STEP in assembly coordinates."""
 
-import sys
 from pathlib import Path
 
 import cadquery as cq
 import trimesh as tm
 
-one = "--one" in sys.argv
-root = Path(__file__).resolve().parents[1] / ("One" if one else "SolidCraft")
+root = Path(__file__).resolve().parents[1] / "One"
 bodies = sorted(
-    cq.importers.importStep(str(root / ("Piggy.step" if one else "Classic-66.step")))
-    .val()
-    .Solids(),
+    cq.importers.importStep(str(root / "Piggy.step")).val().Solids(),
     key=lambda s: -s.Volume(),
 )
 bodies = sorted(bodies[:2], key=lambda s: s.Center().y)

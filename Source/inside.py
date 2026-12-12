@@ -142,8 +142,8 @@ def arrange(root, camera, shells, view, ink, metal, fonts, mat, cube, light, aim
         scene.collection.objects.link(obj)
         direct = x < 0
         mesh(
-            "GF0668.stl" if direct else "3968.stl",
-            (x, -11 if direct else -17.5, 0),
+            "One/GF0668.stl" if direct else "One/3968.stl",
+            (x, 0, 0),
             driver,
         )
         for dx in (-26.1, 26.1):

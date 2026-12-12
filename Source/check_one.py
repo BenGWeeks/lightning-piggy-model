@@ -65,6 +65,10 @@ def check_parts(b):
             print(name, "forehead", x, pts[:, 2].round(3))
             assert max(np.diff(pts[:, 2])) < 0.1
     panel = tm.load(assets / "Display.stl")
+    envelope = np.ptp(
+        np.vstack([panel.bounds, tm.load(assets / "Back.stl").bounds]), axis=0
+    )
+    print("Assembled shell dimensions in mm", envelope.round(3))
     roof = samples(
         panel,
         [(x, -52.281, z) for x in [63, 69, 76, 79.98] for z in [4.2, 8.6, 13]],
@@ -125,8 +129,27 @@ def check_tail(display, back):
 
 
 def ribbon(panel):
-    # Reuse the prototype route after translating J1 with the glass.
-    path = np.loadtxt(root / "Camera/Route.csv", skiprows=1, delimiter=",")
+    # J1 to the eye coupler. Keep the original waypoints at 0.001 mm
+    # resolution before applying the display and coupler offsets.
+    y = -31.395
+    start = np.array([-23.51, -51.35, 0])
+    curve = np.array([start, [-41, -51.35, 0], [-50, y, -12], [-70, y, -12]])
+    t = np.linspace(0, 1, 101)[:, None]
+    path = (
+        (1 - t) ** 3 * curve[0]
+        + 3 * t * (1 - t) ** 2 * curve[1]
+        + 3 * t * t * (1 - t) * curve[2]
+        + t**3 * curve[3]
+    )
+    arc = np.array(
+        [
+            [-78.2 - 10 * np.sin(a), y, -2 - 10 * np.cos(a)]
+            for a in np.linspace(0, np.pi / 2, 51)
+        ]
+    )
+    path = np.vstack([path, np.linspace(path[-1], arc[0], 20)[1:-1], arc])
+    path = np.char.mod("%.3f", path).astype(float)
+    # Follow the glass offset at J1, tapering to zero before the bend.
     t = np.linspace(0, 1, 101)
     path[:101, 1] += 4.5 * (1 - 3 * t**2 + 2 * t**3)
     # Shift the trial coupler 1.4 mm towards the PCB to clear the cheek.

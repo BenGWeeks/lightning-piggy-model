@@ -14,11 +14,21 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3. The two halves share a smooth crown, curved feet and a recessed glass seat. The pink power lead curls into the tail. The case measures **207 × 128 × 144 mm** to the nearest millimetre, excluding the cable.
+One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3. The two halves share a smooth crown, curved feet and a recessed glass seat. The pink power lead curls into the tail. The case measures **207 × 126 × 144 mm** to the nearest millimetre, excluding the cable.
 
 [![Piggy with the 4.3-inch display, smooth forehead and pink USB-C tail](Renders/One-front.png)](Renders/One-front.png)
 
 **Download** · [SolidCraft](One/Piggy.sc) · [SolidWorks STEP](One/Piggy.step) · [PrusaSlicer PLA projects](One/PrusaSlicer/) · [STLs](One/Print/) · [Assembly instructions](BUILD.md)
+
+## How much bigger is it?
+
+| Assembled shell | Original Robotechy | Waveshare 4.3-inch | Change |
+|---|---:|---:|---:|
+| Length, snout to rump | 145.0 mm | 207.0 mm | +43% |
+| Width, display to grille | 101.0 mm | 125.8 mm | +25% |
+| Height, soles to ear tips | 100.0 mm | 143.7 mm | +44% |
+
+Allow **78% more desk space** for the rectangle around the shell, plus room for the USB tail. These measurements use both halves of each model in assembly coordinates, excluding the cable and the original flag. The [CAD notes](One/#verification) explain how to check the dimensions.
 
 ## One back, two speaker choices
 
@@ -45,7 +55,7 @@ The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key 
 
 [![Grille-side screw passages on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
 
-Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **533 g of PLA and 30 h 20 min** for both shells, including support material.
+Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **533 g of PLA and 30 h 22 min** for both shells, including support material.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 
@@ -53,7 +63,7 @@ Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker sea
 
 Open **Compare.html** in the downloaded repository to browse all nine views offline.
 
-[Earlier sizes and removable grilles](Previous-README.md) are retained for existing builds. Keep parts from those versions separate.
+For an existing build, see the [archived sizes, removable grilles and instructions](https://github.com/BenGWeeks/lightning-piggy-model/tree/662f15c1f50efee2509fd2adffb12ded4be7b1c3). Keep those parts separate from this version.
 
 The shape follows the original Robotechy Lightning Piggy by Isaac Weeks, Ben Weeks and family. The title adapts the pink lettering from [Lightning Piggy Mobile](https://github.com/LightningPiggy/lightning-piggy-mobile). See [CONTRIBUTE.md](CONTRIBUTE.md) to share a print, propose a change or report a fit problem.
 

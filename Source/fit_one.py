@@ -26,6 +26,11 @@ sm = step(args.adafruit3968).rotate((0, 0, 0), (1, 0, 0), 90).translate((0, 44.5
 amp = (
     step(args.adafruit3006).rotate((0, 0, 0), (1, 0, 0), 90).translate((43.61, 9, -25))
 )
+# The studio uses the same assembly coordinates as the clearance checks.
+for name, driver in [("GF0668", gf), ("3968", sm)]:
+    driver.exportStl(
+        f".vendor/One/{name}.stl", tolerance=0.03, angularTolerance=0.1, relative=False
+    )
 amp.exportStl(".vendor/One/Amplifier.stl", tolerance=0.025, angularTolerance=0.10)
 
 

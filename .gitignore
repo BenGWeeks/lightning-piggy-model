@@ -9,5 +9,4 @@ __pycache__/
 .DS_Store
 .ruff_cache/
 .vendor/
-!SolidCraft/PrusaSlicer/Classic-66-*.3mf
 !One/PrusaSlicer/Piggy-*.3mf

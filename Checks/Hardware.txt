@@ -1,3 +1,0 @@
-A-Pocket 20 True
-B-Classic 20 True
-C-Plump 20 True
