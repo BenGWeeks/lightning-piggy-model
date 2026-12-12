@@ -105,7 +105,19 @@ for x in (46.15, 58.85):
 check(face, box(-86.8, -31.395, 4.5, 4.4, 15, 13).val(), "current coupler")
 check(face, box(-90.35, -31.395, 28.397, 5.2, 8, 8).val(), "sensor")
 
+# Idealised closed sleeve. Preserve the tube wall area in an ellipse around the
+# jacket to check space for sideways bulging. This cannot predict holding force.
+jaw_radius = 3.8
+side_radius = (4**2 - 2**2 + 2.1**2) / jaw_radius
+sleeve = (
+    q.Workplane("YZ", origin=(87.6, 0, 8.598))
+    .ellipse(jaw_radius, side_radius)
+    .extrude(8)
+    .val()
+)
 for shell in (rear, face):
+    check(shell, sleeve, "compressed sleeve envelope")
+    assert shell.intersect(sleeve.translate((1, 0, 0))).Volume() > 8
     check(shell, lead(3, -46.68).val(), "tail")
 check(face, plug(3, -46.68, 7).val(), "elbow travel")
 for x, z in mounts(3):

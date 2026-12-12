@@ -504,16 +504,35 @@ def display():
     arc("l1.end", ["ScreenX+77", -9], ["ScreenX+89", -3])
     line(["a1.end", ["ScreenX+89", 1], ["ScreenX+70", 1], "l1.start"])
     extrude("Bend relief", panel, "cut", 6.5)
-    # Two round sides tangent to 45 degree roofs. Each half prints from Y=0.
     sketch("Tail clearance", "YZ", "ScreenX+73")
-    tangent = "TailRadius/sqrt(2)"
-    peak = "TailRadius*sqrt(2)"
-    upper = "TailHeight+" + tangent
-    lower = "TailHeight-" + tangent
-    arc(["-" + tangent, upper], [0, "TailHeight+TailRadius"], [tangent, upper])
-    line(["a1.end", [peak, "TailHeight"], [tangent, lower]])
-    arc("l2.end", [0, "TailHeight-TailRadius"], ["-" + tangent, lower])
-    line(["a2.end", ["-" + peak, "TailHeight"], "a1.start"])
+    if one:
+        # Flat crown leaves a shoulder behind the sleeve. Both halves print
+        # seam down, with a short bridge between the 45 degree corners.
+        line(
+            [
+                [y, f"TailHeight+({z})"]
+                for y, z in [
+                    ("TailRadius", "TailRadius-1"),
+                    ("TailRadius-1", "TailRadius"),
+                    ("1-TailRadius", "TailRadius"),
+                    ("-TailRadius", "TailRadius-1"),
+                    ("-TailRadius", "1-TailRadius"),
+                    ("1-TailRadius", "-TailRadius"),
+                    ("TailRadius-1", "-TailRadius"),
+                    ("TailRadius", "1-TailRadius"),
+                ]
+            ],
+            True,
+        )
+    else:
+        tangent = "TailRadius/sqrt(2)"
+        peak = "TailRadius*sqrt(2)"
+        upper = "TailHeight+" + tangent
+        lower = "TailHeight-" + tangent
+        arc(["-" + tangent, upper], [0, "TailHeight+TailRadius"], [tangent, upper])
+        line(["a1.end", [peak, "TailHeight"], [tangent, lower]])
+        arc("l2.end", [0, "TailHeight-TailRadius"], ["-" + tangent, lower])
+        line(["a2.end", ["-" + peak, "TailHeight"], "a1.start"])
     finish()
     cmd(
         "solid.extrude",
@@ -522,6 +541,22 @@ def display():
         operation="cut",
         targets=[panel, "Back"],
     )
+    if one:
+        # Split silicone tube wraps the jacket at the end of the bend.
+        # Its outer end bears against the step down to the 5.3 mm opening.
+        param("GripLength", 8.6)
+        param("GripDepth", 3.8)
+        param("GripWidth", 9.5)
+        for target in (panel, "Back"):
+            box(
+                target + " sleeve pocket",
+                target,
+                "cut",
+                ["ScreenX+84", "-GripDepth", "TailHeight-GripWidth/2"],
+                "GripLength",
+                "GripDepth*2",
+                "GripWidth",
+            )
     fasteners = [
         (x, z)
         for x in ["-BoltSpan/2", "BoltSpan/2"]

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="485" viewBox="0 0 1350 485">
+  <title>Split silicone sleeve at the USB-C tail</title>
+  <desc>Cut a short length of loose silicone tube and slit one wall lengthwise. Wrap it around the straight jacket just inside the exit. The two halves compress the silicone and a narrower outlet bears against the end of the sleeve.</desc>
+  <defs>
+    <style>
+      text{font-family:DejaVu Sans,sans-serif;font-size:20px;fill:#f3f7ff}
+      .step{font-size:24px;font-weight:bold}
+      .sub{font-size:18px;fill:#c5d3ed}
+      .body{fill:#f487a7}
+      .grip{fill:#55d8c2}
+      .line{stroke:#b7cff4;stroke-width:1.6;fill:none}
+      .jacket{fill:#ed3872;stroke:#6b2147;stroke-width:2}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#ffd575"/>
+    </marker>
+  </defs>
+  <rect width="1350" height="485" rx="22" fill="#081c39"/>
+  <path d="M418 40V445M927 40V445" stroke="#2e476b" stroke-width="2"/>
+  <text x="42" y="60" class="step">1   Split the sleeve</text>
+  <text x="42" y="94" class="sub">Start with loose silicone tube.</text>
+  <path d="M127 164H285C354 164 354 316 285 316H127Z" fill="#319989"/>
+  <ellipse cx="127" cy="240" rx="54" ry="76" class="grip"/>
+  <ellipse cx="127" cy="240" rx="27" ry="38" fill="#081c39"/>
+  <path d="M127 203V164H285" stroke="#081c39" stroke-width="6" fill="none"/>
+  <path d="M127 155V125M285 155V125M127 136H285" class="line"/>
+  <rect x="177" y="119" width="58" height="30" fill="#081c39"/>
+  <text x="206" y="143" text-anchor="middle">8 mm</text>
+  <path class="line" d="M147 179L216 206H295"/>
+  <text x="227" y="231" style="font-size:17px">One slit</text>
+  <text x="42" y="389">Ø4 bore · Ø8 outside</text>
+  <text x="42" y="422" class="sub">Open one wall lengthwise.</text>
+  <text x="42" y="450" class="sub">Wrap it around the jacket.</text>
+  <text x="452" y="60" class="step">2   Seat against the stop</text>
+  <text x="452" y="94" class="sub">Side section through the tail</text>
+  <!-- 21 units per mm. The sleeve ends at the inner face of the stop. -->
+  <path d="M460 126H812V184.35H742V160.2H561.4V184.35H460Z" class="body"/>
+  <path d="M460 354H812V295.65H742V319.8H561.4V295.65H460Z" fill="#ffaabb"/>
+  <path d="M574 160.2H742V319.8H574Z" class="grip"/>
+  <rect x="460" y="195.9" width="432" height="88.2" class="jacket"/>
+  <path d="M473 239H531M800 239H881" stroke="#ffd575" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="658" y="247" text-anchor="middle" style="font-weight:bold">Ø4.2 cable</text>
+  <path d="M742 302L776 334H865" stroke="#fff" stroke-width="2" fill="none"/>
+  <text x="839" y="321" style="font-size:17px">Stop</text>
+  <text x="452" y="389">Leave slack on the board side.</text>
+  <text x="452" y="422" class="sub">Keep the sleeve on the straight section,</text>
+  <text x="452" y="450" class="sub">just before the narrower tail opening.</text>
+  <text x="962" y="60" class="step">3   Close the seam</text>
+  <text x="962" y="94" class="sub">Cross-section at the sleeve</text>
+  <path d="M984 119H1294V239H1234V164H1044V239H984Z" class="body"/>
+  <path d="M984 361H1294V241H1234V316H1044V241H984Z" fill="#ffaabb"/>
+  <ellipse cx="1139" cy="240" rx="86.4" ry="76" class="grip"/>
+  <circle class="jacket" cx="1139" cy="240" r="42"/>
+  <path d="M1181 240H1226" stroke="#081c39" stroke-width="3"/>
+  <path d="M1139 130V159M1139 350V321" stroke="#ffd575" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="962" y="389">7.6 mm between the jaws</text>
+  <text x="962" y="422" class="sub">Test with the board removed.</text>
+  <text x="962" y="450" class="sub">Check for slip or jacket damage.</text>
+</svg>

@@ -50,7 +50,7 @@ def generate(cli, source, slices, images, one=False, only=None):
             "notes": "Classic 66 / MK3S / 0.4 mm hardened nozzle / Generic PLA. Check bridges and flow before printing.",
             "print_settings_id": "Classic 66 - 0.20mm SPEED @MK3 - 10% - bridges",
         }
-        supports = one and name in ("Display", "Back")
+        supports = one and name in ("Display", "Back", "Trial")
         if one:
             overrides.update(
                 notes="Piggy / MK3S / 0.4 mm hardened nozzle / Generic PLA. Check bridges and support access.",
@@ -59,7 +59,7 @@ def generate(cli, source, slices, images, one=False, only=None):
             )
             if name in ("Key", "Cradle", "Strap", "Adapter"):
                 overrides["filament_colour"] = "#394665"
-            if name in ("Display", "Back", "Joint"):
+            if name in ("Display", "Back", "Joint", "Trial"):
                 overrides["perimeters"] = "3"
             if name in ("Trial", "Joint"):
                 overrides.update(brim_width="4", brim_separation="0")

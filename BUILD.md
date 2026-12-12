@@ -6,7 +6,7 @@ Use the two halves from [One](One/) for either speaker. The [bill of materials](
 
 1. Print the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf). The short block is the display side. The tall block is the back. Remove the brim and check that both bed faces meet flat. Test the insert and screw as described below.
 2. Open the [seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) separately as projects. The seat reproduces the shoulder, 84 mm bay entrance at the shoulder and four pilots. Try the speaker, gasket and screws before printing a shell. The seat has no grille and only the last 6 mm of the bay wall.
-3. Try the unplugged USB elbow in the taller trial piece. Look for droop at the 9 mm bridge. Bring the mating faces together around the cable. Check the moulding can slide into place and the jacket can bend without pinching. The trial omits the board.
+3. Try the unplugged USB elbow in the taller trial piece. Look for droop at the 9 mm bridge. Check that the moulding slides into place. Use the [grip test](#usb-c-strain-relief) below before committing to the shells. The trial omits the board.
 4. Print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, pilots, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/).
 
 ## Shell inserts
@@ -43,7 +43,18 @@ Work with the back half open, grille towards the bench. Both cones face the gril
 
 Insert the screen from outside. With the seam open, fit four M2.5 × 6 mm screws through the mounting ribs into the threaded board standoffs. Check the screw length against the board and avoid pressure on the glass.
 
-Use the USB TO UART port with the elbow pointing towards the seam. The model allows a 14 × 13.4 × 11.6 mm plug body, 7 mm of insertion travel and a 4.2 mm cable following a 20 mm centreline bend. The split exit has 5.3 mm clear width with 45° roofs. This is a cable guide. Provide slack and external strain relief. A pre-coiled pink section gives the illustrated curl. The power lead connects directly to the board. Leave BAT empty.
+Use the USB TO UART port with the elbow pointing towards the seam. The model allows a 14 × 13.4 × 11.6 mm plug body, 7 mm of insertion travel and a 4.2 mm cable following a 20 mm centreline bend. A removable silicone sleeve grips the straight jacket just inside the 5.3 mm split outlet. A pre-coiled pink section gives the illustrated curl. The power lead connects directly to the board. Leave BAT empty.
+
+## USB-C strain relief
+
+[![How the sleeve wraps the jacket and sits behind the tail stop](Renders/One-tail.svg)](Renders/One-tail.svg)
+
+The two printed halves form the clamp. The reduced opening catches the sleeve and the silicone grips the cable by friction. There are no extra fasteners. **The cable can still slip.** Until tested, use an external desk cable clip as a second anchor with slack between the clip and the pig.
+
+1. **Prepare the sleeve.** Check the jacket diameter on the straight section of your actual lead. The starting dimensions assume a round 4.2 mm jacket. Cut 8 mm from loose soft silicone tube with a 4 mm bore and 8 mm outside diameter. Slit one wall lengthwise while the tube is off the cable. Wrap the sleeve around the jacket. Keep it off the moulded boot and the curved section.
+2. **Try the [USB sample](One/PrusaSlicer/Piggy-Trial.3mf) first.** Clear support residue, bridge droop and the brim. Seat the sleeve against the outer stop in the taller piece, slit facing sideways along the seam. Leave the inner lead relaxed. Check the plug stays seated without spring pressure. Hold the two sample halves together with a padded clamp on the flat faces. The faces must meet without forcing them. Keep the plug free of the board.
+3. **Check for slip.** Mark the jacket at the exit. Apply a gentle, gradual pull to the external lead, straight and then at an angle. Watch the mark and the loose plug. Reject the fit if the mark moves, the plug shifts, the sleeve escapes, or the seam lifts. Reopen and inspect the jacket for lasting dents, cuts or flattening. Repeat after the sleeve has been compressed for a while. Never test by pulling on a connected USB port.
+4. **Fit in the pig.** With power disconnected, seat the plug fully, leave a relaxed bend inside and place the sleeve in the matching pockets. Make sure its edges stay inside the recess as the halves meet. If the grip is loose or the seam resists closing, adjust the sleeve or [pocket dimensions](One/#change-a-dimension) and retest. Do not use the case screws to force the seam shut. Opening the shell releases the grip, so support the lead when servicing.
 
 ## Optional camera
 
@@ -55,7 +66,7 @@ The [exploded view](Renders/One-assembly.png) shows the optional camera parts en
 
 ## Close and service
 
-Route the harness through the open centre of the case, away from the tail, speaker cone and shell screws. Close the halves around the USB jacket. Start all four **M4 × 50 mm** screws through the holes around the grille into the brass inserts. Tighten gradually by hand in a diagonal pattern. Check for a flat seam and four planted feet. The screen interface and music controls are illustrative. Test sound at low volume and confirm the microphones work with the case closed.
+Route the harness through the open centre of the case, away from the tail, speaker cone and shell screws. Close the halves around the seated USB sleeve. Start all four **M4 × 50 mm** screws through the holes around the grille into the brass inserts. Tighten gradually by hand in a diagonal pattern. Check for a flat seam and four planted feet. The screen interface and music controls are illustrative. Test sound at low volume and confirm the microphones work with the case closed.
 
 To service either driver, unplug the supply, remove the four case screws and open the seam slowly. Disconnect the harness before separating the halves fully. The grille stays with the back.
 

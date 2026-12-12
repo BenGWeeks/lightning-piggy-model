@@ -33,13 +33,15 @@ The grille is part of the back. Both speakers load from the open centre seam. Fo
 | **Same Sky GF0668 · 66 mm** | Four mounting ears attach to the internal shoulder. Uses the board amplifier. | None |
 | **Adafruit 3968 · 40 mm** | An adapter uses the same four pilots. A padded strap holds the magnet. Requires its own amplifier. | [Adapter and strap](One/PrusaSlicer/) |
 
+The pink USB-C tail has a [split silicone sleeve](BUILD.md#usb-c-strain-relief) inside the case. The two halves clamp it behind a narrow outlet. Test the grip with the actual cable before fitting the electronics.
+
 The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. Both speaker choices use the same camera-ready display half.
 
 ## Assembly
 
 [![Exploded assembly with the integral grille, internal 66 mm driver, screws, brass inserts, cable, display shell, Waveshare board and enlarged optional camera assembly](Renders/One-assembly.png)](Renders/One-assembly.png)
 
-Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **532 g of PLA and 30 h 16 min** for both shells, including support material.
+Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **533 g of PLA and 30 h 20 min** for both shells, including support material.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

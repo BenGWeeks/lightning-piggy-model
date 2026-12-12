@@ -10,6 +10,7 @@ For one [Lightning Piggy](README.md), print the same [Display](One/Print/Display
 | 4 | [M4 brass heat-set inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) | Ø6 mm outside × 6 mm long, threaded through. Fit flush in the display half. Allow one spare for the [joint test](One/PrusaSlicer/Piggy-Joint.3mf). |
 | 1 | 2.5 mm hex key | Use the long arm through the four recessed access holes on the back. |
 | 1 | Pink right-angle USB-C lead | Slim moulding and 4.2 mm jacket in the [trial](One/Print/Trial.stl). A pre-coiled section makes the curl. |
+| 1 | 8 mm length of silicone tubing, Ø4 mm inside × Ø8 mm outside | [RS PRO 273-2528](https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2732528) is a dimensional example. Slit lengthwise off the cable. [Test the grip](BUILD.md#usb-c-strain-relief) with the actual jacket. |
 | 1 | Compatible USB power source | One permanent USB connection. No battery or panel adapter. |
 | As needed | Soft foam, insulated wire and heat shrink | Keep foam on rigid surfaces only. Insulate exposed terminals. |
 

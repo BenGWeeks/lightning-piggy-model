@@ -183,6 +183,7 @@ def arrange(
         label(172, -126, "Brass inserts", "4 × M4 · Ø6 × 6 mm", (-35, -150, -37))
         label(-201, 159, "Back half", "Integral grille", (0, 304, 24))
         label(-64, 104, "66 mm speaker", "Same Sky GF0668", (0, 105, 29))
+        label(-36, 163, "Cable grip", "Split silicone sleeve", (91.6, -106, 86.598))
         label(67, 163, "USB-C tail", "Right-angle plug", (65, -154, 87))
         label(203, 163, "Display half", "Camera-ready eye", (-78, -241, 32))
         label(344, 163, "Waveshare ESP32-P4", "4.3-inch touchscreen", (1, -449, 23))

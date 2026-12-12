@@ -358,6 +358,17 @@ sp.bezier_points[0].handle_right_type = "VECTOR"
 obj = b.data.objects.new("Permanent lead", curve)
 s.collection.objects.link(obj)
 obj.data.materials.append(rubber)
+if one:
+    # The sleeve sits on the straight tangent of the tail. Keep the jacket
+    # centred between the end of the bend and the outside face.
+    sp.bezier_points[3].handle_right_type = "VECTOR"
+    sp.bezier_points[4].handle_left_type = "VECTOR"
+    b.ops.mesh.primitive_cylinder_add(
+        vertices=64, radius=1, depth=8, location=(C + 88.6, 0, z),
+        rotation=(0, math.pi / 2, 0),
+    )
+    sleeve = put(mat("Silicone sleeve", (0.12, 0.72, 0.66), 0.5))
+    sleeve.scale = (4.32, 3.8, 1)
 cable_group = set(s.objects) - before_cable
 if audio_parts:
     for part in cable_group:

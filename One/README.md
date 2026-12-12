@@ -8,13 +8,14 @@ The native document and STEP assembly contain six solids at a common origin. Pri
 
 ## Change a dimension
 
-Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 117 entries and 39 user parameters. Distances are millimetres.
+Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 119 entries and 42 user parameters. Distances are millimetres.
 
 | Change | Parameters and dependencies |
 |---|---|
 | Body | LengthRadius 99, HeightRadius 68, Depth 64. The eye location is fixed to the camera holder. The original sole curves use FootScale 26. |
 | Screen | GlassWidth 114.4, GlassHeight 66.8, GlassGap 0.5 and Recess 7. The bezel follows the glass. The PCB opening and plug shape are board-specific. |
 | Display mounting | MountPitchX 92 and MountPitchZ 50 drive all four holes, ribs and driver clearances. |
+| USB grip | GripLength 8.6 along the cable, GripWidth 9.5 across it and GripDepth 3.8 per half. TailRadius 2.65 sets half the outlet width. Keep a shoulder between the pocket and the outlet. |
 | Case | BoltSpan 70, BoltDrop 37. Four screws are spread above and below the speaker. |
 | Display side of joint | InsertBore 5.8, InsertDepth 6, TipBore 4.5 and TipDepth 20. Both depths start at the seam. |
 | Back side of joint | ShellClearance 4.75, HeadDiameter 8, HeadPlane 40 and ToolDiameter 10. The 90° countersink follows the two diameters. |
@@ -39,9 +40,15 @@ Both fastener axes on the original Robotechy left and right STLs were measured a
 
 The original meshes show no separate fillet or chamfer at the pocket mouth, shoulder or access rim. The countersink is conical. Very small edge breaks below mesh resolution cannot be ruled out. The [joint sample](Print/Joint.stl) is a cut through the upper front joint of the current STEP.
 
+## Tail grip
+
+The [sleeve](../BUILD.md#usb-c-strain-relief) sits in the straight run from X = 87 to 95.6 mm. A nominal 8 mm cut rests against the outward shoulder with 0.6 mm spare at the bend end. The 7.6 mm closed jaw spacing around a Ø4.2 jacket leaves 1.7 mm per side for a 2 mm silicone wall. That gives **0.3 mm nominal squeeze per side** across most of the sleeve. The bend relief adds about 0.09 mm on the display side at the inner end. The three sampled sections of the retaining shoulder on each half were at least 2.89 mm thick. Reduce GripDepth to increase squeeze or increase it to reduce squeeze. If the cable diameter changes, check the entire path and confirm that the outlet still retains the sleeve.
+
+The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse with the same cross-sectional area as the tube plus the cable. It checks that the envelope fits and hits the retaining shoulder when translated 1 mm outwards. This geometric check cannot determine grip, compression set or a rated pull force. Recheck with the [actual lead and test pieces](PrusaSlicer/Piggy-Trial.3mf).
+
 ## Verification
 
-- SolidCraft evaluated the native timeline without warnings or imported base features. A trial edit changed GlassGap to 0.6, TailRadius to 2.85 and SlotWidth to 2.55 mm. All six bodies stayed closed. Open Cascade read back six valid solids. Each main STL is watertight, on the bed and within 0.2% of the CAD volume.
+- SolidCraft evaluated the native timeline without warnings or imported base features. All six bodies stayed closed. Open Cascade read back six valid solids. Each main STL is watertight, on the bed and within 0.2% of the CAD volume.
 - Both sides use the same smooth cross-sections with an even radius function across the seam. The previous forehead dipped about 3.2 mm at X = −60 near the joint. In the new mesh the height falls only about 0.05 mm over the first 5 mm there. There is no decorative coin recess. A printed joint line can still show.
 - The bezel is cut into the shell. At the four samples just outside the glass corners the body sits 2.3–3.7 mm beyond the Y = −55 glass reference. The sampled USB elbow roof and end walls were at least 2.0 and 3.1 mm. The 7 mm insertion envelope and 4.2 mm lead cleared the plastic.
 - The display glass and four standoffs from the [20260411 Waveshare model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip) cleared the display half. These checks cover five selected solids. Other board components, moulded connectors, wire bends and battery hardware were outside this check.
@@ -76,6 +83,6 @@ The studio uses the local [vendor meshes](../Previous-BUILD.md#studio-renders) a
 
     python Source/studio.py B front 1770 10
     python Source/studio.py B back 1770 10
-    python Source/studio.py B assembly 2560 9
+    python Source/studio.py B assembly 2400 7
     python Source/studio.py B inside 2048 8
     python Source/studio.py B beds 1420 6
