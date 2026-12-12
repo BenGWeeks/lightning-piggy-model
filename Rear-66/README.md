@@ -1,14 +1,16 @@
 # Classic with a 66 mm rear speaker
 
-[![Classic with illustrated playback controls and a pink USB-C tail](../Renders/B-night66.png)](../Renders/B-night66.png)
+[![Classic with illustrated playback controls and a pink USB-C tail](../Renders/B-sunrise66.png)](../Renders/B-sunrise66.png)
 
-[![The 88 mm bolt grille opposite the touchscreen and pink USB-C tail](../Renders/B-reverse66.png)](../Renders/B-reverse66.png)
+[![The 88 mm bolt grille opposite the touchscreen and pink USB-C tail](../Renders/B-coral66.png)](../Renders/B-coral66.png)
 
-The **Same Sky GF0668** fits inside the existing Classic outline in CAD. Four screws pass through the removable grille and the speaker’s mounting ears into the printed back. The existing screen half and pink USB-C cable stay in place. Leave the nose empty.
+The **Same Sky GF0668** fits inside the existing Classic outline in CAD. Four screws pass through the removable grille and the speaker’s mounting ears into the printed back. The current SolidCraft version has shallow nostrils, no nose speaker cavity and a paired 45° cable exit. Use both halves from the same version.
 
-[Editable SolidCraft model](../SolidCraft/Classic-66.sc) · [Native print set](../SolidCraft/Print/) · [Classic display half](../P4/B-Classic/Display.stl) · [Replacement back](Back.stl) · [Grille](Grille.stl) · [Test print](Well-test.stl) · [SolidWorks STEP](Rear.step) · [CAD checks](../Checks/Rear-66.txt)
+[PrusaSlicer PLA projects](../SolidCraft/PrusaSlicer/) · [Editable SolidCraft model](../SolidCraft/Classic-66.sc) · [Native print set](../SolidCraft/Print/) · [Complete STEP](../SolidCraft/Classic-66.step)
 
-[![Exploded view of the full Classic including both board microphones](../Renders/B-assembly66.png)](../Renders/B-assembly66.png)
+**Earlier CadQuery set** · [Classic display half](../P4/B-Classic/Display.stl) · [Replacement back](Back.stl) · [Grille](Grille.stl) · [Test print](Well-test.stl) · [SolidWorks STEP](Rear.step) · [CAD checks](../Checks/Rear-66.txt)
+
+[![Exploded view of the full Classic including both board microphones](../Renders/B-parts66.png)](../Renders/B-parts66.png)
 
 The board faces the viewer so both microphones are visible. The acoustic path through the shell still needs testing. The screen interface is illustrative. The USB-C lead is shortened in the exploded view.
 
@@ -30,7 +32,7 @@ Use the [standard BOM](../BOM.md) with these substitutions. Skip the 28 mm speak
 
 ## Print and assemble
 
-1. Print [Well-test.stl](Well-test.stl) and [Grille.stl](Grille.stl) at 100% first. The sample reproduces the mounting shoulder, pilots, solder relief and top of the wiring hole. The grille prints outer face down. Check the small screw recess bridges in your slicer. Print the full back seam down once the sample fits.
+1. Start with the [two-piece USB trial](../SolidCraft/PrusaSlicer/). Print [Well-test.stl](Well-test.stl) and the [current grille](../SolidCraft/Print/Grille.stl) at 100% first. The sample reproduces the mounting shoulder, pilots, solder relief and top of the wiring hole. The grille prints outer face down. Check the small screw recess bridges in your slicer. Print the full back seam down once the sample fits.
 2. Dry-fit the speaker from outside, cone out, with the terminals towards the tail. Its ears should lie flat. Try all four screws through the grille, washers and ears. Check the foam compresses gently and the grille seats without bowing the frame. Remove the driver for soldering.
 3. With USB disconnected, feed the bare ends of the harness from the centre seam through the Ø7 mm hole into the well. Solder to the marked eyelets. [Waveshare H4](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf) pin 1 goes to + and pin 2 to −. Keep both wires isolated from ground. Leave service slack and secure the wire clear of the cone.
 4. Seat the speaker, pads and grille. Tighten evenly in a diagonal pattern. The 15 rows of slots provide about 1,277 mm² of open area. Connect the harness to SPK, fit the [display and tail](../BUILD.md) and check for trapped wires before closing the halves.
@@ -50,7 +52,7 @@ The [manufacturer STEP](https://www.sameskydevices.com/product/resource/3dmodel/
 
 The [checks](../Checks/Rear-66.txt) cover the actual STEP, extra basket and terminal space, a straight insertion path, screw clearances, the wire passage and both original shell screw access holes. They exclude wire bends, physical thread engagement, diaphragm travel, print shrinkage and foam compression.
 
-Import [Rear.step](Rear.step) and [Display.step](../P4/B-Classic/Display.step) at their common origin. To add the speaker yourself, rotate the vendor STEP 180° around X, then translate by (0, 60.5, 0) mm. The supplier model stays local under [Same Sky’s terms](https://www.sameskydevices.com/cad-model-terms).
+For the current version, use the [three-body STEP](../SolidCraft/Classic-66.step). For the earlier version, import [Rear.step](Rear.step) and [Display.step](../P4/B-Classic/Display.step) at their common origin. To add the speaker yourself, rotate the vendor STEP 180° around X, then translate by (0, 60.5, 0) mm. The supplier model stays local under [Same Sky’s terms](https://www.sameskydevices.com/cad-model-terms).
 
 To regenerate, download STEP AP214 from the manufacturer. Use the [CAD and studio environments](../BUILD.md#studio-renders) and run the following from the repository root. The first command also writes the local SolidWorks reference assembly to `.vendor/Rear-66-reference.step`.
 

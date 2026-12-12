@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -11,11 +12,14 @@ from mathutils import Matrix, Vector
 root = Path(__file__).resolve().parents[1]
 key, view, width, samples = sys.argv[-4:]
 music = view in ("night66", "reverse66")
-diagram = view == "assembly66"
+native = view in ("sunrise66", "coral66", "parts66", "plates66")
+diagram = view in ("assembly66", "parts66")
 audio_parts = view == "speaker66"
-large = music or diagram or audio_parts or view == "grille66"
+large = native or music or diagram or audio_parts or view == "grille66"
 grille = large or view == "grille"
 back_folder = root / ("Rear-66" if large else "Rear-40")
+if native:
+    back_folder = root / ".vendor" / "Classic-66"
 if grille and key != "B":
     raise ValueError("The optional rear grille fits Classic only")
 rear = view == "mounts"
@@ -101,18 +105,28 @@ def cube(loc, dims, m, r=0):
 
 shells = []
 for name, rot in [("Display", 90), ("Back", -90)]:
-    source = back_folder if grille and name == "Back" else folder
+    source = back_folder if native or (grille and name == "Back") else folder
     b.ops.wm.stl_import(filepath=str(source / (name + ".stl")))
     o = put(pink)
+    if native and view != "plates66":
+        # Paint only the inside of the recessed eye. No extra printed insert.
+        o.data.materials.append(ink)
+        for face in o.data.polygons:
+            x, y, z = face.center
+            if (
+                x < eye[0] - E + 7.1
+                and math.hypot(abs(y) - abs(eye[1]), z - eye[2]) < 5.01
+            ):
+                face.material_index = 1
     shells.append(o)
-    o.rotation_euler.x = math.radians(rot)
+    o.rotation_euler.x = 0 if native else math.radians(rot)
     o.location.y = -0.072 if rot > 0 else 0.072
     b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
     # Subtle layer texture in actual print coordinates.
 nt = pink.node_tree
 tex = nt.nodes.new("ShaderNodeTexCoord")
 wave = nt.nodes.new("ShaderNodeTexWave")
-wave.bands_direction = "Z"
+wave.bands_direction = "Y" if native else "Z"
 wave.inputs["Scale"].default_value = 9
 nt.links.new(tex.outputs["Object"], wave.inputs["Vector"])
 bump = nt.nodes.new("ShaderNodeBump")
@@ -140,8 +154,8 @@ def speaker(location):
 if grille:
     b.ops.wm.stl_import(filepath=str(back_folder / "Grille.stl"))
     cover = put(mat("Coral grille", (0.84, 0.135, 0.23), 0.42))
-    cover.rotation_euler.x = math.pi / 2
-    cover.location.y = 69.072
+    cover.rotation_euler.x = 0 if native else math.pi / 2
+    cover.location.y = 0.072 if native else 69.072
     if large:
         # The GF0668 grille has its outer fillet in the CAD already.
         b.ops.object.shade_smooth_by_angle(angle=0.5)
@@ -191,6 +205,7 @@ eyes = []
 for side in [-1, 1]:
     cylinder(eye[0] - E + 4.5, side * abs(eye[1]), eye[2], 4.8, 0.14, ink)
     eyes.append(b.context.object)
+    eyes[-1].hide_render = native
 before_screen = set(s.objects)
 cy = -D + 2 + inset
 # Use the manufacturer's full board for all new renders.
@@ -267,7 +282,7 @@ for i in range(4):
     )
 text("124,680", -41, -0.8, 19.6, white)
 text("sats", 19, -3, 10.3, amber)
-if music:
+if music or native:
     poly([(-41, -14), (-41, -22), (-34.6, -18)], amber)
     rose = mat("Rose", (1, 0.06, 0.28), 0.5, 1.1)
     for i in range(39):
@@ -443,7 +458,27 @@ def light(pos, w, size, c, target=(0, 0, 0)):
     aim(o, target)
 
 
-if music:
+if native and not diagram:
+    s.render.resolution_y = round(int(width) * 0.62)
+    s.world.node_tree.nodes["Background"].inputs[0].default_value = (
+        0.35,
+        0.32,
+        0.34,
+        1,
+    )
+    floor.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (
+        0.15,
+        0.40,
+        0.44,
+        1,
+    )
+    side = 1 if view == "coral66" else -1
+    light((-250, side * 210, 360), 305, 240, (1, 0.84, 0.76))
+    light((205, side * 215, 145), 115, 285, (0.72, 0.86, 1))
+    light((60, -side * 270, 245), 430, 220, (1, 0.79, 0.69))
+    light((-305, -side * 45, 40), 45, 160, (1, 0.48, 0.39))
+    light((105, -side * 400, 180), 185, 290, (0.74, 1, 0.94), (120, -side * 345, base))
+elif music:
     # A low soft box for the cheek, two coloured edge lights and a satin floor.
     s.world.node_tree.nodes["Background"].inputs[0].default_value = (
         0.052,
@@ -578,6 +613,10 @@ elif diagram:
         metal,
         ink,
     )
+elif native:
+    o.location = (-315, 555, 171) if view == "coral66" else (-325, -545, 143)
+    aim(o, (31, 0, -10))
+    o.data.lens = 65
 elif grille:
     o.location = (-225, 595, 182)
     aim(o, (32, 0, -8))
@@ -595,4 +634,22 @@ else:
     o.location = (-350 * f, -568 * f, 174 * f)
     aim(o, (30, -6, -6))
     o.data.lens = 66
+if view == "plates66":
+    from plates import arrange
+
+    thumbnails = os.getenv("PIGGY_THUMBNAILS")
+    arrange(
+        root,
+        o,
+        pink,
+        cover.data.materials[0],
+        mat,
+        cube,
+        light,
+        aim,
+        bpyFont,
+        thumbnails,
+    )
+    if thumbnails:
+        sys.exit(0)
 b.ops.render.render(write_still=True)

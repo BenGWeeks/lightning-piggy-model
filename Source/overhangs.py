@@ -1,17 +1,19 @@
 """Group steep faces of assembled STL triangles by relative position on the bed."""
 
 import glob
+import sys
 
 import numpy as np
 import trimesh as tm
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
-for p in sorted(glob.glob("P4/*/*.stl")):
+for p in sorted(sys.argv[1:] or glob.glob("P4/*/*.stl")):
     m = tm.load(p)
     print(p, "volume", m.is_volume, "bounds", m.extents.round(2))
     assert m.is_volume and np.min(m.bounds[0, 2]) > -0.01
     mask = (m.face_normals[:, 2] < -0.75) & (m.triangles_center[:, 2] > 0.25)
+    print("Steep area mm2", round(m.area_faces[mask].sum(), 2))
     adj = m.face_adjacency
     i, j = adj[np.all(mask[adj], axis=1)].T
     n, lab = connected_components(

@@ -185,7 +185,8 @@ def form():
 
 def character():
     param("SnoutRadius", N)
-    param("SpeakerRadius", 14.5)
+    if variant == "standard":
+        param("SpeakerRadius", 14.5)
     param("EyeRadius", E)
     param("FootScale", F)
     param("PupilRadius", 5)
@@ -283,12 +284,32 @@ def character():
     )
     round_edges("Pupil edge", "Pupil", [[ex - E + 7, ey, ez + 5]], 1.3)
     combine("Cut pupil", "Display", ["Pupil"], "cut")
-    for n, x, r, h in [
-        ("Sound chamber", 2.5, "SpeakerRadius", 7),
-        ("Rim land", 9, 12.8, 3),
-        ("Speaker seat", 11.4, "SpeakerRadius", 6.7),
-    ]:
-        cyl(n, "Display", "cut", "X", [f"-LengthRadius-9+{x}", 0, 0], r, h)
+    if variant == "standard":
+        for n, x, r, h in [
+            ("Sound chamber", 2.5, "SpeakerRadius", 7),
+            ("Rim land", 9, 12.8, 3),
+            ("Speaker seat", 11.4, "SpeakerRadius", 6.7),
+        ]:
+            cyl(n, "Display", "cut", "X", [f"-LengthRadius-9+{x}", 0, 0], r, h)
+        box(
+            "Lead space",
+            "Display",
+            "cut",
+            ["-LengthRadius+6.4", -2.8, -25.2],
+            11.6,
+            5.6,
+            13.2,
+        )
+        box("Lead bend", "Display", "cut", ["-LengthRadius+11", -3.5, -17], 7, 7, 18)
+        box(
+            "Lead channel",
+            "Display",
+            "cut",
+            ["-LengthRadius+9", -3.5, -3],
+            "LengthRadius-39",
+            7,
+            6,
+        )
     cyl(
         "Nostril",
         "Display",
@@ -297,25 +318,6 @@ def character():
         ["-LengthRadius-10", -9, 0],
         "NostrilRadius",
         5,
-    )
-    box(
-        "Lead space",
-        "Display",
-        "cut",
-        ["-LengthRadius+6.4", -2.8, -25.2],
-        11.6,
-        5.6,
-        13.2,
-    )
-    box("Lead bend", "Display", "cut", ["-LengthRadius+11", -3.5, -17], 7, 7, 18)
-    box(
-        "Lead channel",
-        "Display",
-        "cut",
-        ["-LengthRadius+9", -3.5, -3],
-        "LengthRadius-39",
-        7,
-        6,
     )
     sketch("Coin recess", "YZ", -12)
     line(
@@ -340,7 +342,11 @@ def rect(name, offset, x, w, h, r):
 def display():
     param("ScreenX", C)
     param("Recess", inset)
+    param("GlassWidth", 114.4)
+    param("GlassHeight", 66.8)
     param("GlassGap", 0.5)
+    param("MountPitchX", 92)
+    param("MountPitchZ", 50)
     param("MountHole", 3.1)
     param("DriverBore", 7)
     param("MountWeb", 3)
@@ -352,31 +358,21 @@ def display():
         cmd("appearance.assign", bodies=[part], color="#ff779c")
     rect("PCB opening", "-Depth-2", "ScreenX+1.25", 109.5, 63.4, 1.2)
     extrude("Through window", panel, "cut", "Depth+4")
-    rect(
-        "Glass outline",
-        "-Depth+Recess-16.95",
-        "ScreenX",
-        "114.4+2*GlassGap",
-        "66.8+2*GlassGap",
-        "2.1+GlassGap",
-    )
+
+    def glass(name, offset, gap="GlassGap"):
+        rect(
+            name,
+            "-Depth+Recess" + offset,
+            "ScreenX",
+            f"GlassWidth+2*({gap})",
+            f"GlassHeight+2*({gap})",
+            "2.1+" + gap,
+        )
+
+    glass("Glass outline", "-16.95")
     extrude("Glass seat", panel, "cut", 20)
-    rect(
-        "Inner bezel",
-        "-Depth+Recess+1.05",
-        "ScreenX",
-        "114.4+2*GlassGap",
-        "66.8+2*GlassGap",
-        "2.1+GlassGap",
-    )
-    rect(
-        "Outer bezel",
-        "-Depth+Recess-13.95",
-        "ScreenX",
-        "144.4+2*GlassGap",
-        "96.8+2*GlassGap",
-        "17.1+GlassGap",
-    )
+    glass("Inner bezel", "+1.05")
+    glass("Outer bezel", "-13.95", "GlassGap+15")
     loft("Flared bezel", panel, "cut", ["Inner bezel", "Outer bezel"])
     sketch("Elbow profile", "YZ", "ScreenX+53")
     line(
@@ -399,30 +395,38 @@ def display():
     arc("l1.end", ["ScreenX+77", -9], ["ScreenX+89", -3])
     line(["a1.end", ["ScreenX+89", 1], ["ScreenX+70", 1], "l1.start"])
     extrude("Bend relief", panel, "cut", 6.5)
-    for part, pos in ((panel, 73), ("Back", 54)):
-        cyl(
-            part + " cable exit",
-            part,
-            "cut",
-            "X",
-            [f"ScreenX+{pos}", 0, "TailHeight"],
-            "TailRadius",
-            135 - pos,
-        )
+    # Two round sides tangent to 45 degree roofs. Each half prints from Y=0.
+    sketch("Tail clearance", "YZ", "ScreenX+73")
+    tangent = "TailRadius/sqrt(2)"
+    peak = "TailRadius*sqrt(2)"
+    upper = "TailHeight+" + tangent
+    lower = "TailHeight-" + tangent
+    arc(["-" + tangent, upper], [0, "TailHeight+TailRadius"], [tangent, upper])
+    line(["a1.end", [peak, "TailHeight"], [tangent, lower]])
+    arc("l2.end", [0, "TailHeight-TailRadius"], ["-" + tangent, lower])
+    line(["a2.end", ["-" + peak, "TailHeight"], "a1.start"])
+    finish()
+    cmd(
+        "solid.extrude",
+        name="Split tail exit",
+        distance=62,
+        operation="cut",
+        targets=[panel, "Back"],
+    )
     for i, x in enumerate(["-BoltSpan/2", "BoltSpan/2"], 1):
         cyl(f"Pilot {i}", panel, "cut", "Y", [x, -14, "-BoltDrop"], "Pilot", 15)
         cyl(f"Fastener {i}", "Back", "cut", "Y", [x, -1, "-BoltDrop"], 1.8, 9)
         cyl(f"Access {i}", "Back", "cut", "Y", [x, 6, "-BoltDrop"], 4, 90)
     y = "-Depth+Recess+13.15"
     h = "Depth-Recess-13.15"
-    for i, (x, z) in enumerate(
-        [(x, z) for x in ["ScreenX-43.75", "ScreenX+48.25"] for z in [-25, 25]], 1
-    ):
+    columns = ["ScreenX+2.25-MountPitchX/2", "ScreenX+2.25+MountPitchX/2"]
+    rows = ["-MountPitchZ/2", "MountPitchZ/2"]
+    for i, (x, z) in enumerate([(x, z) for x in columns for z in rows], 1):
         box(
             f"Support {i}",
             panel,
             "join",
-            [x + "-5.25", y, min(z, 1.32 * z)],
+            [x + "-5.25", y, z + "-8" if z.startswith("-") else z],
             10.5,
             h,
             8,
@@ -466,13 +470,29 @@ def audio(large):
     top = "Depth-Plate"
     cyl("Grille rebate", "Back", "cut", "Y", [0, top, 0], "CoverRadius+CoverGap", 10)
     if large:
-        cyl("Speaker flange", "Back", "cut", "Y", [0, 59, 0], 42.3, 12)
-        cyl("Speaker well", "Back", "cut", "Y", [0, 12, 0], "BasketRadius", 51)
-        rect("Terminal relief", 12, 31, 19, 35, 4)
+        cyl("Speaker flange", "Back", "cut", "Y", [0, top + "-5.6", 0], 42.3, 12)
+        cyl(
+            "Speaker well",
+            "Back",
+            "cut",
+            "Y",
+            [0, top + "-52.6", 0],
+            "BasketRadius",
+            51,
+        )
+        rect("Terminal relief", top + "-52.6", 31, 19, 35, 4)
         extrude("Solder tag clearance", "Back", "cut", 50)
     else:
-        cyl("Magnet cavity", "Back", "cut", "Y", [0, 26, 0], "BasketRadius", 42)
-        cyl("Pad support", "Back", "join", "Y", [0, 25, 0], 8.5, 10)
+        cyl(
+            "Magnet cavity",
+            "Back",
+            "cut",
+            "Y",
+            [0, top + "-38.6", 0],
+            "BasketRadius",
+            42,
+        )
+        cyl("Pad support", "Back", "join", "Y", [0, top + "-39.6", 0], 8.5, 10)
         for i, x in enumerate([-6.35, 6.35]):
             cyl(f"Amplifier mount {i + 1}", "Back", "cut", "Y", [x, -1, 6.51], 0.85, 8)
     cyl(
@@ -493,27 +513,29 @@ def audio(large):
         cap,
         "join",
         "Y",
-        [0, 62.5 if large else 62.6, 0],
+        [0, top + ("-2.1" if large else "-2"), 0],
         32.4 if large else 20.4,
         2.3 if large else 2.2,
     )
-    cyl("Throat", cap, "cut", "Y", [0, 62, 0], 30.2 if large else 17.5, top + "-62")
+    cyl("Throat", cap, "cut", "Y", [0, top + "-2.6", 0], 30.2 if large else 17.5, 2.6)
     for i, (x, z) in enumerate(screws, 1):
         cyl(
             f"Grille pilot {i}",
             "Back",
             "cut",
             "Y",
-            [x, 47.6, z],
+            [x, top + "-17", z],
             "GrillePilot",
             13 if large else 18,
         )
         if large:
-            cyl(f"Ear pad {i}", cap, "join", "Y", [x, 60.5, z], 3.75, 4.3)
-        cyl(f"Grille screw {i}", cap, "cut", "Y", [x, 60, z], 1.8, 10)
-        cyl(f"Screw head {i}", cap, "cut", "Y", [x, 66.2, z], 3.45, 4)
+            cyl(f"Ear pad {i}", cap, "join", "Y", [x, top + "-4.1", z], 3.75, 4.3)
+        cyl(
+            f"Grille screw {i}", cap, "cut", "Y", [x, top + "-4.6", z], 1.8, "Plate+5.6"
+        )
+        cyl(f"Screw head {i}", cap, "cut", "Y", [x, "Depth-2.8", z], 3.45, 4)
     rows, r, scale = (7, 29.6, 1.65) if large else (4, 17, 1)
-    sketch("Vent rows", "XZ", 63)
+    sketch("Vent rows", "XZ", top + "-1.6")
     for row in range(-rows, rows + 1):
         z = f"SlotPitch*({row})"
         length = f"sqrt(({r}-SlotWidth/2)^2-({z})^2)"
@@ -523,7 +545,7 @@ def audio(large):
             p1=[length, z],
             width="SlotWidth",
         )
-    extrude("Horizontal slots", cap, "cut", 7)
+    extrude("Horizontal slots", cap, "cut", "Plate+2.6")
     sketch("Lightning mark", "XZ", top)
     line(
         [

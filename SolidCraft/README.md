@@ -19,7 +19,7 @@ Both pictures are SolidCraft snapshots of the printable parts. The electronics, 
 | [Classic.sc](Classic.sc) | 28 mm nose | Display, Back |
 | [Plump.sc](Plump.sc) | 28 mm nose | Display, Back |
 
-All designs have a native SolidCraft timeline with editable section sketches, lofts, fillets, booleans and cuts. The half with the screen is called **Display**. **Back** starts as its mirror before either side gets its own openings. For a rear speaker, leave the nose empty. Use the [bill of materials](../BOM.md) for the matching hardware.
+All designs have a native SolidCraft timeline with editable section sketches, lofts, fillets, booleans and cuts. The half with the screen is called **Display**. **Back** starts as its mirror before either side gets its own openings. The rear-speaker files omit the nose chamber and wiring channel. Both nostrils are blind recesses. A single sketch cuts the matching cable grooves across both halves. Use the [bill of materials](../BOM.md) for the matching hardware.
 
 ## Edit the model
 
@@ -27,21 +27,28 @@ Save a working copy, then use **Parameters** to change a dimension. Use the save
 
 | Parameter | Classic 66 default | Effect |
 |---|---:|---|
+| GlassWidth / GlassHeight | 114.4 / 66.8 mm | Glass seat and both edges of the flared bezel |
+| MountPitchX / MountPitchZ | 92 / 50 mm | Standoff spacing, shared by the four ribs, bosses and tool bores |
+| Depth / Plate | 69 / 4.4 mm | Half-depth and grille thickness. The driver seat and grille features follow the underside of the plate |
 | GlassGap | 0.5 mm | Clearance on each side of the glass |
 | Recess | 7.5 mm | Screen inset, also locates the mounts and plug recess |
 | MountHole | 3.1 mm | Diameter of each screen screw passage |
 | DriverBore | 7 mm | Diameter of the tool access holes |
 | MountWeb | 3 mm | Thickness under the display screw heads |
-| TailRadius | 2.65 mm | Radius of the split cable exit |
+| TailRadius | 2.65 mm | Clear radius within the exit. Round sides meet 45° roofs |
 | USBTravel | 7 mm | Additional plug insertion space |
 | CoverGap | 0.35 mm | Radial clearance around the grille |
 | FixingPitch | 52.2 mm | Grille and speaker hole spacing on each axis |
 | SlotWidth / SlotPitch | 2.2 / 3.8 mm | Grille vent width and spacing |
 | LengthRadius / HeightRadius | 104 / 73 mm | Half-dimensions of the body before the nose, feet and ears |
 
-Use the separate files for a different size or speaker. The camera seat, rear speaker mounting depths and several clearances are hardware-specific. Increasing the body depth or changing a single diameter will not automatically redesign them. The terminal relief and bolt artwork have free sketch coordinates. Recheck clearances and slice a test piece after changes.
+Use the separate files for a different size or speaker. The camera seat, PCB opening, connector position, cable bend and driver dimensions are hardware-specific. A change to the glass or screw pitch alone cannot adapt the whole model to a new board. The terminal relief and bolt artwork have free sketch coordinates. Recheck clearances and slice a test piece after changes.
 
 ## Print the 66 mm Classic
+
+Start with the [PrusaSlicer projects and USB trial](PrusaSlicer/). The [aligned STEP for SolidWorks](Classic-66.step) and the three main STLs come from the same SolidCraft design. The [trial STL](Print/Trial.stl) contains two cropped sections for fit testing.
+
+[![Print orientations on 250 × 210 mm beds](../Renders/B-plates66.png)](PrusaSlicer/)
 
 Use one each of [Display.stl](Print/Display.stl), [Back.stl](Print/Back.stl) and [Grille.stl](Print/Grille.stl). These were exported from the native document at its default dimensions. Print the halves seam down and the grille outside face down. The [speaker well sample](../Rear-66/Well-test.stl) and [display gauge](../Fit-tests/Display-mounts.stl) are useful for the stock hardware dimensions. The standard [assembly instructions](../BUILD.md) and [speaker instructions](../Rear-66/) cover the build.
 
@@ -58,3 +65,17 @@ Opening the supplied designs only requires SolidCraft. To regenerate one from th
 The size argument is A, B or C. Use the variant `standard` for the nose speaker, or `40`, `66` or `camera66` with B. Omit `--cache` for a smaller native file. The last command verifies the distributed files. The optional `--cli` argument specifies the path to the SolidCraft executable.
 
 The [generator](../Source/solidcraft_build.py) samples the untrimmed outer surface in each original Display.step to place the native section sketches. The saved designs have no external geometry dependency. Their loft is a close reconstruction. The original [STEP and STL files](../P4/) remain available for the earlier shape. See [validation results](../Checks/SolidCraft.md) for tolerances and limits.
+
+
+## Update the images
+
+In SolidCraft export Display, Back and Grille separately to `.vendor/Classic-66/` as STLs **in assembly coordinates**, with print-face alignment off. Keep the print-face exports in `SolidCraft/Print/`. Prepare the [Waveshare meshes](../BUILD.md#studio-renders) and [GF0668 mesh](../Rear-66/#fit-evidence-and-solidworks) locally. Run the studio commands in the Blender Python environment. The preview colours, painted eyes and screen graphics are illustrative.
+
+    python Source/studio.py B sunrise66 1680 10
+    python Source/studio.py B coral66 1680 10
+    python Source/studio.py B parts66 2160 8
+    python Source/studio.py B plates66 2070 7
+    mkdir -p /tmp/piggy-thumbs
+    PIGGY_THUMBNAILS=/tmp/piggy-thumbs python Source/studio.py B plates66 600 4
+
+Pass `--images /tmp/piggy-thumbs` to [the project generator](PrusaSlicer/#updating-the-projects) when refreshing the thumbnails.

@@ -1,0 +1,82 @@
+"""Print layouts and PrusaSlicer thumbnails, one centred STL per MK3S plate."""
+
+import math
+from pathlib import Path
+
+import bpy as b
+from mathutils import Vector
+
+
+def arrange(root, camera, pink, coral, mat, cube, light, aim, fonts, thumb_dir=None):
+    scene = b.context.scene
+    for obj in list(scene.objects):
+        if obj != camera:
+            obj.hide_render = True
+    scene.world.node_tree.nodes["Background"].inputs[0].default_value = (
+        0.24,
+        0.31,
+        0.42,
+        1,
+    )
+    bed = mat("Spring steel", (0.035, 0.063, 0.11), 0.58)
+    grid = mat("10 mm lines", (0.095, 0.15, 0.21), 0.6)
+    lettering = mat("Text", (0.80, 0.89, 0.99), 0.5, 0.44)
+    ground = mat("Desk", (0.012, 0.022, 0.052), 0.58)
+    cube((0, 0, -6), (2200, 1000, 2), ground)
+    pink.node_tree.nodes["Principled BSDF"].inputs["Normal"].links[0].from_node.inputs[
+        "Strength"
+    ].default_value = 0
+    pieces = []
+    names = (
+        ("Display", "Back", "Grille", "Trial")
+        if thumb_dir
+        else ("Display", "Back", "Grille")
+    )
+    for i, name in enumerate(names):
+        x = (i - 1) * 268
+        cube((x, 0, -2.5), (250, 210, 5), bed, 2)
+        for k in range(-12, 13):
+            cube((x + k * 10, 0, 0), (0.22, 202, 0.03), grid)
+        for k in range(-10, 11):
+            cube((x, k * 10, 0), (242, 0.22, 0.03), grid)
+        b.ops.wm.stl_import(
+            filepath=str(root / "SolidCraft" / "Print" / (name + ".stl"))
+        )
+        part = b.context.object
+        centre = sum((Vector(v) for v in part.bound_box), Vector()) / 8
+        part.location = (x - centre.x, -centre.y, 0)
+        part.data.materials.append(coral if i == 2 else pink)
+        b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
+        pieces.append((part, name, x))
+        label = b.data.curves.new(name, "FONT")
+        label.body = f"0{i + 1}    {name.upper()}"
+        label.align_x = "CENTER"
+        label.font = fonts[1]
+        label.size = 13
+        obj = b.data.objects.new(name, label)
+        obj.location = (x, -128, -4.9)
+        scene.collection.objects.link(obj)
+        obj.data.materials.append(lettering)
+        light((x - 123, -135, 345), 215, 210, (1, 0.82, 0.74), (x, 0, 0))
+        light((x + 50, 180, 185), 114, 170, (0.74, 0.86, 1), (x, 0, 0))
+    camera.data.type = "ORTHO"
+    camera.data.ortho_scale = 838
+    camera.location = (0, -445, 875)
+    aim(camera, (0, -4, 0))
+    scene.render.resolution_y = round(scene.render.resolution_x * 0.335)
+    if thumb_dir:
+        scene.render.resolution_x = scene.render.resolution_y = 256
+        scene.render.film_transparent = True
+        for obj in scene.objects:
+            if obj.type not in ("LIGHT", "CAMERA"):
+                obj.hide_render = True
+        for part, name, x in pieces:
+            part.hide_render = False
+            camera.location = (x - 140, -360, 690)
+            aim(camera, (x, 0, part.dimensions.z * 0.33))
+            camera.data.ortho_scale = max(part.dimensions) * (
+                1.7 if name == "Trial" else 1.22
+            )
+            scene.render.filepath = str(Path(thumb_dir) / (name + ".png"))
+            b.ops.render.render(write_still=True)
+            part.hide_render = True

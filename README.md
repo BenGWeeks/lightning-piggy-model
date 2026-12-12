@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://www.lightningpiggy.com/">Lightning Piggy</a> ·
   <a href="SolidCraft/">SolidCraft files</a> ·
+  <a href="SolidCraft/PrusaSlicer/">PrusaSlicer PLA</a> ·
   <a href="BOM.md">Bill of materials</a> ·
   <a href="Camera/">Camera eye</a> ·
   <a href="BUILD.md">Build guide</a> ·
@@ -13,13 +14,19 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-A 3D-printable home for a [Lightning Piggy](https://www.lightningpiggy.com/) Bitcoin savings display. Two printed halves hold a 4.3-inch touchscreen and a speaker that plays through the nostrils. The pink USB-C power lead curls out of the rump to form the tail.
+A 3D-printable home for a [Lightning Piggy](https://www.lightningpiggy.com/) Bitcoin savings display. Two curved halves hold a recessed 4.3-inch touchscreen. The pink USB-C lead curls out of the rump to form the tail. Choose a small speaker in the snout or a larger one behind the removable lightning bolt grille.
 
-[![Classic in coral pink with a recessed side screen, rounded feet and a curly USB-C tail](Renders/B-hero.png)](Renders/B-hero.png)
+[![Classic 66 in pink with the recessed screen and coiled USB-C tail](Renders/B-sunrise66.png)](Renders/B-sunrise66.png)
+
+**Build the pictured Classic 66** · [PrusaSlicer PLA projects](SolidCraft/PrusaSlicer/) · [STLs](SolidCraft/Print/) · [SolidCraft](SolidCraft/Classic-66.sc) · [Three-body STEP](SolidCraft/Classic-66.step) · [Parts and assembly](Rear-66/)
+
+Print the [USB trial](SolidCraft/PrusaSlicer/Classic-66-Trial.3mf) first. The two shells and grille slice on separate MK3S plates with supports off. The three finished parts take an estimated 520 g of PLA. The profiles use a 0.4 mm hardened nozzle, 0.20 mm layers and 10% infill.
+
+[![Three print beds showing the two shells seam down and grille face down](Renders/B-plates66.png)](SolidCraft/PrusaSlicer/)
 
 **Prototype status** — All three sizes have passed [digital clearance checks](Checks/Interference.txt) against the Waveshare board model. The [supplier speaker STEP](Checks/Speaker.txt) was checked separately. The USB elbow, fasteners and optional camera still need exact part checks. Physical fit, printing and powered operation remain untested. The balance on the screen is an illustrative mock-up. This repository contains enclosure files only.
 
-## Choose your pig
+## Three sizes with a nose speaker
 
 Each size fits the standard [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) without camera. Start with **B · Classic** for the proportions of the original Robotechy piggy bank. Dimensions are length × depth × height in millimetres, excluding the cable.
 
@@ -34,7 +41,7 @@ Each size fits the standard [Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://doc
 
 For a closer comparison, download the ZIP and open **Compare.html** in a browser. The interactive view includes the previous Classic, the revised side profile and the rear cable exit.
 
-## How it fits together
+## Assembly with a nose speaker
 
 [![Exploded Classic assembly showing two screws, back half, speaker, USB-C plug, display half and touchscreen](Renders/B-exploded.png)](Renders/B-exploded.png)
 
@@ -49,7 +56,7 @@ The rear view uses [Waveshare’s 11 April 2026 STEP model](https://files.wavesh
 
 ## Music on Classic
 
-[![Classic with the pink USB-C tail and an illustrated music player under the balance](Renders/B-night66.png)](Renders/B-night66.png)
+[![Classic 66 with the lightning bolt grille and curly tail](Renders/B-coral66.png)](Renders/B-coral66.png)
 
 The [66 mm build](Rear-66/) uses the Waveshare board’s own amplifier and two onboard microphones. The music controls and balance are a screen mock-up. The shell has no dedicated microphone openings yet.
 
@@ -61,7 +68,7 @@ The [66 mm build](Rear-66/) uses the Waveshare board’s own amplifier and two o
 
 Both options keep the Classic body size, screen and pink USB-C tail. Choose one speaker and leave the nose empty for these builds. The 66 mm version connects to the board’s SPK header and needs fewer electronic parts. The 40 mm driver has a lower published resonance. Music playback, volume and bass still need testing. [Compare the wiring](Renders/Audio.svg).
 
-[![Exploded Classic with the Waveshare PCB, microphones, shell halves, USB-C cable, 66 mm driver, grille and screws](Renders/B-assembly66.png)](Renders/B-assembly66.png)
+[![Exploded Classic with the Waveshare PCB, microphones, shell halves, USB-C cable, 66 mm driver, grille and screws](Renders/B-parts66.png)](Renders/B-parts66.png)
 
 [Grille side](Renders/B-reverse66.png) · [Speaker mounting detail](Renders/B-speaker66.png) · [66 mm print files and assembly guide](Rear-66/)
 
@@ -76,14 +83,14 @@ The plug sits inside the body. A 20 mm bend guides the lead to the centre of the
 
 ## Edit the design
 
-**SolidCraft** · Start with [Classic-66.sc](SolidCraft/Classic-66.sc) for the rear speaker model. Its 30 user parameters control features including the glass seat, mount holes, cable exit and grille. The [native design guide](SolidCraft/) links all six models, the Classic 66 print files and the [checks](Checks/SolidCraft.md).
+**SolidCraft** · Start with [Classic-66.sc](SolidCraft/Classic-66.sc) for the rear speaker model. Its 33 user parameters control features including the glass seat, mount holes, cable exit and grille. The [native design guide](SolidCraft/) links all six models, the Classic 66 print files and the [checks](Checks/SolidCraft.md).
 
 <p align="center">
   <a href="SolidCraft/Display.png"><img src="SolidCraft/Display.png" width="48%" alt="SolidCraft view of the display opening and mounts"></a>
   <a href="SolidCraft/Back.png"><img src="SolidCraft/Back.png" width="48%" alt="SolidCraft view of the rear speaker grille"></a>
 </p>
 
-**SolidWorks** · Open the **Piggy.step** assembly for a standard nose build. The [66 mm rear build](Rear-66/#fit-evidence-and-solidworks) pairs Rear.step with the Classic display half. Add **Hardware.step** at the same origin to see the simplified component layout. For a full board and speaker, [assemble the two supplier models locally](BUILD.md#supplier-models-in-solidworks). For dimensional changes, edit the [CadQuery source](Source/pig.py) and [regenerate the parts](BUILD.md#files-and-checks).
+**SolidWorks** · Import [Classic-66.step](SolidCraft/Classic-66.step) for the latest rear speaker model with all three parts aligned. Open the **Piggy.step** assembly for a standard nose build. The earlier [66 mm rear build](Rear-66/#fit-evidence-and-solidworks) pairs Rear.step with the Classic display half. Add **Hardware.step** at the same origin to see the simplified component layout. For a full board and speaker, [assemble the two supplier models locally](BUILD.md#supplier-models-in-solidworks). For dimensional changes, edit the [CadQuery source](Source/pig.py) and [regenerate the parts](BUILD.md#files-and-checks).
 
 The shape follows the original Robotechy Lightning Piggy by Isaac Weeks, Ben Weeks and family. The title adapts the pink lettering from [Lightning Piggy Mobile](https://github.com/LightningPiggy/lightning-piggy-mobile). See [CONTRIBUTE.md](CONTRIBUTE.md) to share a print, propose a change or report a fit problem.
 

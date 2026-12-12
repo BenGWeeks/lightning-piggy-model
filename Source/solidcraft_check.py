@@ -41,6 +41,8 @@ def verify(model, report, edits=None):
         assert abs(box["min"][0] + params["LengthRadius"] + 9) < 0.001
         assert abs(box["min"][2] + params["HeightRadius"] + 3) < 0.001
     if "Grille" in bodies:
+        assert "SpeakerRadius" not in params
+        assert abs(bodies["Grille"]["bbox"]["max"][1] - params["Depth"]) < 0.001
         assert abs(bodies["Grille"]["bbox"]["max"][0] - params["CoverRadius"]) < 0.001
     print(
         f"{model} {len(report['timeline'])} timeline entries, {len(params)} user parameters, {len(bodies)} closed solids",
@@ -85,6 +87,13 @@ if __name__ == "__main__":
     for key, base in main.items():
         assert fit[key]["volume_mm3"] < base["volume_mm3"]
     inspect(cli.cli, "Classic-66", {"LengthRadius": 105, "HeightRadius": 74})
+    shifted = inspect(
+        cli.cli, "Classic-66", {"Depth": 70, "MountPitchX": 92.5, "GlassWidth": 114.6}
+    )
+    assert (
+        abs(shifted["Grille"]["bbox"]["min"][1] - main["Grille"]["bbox"]["min"][1] - 1)
+        < 0.001
+    )
     if cli.all:
         for model in variants:
             if model != "Classic-66":
