@@ -35,6 +35,10 @@ The board takes power through **USB TO UART**. Leave BAT empty. The design uses 
 
 ## Speaker wiring
 
+[![Standard and optional audio connections](Renders/Audio.svg)](Renders/Audio.svg)
+
+**For the standard speaker**, the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf) shows U15 driving SPK (H4). Pin 1 is speaker positive and pin 2 is speaker negative. Neither lead goes to ground. The [40 mm rear speaker option](Rear-40/) has a separate amplifier and a different parts list.
+
 [See the cutaway and wire path](Renders/B-nose.svg).
 
 The board needs a **locking GH 1.25 mm** plug. Use a matching prewired pigtail or, if appropriate for your board revision, make one from a [JST GHR-02V-S housing](https://uk.farnell.com/jst-japan-solderless-terminals/ghr-02v-s/conn-housing-rcpt-2pos-1row-1/dp/5113036) and a [JST AGHGH28K152 double-ended lead](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/AGHGH28K152/6009449) cut at its midpoint. That yields two pre-crimped tails about 76 mm long. Label polarity before assembly. Compare the latch and pin order against the supplied plug before connecting. Dry-route the wires before trimming, then join them to the speaker leads with power disconnected. The harness is a candidate pending a mating check.

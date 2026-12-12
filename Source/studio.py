@@ -10,6 +10,9 @@ from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[1]
 key, view, width, samples = sys.argv[-4:]
+grille = view == "grille"
+if grille and key != "B":
+    raise ValueError("The optional rear grille fits Classic only")
 rear = view == "mounts"
 exploded = view in ("exploded", "mounts")
 folder = next((root / "P4").glob(key + "-*"))
@@ -91,7 +94,8 @@ def cube(loc, dims, m, r=0):
 
 shells = []
 for name, rot in [("Display", 90), ("Back", -90)]:
-    b.ops.wm.stl_import(filepath=str(folder / (name + ".stl")))
+    source = root / "Rear-40" if grille and name == "Back" else folder
+    b.ops.wm.stl_import(filepath=str(source / (name + ".stl")))
     o = put(pink)
     shells.append(o)
     o.rotation_euler.x = math.radians(rot)
@@ -126,7 +130,29 @@ def speaker(location):
     b.ops.object.shade_smooth_by_angle(angle=0.6)
 
 
-if not exploded:
+if grille:
+    b.ops.wm.stl_import(filepath=str(root / "Rear-40/Grille.stl"))
+    cover = put(mat("Coral grille", (0.84, 0.135, 0.23), 0.42))
+    cover.rotation_euler.x = math.pi / 2
+    cover.location.y = 69.072
+    bevel = cover.modifiers.new("Print edge", "BEVEL")
+    bevel.width = 0.18
+    bevel.segments = 3
+    b.ops.wm.stl_import(filepath=str(root / ".vendor/3968.stl"))
+    put(ink)
+    for px in [-25.2, 25.2]:
+        b.ops.mesh.primitive_cylinder_add(
+            vertices=40,
+            radius=3,
+            depth=2.5,
+            location=(px, 67.52, 0),
+            rotation=(math.pi / 2, 0, 0),
+        )
+        put(metal)
+        for angle in [0, 1.571]:
+            cube((px, 68.8, 0), (3.6, 0.1, 0.82), ink, 0.04)
+            b.context.object.rotation_euler.y = angle + 0.2
+elif not exploded:
     speaker((front + 17.5, 0, 0))
 for side in [-1, 1]:
     cylinder(eye[0] - E + 4.5, side * abs(eye[1]), eye[2], 4.8, 0.14, ink)
@@ -428,6 +454,10 @@ if exploded:
         annotate(63, -165, "Display half", 73, -84)
         annotate(244, 37, "4.3 inch touchscreen", 252, -42)
         annotate(-25, -109, "4 × M2.5 screws", -25, -36)
+elif grille:
+    o.location = (-225, 595, 182)
+    aim(o, (32, 0, -8))
+    o.data.lens = 65
 elif view == "cable":
     o.location = (375, -347, 136)
     aim(o, (70, -6, -2))

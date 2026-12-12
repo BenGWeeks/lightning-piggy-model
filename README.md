@@ -46,6 +46,12 @@ The rear view uses [Waveshare’s 11 April 2026 STEP model](https://files.wavesh
 3. **Secure the display.** Insert the module from the outside. With the shell open, drive four M2.5 × 6 mm screws through the integral mounts into the board’s rear standoffs. No screen adhesive is required.
 4. **Close the pig.** Connect the slim right-angle USB-C lead to the upper USB-to-UART port. Close the halves around the lead and speaker with two 3 × 16 mm screws. See the [assembly guide](BUILD.md) for the sequence.
 
+## Optional music speaker
+
+[![Classic showing a removable lightning bolt grille opposite the screen](Renders/B-grille.png)](Rear-40/)
+
+The [40 mm speaker prototype](Rear-40/) keeps the pink USB-C tail and adds a rear grille and mounts for an I²S amplifier. The standard 28 mm speaker connects directly to the Waveshare board. [Compare the two connections](Renders/Audio.svg). The music option still needs firmware, power and listening tests.
+
 ## A tail that powers the pig
 
 <p align="center">
