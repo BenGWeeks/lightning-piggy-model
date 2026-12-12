@@ -77,6 +77,8 @@ The two printed halves form the clamp. Neither plug passes through the sleeve. T
 
 ## Optional camera
 
+For the [Pi Hut Mini 104802 prototype](One/PiMini/) use the dedicated cutaway and adapter checks before printing. The instructions below refer to the stock Waveshare camera path.
+
 **Choose one of two interchangeable cradles.** Both use the same display half and key. The [4.3-inch kit](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) specifies an OV5647 option. Its mechanical archive omits the module. The **OV REF / 5647** marking identifies a fit based on [Waveshare’s 3.5-inch camera STEP](One/#camera-comparison). The same sensor can come on different flex assemblies. Check the actual 33875 part before printing the shells.
 
 **Without a camera**, cover the pupil from inside with an opaque black patch. Omit the cradle, key and wiring. Both speaker options take the same display half.

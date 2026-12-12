@@ -10,3 +10,6 @@ __pycache__/
 .ruff_cache/
 .vendor/
 !One/PrusaSlicer/Piggy-*.3mf
+
+!One/PiMini/EyeMini.3mf
+!One/PiMini/Dummy.3mf

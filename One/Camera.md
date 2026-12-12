@@ -26,9 +26,11 @@ Choose **one** ribbon once the coupler is identified. Confirm the [Molex drawing
 
 ## Backup cameras
 
+**[Pi Hut Mini prototype and fit diagram](PiMini/)** · A routed KiCad adapter, revised display half, eye cutaway and printable adapter blank are available for mechanical trials. The standard display half clashes with this board. Use the prototype's 76 mm cable study and test procedure. Keep the kit camera as the first choice for a new display purchase.
+
 | Candidate | Reason to consider it | Obstacle |
 |---|---|---|
-| [The Pi Hut Mini Camera 104802](https://thepihut.com/products/mini-camera-module-for-raspberry-pi) | First UK sample to investigate. OV5647, 35 mm overall. | Full-size 15-pin Pi termination at **1 mm pitch**. Needs pitch conversion. Request head width, shoulder depth, barrel diameter, flex width and lens position before choosing a cradle. |
+| [The Pi Hut Mini Camera 104802](https://thepihut.com/products/mini-camera-module-for-raspberry-pi) | First UK sample to investigate. OV5647, 35 mm overall. | Full-size 15-pin Pi termination at **1 mm pitch**. Needs pitch conversion. The [trial assembly](PiMini/) clears in CAD using photo estimates. Confirm real dimensions and wiring before building. |
 | [Adafruit 1937](https://www.adafruit.com/product/1937) | 8.5 × 11.3 mm head and Ø7.4 mm lens. The width and barrel look promising for OV ADJ. | The rectangular head extends beyond the square pocket. Measure from the lens axis to the closed top edge. There is only 5.2 mm before clearance. Check the open end, sensor revision, shoulder and routing of the 289 mm Pi cable. Requires pitch conversion. |
 | [Pimoroni Pi Zero camera](https://shop.pimoroni.com/products/raspberry-pi-zero-camera-module) | Compact module | [22-pin Pi Zero interface](https://www.raspberrypi.com/documentation/accessories/camera.html#camera-connector-pinout-22-pin). Does not plug into J1. |
 | [Arducam B0033](https://www.arducam.com/b0033b0087-arducam-5mp-ov5647-mini-camera-video-module-with-15-pin-1-0mm-pitch-to-22-pin-0-5mm-and-15pin-to-15pin-1-0mm-ribbon-cable-for-raspberry-pi-model-a-b-b-pi-2-pi-3-pi-4-and-pi-zero.html) | OV5647 | The roughly 25 × 24 mm board exceeds the 13 mm carrier. Neither supplied cable fits J1. |
