@@ -1,5 +1,7 @@
 # Print and assembly guide
 
+Start with the [bill of materials](BOM.md) for quantities, hardware specifications and links to the printed parts.
+
 Open **Compare.html** locally to compare all three designs. Use [Piggy.step](P4/B-Classic/Piggy.step) for the Classic assembly in SolidWorks.
 
 ## What changed

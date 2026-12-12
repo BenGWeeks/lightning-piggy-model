@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://www.lightningpiggy.com/">Lightning Piggy</a> ·
+  <a href="BOM.md">Bill of materials</a> ·
   <a href="BUILD.md">Build guide</a> ·
   <a href="https://github.com/BenGWeeks/lightning-piggy-model/archive/refs/heads/main.zip">Download ZIP</a> ·
   <a href="CONTRIBUTE.md">Contribute</a> ·
