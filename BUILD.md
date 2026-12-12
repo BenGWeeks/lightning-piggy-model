@@ -77,17 +77,30 @@ The two printed halves form the clamp. Neither plug passes through the sleeve. T
 
 ## Optional camera
 
-**One provisional camera mount.** The [4.3-inch kit](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) specifies an OV5647 option. Its mechanical archive omits the module. The **OV REF / 5647** marking identifies a fit based on [Waveshare’s 3.5-inch camera STEP](One/#camera-comparison). The same sensor can come on different flex assemblies. Check the actual 33875 part before printing the shells.
+**Choose one of two interchangeable cradles.** Both use the same display half and key. The [4.3-inch kit](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) specifies an OV5647 option. Its mechanical archive omits the module. The **OV REF / 5647** marking identifies a fit based on [Waveshare’s 3.5-inch camera STEP](One/#camera-comparison). The same sensor can come on different flex assemblies. Check the actual 33875 part before printing the shells.
 
 **Without a camera**, cover the pupil from inside with an opaque black patch. Omit the cradle, key and wiring. Both speaker options take the same display half.
 
 [![Section views showing the two movements into the eye and the retaining key](Renders/One-eye.svg)](Renders/One-eye.svg)
 
+### Choose the cradle
+
+| Engraving | Pocket and lens bore | When to use it |
+|---|---|---|
+| [OV REF / 5647](One/PrusaSlicer/Piggy-Cradle.3mf) | 9.1 mm and Ø8.0 mm | First choice for the 8.5 mm reference head. No side shims required. |
+| [OV ADJ / 5647](One/PrusaSlicer/Piggy-CradleWide.3mf) | 10.4 mm and Ø8.4 mm | For a wider compact head or a tight print. Centre the head with three shims. |
+
+The adjustable cradle assumes a square head with a centred lens, a 2.07 mm rigid shoulder depth, a barrel up to Ø7.6 mm and the same lens projection and flex path as the reference. Only the original 8.5 mm head has supplier CAD. The 9.2 and 9.8 mm examples are clearance checks. Check the actual connector and optical path separately.
+
+[![Rear view showing the three shim positions and thickness examples](Renders/One-shims.svg)](Renders/One-shims.svg)
+
+**OV ADJ only.** With the flared opening on the bench, measure the printed pocket and rigid camera head. Start with a shim thickness of `(pocket width − head width) / 2 − 0.15 mm`, including adhesive. For example, a 9.2 mm head in a 10.4 mm pocket takes three 0.45 mm shims. Cut three identical 5 × 2 mm strips of nonconductive shim stock. Stick the long edges parallel to the camera sides and top. Keep the adhesive on the carrier walls, off the seating shoulder and out of the flex exit. Centre the camera before applying the rear tape. If the fit binds, the lens touches or the corners lack support, stop and check dimensions.
+
 ### Test at the bench
 
-1. Print the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf), [cradle](One/PrusaSlicer/Piggy-Cradle.3mf) and [key](One/PrusaSlicer/Piggy-Key.3mf) at 100%. Clear supports from the eye sample. Use the new cradle and key together. Check both slides empty first. The cutaway omits the bottom of the coupler bay and the closing half. Hold the key in place during the trial.
+1. Print the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf), [chosen cradle](#choose-the-cradle) and [key](One/PrusaSlicer/Piggy-Key.3mf) at 100%. Clear supports from the eye sample. Use the new cradle and key together. Check both slides empty first. The cutaway omits the bottom of the coupler bay and the closing half. Hold the key in place during the trial.
 2. Compare the rigid head, barrel and flex to the [dimensions](One/#camera-comparison). Check connector pitch, pin mapping, contact sides, insertion depth and latch clearance. With power off, connect the short flex to the coupler, then the extension to the coupler and board. Test streaming before fitting anything. Power down and disconnect only the board end. Leave both coupler latches closed.
-3. Stand the cradle on its flared face, **lettering towards the ears** when installed. Lower the camera lens first into the Ø8 mm opening. The rigid corners should rest on the shoulder with the barrel free. Run the short flex out of the open bottom towards the feet. Centre the head and apply one 5 mm wide strip of thin insulating tape across the rigid back onto the two recessed side rails. Keep it off the flex and its components.
+3. Stand the cradle on its flared face, **lettering towards the ears** when installed. Lower the camera lens first into the selected lens opening. The rigid corners should rest on the shoulder with the barrel free. Run the short flex out of the open bottom towards the feet. Centre the head and apply one 5 mm wide strip of thin insulating tape across the rigid back onto the two recessed side rails. Keep it off the flex and its components.
 4. Try the assembly without foam first. Check the gap between the taped back and key. The nominal gap before tape is 1.75 mm and the printed parts can move. Start with a 5 × 5 mm piece of soft foam about 2 mm thick, trimmed to compress lightly. Attach it to the tape over the rigid head. Keep the exposed face smooth and free of adhesive. A pad stuck to the key catches in the entry slot.
 
 ### Install and remove

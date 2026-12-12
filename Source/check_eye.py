@@ -79,3 +79,44 @@ assert cradle.isInside((-89.9, y + 3.7, z + 3.7))
 assert back.intersect(key.translate((0, 1, 0))).Volume() > 100
 # Attaching the pad to the key would hit the channel during insertion.
 assert display.intersect(block(-87.75, -86, y - 2.5, 1, z - 2.5, z + 2.5)).Volume() > 0
+
+# The second cradle is an alternative in the same position. Check the full
+# outside envelope against the insertion path above, including the shim stack.
+wide = q.importers.importStep(str(root / "CradleWide.step")).val()
+assert wide.isValid() and len(wide.Solids()) == 1
+bounds = wide.BoundingBox()
+assert all(
+    abs(a - b) < 0.001
+    for a, b in zip(
+        (bounds.xmin, bounds.xmax, bounds.ymin, bounds.ymax, bounds.zmin, bounds.zmax),
+        (-94.55, -86.55, y - 6.5, y + 6.5, z - 6.45, z + 6.45),
+    )
+)
+clear("wide key sweep", block(-86, -73.3, y - 6.7, 1, z - 6.45, z + 6.45), wide)
+clear("wide slot", block(-89.82, -86.54, y - 5.20, y + 5.20, z - 6.46, z + 5.20), wide)
+clear("wide tape", block(-87.75, -87.65, y - 6.5, y + 6.5, z - 2.5, z + 2.5), wide)
+clear(
+    "wide barrel clearance",
+    q.Solid.makeCylinder(4.19, 5, (-94.8, y, z), (1, 0, 0)),
+    wide,
+)
+assert wide.isInside((-89.9, y + 3.7, z + 3.7))
+
+# Square, centred trial heads only. The front shoulder and rear datum are
+# unchanged. The open bottom of the U stays clear for the original flex.
+for width in (8.5, 9.2, 9.8):
+    head = block(
+        -89.82, -87.75, y - width / 2, y + width / 2, z - width / 2, z + width / 2
+    )
+    shim = (10.4 - width) / 2 - 0.15
+    pads = [
+        block(-89.78, -87.78, y - 5.2, y - 5.2 + shim, z - 2.5, z + 2.5),
+        block(-89.78, -87.78, y + 5.2 - shim, y + 5.2, z - 2.5, z + 2.5),
+        block(-89.78, -87.78, y - 2.5, y + 2.5, z + 5.2 - shim, z + 5.2),
+    ]
+    clear(f"{width} mm head", head, wide, key)
+    assert head.distance(wide) < 0.001
+    for pad in pads:
+        assert abs(pad.intersect(wide).Volume()) < 0.001
+        assert pad.distance(wide) < 0.001 and abs(pad.distance(head) - 0.15) < 0.001
+    print("Three shim thicknesses in mm", round(shim, 2), flush=True)

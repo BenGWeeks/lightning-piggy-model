@@ -2,7 +2,7 @@
 
 [SolidCraft 0.61](Piggy.sc) · [STEP for SolidWorks](Piggy.step) · [Print STLs](Print/) · [PLA projects](PrusaSlicer/) · [Build guide](../BUILD.md)
 
-The native document and STEP assembly contain six solids at a common origin. Print **Display** and **Back** once. Hide **Adapter** and **Strap** for the 66 mm speaker. Hide **Cradle** and **Key** without the camera. The plastic parts contain no supplier models. The STEP file imports as solids with no SolidWorks feature history.
+The native document and STEP assembly contain six solids at a common origin. Print **Display** and **Back** once. Hide **Adapter** and **Strap** for the 66 mm speaker. Hide **Cradle** and **Key** without the camera. For the [adjustable camera mount](../BUILD.md#choose-the-cradle), hide only the original Cradle and insert [CradleWide.step](CradleWide.step) at the shared assembly origin. Its [standalone SolidCraft file](CradleWide.sc) keeps the alternate part out of the default assembly. The plastic parts contain no supplier models. The STEP file imports as solids with no SolidWorks feature history.
 
 [![Two speaker installations seen from the centre seam](../Renders/One-speakers.png)](../BUILD.md#speaker-installation)
 
@@ -66,6 +66,8 @@ The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse wit
 
 The [Waveshare 4.3-inch mechanical files](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3/Resources-And-Documents) omit the camera. A part named `CAMERA` is present in the [3.5-inch kit STEP](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-3.5/Resources-And-Documents). Both boards support an OV5647 and use 15 contacts at 0.5 mm pitch. The exact module supplied with 4.3-inch SKU 33875 remains unconfirmed.
 
+The [wide cradle STL](Print/CradleWide.stl) keeps the 13 × 12.9 × 8 mm outer dimensions, tape lands, shoulder plane and key. Its 10.4 mm pocket and Ø8.4 mm bore provide extra clearance. The 45° flare opens to Ø10 mm. Use the [shim diagram](../Renders/One-shims.svg) to centre the camera. The head is retained by tape and the padded key. The shim calculations assume rigid, flat-sided packages. The assembly tests check the original camera STEP and three nominal square heads, including shim positions. The assembly STEP of the pig continues to contain only the reference cradle.
+
 To reproduce the check, download the [3.5-inch mechanical ZIP](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-3.5/ESP32-P4-WIFI6-Touch-LCD-3.5.zip) and run these commands from the repository root with the [rebuild dependencies](#rebuild).
 
     python Source/check_eye.py
@@ -88,8 +90,10 @@ Run from the repository root with Python 3.12, the packages in [requirements.txt
     work=$(mktemp -d)
     python Source/solidcraft_build.py --save "$work/Piggy.sc" --cache > "$work/build.json"
     solidcraft-cli run "$work/build.json" --out "$work/Piggy.step"
+    python Source/solidcraft_build.py --wide-cradle --save "$work/CradleWide.sc" --cache > "$work/wide.json"
+    solidcraft-cli run "$work/wide.json" --out "$work/CradleWide.step"
 
-Review the two outputs together. To adopt a change, copy both into `One/` and update the generating code or parameters in the same commit. To verify the checked-in model, skip generation and start here.
+Review each native document and its matching STEP together. To adopt a change, copy the corresponding pair into `One/` and update the generating code or parameters in the same commit. To verify the checked-in model, skip generation and start here.
 
 ### Meshes and print projects
 
@@ -98,6 +102,8 @@ Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc
     work=$(mktemp -d)
     python Source/export_one.py > "$work/export.json"
     solidcraft-cli run "$work/export.json" --in One/Piggy.sc --results
+    python Source/export_one.py --wide-cradle > "$work/export-wide.json"
+    solidcraft-cli run "$work/export-wide.json" --in One/CradleWide.sc --results
     python Source/check_one.py
     python Source/check_eye.py
     python Source/eye_guide.py

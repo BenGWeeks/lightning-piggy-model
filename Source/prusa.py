@@ -62,6 +62,7 @@ def generate(cli, source, slices, images, only=None):
         "Seat",
         "Joint",
         "Eye",
+        "CradleWide",
     )
     if only and only not in names:
         raise ValueError(only)
@@ -73,7 +74,7 @@ def generate(cli, source, slices, images, only=None):
             "support_material_auto": "0",
             "support_material_enforce_layers": "0",
             "filament_colour": "#394665"
-            if name in ("Key", "Cradle", "Strap", "Adapter")
+            if name in ("Key", "Cradle", "CradleWide", "Strap", "Adapter")
             else "#FF779C",
             "perimeters": "3"
             if name in ("Display", "Back", "Joint", "Trial", "Eye")

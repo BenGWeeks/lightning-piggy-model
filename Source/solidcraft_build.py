@@ -23,7 +23,14 @@ parser.add_argument(
     action="store_true",
     help="Only set the views and save an existing build",
 )
+parser.add_argument(
+    "--wide-cradle",
+    action="store_true",
+    help="Build only the interchangeable, shim-adjustable camera carrier",
+)
 args = parser.parse_args()
+if args.finish_only and args.wide_cradle:
+    parser.error("Choose either the full assembly finishing pass or the wide cradle")
 metadata = json.loads((ROOT / "One" / "design.json").read_text())
 L, H, D, E, F, N, C, inset, front = [
     metadata[k] for k in ("L", "H", "D", "E", "F", "N", "C", "inset", "front")
@@ -461,28 +468,30 @@ def display():
         )
 
 
-def camera():
+def camera(wide=False):
     # Position the cradle and key at the nominal pupil.
-    param("LensRadius", 4.0)
-    param("SensorWidth", 9.1)
+    param("LensRadius", 4.2 if wide else 4.0)
+    param("SensorWidth", 10.4 if wide else 9.1)
     param("HeadDepth", 2.07)
     rear = -87.75
 
     def block(n, body, mode, a, b, c, d, e, f):
         box(n, body, mode, [a, c, e], b - a, d - c, f - e)
 
-    cheek = -91.65
-    for name, dims in [
-        ("Cradle entry", (-86.3, -73, ey - 7.1, 1, ez - 6.8, ez + 6.8)),
-        ("Camera seat", (-94.8, -80, ey - 6.85, ey + 6.85, ez - 6.8, ez + 6.8)),
-        ("Key throat", (cheek, -76, ey - 8.1, 1, 12, ez - 6.6)),
-        ("Coupler bay", (cheek, -49, ey - 8.1, 1, -18, 14)),
-        ("Ribbon space", (-73, -49, -46, 1, -18, 14)),
-    ]:
-        block(name, "Display", "cut", *dims)
+    if not wide:
+        cheek = -91.65
+        for name, dims in [
+            ("Cradle entry", (-86.3, -73, ey - 7.1, 1, ez - 6.8, ez + 6.8)),
+            ("Camera seat", (-94.8, -80, ey - 6.85, ey + 6.85, ez - 6.8, ez + 6.8)),
+            ("Key throat", (cheek, -76, ey - 8.1, 1, 12, ez - 6.6)),
+            ("Coupler bay", (cheek, -49, ey - 8.1, 1, -18, 14)),
+            ("Ribbon space", (-73, -49, -46, 1, -18, 14)),
+        ]:
+            block(name, "Display", "cut", *dims)
+    carrier = "CradleWide" if wide else "Cradle"
     block(
         "Sensor carrier",
-        "Cradle",
+        carrier,
         "new",
         -94.55,
         -86.55,
@@ -493,7 +502,7 @@ def camera():
     )
     box(
         "Flex slot",
-        "Cradle",
+        carrier,
         "cut",
         [f"{rear}-HeadDepth", f"{ey}-SensorWidth/2", ez - 7],
         "3+HeadDepth",
@@ -521,11 +530,16 @@ def camera():
         sketch="Sight line",
         axis={"origin": [-94.55, ey, ez], "dir": [1, 0, 0]},
         angle=360,
-        **op("cut", "Cradle"),
+        **op("cut", carrier),
     )
     # Two flush lands for a strip of thin tape during handling. Keep the
     # original upper and lower rail ends to limit forward/backward movement.
-    block("Tape lands", "Cradle", "cut", rear, -85, ey - 7, ey + 7, ez - 3, ez + 3)
+    block("Tape lands", carrier, "cut", rear, -85, ey - 7, ey + 7, ez - 3, ez + 3)
+    if wide:
+        engrave(carrier, ["OVADJ", "5647"], 0.6, "XY", ez + 6.05, (-90.55, ey), 0.4)
+        cmd("appearance.assign", bodies=[carrier], color="#365c72")
+        cmd("body.print_face", body=carrier, point=[-94.55, ey + 5.75, ez])
+        return
     block("Camera lock", "Key", "new", -86, -73.3, ey - 6.7, -0.3, ez - 6.45, ez + 6.45)
     # A rounded leading corner cams over the foam on the sensor. The flat
     # follows it without a lip that could hook the foam during withdrawal.
@@ -607,6 +621,9 @@ def inside_audio():
 # Simple closed outlines keep the part IDs editable without a font install.
 # Coordinates run left to right, top to bottom on a 3 x 5 grid.
 GLYPHS = {
+    "A": ("0,0 3,0 3,5 2,5 2,3 1,3 1,5 0,5", "1,1 1,2 2,2 2,1"),
+    "D": ("0,0 2,0 3,1 3,4 2,5 0,5", "1,1 1,4 2,4 2,1"),
+    "J": ("2,0 3,0 3,5 0,5 0,3 1,3 1,4 2,4",),
     "R": ("0,0 3,0 3,3 2,3 3,5 2,5 1,3 1,5 0,5", "1,1 1,2 2,2 2,1"),
     "E": ("0,0 3,0 3,1 1,1 1,2 3,2 3,3 1,3 1,4 3,4 3,5 0,5",),
     "O": ("0,0 3,0 3,5 0,5", "1,1 1,4 2,4 2,1"),
@@ -649,7 +666,7 @@ def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
                 for vertex in loop.split():
                     x, y = map(float, vertex.split(","))
                     u = (4 * i + x - (4 * len(row) - 1) / 2) * pitch
-                    if row == "OVREF":
+                    if row in ("OVREF", "OVADJ"):
                         u += 0.3 if i >= 2 else -0.3
                     v = (6 * j + y - (6 * len(rows) - 1) / 2) * pitch
                     a, b = centre
@@ -680,19 +697,24 @@ def build():
         cmd("body.print_face", body=body, point=[0, 0, -52])
 
 
-def finish_design():
+def finish_design(wide=False):
     cmd("browser.visibility", folder="sketches", visible=False)
-    for name, yaw in [("Display side", 0.60), ("Back", 2.54)]:
+    views = (
+        [("Sensor", -1.1), ("Lens", 2.1)]
+        if wide
+        else [("Display side", 0.60), ("Back", 2.54)]
+    )
+    for name, yaw in views:
         cam = {
-            "target": [-5, 0, 0],
+            "target": [-90.55, ey, ez] if wide else [-5, 0, 0],
             "yaw": yaw,
-            "pitch": 0.32,
-            "distance": 345,
+            "pitch": 0.58 if wide else 0.32,
+            "distance": 35 if wide else 345,
             "fov": 0.79,
             "up": "z",
         }
         cmd("view.save", name=name, camera=cam)
-        if name == "Display side":
+        if name in ("Display side", "Lens"):
             cmd("view.set_home", camera=cam)
     cmd("body.print_faces")
     if args.save:
@@ -700,7 +722,9 @@ def finish_design():
 
 
 if __name__ == "__main__":
-    if not args.finish_only:
+    if args.wide_cradle:
+        camera(wide=True)
+    elif not args.finish_only:
         build()
-    finish_design()
+    finish_design(args.wide_cradle)
     print(json.dumps({"commands": cmds}))

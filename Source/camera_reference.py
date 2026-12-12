@@ -79,6 +79,10 @@ def compare(camera):
     gap = camera.translate((0.4, 0, 0)).distance(cradle)
     print("Minimum clearance off the seat in mm", round(gap, 4), flush=True)
     assert abs(gap - 0.30) < 0.001
+    wide = cq.importers.importStep(str(ROOT / "One/CradleWide.step")).val()
+    assert abs(camera.intersect(wide).Volume()) < 0.001
+    assert camera.distance(wide) < 0.001
+    print("Wide carrier clears the seated 3.5-inch reference", flush=True)
     # The head fits inside the cradle envelope checked in check_eye.py.
     # Check the longer and wider populated flex through both translations.
     for label, dx, end_y in [("entry", 9, 1), ("slide", 0, y + 4.25)]:

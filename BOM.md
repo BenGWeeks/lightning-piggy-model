@@ -8,7 +8,7 @@ For one [Lightning Piggy](README.md), get the common parts, **one speaker option
 |---|---:|---|---:|
 | Every build | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
 | 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.4 g |
-| Camera only | 1 each | [Cradle](One/Print/Cradle.stl) and [Key](One/Print/Key.stl) | 3.8 g |
+| Camera only | 1 + 1 | [Reference](One/Print/Cradle.stl) or [adjustable](One/Print/CradleWide.stl) cradle, plus the same [key](One/Print/Key.stl) | 3.8 g or 3.7 g |
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
 | Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 60.4 g |
 
@@ -64,13 +64,14 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 
 **Without a camera**, use one opaque black patch inside the open pupil. The camera parts below can all be omitted.
 
-**With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. This is the only trial camera mount. Confirm the supplied module and print a fit sample before committing to the shells.
+**With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. The [adjustable option](BUILD.md#choose-the-cradle) uses a wider pocket and three shims. Both mounts are provisional for the 4.3-inch kit. Confirm the supplied module and print a fit sample before committing to the shells.
 
-The [Arducam Mini OV5647](https://www.arducam.com/b0033b0087-arducam-5mp-ov5647-mini-camera-video-module-with-15-pin-1-0mm-pitch-to-22-pin-0-5mm-and-15pin-to-15pin-1-0mm-ribbon-cable-for-raspberry-pi-model-a-b-b-pi-2-pi-3-pi-4-and-pi-zero.html) comes with a 15-pin 1 mm cable and a 22-pin 0.5 mm option. Neither matches the [Waveshare 15-pin 0.5 mm CSI socket](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3). It is excluded from this build.
+The [Arducam Mini OV5647](https://www.arducam.com/b0033b0087-arducam-5mp-ov5647-mini-camera-video-module-with-15-pin-1-0mm-pitch-to-22-pin-0-5mm-and-15pin-to-15pin-1-0mm-ribbon-cable-for-raspberry-pi-model-a-b-b-pi-2-pi-3-pi-4-and-pi-zero.html) comes with a 15-pin 1 mm cable and a 22-pin 0.5 mm option. Neither matches the [Waveshare 15-pin 0.5 mm CSI socket](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3). The roughly 25 × 24 mm B0033 board is also too large for the 13 mm carrier. Neither cradle is for that module.
 
 | Qty | Item | Fit notes |
 |---:|---|---|
-| 1 | OV5647 camera with integral flex | Included with the 33875 option. Compare with the 8.5 mm head, Ø7.2 mm barrel and 9.1 mm slot. The cradle is marked OV REF / 5647. |
+| 1 | OV5647 camera with integral flex | Included with the 33875 option. Compare with the 8.5 mm head, Ø7.2 mm barrel and 9.1 mm slot. The reference cradle is marked OV REF / 5647. |
+| 3 for OV ADJ only | Nonconductive adhesive-backed shims | Cut to 5 × 2 mm. Match thickness to the measured pocket and head using the [shim guide](Renders/One-shims.svg). |
 | 1 strip | 5 mm wide thin insulating tape | Up to 0.1 mm thick, spanning both cradle rails and the head. |
 | 1 | Soft backing pad | Start with 5 × 5 × 2 mm. Trim to suit the measured gap. Verify that the key can slide past it without forcing the optics. |
 | 1 | 100 mm FFC extension, 15 conductors, 0.5 mm pitch | Trial length. Verify contact side, stiffeners and insertion depths. |

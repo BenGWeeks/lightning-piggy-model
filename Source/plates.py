@@ -39,6 +39,7 @@ def arrange(root, camera, pink, coral, mat, cube, light, aim, fonts, thumb_dir=N
             "Seat",
             "Joint",
             "Eye",
+            "CradleWide",
         )
         if thumb_dir
         else ("Display", "Back")

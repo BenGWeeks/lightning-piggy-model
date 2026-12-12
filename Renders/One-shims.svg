@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="552" viewBox="0 0 1280 552">
+<title>Fitting a camera head to the OV ADJ / 5647 cradle</title>
+<desc>Looking at the back of the camera, place one equal insulating shim on each side and one across the top. The flex exits through the bottom. Tape crosses the recessed rails horizontally after seating the head.</desc>
+<style>
+text{font:22px 'DejaVu Sans',sans-serif;fill:#eaf5ff}
+.heading{font-weight:bold;font-size:30px}
+.sub{font-size:19px;fill:#bad2ea}
+.gold{fill:#ffcd6f}
+</style>
+<rect width="1280" height="552" rx="22" fill="#081c39"/>
+<text x="42" y="56" class="heading">OV ADJ / 5647</text>
+<text x="42" y="91" class="sub">Rear view before tape and foam</text>
+<!-- 20 drawing units per mm. Example head 8.5 mm square. -->
+<g transform="translate(212 276)">
+ <rect x="-130" y="-129" width="260" height="258" fill="#567493"/>
+ <rect x="-104" y="-104" width="208" height="233" fill="#223f61"/>
+ <path fill="#8daac6" d="M-130 -129H130V-60H104V-104H-104V-60H-130ZM-130 60H-104V129H-130ZM104 60H130V129H104Z"/>
+ <path fill="#ee9455" d="M-85 80H85V185H-85Z"/>
+ <rect x="-85" y="-85" width="170" height="170" rx="6" fill="#12655f" stroke="#5dddd0" stroke-width="2"/>
+ <path fill="#ffcd6f" d="M-50 -104H50V-88H-50ZM-104 -50H-88V50H-104ZM88 -50H104V50H88Z"/>
+ <text x="0" y="-8" text-anchor="middle">8.5 mm</text>
+ <text x="0" y="22" text-anchor="middle">head</text>
+ <text x="0" y="148" style="fill:#081c39" text-anchor="middle">Flex ↓</text>
+ <path d="M55 -96H163V-124H214M100 -1H174V-86H214" fill="none" stroke="#ffcd6f" stroke-width="2"/>
+</g>
+<text x="42" y="510" class="sub">Leave the bottom open towards the feet.</text>
+<text x="452" y="65" class="heading">Centre the lens in the 10.4 mm pocket</text>
+<text x="452" y="125" class="gold">Three equal insulating shims</text>
+<text x="452" y="161">Stick one to each side wall and one to the roof.</text>
+<text x="452" y="196">Keep the front shoulder clear for the head to seat.</text>
+<rect x="452" y="231" width="766" height="174" rx="12" fill="#112d50"/>
+<g text-anchor="middle">
+<text x="640" y="269" class="sub">Head width</text>
+<text x="1025" y="269" class="sub">Thickness of each shim</text>
+<text x="640" y="310">8.50 mm</text><text x="1025" y="310" class="gold">0.80 mm</text>
+<text x="640" y="348">9.20 mm</text><text x="1025" y="348" class="gold">0.45 mm</text>
+<text x="640" y="386">9.80 mm</text><text x="1025" y="386" class="gold">0.15 mm</text>
+</g>
+<text x="452" y="453">Measure the printed pocket and include adhesive thickness.</text>
+<text x="452" y="491" class="sub">Nominal examples for square heads with a centred lens.</text>
+<text x="452" y="520" class="sub">Tape across the rear rails once aligned. Fit the common key last.</text>
+</svg>

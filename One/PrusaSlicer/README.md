@@ -14,12 +14,13 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 | [Back](Piggy-Back.3mf) | All builds, includes the grille | 279.8 g | 15 h 33 min |
 | [Adapter](Piggy-Adapter.3mf) | 40 mm speaker only | 14.1 g | 55 min |
 | [Strap](Piggy-Strap.3mf) | 40 mm speaker only | 4.2 g | 37 min |
-| [Cradle](Piggy-Cradle.3mf) | Camera only | 0.8 g | 9 min |
+| [Cradle](Piggy-Cradle.3mf) | OV REF for the 8.5 mm reference head | 0.8 g | 9 min |
+| [CradleWide](Piggy-CradleWide.3mf) | OV ADJ alternative with shims | 0.74 g | 8 min |
 | [Key](Piggy-Key.3mf) | Camera only | 3.0 g | 15 min |
 
 The two main shells take about **523 g and 29 h 42 min** including supports. Slicer estimates can vary by a few minutes. Each row is rounded independently. Allow extra for trials. The projects retain the original Generic PLA temperatures of 215 °C on layer one, then 210 °C, on a 60 °C bed. Use 1.75 mm PLA, 0.20 mm layers, and 10% grid infill. Display, Back, Joint, Trial and Eye use three perimeters for reinforcement around the fasteners and cable pockets. The other projects use two. The nozzle material is recorded in the project notes. Check actual flow with your nozzle and filament.
 
-Both shells use build-plate-only snug supports at 35°, 6 mm spacing, two interface layers and 0.2 mm contact distance. The USB and eye samples retain 4 mm spacing. The camera cradle and key print without supports. Use the flared opening on the bed for the cradle and the broad flat rear face for the key. Check the camera bay, elbow, speaker shoulder and underside of the grille in preview. Remove material through the open seam and clear the vents. The USB trial uses about 2.1 g of supports to address a floating bridge anchor warning. Clear the sleeve pockets and outlet before trial assembly. The eye sample needs support removal from the seam side, especially at the key channel. The remaining projects slice without supports. The USB and joint trials each use a 4 mm brim. Remove the brim before testing the fit.
+Both shells use build-plate-only snug supports at 35°, 6 mm spacing, two interface layers and 0.2 mm contact distance. The USB and eye samples retain 4 mm spacing. Print one [camera cradle](../../BUILD.md#choose-the-cradle) and the common key without supports. Use the flared opening on the bed for the cradle and the broad flat rear face for the key. Check the camera bay, elbow, speaker shoulder and underside of the grille in preview. Remove material through the open seam and clear the vents. The USB trial uses about 2.1 g of supports to address a floating bridge anchor warning. Clear the sleeve pockets and outlet before trial assembly. The eye sample needs support removal from the seam side, especially at the key channel. The remaining projects slice without supports. The USB and joint trials each use a 4 mm brim. Remove the brim before testing the fit.
 
 ### Support comparison
 

@@ -13,9 +13,14 @@ dest = root / "One"
 assets = root / ".vendor/One"
 
 
-def check(report):
+def check(report, wide=False):
     b = {i["name"]: i for i in report["bodies"]}
-    assert set(b) == {"Display", "Back", "Adapter", "Strap", "Cradle", "Key"}
+    expected = (
+        {"CradleWide"}
+        if wide
+        else {"Display", "Back", "Adapter", "Strap", "Cradle", "Key"}
+    )
+    assert set(b) == expected
     assert not any(
         f.get("warning")
         or f.get("error")
@@ -31,9 +36,11 @@ def check(report):
 
 
 def inspect(cli):
-    return check(
-        json.loads(subprocess.check_output([cli, "eval", str(dest / "Piggy.sc")]))
-    )
+    parts = {}
+    for file in ("Piggy.sc", "CradleWide.sc"):
+        report = json.loads(subprocess.check_output([cli, "eval", str(dest / file)]))
+        parts.update(check(report, wide=file == "CradleWide.sc"))
+    return parts
 
 
 def samples(m, origins, direction):
