@@ -12,7 +12,17 @@ from mathutils import Matrix, Vector
 panel_views = ("fixed", "panel", "socket", "capture", "connected", "trays")
 root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
-if view not in ("front", "back", "assembly", "beds", "inside", "speakers", "social"):
+if view not in (
+    "front",
+    "back",
+    "pupils",
+    "optic",
+    "assembly",
+    "beds",
+    "inside",
+    "speakers",
+    "social",
+):
     if view in panel_views:
         back_folder = root / ".vendor" / ("One" if view == "fixed" else "Panel")
     else:
@@ -101,12 +111,6 @@ shells = []
 for name, rot in [("Display", 90), ("Back", -90)]:
     b.ops.wm.stl_import(filepath=str(back_folder / (name + ".stl")))
     o = put(pink)
-    # Paint only the inside of the recessed eye. No extra printed insert.
-    o.data.materials.append(ink)
-    for face in o.data.polygons:
-        x, y, z = face.center
-        if x < eye[0] - E + 7.1 and math.hypot(abs(y) - abs(eye[1]), z - eye[2]) < 5.01:
-            face.material_index = 1
     shells.append(o)
     o.location.y = -0.072 if rot > 0 else 0.072
     b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
@@ -124,19 +128,42 @@ nt.links.new(wave.outputs["Fac"], bump.inputs["Height"])
 nt.links.new(bump.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
 
 
-def cylinder(x, y, z, r, l, m):
-    b.ops.mesh.primitive_cylinder_add(
-        vertices=64, radius=r, depth=l, location=(x, y, z), rotation=(0, math.pi / 2, 0)
-    )
-    put(m)
+# Seat each black insert level with the lip of its Ø10 recess. The two
+# shell offsets make the seam visible in the assembled views.
+black = mat("Black PLA", (0.004, 0.005, 0.009), 0.52)
+black.node_tree.nodes["Principled BSDF"].inputs[
+    "Specular IOR Level"
+].default_value = 0.16
+for i, shell in enumerate(shells):
+    if i == 0 and (diagram or view == "optic"):
+        continue
+    b.ops.wm.stl_import(filepath=str(folder / "Print/Pupil.stl"))
+    pupil = put(black)
+    thickness = pupil.dimensions.z
+    pupil.parent = shell
+    pupil.rotation_euler.y = -math.pi / 2
+    lip = eye[0] - math.sqrt(E**2 - 5**2)
+    pupil.location = (lip + thickness, eye[1] * (1 if i == 0 else -1), eye[2])
+    if diagram:
+        pupil.location.x = -154
     b.ops.object.shade_smooth_by_angle(angle=0.6)
 
+if view == "optic":
+    # Same 3.5-inch kit reference and alignment as camera_reference.py.
+    b.ops.wm.stl_import(filepath=str(back_folder / "Cradle.stl"))
+    put(ink).parent = shells[0]
+    b.ops.wm.stl_import(filepath=str(root / ".vendor/Camera/Camera.stl"))
+    module = put(ink)
+    module.parent = shells[0]
+    module.location = (-87.75, eye[1], eye[2])
+    module.data.materials.append(mat("Lens", (0.025, 0.082, 0.11), 0.12, 0, 0.5))
+    for face in module.data.polygons:
+        if face.center.x < -4.02:
+            face.material_index = 1
 
 b.ops.wm.stl_import(filepath=str(root / ".vendor/One/GF0668.stl"))
 basket = put(ink)
 if not diagram:
-    # A dark backing behind the open camera eye when no optic is fitted.
-    cylinder(eye[0] - E + 5.5, eye[1], eye[2], 5.6, 0.2, ink)
     from assembly66 import shell_hardware
 
     if view != "capture":
@@ -369,6 +396,11 @@ else:
     o.location = (-315, 555, 171) if view == "back" else (-325, -545, 143)
     aim(o, (31, 0, -10))
     o.data.lens = 65
+if view in ("pupils", "optic"):
+    o.data.type = "ORTHO"
+    o.data.ortho_scale = 123
+    o.location = (-465, -19, 36)
+    aim(o, (-94, 0, 16))
 if view == "assembly":
     from camera_detail import detail
 

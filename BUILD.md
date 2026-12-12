@@ -83,13 +83,24 @@ The two printed halves form the clamp. Neither plug passes through the sleeve. T
 3. **Check for slip.** Mark the jacket at the exit. Apply a gentle, gradual pull to the external lead, straight and then at an angle. Watch the mark and the loose plug. Reject the fit if the mark moves, the plug shifts, the sleeve escapes, or the seam lifts. Reopen and inspect the jacket for lasting dents, cuts or flattening. Repeat after the sleeve has been compressed for a while. Never test by pulling on a connected USB port.
 4. **Fit in the pig.** With power disconnected, seat the plug fully, leave a relaxed bend inside and place the sleeve in the matching pockets. Make sure its edges stay inside the recess as the halves meet. If the grip is loose or the seam resists closing, adjust the sleeve or [pocket dimensions](One/#change-a-dimension) and retest. Do not use the case screws to force the seam shut. Opening the shell releases the grip, so support the lead when servicing.
 
+## Black eye inserts
+
+Use the same [Pupil STL](One/Print/Pupil.stl) in either Ø10 mm recess. Each insert is Ø9.6 × 4 mm with a 0.9 mm round on the visible edge. The grille-side recess has a floor. The display-side recess opens into the camera bay. Install inserts before fitting any electronics.
+
+1. **Without a camera**, print two [black pupils](One/PrusaSlicer/Piggy-Pupil.3mf). **With a camera**, print one for the grille side. Leave the display-side opening completely clear. A black cradle helps the lens blend in.
+2. Print flat back down. Remove any first-layer flare. Dry-fit the insert in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first. Aim for a sliding fit. Use a strip of low-tack tape across the rounded front as a handle and temporary depth stop. The rear goes in first. Hold the front level with the pink lip. Pushing it to the bottom would leave one side deeply recessed and could drop the other insert into the camera bay.
+3. Secure the **side wall** with two small dots of flexible adhesive tested on scrap PLA. Choose a peelable adhesive on the camera side if you plan to upgrade. Keep the adhesive out of the camera channel. Tape across the lip while it cures. Remove the tape and check each insert for movement from both directions where accessible. These are small parts. Leave them out if they can come loose during use.
+4. To add a camera later, unplug and open the pig. Remove the display-side insert from behind with a blunt plastic tool before fitting the cradle. Clean away all adhesive, then check the sight line. Never push against an installed lens.
+
+The [camera comparison](Renders/One-optic.png) shows the 3.5-inch kit reference. The real lens may sit at a different depth. Check the image for clipped corners before closing the case.
+
 ## Optional camera
 
 For the [Pi Hut Mini 104802 prototype](One/PiMini/) use the dedicated cutaway and adapter checks before printing. The instructions below refer to the stock Waveshare camera path.
 
 **Choose one of two interchangeable cradles.** Both use the same display half and key. The [4.3-inch kit](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) specifies an OV5647 option. Its mechanical archive omits the module. The **OV REF / 5647** marking identifies a fit based on [Waveshare’s 3.5-inch camera STEP](One/#camera-comparison). The same sensor can come on different flex assemblies. Check the actual 33875 part before printing the shells.
 
-**Without a camera**, cover the pupil from inside with an opaque black patch. Omit the cradle, key and wiring. All speaker options take the same display half.
+**Without a camera**, fit [two inserts](#black-eye-inserts) and omit the cradle, key and wiring.
 
 [![Section views showing the two movements into the eye and the retaining key](Renders/One-eye.svg)](Renders/One-eye.svg)
 
