@@ -1,0 +1,38 @@
+vendor 1220
+Outside core opening 1
+A-Pocket
+Display [207.    143.741  63.554] 766.2 cm3
+within through cut 1219
+driver 0.0
+lead 0.0
+speaker-wire 0.0
+plug with insertion travel 0.0
+vendor-0 0.0
+Back [207.    143.741  64.   ] 1234.5 cm3
+driver 0.0
+lead 0.0
+speaker-wire 0.0
+B-Classic
+Display [217.   154.33  68.8 ] 975.6 cm3
+within through cut 1219
+driver 0.0
+lead 0.0
+speaker-wire 0.0
+plug with insertion travel 0.0
+vendor-0 0.0
+Back [217.   154.33  69.  ] 1486.1 cm3
+driver 0.0
+lead 0.0
+speaker-wire 0.0
+C-Plump
+Display [227.   162.8   72.98] 1175.4 cm3
+within through cut 1219
+driver 0.0
+lead 0.0
+speaker-wire 0.0
+plug with insertion travel 0.0
+vendor-0 0.0
+Back [227.    162.8    73.016] 1721.4 cm3
+driver 0.0
+lead 0.0
+speaker-wire 0.0

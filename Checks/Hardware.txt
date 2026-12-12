@@ -1,0 +1,3 @@
+A-Pocket 12 True
+B-Classic 12 True
+C-Plump 12 True

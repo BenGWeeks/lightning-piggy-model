@@ -1,0 +1,7 @@
+A-Pocket-TailDisplay.stl [40.   42.   62.82] True
+A-Pocket-TailBack.stl [55. 42.  7.] True
+B-Classic-TailDisplay.stl [45.   42.   68.13] True
+B-Classic-TailBack.stl [60. 42.  7.] True
+Speaker-half-print-twice.stl [19. 44. 23.] True
+C-Plump-TailDisplay.stl [50.   42.   72.44] True
+C-Plump-TailBack.stl [65. 42.  7.] True

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.gcode
+*.bgcode
+*.3mf
+*.brep
+*.zip
+.DS_Store
+.ruff_cache/
