@@ -48,6 +48,10 @@ The rear view uses [Waveshare’s 11 April 2026 STEP model](https://files.wavesh
 
 ## Music on Classic
 
+[![Classic with the pink USB-C tail and an illustrated music player under the balance](Renders/B-night66.png)](Renders/B-night66.png)
+
+The [66 mm build](Rear-66/) uses the Waveshare board’s own amplifier and two onboard microphones. The music controls and balance are a screen mock-up. The shell has no dedicated microphone openings yet.
+
 | [66 mm · onboard amplifier](Rear-66/) | [40 mm · separate amplifier](Rear-40/) |
 | :---: | :---: |
 | [![Classic with a large lightning bolt grille](Renders/B-grille66.png)](Rear-66/) | [![Classic with a smaller grille](Renders/B-grille.png)](Rear-40/) |
@@ -56,7 +60,9 @@ The rear view uses [Waveshare’s 11 April 2026 STEP model](https://files.wavesh
 
 Both options keep the Classic body size, screen and pink USB-C tail. Choose one speaker and leave the nose empty for these builds. The 66 mm version connects to the board’s SPK header and needs fewer electronic parts. The 40 mm driver has a lower published resonance. Music playback, volume and bass still need testing. [Compare the wiring](Renders/Audio.svg).
 
-[![Exploded rear assembly showing the 66 mm speaker, grille and four shared screws](Renders/B-speaker66.png)](Rear-66/)
+[![Exploded Classic with the Waveshare PCB, microphones, shell halves, USB-C cable, 66 mm driver, grille and screws](Renders/B-assembly66.png)](Renders/B-assembly66.png)
+
+[Grille side](Renders/B-reverse66.png) · [Speaker mounting detail](Renders/B-speaker66.png) · [66 mm print files and assembly guide](Rear-66/)
 
 ## A tail that powers the pig
 

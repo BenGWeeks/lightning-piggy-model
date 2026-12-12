@@ -1,14 +1,20 @@
 # Classic with a 66 mm rear speaker
 
-[![The 88 mm bolt grille opposite the touchscreen and pink USB-C tail](../Renders/B-grille66.png)](../Renders/B-grille66.png)
+[![Classic with illustrated playback controls and a pink USB-C tail](../Renders/B-night66.png)](../Renders/B-night66.png)
+
+[![The 88 mm bolt grille opposite the touchscreen and pink USB-C tail](../Renders/B-reverse66.png)](../Renders/B-reverse66.png)
 
 The **Same Sky GF0668** fits inside the existing Classic outline in CAD. Four screws pass through the removable grille and the speaker’s mounting ears into the printed back. The existing screen half and pink USB-C cable stay in place. Leave the nose empty.
 
 [Classic display half](../P4/B-Classic/Display.stl) · [Replacement back](Back.stl) · [Grille](Grille.stl) · [Test print](Well-test.stl) · [SolidWorks STEP](Rear.step) · [CAD checks](../Checks/Rear-66.txt)
 
+[![Exploded view of the full Classic including both board microphones](../Renders/B-assembly66.png)](../Renders/B-assembly66.png)
+
+The board faces the viewer so both microphones are visible. The acoustic path through the shell still needs testing. The screen interface is illustrative. The USB-C lead is shortened in the exploded view.
+
 [![Exploded view of the grille, four screws, Same Sky speaker and mounting shoulder](../Renders/B-speaker66.png)](../Renders/B-speaker66.png)
 
-The render uses the supplier’s speaker geometry. Screws are simplified. Wiring and compliant pads are omitted for clarity. **This prototype has yet to be printed or played.**
+These views use the Waveshare and Same Sky CAD models. Screws and USB hardware are simplified. Speaker wiring and compliant pads are omitted for clarity. **This prototype has yet to be printed or played.**
 
 ## Parts for one pig
 
@@ -51,3 +57,6 @@ To regenerate, download STEP AP214 from the manufacturer. Use the [CAD and studi
     python Source/grille.py /path/to/Same_Sky_GF0668.step
     python Source/studio.py B grille66 1500 9
     python Source/studio.py B speaker66 1600 10
+    python Source/studio.py B night66 2200 14
+    python Source/studio.py B reverse66 1920 10
+    python Source/studio.py B assembly66 2800 10

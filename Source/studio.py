@@ -10,8 +10,10 @@ from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[1]
 key, view, width, samples = sys.argv[-4:]
+music = view in ("night66", "reverse66")
+diagram = view == "assembly66"
 audio_parts = view == "speaker66"
-large = audio_parts or view == "grille66"
+large = music or diagram or audio_parts or view == "grille66"
 grille = large or view == "grille"
 back_folder = root / ("Rear-66" if large else "Rear-40")
 if grille and key != "B":
@@ -35,6 +37,8 @@ s.cycles.use_denoising = True
 s.cycles.sample_clamp_indirect = 3
 s.render.resolution_x = int(width)
 s.render.resolution_y = int(int(width) * (0.57 if exploded or audio_parts else 0.72))
+if diagram or music:
+    s.render.resolution_y = round(int(width) * (0.49 if diagram else 0.625))
 s.render.resolution_percentage = 100
 s.render.image_settings.file_format = "PNG"
 s.render.filepath = str(root / "Renders" / (key + "-" + view + ".png"))
@@ -157,9 +161,10 @@ if grille:
         if large
         else [(-25.2, 0), (25.2, 0)]
     )
+    before_fasteners = set(s.objects)
     offset = 315 if audio_parts else 0
     for px, pz in screws:
-        if audio_parts:
+        if audio_parts or diagram:
             b.ops.mesh.primitive_cylinder_add(
                 vertices=32,
                 radius=1.5,
@@ -179,10 +184,13 @@ if grille:
         for angle in [0, 1.571]:
             cube((px, 68.8 + offset, pz), (3.6, 0.1, 0.82), ink, 0.04)
             b.context.object.rotation_euler.y = angle + 0.2
+    hardware = set(s.objects) - before_fasteners
 elif not exploded:
     speaker((front + 17.5, 0, 0))
+eyes = []
 for side in [-1, 1]:
     cylinder(eye[0] - E + 4.5, side * abs(eye[1]), eye[2], 4.8, 0.14, ink)
+    eyes.append(b.context.object)
 before_screen = set(s.objects)
 cy = -D + 2 + inset
 # Use the manufacturer's full board for all new renders.
@@ -259,9 +267,22 @@ for i in range(4):
     )
 text("124,680", -41, -0.8, 19.6, white)
 text("sats", 19, -3, 10.3, amber)
-poly([(-41, -12), (41, -12), (41, -12.3), (-41, -12.3)], plum)
-text("+ 2,500 sats", -41, -19.7, 6.6, green)
-text("just now", 15, -19.7, 6.2, plum, False)
+if music:
+    poly([(-41, -14), (-41, -22), (-34.6, -18)], amber)
+    rose = mat("Rose", (1, 0.06, 0.28), 0.5, 1.1)
+    for i in range(39):
+        h = 0.65 + (0.8 + 3.9 * math.sin(0.24 * i) ** 2) * (
+            0.64 + 0.36 * math.sin(2.6 * i)
+        )
+        x = -30 + 1.88 * i
+        poly(
+            [(x, -18 - h), (x + 1.13, -18 - h), (x + 1.13, -18 + h), (x, -18 + h)],
+            rose if i < 17 else plum,
+        )
+else:
+    poly([(-41, -12), (41, -12), (41, -12.3), (-41, -12.3)], plum)
+    text("+ 2,500 sats", -41, -19.7, 6.6, green)
+    text("just now", 15, -19.7, 6.2, plum, False)
 screen_parts = set(s.objects) - before_screen
 before_cable = set(s.objects)
 z = 8.598
@@ -295,6 +316,8 @@ pts = [
     (L + 247, -11, base + 2.14),
     (L + 360, 18, base + 2.14),
 ]
+if diagram:
+    pts = pts[:5] + [(L + 28, 1, z + 5), (L + 45, 3, z + 15)]
 if exploded:
     pts = pts[:5] + [(L + 36, 0, z), (L + 59, 5, z - 8), (L + 74, 12, z - 30)]
 sp.bezier_points.add(len(pts) - 1)
@@ -305,8 +328,9 @@ sp.bezier_points[0].handle_right_type = "VECTOR"
 obj = b.data.objects.new("Permanent lead", curve)
 s.collection.objects.link(obj)
 obj.data.materials.append(rubber)
+cable_group = set(s.objects) - before_cable
 if audio_parts:
-    for part in set(s.objects) - before_cable:
+    for part in cable_group:
         part.hide_render = True
 if exploded:
     cable_parts = set(s.objects) - before_cable
@@ -390,7 +414,7 @@ if exploded:
                     rotation=(math.pi / 2, 0, 0),
                 )
                 put(ink)
-if exploded or audio_parts:
+if exploded or audio_parts or diagram:
     # A level backdrop keeps the exploded view legible.
     nt = s.world.node_tree
     bg = nt.nodes["Background"]
@@ -419,15 +443,46 @@ def light(pos, w, size, c, target=(0, 0, 0)):
     aim(o, target)
 
 
-light((-185, -220, 350), 235, 270, (1, 0.82, 0.73))
-light((230, -105, 220), 113, 230, (0.73, 0.86, 1))
-light((35, 195, 235), 295, 210, (0.95, 0.69, 1))
-light((-280, 120, 45), 96, 140, (1, 0.47, 0.33))
-light((-30, -170, 45), 14, 130, (1, 0.84, 0.94))
-if rear:
-    light((20, 140, 230), 145, 215, (1, 0.91, 0.83), (0, -215, 0))
-if audio_parts:
-    light((-150, 440, 165), 250, 190, (1, 0.94, 0.96), (0, 240, 0))
+if music:
+    # A low soft box for the cheek, two coloured edge lights and a satin floor.
+    s.world.node_tree.nodes["Background"].inputs[0].default_value = (
+        0.052,
+        0.032,
+        0.11,
+        1,
+    )
+    floor_node = floor.node_tree.nodes["Principled BSDF"]
+    floor_node.inputs["Base Color"].default_value = (0.038, 0.022, 0.098, 1)
+    floor_node.inputs["Roughness"].default_value = 0.32
+    floor_node.inputs["Metallic"].default_value = 0.23
+    pink.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.34
+    light((-240, -166, 237), 165, 205, (1.0, 0.64, 0.48))
+    light((127, -208, 110), 76, 235, (0.72, 0.52, 1.0))
+    if view == "reverse66":
+        light((-65, 202, 150), 112, 195, (1, 0.52, 0.47))
+        light((-70, -174, 111), 106, 130, (1, 0.18, 0.095))
+        light((114, -397, 145), 330, 320, (0.52, 0.17, 1), (110, -430, base))
+    else:
+        light((-70, 164, 108), 165, 130, (1.0, 0.18, 0.095))
+    light((219, 88, 112), 185, 125, (0.31, 0.28, 1.0), (105, 0, -22))
+    light((-145, -78, -28), 8, 102, (0.95, 0.13, 0.26))
+    light((80, 470, 130), 330, 320, (0.52, 0.17, 1), (110, 430, base))
+elif diagram:
+    light((-340, 90, 440), 295, 310, (1, 0.8, 0.69))
+    light((190, -160, 200), 135, 190, (0.58, 0.72, 1))
+    light((-150, 480, 180), 245, 230, (1, 0.94, 0.96), (0, 240, 0))
+    light((-120, 404, -25), 38, 115, (0.69, 0.78, 1.0), (0, 320, 0))
+    light((-92, -256, 140), 130, 190, (0.91, 0.88, 1), (0, -385, 0))
+else:
+    light((-185, -220, 350), 235, 270, (1, 0.82, 0.73))
+    light((230, -105, 220), 113, 230, (0.73, 0.86, 1))
+    light((35, 195, 235), 295, 210, (0.95, 0.69, 1))
+    light((-280, 120, 45), 96, 140, (1, 0.47, 0.33))
+    light((-30, -170, 45), 14, 130, (1, 0.84, 0.94))
+    if rear:
+        light((20, 140, 230), 145, 215, (1, 0.91, 0.83), (0, -215, 0))
+    if audio_parts:
+        light((-150, 440, 165), 250, 190, (1, 0.94, 0.96), (0, 240, 0))
 b.ops.object.camera_add()
 o = b.context.object
 s.camera = o
@@ -502,6 +557,27 @@ if exploded or audio_parts:
         annotate(63, -165, "Display half", 73, -84)
         annotate(244, 37, "4.3 inch touchscreen", 252, -42)
         annotate(-25, -109, "4 × M2.5 screws", -25, -36)
+elif music:
+    o.data.clip_end = 18000
+    o.location = (-287, 586, 148) if view == "reverse66" else (-363, -534, 137)
+    aim(o, (29, 0, -10))
+    o.data.lens = 66
+elif diagram:
+    from assembly66 import arrange
+
+    arrange(
+        o,
+        shells,
+        eyes,
+        screen_parts,
+        cable_group,
+        basket,
+        cover,
+        hardware,
+        bpyFont,
+        metal,
+        ink,
+    )
 elif grille:
     o.location = (-225, 595, 182)
     aim(o, (32, 0, -8))
