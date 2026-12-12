@@ -31,17 +31,18 @@ One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.
 
 Allow **78% more desk space** for the rectangle around the shell, plus room for the USB tail. These measurements use both halves of each model in assembly coordinates, excluding the cable and the original flag. The [CAD notes](One/#verification) explain how to check the dimensions.
 
-## One back, two speaker choices
+## One back, two speaker sizes
 
 [![Rear view with a lightning bolt formed directly by the speaker slots](Renders/One-back.png)](Renders/One-back.png)
 
-The grille is part of the back. Both speakers load from the open centre seam. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
+The grille is part of the back. All speakers load from the open centre seam. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
 
 [![Inside views of the 66 mm driver screwed directly into the shell and the 40 mm driver in its adapter](Renders/One-speakers.png)](BUILD.md#speaker-installation)
 
 | Choose one driver | How it fits | Additional printed parts |
 |---|---|---|
 | **Same Sky GF0668 · 66 mm** | Four mounting ears attach to the internal shoulder. Uses the board amplifier. | None |
+| **Sourcing Map · 66 mm** | [Amazon UK alternative](BOM.md#66-mm-direct-mount) on the same four screws. Test the [seat](One/PrusaSlicer/Piggy-Seat.3mf) first. | None |
 | **Adafruit 3968 · 40 mm** | An adapter uses the same four pilots. A padded strap holds the magnet. Requires its own amplifier. | [Adapter and strap](One/PrusaSlicer/) |
 
 The [exploded view](Renders/One-assembly.png) shows the 66 mm speaker wired to SPK / H4. The 40 mm speaker uses the separate amplifier and leaves SPK empty.
@@ -52,7 +53,7 @@ Prefer a lead you can unplug at the pig? The [rear USB-C prototype](One/Panel/) 
 
 [![Removable pink USB-C cable connected to the recessed tail socket](Renders/One-connected.png)](One/Panel/)
 
-The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. [See how the camera slides into place](Renders/One-eye.svg). Choose one [camera mount](BUILD.md#choose-the-cradle). **OV REF / 5647** follows the 3.5-inch kit reference. **OV ADJ / 5647** takes three shims for wider compact heads. Check the [camera and cable options](One/Camera.md) before ordering. Test the 4.3-inch module in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first. The back is marked **GF0668** for direct mounting. The **3968** adapter and strap fit that same back.
+The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. [See how the camera slides into place](Renders/One-eye.svg). Choose one [camera mount](BUILD.md#choose-the-cradle). **OV REF / 5647** follows the 3.5-inch kit reference. **OV ADJ / 5647** takes three shims for wider compact heads. Check the [camera and cable options](One/Camera.md) before ordering. Test the 4.3-inch module in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first. The back is marked **GF0668 SM66** for direct mounting. The **3968** adapter and strap fit that same back.
 
 ## Assembly
 
@@ -60,7 +61,7 @@ The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key 
 
 [![Grille-side screw passages on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
 
-Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **523 g of PLA and 29 h 42 min** for both shells, including support material.
+Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **523 g of PLA and 29 h 49 min** for both shells, including support material.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

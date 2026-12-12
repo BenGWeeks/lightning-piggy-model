@@ -20,7 +20,7 @@ Use the two shell files here as a matched pair. Keep the standard [display, spea
 | [Tray](PrusaSlicer/Piggy-Tray.3mf) | Two identical pieces, open side up, supports off | 4.65 g | 27 min |
 | [Trial](PrusaSlicer/Piggy-Trial.3mf) | Both sides of the rear pocket, seam down | 14.70 g | 1 h 17 min |
 | [Display](PrusaSlicer/Piggy-Display.3mf) | Screen half | 242.83 g | 14 h 11 min |
-| [Back](PrusaSlicer/Piggy-Back.3mf) | Grille half | 281.81 g | 15 h 50 min |
+| [Back](PrusaSlicer/Piggy-Back.3mf) | Grille half | 282.24 g | 15 h 58 min |
 
 These are PrusaSlicer 2.9.4 estimates for MK3S+ with a 0.4 mm nozzle, 0.20 mm layers, three walls and 10% infill. Open each as a project at 100%. The sample and shells use snug supports from the bed. Remove supports from the seam and clear the corners. Reuse the trays in the finished pig if they fit.
 
@@ -61,7 +61,7 @@ The STEP contains eight printed solids. The [checks](../../Source/check_panel.py
 
 The two larger plug tests use 2 mm corner radii on the housing. A 14 × 8 mm housing cleared the opening to 2 mm beyond the trial face at offsets of ±1 mm horizontally and ±0.7 mm vertically. A 16 × 9 mm housing cleared at ±0.35 mm on both axes but hit the curved corners at the larger offsets. These CAD checks cover access to the socket. Verify full engagement with the actual cable.
 
-The [route](../../Source/panel_route.py) tests 195 and 250 mm of flexible jacket at Ø5 mm with 15 mm minimum centreline radius. These bracket two interpretations of the catalogue length. The usable length and bend radius are unknown. The checks sample the two paths against both shells, the camera routes and, with local hardware meshes, both speaker options and the board. The right-angle end uses the [existing elbow gauge](../../Source/lead.py) with 7 mm insertion travel. The sample does not establish a rated pull force.
+The [route](../../Source/panel_route.py) tests 195 and 250 mm of flexible jacket at Ø5 mm with 15 mm minimum centreline radius. These bracket two interpretations of the catalogue length. The usable length and bend radius are unknown. The checks sample the two paths against both shells, the camera routes and, with local hardware meshes, the GF0668 and 3968 options and the board. The right-angle end uses the [existing elbow gauge](../../Source/lead.py) with 7 mm insertion travel. The sample does not establish a rated pull force.
 
 From the repository root use the [same build environment](../README.md#rebuild) and a fresh scratch directory. Leave out `--hardware` without the [local hardware meshes](../README.md#hardware-and-renders). The gauges in check_panel.py describe this prototype. Update them when you have measurements.
 

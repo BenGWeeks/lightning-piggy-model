@@ -4,13 +4,13 @@ For one [Lightning Piggy](README.md), get the common parts, **one speaker option
 
 ## Where to buy in the UK
 
-For the fewest specialist orders, choose the **40 mm Adafruit speaker and amplifier** if you can configure I²S. The **66 mm Same Sky** is simpler to wire and uses fewer printed parts. Its exact driver and plug are easier to source through component distributors. Either build works with a covered eye. Decide on the camera before ordering the screen.
+The **66 mm Same Sky** has a manufacturer model and plugs into the board via a two-wire harness. Amazon UK sells a **66 mm Sourcing Map** alternative. Test its frame in the [seat sample](One/PrusaSlicer/Piggy-Seat.3mf) first. The **40 mm Adafruit** option uses an extra amplifier and requires I²S setup. Decide on the camera before ordering the screen.
 
 ### Preferred suppliers
 
 | Supplier | Shopping list | Check before ordering |
 |---|---|---|
-| [Amazon UK](https://www.amazon.co.uk/) | [M4 × 50 screws](https://www.amazon.co.uk/gp/product/B071JGL964), [M4 inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) and the optional [AVOLT New Pink 2 m lead](https://www.amazon.co.uk/dp/B0DMPC34WZ) | Check the [hardware dimensions](#shared-hardware). Use a straight USB-C plug for the detachable tail or a right-angle lead for the fixed tail. |
+| [Amazon UK](https://www.amazon.co.uk/) | [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX), [M4 × 50 screws](https://www.amazon.co.uk/gp/product/B071JGL964), [M4 inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) and the optional [AVOLT New Pink 2 m lead](https://www.amazon.co.uk/dp/B0DMPC34WZ) | Check the [hardware dimensions](#shared-hardware). Use a straight USB-C plug for the detachable tail or a right-angle lead for the fixed tail. |
 | [Pimoroni](https://shop.pimoroni.com/) | [CAB0909 USB-C extension](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595), [Adafruit 3006](https://shop.pimoroni.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [paired silicone wire](https://shop.pimoroni.com/products/dual-silicone-wire-per-metre) | The extension is for the [detachable tail](One/Panel/) only. Choose the USB-C variant and test the fit. The amplifier is for the 40 mm speaker only. |
 | [The Pi Hut](https://thepihut.com/) | [3DQF Daisy’s Pink PLA, 1 kg](https://thepihut.com/products/daisys-pink-pla-filament-1-75mm-1kg), [15 mm polyimide tape](https://thepihut.com/products/polyimide-tape), [wire and heat shrink](https://thepihut.com/collections/prototyping-wire-heat-shrink), [nylon kit](https://thepihut.com/products/adafruit-black-nylon-screw-and-stand-off-set-m2-5-thread), [Adafruit 3006](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [Ansmann UK USB supply](https://thepihut.com/products/ansmann-65w-usb-pd-travel-charger-uk-eu-us) | Check the M2.5 × 6 nylon screws for grip. Trim camera tape to 5 mm. Match the supply to the lead and check the build under load. |
 | [Adafruit](https://www.adafruit.com/) | [3968 speaker](https://www.adafruit.com/product/3968), [3006 amplifier](https://www.adafruit.com/product/3006) and [flexible hookup wire](https://www.adafruit.com/product/1877) | For the [40 mm option](#40-mm-adapter-mount). Buy only one amplifier. Measure the speaker before cutting the pad and verify pin assignments. |
@@ -36,11 +36,11 @@ AVOLT and Same Sky provide the cable and speaker specifications. [Robotechy’s 
 | When | Qty | Parts | PLA estimate |
 |---|---:|---|---:|
 | Fixed tail | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
-| Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.70 g for the rear fit sample. | 529.29 g |
+| Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.70 g for the rear fit sample. | 529.72 g |
 | 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.4 g |
 | Camera only | 1 + 1 | [Reference](One/Print/Cradle.stl) or [adjustable](One/Print/CradleWide.stl) cradle, plus the same [key](One/Print/Key.stl) | 3.8 g or 3.7 g |
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
-| Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 60.4 g |
+| Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 61.6 g |
 
 One 1 kg spool of 1.75 mm PLA covers any of these builds and all four tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
 
@@ -61,18 +61,21 @@ One 1 kg spool of 1.75 mm PLA covers any of these builds and all four tests at t
 
 **Smooth pink lead, optional** · [AVOLT Cable 1, New Pink, 2 m on Amazon UK](https://www.amazon.co.uk/dp/B0DMPC34WZ). Choose USB-C to USB-C. Check for SKU `C1CCI1002OP` or EAN `7350103843985` if the listing offers multiple variants. The [manufacturer’s dimensions](https://avolt.com/en-ie/products/new-cable-1-usb-c-usb-c-new-pink) informed the [CAD clearance check](One/Panel/#digital-checks-and-rebuild). Amazon UK stock and physical fit are unconfirmed. Any compatible lead that passes the trial can be used.
 
-The [Waveshare packing list](https://www.waveshare.com/product/iot-communication/short-range-wireless/esp32-p4-wifi6-touch-lcd-4.3.htm) includes a small 8 Ω speaker with a short lead. Keep it for bench testing. Both larger drivers below are separate purchases. On the fixed tail, the silicone sleeve slips on sideways. The two shell halves act as the clamp. No separate clamp screws, USB adapter, battery or external microphones are required.
+The [Waveshare packing list](https://www.waveshare.com/product/iot-communication/short-range-wireless/esp32-p4-wifi6-touch-lcd-4.3.htm) includes a small 8 Ω speaker with a short lead. Keep it for bench testing. The replacement drivers below are separate purchases. On the fixed tail, the silicone sleeve slips on sideways. The two shell halves act as the clamp. No separate clamp screws, USB adapter, battery or external microphones are required.
 
 [Robotechy’s original kit](https://robotechy.com/products/lightning-piggy) lists two screws, two pre-installed inserts and the key. The links above are the shop’s original hardware references. Check the selected variants before ordering. You can reuse the two original screws and add two matching ones. Use four fresh inserts for a new print. The [section drawing](Renders/One-joint.svg) shows why the Ø6 mm insert uses a Ø5.8 mm printed hole.
 
 ## 66 mm direct mount
 
+Choose **one** 8 Ω driver. Both use the onboard amplifier and the same wiring. The power rating describes what the driver can handle. Loudness at a given volume setting depends on sensitivity and the enclosure. No comparable sensitivity measurement was available for the Amazon driver.
+
 | Qty | Item | Fit and wiring |
 |---:|---|---|
-| 1 | [Same Sky GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/same-sky-formerly-cui-devices/GF0668/304440) | 8 Ω, 3 W. Uses the board amplifier. |
-| 4 | 3 × 10 mm thread-forming screws for plastic | Heads up to Ø6.2 mm. |
-| 4 | Compliant ear washers | Ø3.6 mm clearance, about Ø7.5 mm outside. Allow **2.5 mm compressed** with the 1.5 mm rim gasket. Check the 1 mm ear setback on the actual driver. |
-| 1 | Soft rim gasket | Ø60.4 mm inside, Ø64.8 mm outside, about 1.5 mm compressed. Check the stationary rim. |
+| 1 | [Same Sky GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/same-sky-formerly-cui-devices/GF0668/304440) | 8 Ω, 3 W nominal, 5 W maximum. Marked GF0668 on the back. |
+| 1 alternative | [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX) · Amazon UK, pack of two | 8 Ω, 5 W rated, 33 mm high, Ø37.5 mm magnet. Marked SM66 on the back. [Check the ears and washers](BUILD.md#66-mm-direct-mount) before printing either shell. |
+| 4 | 3 × 10 mm thread-forming screws for plastic | Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
+| 4 | Compliant ear washers | Ø3.6 mm clearance, about Ø7.5 mm outside. For GF0668 allow **2.5 mm compressed** with the 1.5 mm rim gasket. For SM66 add the measured ear setback to the compressed rim thickness. |
+| 1 | Soft rim gasket | GF0668 starting size Ø60.4 mm inside, Ø64.8 mm outside, about 1.5 mm compressed. Size to the fixed rim of your driver. |
 | 1 | **Two-wire speaker harness** with a 2-pin locking GH 1.25 mm plug | Board SPK / H4 to the speaker tabs. Allow about 220 mm including slack, then check against the assembled route. |
 | 2 | Short heat-shrink sleeves | Insulate the two speaker terminations separately. Mark the positive wire. |
 
@@ -85,8 +88,8 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 | 1 | [Adafruit 3968](https://www.adafruit.com/product/3968) | 4 Ω, 5 W. Use the attached pair of approximately 90 mm wires to the amplifier. Allow two insulated extensions and heat shrink if needed. |
 | 1 | [Adafruit 3006 MAX98357A](https://www.adafruit.com/product/3006) | Current version includes the speaker terminal block and optional header. Verify clearance before fitting the header. Leave SPK empty. |
 | 1 set | Five insulated leads with terminations to suit the selected board connections | Power, ground, BCLK, LRC and DIN. [Confirm the I²S pins and power budget](BUILD.md#40-mm-amplifier-wiring) before buying a finished loom. |
-| 4 | 3 × 12 mm thread-forming screws | Adapter to shell. Heads up to Ø6.2 mm. |
-| 2 | 3 × 35 mm thread-forming screws | Strap to adapter. Heads up to Ø6.2 mm. |
+| 4 | 3 × 12 mm thread-forming screws | Adapter to shell. Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
+| 2 | 3 × 35 mm thread-forming screws | Strap to adapter. Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
 | 2 each | M2 × 10 mm thread-forming screws and 3 mm insulating spacers | Amplifier mounts. |
 | 1 | Soft rim gasket | Ø35.2 mm inside, Ø39.6 mm outside, about 1.5 mm compressed. |
 | 1 | Compliant magnet pad | Adafruit lists 20 mm height. The reference STEP is 25 mm deep. Measure the driver and strap gap first. Keep any vent clear. |
