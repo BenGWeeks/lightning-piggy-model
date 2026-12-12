@@ -66,6 +66,10 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 
 **With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. The [adjustable option](BUILD.md#choose-the-cradle) uses a wider pocket and three shims. Both mounts are provisional for the 4.3-inch kit. Confirm the supplied module and print a fit sample before committing to the shells.
 
+For a new build, the [Waveshare 33875 bundle at OpenELAB](https://openelab.io/products/waveshare-esp32-p4-wifi6-4) includes the 4.3-inch display and camera. Check shipping to your address and test the supplied camera in the eye sample. If you already have the board, a compatible standalone replacement remains unconfirmed.
+
+[Pimoroni’s compact 5MP camera](https://shop.pimoroni.com/products/raspberry-pi-zero-camera-module) uses the [Pi Zero 22-pin interface](https://www.raspberrypi.com/documentation/accessories/camera.html#camera-connector-pinout-22-pin). The [Waveshare board](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) needs 15 pins at 0.5 mm pitch. Choose a module with confirmed pin mapping before trying either mount.
+
 The [Arducam Mini OV5647](https://www.arducam.com/b0033b0087-arducam-5mp-ov5647-mini-camera-video-module-with-15-pin-1-0mm-pitch-to-22-pin-0-5mm-and-15pin-to-15pin-1-0mm-ribbon-cable-for-raspberry-pi-model-a-b-b-pi-2-pi-3-pi-4-and-pi-zero.html) comes with a 15-pin 1 mm cable and a 22-pin 0.5 mm option. Neither matches the [Waveshare 15-pin 0.5 mm CSI socket](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3). The roughly 25 × 24 mm B0033 board is also too large for the 13 mm carrier. Neither cradle is for that module.
 
 | Qty | Item | Fit notes |
