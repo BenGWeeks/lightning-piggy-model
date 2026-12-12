@@ -221,9 +221,7 @@ def arrange(camera, shells, screen, lead, driver, fonts, metal, ink):
     label(-354, 111, "Shell screws", "4 × M4 × 50 mm", (-35, 456, 37))
     label(172, -126, "Brass inserts", "4 × M4 · Ø6 × 6 mm", (-35, -150, -37))
     label(-201, 159, "Back half", "Integral grille", (0, 304, 24))
-    label(
-        -130, -132, "Black pupil", "1 with camera · 2 without", (-156, 273.395, 28.397)
-    )
+    label(-130, -132, "Black pupil", "One per unused eye", (-156, 273.395, 28.397))
     label(-64, 104, "66 mm speaker", "Same Sky GF0668", (0, 105, 29))
     label(-36, 163, "Cable grip", "Split silicone sleeve", (91.6, -106, 86.598))
     label(67, 163, "USB-C tail", "Right-angle plug", (65, -154, 87))
@@ -233,4 +231,5 @@ def arrange(camera, shells, screen, lead, driver, fonts, metal, ink):
     label(108, -150, "Display screws", "4 × M2.5 × 6 mm", (-40.75, -67, -25))
     label(283, -96, "Onboard microphones", "MIC1 and MIC2", (45.296, -447, -27.342))
     link(283, -77, (45.292, -447, 27.508))
+    label(359, -51, "LED  /  J3", "Pins 39 and 40", (21.96, -442.65, -25.77))
     return pos, write

@@ -6,7 +6,7 @@ Use the two halves from [One](One/) for any speaker option. The [bill of materia
 
 ## Print and test
 
-**Light-up eye** · Start with the [LED trial and board connection](One/LED/). Replace only the chosen back and its black pupil. Install the wired insert before the speaker. Reserve GPIO48 for the indicator and keep J3 accessible until the LED test passes.
+**Light-up eye** · Start with the [LED trial and board connection](One/LED/). For yellow bolts, select the [MMU3 LED back](One/Bolt/#add-the-red-eye) in place of the standard MMU3 back. Replace its grille-side black pupil with the diffuser. Install the wired insert before the speaker. Reserve GPIO48 for the indicator and keep J3 accessible until the LED test passes.
 
 **Detachable USB-C option** · Follow the [socket trial and print order](One/Panel/) in place of the standard tail trial, sleeve and shell files below. Test the board elbow separately. Use the same case inserts, display and speaker instructions.
 

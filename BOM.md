@@ -100,7 +100,7 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 
 ## Optional red LED eye
 
-Use the [LED back and diffuser](One/LED/) instead of the standard back and grille-side pupil. Keep one black pupil for the display side or omit both pupils with a camera. The red LED in the mixed pack has a [dimensioned drawing](https://cdn-shop.adafruit.com/product-files/4202/C176-001_Fedy____FD-3AR40-1.pdf). Test the actual LED in the printed sample before making the shell.
+Use the [LED back and diffuser](One/LED/) instead of the standard back and grille-side pupil. For yellow bolts, select the [combined LED and MMU3 shell projects](One/Bolt/#add-the-red-eye) instead. Keep one black pupil for the display side or omit both pupils with a camera. The red LED in the mixed pack has a [dimensioned drawing](https://cdn-shop.adafruit.com/product-files/4202/C176-001_Fedy____FD-3AR40-1.pdf). Test the actual LED in the printed sample before making the shell.
 
 | Qty used | Item | Purpose |
 |---:|---|---|

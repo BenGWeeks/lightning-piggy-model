@@ -16,7 +16,7 @@ def rod(x, end, radius, offset=0):
     return cq.Solid.makeCylinder(radius, end - x, (x, y, z + offset), (1, 0, 0))
 
 
-def check_seat():
+def check_seat(bolt=False):
     diffuser = (
         read(out / "RedEye.step")
         .rotate((0, 0, 0), (0, 1, 0), -90)
@@ -33,9 +33,15 @@ def check_seat():
     # towards the nose. The second box includes both insulated joints.
     across = cq.Solid.makeBox(14, y + 6.4, 12.8, (-86.5, 0, z - 6.4))
     joints = cq.Solid.makeBox(10, y + 2.3, 4.6, (-73, 0, z - 2.3))
-    for name in ("Back", "PanelBack"):
-        back = read(out / (name + ".step"))
-        assert back.isValid() and len(back.Solids()) == 1
+    variants = (
+        ("Bolt/BackLED", "Bolt/Panel/BackLED")
+        if bolt
+        else ("LED/Back", "LED/PanelBack")
+    )
+    for name in variants:
+        model = read(out.parent / (name + ".step"))
+        assert model.isValid() and len(model.Solids()) == (3 if bolt else 1)
+        back = max(model.Solids(), key=lambda b: b.Volume())
         for shape in (
             diffuser,
             across,
@@ -73,14 +79,14 @@ def path():
     return PchipInterpolator(d, knots)(np.linspace(0, d[-1], 850))
 
 
-def check_route():
+def check_route(bolt=False):
     p = path()
     print(
         "Nominal wire run", round(np.linalg.norm(np.diff(p, axis=0), axis=1).sum(), 1)
     )
     for name in (
-        "LED/Back",
-        "LED/PanelBack",
+        "Bolt/BackLEDPink" if bolt else "LED/Back",
+        "Bolt/Panel/BackLEDPink" if bolt else "LED/PanelBack",
         "One/Display",
         "Panel/Display",
         "One/Key",
@@ -126,7 +132,10 @@ if __name__ == "__main__":
     parser.add_argument(
         "--route", action="store_true", help="Requires local board and assembly meshes"
     )
+    parser.add_argument(
+        "--bolt", action="store_true", help="Check both MMU3 backs with LED pocket"
+    )
     args = parser.parse_args()
-    check_seat()
+    check_seat(args.bolt)
     if args.route:
-        check_route()
+        check_route(args.bolt)
