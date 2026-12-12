@@ -10,3 +10,4 @@ __pycache__/
 .ruff_cache/
 .vendor/
 !SolidCraft/PrusaSlicer/Classic-66-*.3mf
+!One/PrusaSlicer/Piggy-*.3mf

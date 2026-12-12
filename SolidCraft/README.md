@@ -1,3 +1,5 @@
+> Earlier design. Use [the shared shell](../One/) for the integral grille and camera-ready eye.
+
 # Lightning Piggy in SolidCraft
 
 **Open [Classic-66.sc](Classic-66.sc)** in SolidCraft 0.61. This is the 66 mm rear speaker design with the 4.3-inch display opening. The three printed parts share one coordinate system in millimetres. The file includes a model cache for quicker opening. The other five files store the feature history and rebuild on opening, so they are much smaller.
@@ -19,7 +21,7 @@ Both pictures are SolidCraft snapshots of the printable parts. The electronics, 
 | [Classic.sc](Classic.sc) | 28 mm nose | Display, Back |
 | [Plump.sc](Plump.sc) | 28 mm nose | Display, Back |
 
-All designs have a native SolidCraft timeline with editable section sketches, lofts, fillets, booleans and cuts. The half with the screen is called **Display**. **Back** starts as its mirror before either side gets its own openings. The rear-speaker files omit the nose chamber and wiring channel. Both nostrils are blind recesses. A single sketch cuts the matching cable grooves across both halves. Use the [bill of materials](../BOM.md) for the matching hardware.
+All designs have a native SolidCraft timeline with editable section sketches, lofts, fillets, booleans and cuts. The half with the screen is called **Display**. **Back** starts as its mirror before either side gets its own openings. The rear-speaker files omit the nose chamber and wiring channel. Both nostrils are blind recesses. A single sketch cuts the matching cable grooves across both halves. Use the [bill of materials](../Previous-BOM.md) for the matching hardware.
 
 ## Edit the model
 
@@ -50,13 +52,13 @@ Start with the [PrusaSlicer projects and USB trial](PrusaSlicer/). The [aligned 
 
 [![Print orientations on 250 × 210 mm beds](../Renders/B-plates66.png)](PrusaSlicer/)
 
-Use one each of [Display.stl](Print/Display.stl), [Back.stl](Print/Back.stl) and [Grille.stl](Print/Grille.stl). These were exported from the native document at its default dimensions. Print the halves seam down and the grille outside face down. The [speaker well sample](../Rear-66/Well-test.stl) and [display gauge](../Fit-tests/Display-mounts.stl) are useful for the stock hardware dimensions. The standard [assembly instructions](../BUILD.md) and [speaker instructions](../Rear-66/) cover the build.
+Use one each of [Display.stl](Print/Display.stl), [Back.stl](Print/Back.stl) and [Grille.stl](Print/Grille.stl). These were exported from the native document at its default dimensions. Print the halves seam down and the grille outside face down. The [speaker well sample](../Rear-66/Well-test.stl) and [display gauge](../Fit-tests/Display-mounts.stl) are useful for the stock hardware dimensions. The standard [assembly instructions](../Previous-BUILD.md) and [speaker instructions](../Rear-66/) cover the build.
 
 For a new export, choose the individual body and use its marked print face. Each STL is centred independently. Use the native file or a STEP assembly for part alignment. Inspect narrow triangles and short bridges in your slicer. Physical testing is still needed.
 
 ## Regenerate and check
 
-Opening the supplied designs only requires SolidCraft. To regenerate one from the repository, use the [CAD Python environment](../BUILD.md#files-and-checks) and SolidCraft CLI 0.61. Run these commands in the project root with unused output paths.
+Opening the supplied designs only requires SolidCraft. To regenerate one from the repository, use the [CAD Python environment](../Previous-BUILD.md#files-and-checks) and SolidCraft CLI 0.61. Run these commands in the project root with unused output paths.
 
     python Source/solidcraft_build.py B 66 --save my-classic.sc --cache > my-classic.json
     solidcraft-cli run my-classic.json --out my-classic.step
@@ -69,7 +71,7 @@ The [generator](../Source/solidcraft_build.py) samples the untrimmed outer surfa
 
 ## Update the images
 
-In SolidCraft export Display, Back and Grille separately to `.vendor/Classic-66/` as STLs **in assembly coordinates**, with print-face alignment off. Keep the print-face exports in `SolidCraft/Print/`. Prepare the [Waveshare meshes](../BUILD.md#studio-renders) and [GF0668 mesh](../Rear-66/#fit-evidence-and-solidworks) locally. Run the studio commands in the Blender Python environment. The preview colours, painted eyes and screen graphics are illustrative.
+In SolidCraft export Display, Back and Grille separately to `.vendor/Classic-66/` as STLs **in assembly coordinates**, with print-face alignment off. Keep the print-face exports in `SolidCraft/Print/`. Prepare the [Waveshare meshes](../Previous-BUILD.md#studio-renders) and [GF0668 mesh](../Rear-66/#fit-evidence-and-solidworks) locally. Run the studio commands in the Blender Python environment. The preview colours, painted eyes and screen graphics are illustrative.
 
     python Source/studio.py B sunrise66 1680 10
     python Source/studio.py B coral66 1680 10

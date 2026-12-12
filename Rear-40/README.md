@@ -1,3 +1,5 @@
+> Earlier design. Use [the shared shell](../One/) for the integral grille and camera-ready eye.
+
 # Classic with a 40 mm rear speaker
 
 [![The optional lightning bolt grille sits opposite the screen and the pink cable still exits the rump](../Renders/B-grille.png)](../Renders/B-grille.png)
@@ -31,7 +33,7 @@ Compare both with the same mono music clip, matched input level, listening dista
 
 ## Parts and assembly
 
-Use the [standard BOM](../BOM.md) with the following changes. Omit the nose speaker, GH harness and nose pads.
+Use the [standard BOM](../Previous-BOM.md) with the following changes. Omit the nose speaker, GH harness and nose pads.
 
 | Qty | Part | Fit |
 |---:|---|---|
@@ -46,11 +48,11 @@ Use the [standard BOM](../BOM.md) with the following changes. Omit the nose spea
 2. The [2022 supplier STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3968%20Speaker%2040mm) is 25 mm deep. The [later drawing, page 4](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) gives 21 ±0.5 mm. Both were checked. Subtract the measured driver depth from 27 mm to estimate the compressed pad thickness behind the magnet. For example, a 21 mm driver leaves 6 mm. Do not cover a magnet vent.
 3. Mount the amp inside the back on its spacers, components towards the screen. Feed the pair through the 7 mm passage. With power disconnected, connect the driver and insulate the terminals. Confirm nothing presses against the display PCB, microphone openings or wiring.
 4. Seat the driver from the outside, cone towards the grille. Centre it with soft shims. Check the gasket bears on the rim, then tighten the two grille screws lightly. Leave the cone free to move. The nine rows of slots have about 418 mm² of open area.
-5. Test audio and USB stability before closing the pig. Fit the display and tail as described in the [build guide](../BUILD.md).
+5. Test audio and USB stability before closing the pig. Fit the display and tail as described in the [build guide](../Previous-BUILD.md).
 
 ## Rebuild
 
-Download the [speaker STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3968%20Speaker%2040mm) and [amplifier STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3006%20MAX98357) locally. From the project root, run the CAD command below and use the [studio environment](../BUILD.md#studio-renders) for the second command.
+Download the [speaker STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3968%20Speaker%2040mm) and [amplifier STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3006%20MAX98357) locally. From the project root, run the CAD command below and use the [studio environment](../Previous-BUILD.md#studio-renders) for the second command.
 
     python Source/grille.py /path/to/3968.step /path/to/3006.step
     python Source/studio.py B grille 1500 9

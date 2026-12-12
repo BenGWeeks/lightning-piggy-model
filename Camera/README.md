@@ -1,3 +1,5 @@
+> Earlier design. Use [the shared shell](../One/) for the integral grille and camera-ready eye.
+
 # Optional camera eye for B · Classic
 
 **Bench prototype.** Start with the [eye sample](Eye-test.stl), [cradle](Cradle.stl) and [sliding key](Key.stl). The standard two-piece shells have blind pupils. This optional replacement [display half](Display.stl) opens the eye on the touchscreen side. It uses the [standard Classic back](../P4/B-Classic/Back.stl). Open [Eye.step](Eye.step) in SolidWorks for the display half, cradle and key at their assembled positions.
@@ -33,4 +35,4 @@ The outside of the pupil is **83.7 mm** from the estimated mouth of J1 in Wavesh
 4. Fit the camera facing the snout with the short flex pointing down. With the seam open, slide the loaded cradle in sideways, then move it about 9 mm towards the nose into the eye recess. Slide the key in behind it with the pad recess facing the camera. Choose a soft pad to take up the measured gap against the rigid backing. Keep pressure off the optics, components and flex. The back shell traps the key. Use a flat plate to simulate closure on the sample.
 5. Once the sample works, inspect the camera bay in the slicer. The additional bridge over the cable bay can need local support. Secure the coupler independently against the bay wall and keep the ribbon away from the speaker wire, screw paths and seam. Check streaming again with the case closed. Make camera operation visible to users and provide a cover when unused.
 
-[Standard build](../BUILD.md) · [Bill of materials](../BOM.md)
+[Standard build](../Previous-BUILD.md) · [Bill of materials](../Previous-BOM.md)

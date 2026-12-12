@@ -1,4 +1,4 @@
-"""Write a SolidCraft 0.61 command script to stdout. See SolidCraft/README.md."""
+"""Write a SolidCraft 0.61 command script to stdout. See One/README.md."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("size", choices=["A", "B", "C"])
-parser.add_argument("variant", choices=["standard", "40", "66", "camera66"])
+parser.add_argument("variant", choices=["standard", "40", "66", "camera66", "one"])
 parser.add_argument(
     "--save",
     type=Path,
@@ -24,9 +24,14 @@ parser.add_argument(
 )
 args = parser.parse_args()
 size, variant = args.size, args.variant
+one = variant == "one"
 if size != "B" and variant != "standard":
     parser.error("Rear speakers and camera are only available for Classic")
-metadata = json.loads(next((ROOT / "P4").glob(size + "-*/design.json")).read_text())
+metadata = (
+    json.loads((ROOT / "One" / "design.json").read_text())
+    if one
+    else json.loads(next((ROOT / "P4").glob(size + "-*/design.json")).read_text())
+)
 L, H, D, E, F, N, C, inset, front = [
     metadata[k] for k in ("L", "H", "D", "E", "F", "N", "C", "inset", "front")
 ]
@@ -111,6 +116,45 @@ def form():
     param("LengthRadius", L)
     param("HeightRadius", H)
     sections = []
+    if one:
+        # Smooth nested superellipse sections. The radius is even in Y,
+        # with zero slope at the split and a broad shoulder at the glass.
+        for t in (
+            0,
+            0.035,
+            0.11,
+            0.22,
+            0.36,
+            0.5,
+            0.63,
+            0.74,
+            0.82,
+            0.88,
+            0.92,
+            0.95,
+            0.972,
+            0.986,
+            0.994,
+            0.998,
+            1,
+        ):
+            name = f"Contour{len(sections) + 1}"
+            sections.append(name)
+            sketch(name, "XZ", f"-Depth*{t}")
+            radius = (1 - 0.18 * t**2 - 0.82 * t**4) ** 0.25 if t < 1 else 0.185
+            pts = []
+            for i in range(40):
+                a = math.tau * i / 40
+                x, z = math.cos(a), math.sin(a)
+                n = 2.52
+                r = radius * (abs(x) ** n + abs(z) ** n) ** (-1 / n)
+                pts.append(
+                    [f"LengthRadius*{x * r:.10f}", f"HeightRadius*{-z * r:.10f}"]
+                )
+            cmd("sketch.spline.fit_point", points=pts, periodic=True)
+            finish()
+        loft("Body", "Display", "new", sections)
+        return
     # Recover the full untrimmed surface under the window, including the last
     # flat section at v=1. Each section becomes an editable native spline.
     import cadquery as cq
@@ -266,10 +310,15 @@ def character():
         )
     round_edges("Ear fillet", "Ear", edgepts, 1.5)
     combine("Attach ear", "Display", ["Ear"])
+    centre = (
+        [ex, ey, ez]
+        if one
+        else ["-LengthRadius*.747", "-Depth*.455", "HeightRadius*.389"]
+    )
     cmd(
         "solid.sphere",
         name="Eye",
-        center=["-LengthRadius*.747", "-Depth*.455", "HeightRadius*.389"],
+        center=centre,
         radius="EyeRadius",
         **op("join", "Display"),
     )
@@ -278,7 +327,7 @@ def character():
         "Pupil",
         "new",
         "X",
-        ["-LengthRadius*.747-EyeRadius-3", "-Depth*.455", "HeightRadius*.389"],
+        [f"{centre[0]}-EyeRadius-3", *centre[1:]],
         "PupilRadius",
         10,
     )
@@ -319,12 +368,17 @@ def character():
         "NostrilRadius",
         5,
     )
-    sketch("Coin recess", "YZ", -12)
-    line(
-        [[0, "HeightRadius-4.8"], [-10, "HeightRadius+5.2"], [10, "HeightRadius+5.2"]],
-        True,
-    )
-    extrude("Blind coin slot", "Display", "cut", 34)
+    if not one:
+        sketch("Coin recess", "YZ", -12)
+        line(
+            [
+                [0, "HeightRadius-4.8"],
+                [-10, "HeightRadius+5.2"],
+                [10, "HeightRadius+5.2"],
+            ],
+            True,
+        )
+        extrude("Blind coin slot", "Display", "cut", 34)
     cmd("solid.mirror", bodies=["Display"], plane="XZ")
     cmd("body.rename", body="Display (2)", name="Back")
 
@@ -352,7 +406,7 @@ def display():
     param("MountWeb", 3)
     param("USBTravel", 7)
     param("BoltSpan", 70)
-    param("BoltDrop", 45)
+    param("BoltDrop", 37 if one else 45)
     panel = "Display"
     for part in (panel, "Back"):
         cmd("appearance.assign", bodies=[part], color="#ff779c")
@@ -413,10 +467,15 @@ def display():
         operation="cut",
         targets=[panel, "Back"],
     )
-    for i, x in enumerate(["-BoltSpan/2", "BoltSpan/2"], 1):
-        cyl(f"Pilot {i}", panel, "cut", "Y", [x, -14, "-BoltDrop"], "Pilot", 15)
-        cyl(f"Fastener {i}", "Back", "cut", "Y", [x, -1, "-BoltDrop"], 1.8, 9)
-        cyl(f"Access {i}", "Back", "cut", "Y", [x, 6, "-BoltDrop"], 4, 90)
+    fasteners = [
+        (x, z)
+        for x in ["-BoltSpan/2", "BoltSpan/2"]
+        for z in (["-BoltDrop", "BoltDrop"] if one else ["-BoltDrop"])
+    ]
+    for i, (x, z) in enumerate(fasteners, 1):
+        cyl(f"Pilot {i}", panel, "cut", "Y", [x, -14, z], "Pilot", 15)
+        cyl(f"Fastener {i}", "Back", "cut", "Y", [x, -1, z], 1.8, 9)
+        cyl(f"Access {i}", "Back", "cut", "Y", [x, 6, z], 3.55 if one else 4, 90)
     y = "-Depth+Recess+13.15"
     h = "Depth-Recess-13.15"
     columns = ["ScreenX+2.25-MountPitchX/2", "ScreenX+2.25+MountPitchX/2"]
@@ -575,11 +634,12 @@ def camera():
     def block(n, body, mode, a, b, c, d, e, f):
         box(n, body, mode, [a, c, e], b - a, d - c, f - e)
 
+    cheek = -91.65 if one else -92.8
     for name, dims in [
         ("Cradle entry", (-86.3, -73, ey - 7.1, 1, ez - 6.8, ez + 6.8)),
         ("Camera seat", (-94.8, -80, ey - 6.85, ey + 6.85, ez - 6.8, ez + 6.8)),
-        ("Key throat", (-92.8, -76, ey - 8.1, 1, 12, ez - 6.6)),
-        ("Coupler bay", (-92.8, -49, ey - 8.1, 1, -18, 14)),
+        ("Key throat", (cheek, -76, ey - 8.1, 1, 12, ez - 6.6)),
+        ("Coupler bay", (cheek, -49, ey - 8.1, 1, -18, 14)),
         ("Ribbon space", (-73, -49, -46, 1, -18, 14)),
     ]:
         block(name, "Display", "cut", *dims)
@@ -614,13 +674,83 @@ def camera():
     cmd("body.print_face", body="Key", point=[-73.3, ey, ez])
 
 
+def inside_audio():
+    # All seats are measured back from the same internal mounting plane.
+    param("FixingPitch", 52.2)
+    param("WellRadius", 42)
+    param("GrilleWeb", 4.5)
+    param("SlotWidth", 2.45)
+    param("SlotPitch", 4.05)
+    seat = "Depth-13"
+    back = "Back"
+    screws = [
+        (x, z)
+        for x in ("-FixingPitch/2", "FixingPitch/2")
+        for z in ("-FixingPitch/2", "FixingPitch/2")
+    ]
+    cyl("Inside speaker bay", back, "cut", "Y", [0, -1, 0], "WellRadius", seat + "+1")
+    cyl("Cone clearance", back, "cut", "Y", [0, -1, 0], 30.1, "Depth-GrilleWeb+1")
+    for i, (x, z) in enumerate(screws, 1):
+        cyl(f"Inside pilot {i}", back, "cut", "Y", [x, seat + "-1", z], "Pilot", 10)
+    # Integral louvres leave the lightning silhouette in the parent wall.
+    # Z is reversed in an XZ sketch, +X points left from the rear.
+    sketch("Lightning grille", "XZ", "Depth-GrilleWeb-1")
+    for row in range(-6, 7):
+        z = f"SlotPitch*({row})"
+        length = f"sqrt((29.55-SlotWidth/2)^2-({z})^2)"
+        gap = {
+            -5: (-1.5, 10),
+            -4: (-3, 8),
+            -3: (-5, 6),
+            -2: (-7, 4),
+            -1: (-9, 2),
+            0: (-11, 10),
+            1: (-3, 8),
+            2: (-5, 6),
+            3: (-7, 3),
+            4: (-8, 0),
+            5: (-9, -5),
+        }.get(row)
+        intervals = (
+            [("-" + length, length)]
+            if not gap
+            else [("-" + length, gap[0]), (gap[1], length)]
+        )
+        for a, b in intervals:
+            cmd("sketch.slot.center_to_center", p0=[a, z], p1=[b, z], width="SlotWidth")
+    extrude("Through vents", back, "cut", "GrilleWeb+3")
+    box("Optional amplifier pocket", back, "cut", [37, -1, -28], 29, 13, 25)
+    for i, x in enumerate([46.15, 58.85], 1):
+        cyl(f"Optional amp pilot {i}", back, "cut", "Y", [x, 11, -8.49], 0.85, 8)
+    # Optional 40 mm driver. Four identical fixing positions, plus a
+    # magnet strap with a footprint clear of the 40 mm frame.
+    plate = "Adapter"
+    cyl("Small speaker baffle", plate, "new", "Y", [0, seat + "-5", 0], 41, 5)
+    cyl("Locating rim", plate, "join", "Y", [0, seat + "-7.6", 0], 22.6, 3)
+    cyl("Frame pocket", plate, "cut", "Y", [0, seat + "-8", 0], 20.65, 3)
+    cyl("Small throat", plate, "cut", "Y", [0, seat + "-9", 0], 17.5, 11)
+    for i, (x, z) in enumerate(screws, 1):
+        cyl(f"Baffle hole {i}", plate, "cut", "Y", [x, seat + "-6", z], 1.8, 7)
+    strap = "Strap"
+    box("Magnet bridge", strap, "new", [-28, seat + "-35.5", -5], 56, 4, 10)
+    for i, x in enumerate([-28, 28], 1):
+        cyl(f"Spacer {i}", strap, "join", "Y", [x, seat + "-35.5", 0], 4.55, 30.5)
+        cyl(f"Strap screw {i}", strap, "cut", "Y", [x, seat + "-36.5", 0], 1.8, 33)
+        cyl(f"Strap pilot {i}", plate, "cut", "Y", [x, seat + "-6", 0], 1.3, 5.6)
+    cmd("body.print_face", body=plate, point=[0, 51, 25])
+    cmd("body.print_face", body=strap, point=[0, 15.5, 0])
+    cmd("appearance.assign", bodies=[plate, strap], color="#506e93")
+
+
 def build():
     form()
     character()
     display()
     if variant.endswith(("66", "40")):
         audio(variant.endswith("66"))
-    if variant.startswith("camera"):
+    if one:
+        inside_audio()
+    if one or variant.startswith("camera"):
         camera()
     for body in ["Display", "Back"]:
         cmd("body.print_face", body=body, point=[0, 0, -52])

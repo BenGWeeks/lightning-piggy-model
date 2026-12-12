@@ -1,15 +1,20 @@
-"""Clip a two-part USB gauge from the stock Classic 66 STEP in assembly coordinates."""
+"""Clip a two-part USB gauge from the stock STEP in assembly coordinates."""
 
+import sys
 from pathlib import Path
 
 import cadquery as cq
 import trimesh as tm
 
-root = Path(__file__).resolve().parents[1] / "SolidCraft"
+one = "--one" in sys.argv
+root = Path(__file__).resolve().parents[1] / ("One" if one else "SolidCraft")
 bodies = sorted(
-    cq.importers.importStep(str(root / "Classic-66.step")).val().Solids(),
-    key=lambda s: s.Center().y,
+    cq.importers.importStep(str(root / ("Piggy.step" if one else "Classic-66.step")))
+    .val()
+    .Solids(),
+    key=lambda s: -s.Volume(),
 )
+bodies = sorted(bodies[:2], key=lambda s: s.Center().y)
 # Include the elbow roof, bend and final tangent exit. The back only needs
 # the first 10 mm above the bed. Leave the cropped board side open for the plug.
 parts = []

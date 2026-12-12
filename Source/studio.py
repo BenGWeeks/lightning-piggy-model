@@ -12,19 +12,20 @@ from mathutils import Matrix, Vector
 root = Path(__file__).resolve().parents[1]
 key, view, width, samples = sys.argv[-4:]
 music = view in ("night66", "reverse66")
-native = view in ("sunrise66", "coral66", "parts66", "plates66")
-diagram = view in ("assembly66", "parts66")
+one = view in ("front", "back", "assembly", "beds","inside")
+native = one or view in ("sunrise66", "coral66", "parts66", "plates66")
+diagram = view in ("assembly66", "parts66", "assembly")
 audio_parts = view == "speaker66"
 large = native or music or diagram or audio_parts or view == "grille66"
 grille = large or view == "grille"
 back_folder = root / ("Rear-66" if large else "Rear-40")
 if native:
-    back_folder = root / ".vendor" / "Classic-66"
+    back_folder = root / ".vendor" / ("One" if one else "Classic-66")
 if grille and key != "B":
     raise ValueError("The optional rear grille fits Classic only")
 rear = view == "mounts"
 exploded = view in ("exploded", "mounts")
-folder = next((root / "P4").glob(key + "-*"))
+folder = root / "One" if one else next((root / "P4").glob(key + "-*"))
 M = json.loads((folder / "design.json").read_text())
 C, D, E, H, L, inset, front, eye, portY = (
     M[k] for k in ("C", "D", "E", "H", "L", "inset", "front", "eye", "portY")
@@ -45,7 +46,9 @@ if diagram or music:
     s.render.resolution_y = round(int(width) * (0.49 if diagram else 0.625))
 s.render.resolution_percentage = 100
 s.render.image_settings.file_format = "PNG"
-s.render.filepath = str(root / "Renders" / (key + "-" + view + ".png"))
+s.render.filepath = str(
+    root / "Renders" / (("One" if one else key) + "-" + view + ".png")
+)
 s.view_settings.view_transform = "Khronos PBR Neutral"
 s.world = b.data.worlds.new("Sky")
 s.world.use_nodes = True
@@ -151,7 +154,26 @@ def speaker(location):
     b.ops.object.shade_smooth_by_angle(angle=0.6)
 
 
-if grille:
+if one:
+    b.ops.wm.stl_import(filepath=str(root / ".vendor" / "GF0668.stl"))
+    basket = put(ink)
+    basket.location.y = -11
+    cover = None
+    hardware = set()
+    if not diagram:
+        # A dark backing behind the open camera eye when no optic is fitted.
+        cylinder(eye[0] - E + 5.5, eye[1], eye[2], 5.6, 0.2, ink)
+        for x in (-35, 35):
+            for z in (-37, 37):
+                b.ops.mesh.primitive_cylinder_add(
+                    vertices=32,
+                    radius=3,
+                    depth=2.5,
+                    location=(x, 7.25, z),
+                    rotation=(math.pi / 2, 0, 0),
+                )
+                put(metal)
+elif grille:
     b.ops.wm.stl_import(filepath=str(back_folder / "Grille.stl"))
     cover = put(mat("Coral grille", (0.84, 0.135, 0.23), 0.42))
     cover.rotation_euler.x = 0 if native else math.pi / 2
@@ -472,7 +494,7 @@ if native and not diagram:
         0.44,
         1,
     )
-    side = 1 if view == "coral66" else -1
+    side = 1 if view in ("coral66", "back") else -1
     light((-250, side * 210, 360), 305, 240, (1, 0.84, 0.76))
     light((205, side * 215, 145), 115, 285, (0.72, 0.86, 1))
     light((60, -side * 270, 245), 430, 220, (1, 0.79, 0.69))
@@ -614,7 +636,7 @@ elif diagram:
         ink,
     )
 elif native:
-    o.location = (-315, 555, 171) if view == "coral66" else (-325, -545, 143)
+    o.location = (-315, 555, 171) if view in ("coral66", "back") else (-325, -545, 143)
     aim(o, (31, 0, -10))
     o.data.lens = 65
 elif grille:
@@ -634,7 +656,10 @@ else:
     o.location = (-350 * f, -568 * f, 174 * f)
     aim(o, (30, -6, -6))
     o.data.lens = 66
-if view == "plates66":
+if view == "inside":
+    from inside import arrange
+    arrange(root,o,shells[1],pink,ink,metal,bpyFont,mat,cube,light,aim)
+if view in ("plates66", "beds"):
     from plates import arrange
 
     thumbnails = os.getenv("PIGGY_THUMBNAILS")
@@ -642,13 +667,14 @@ if view == "plates66":
         root,
         o,
         pink,
-        cover.data.materials[0],
+        ink if one else cover.data.materials[0],
         mat,
         cube,
         light,
         aim,
         bpyFont,
         thumbnails,
+        one,
     )
     if thumbnails:
         sys.exit(0)
