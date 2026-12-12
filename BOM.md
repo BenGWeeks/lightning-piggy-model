@@ -2,7 +2,7 @@
 
 Quantities cover **one USB-powered Lightning Piggy**. Pocket, Classic and Plump use the same purchased parts. Choose one size for both printed halves. Check any accessories supplied with your board before ordering duplicates.
 
-**Start with the two STEP-checked assemblies.** Buy the Waveshare screen and the exact Same Sky driver below. Try the small print samples before committing to a full build. The cable, fasteners, wiring and optional camera still need supplier models or a physical trial. [See what was checked](#fit-evidence).
+**Choose one speaker before buying parts.** The standard build uses the 28 mm nose driver. For Classic, the [66 mm rear speaker](Rear-66/) uses the same onboard amplifier. The [40 mm option](Rear-40/) uses a separate amplifier. Try the small print samples before committing to a full build. The cable, fasteners, wiring and optional camera still need supplier models or a physical trial. [See what was checked](#fit-evidence).
 
 The [Waveshare kit](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) has two microphones on the PCB. The separate [rectangular module](https://www.waveshare.com/img/devkit/general/1217_speaker_8%CE%A9_2W_GH1.25_2PIN.jpg) is a speaker. No matching STEP was available for that accessory. Keep it for testing the board separately.
 
@@ -23,6 +23,12 @@ The [Waveshare kit](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) 
 
 The board takes power through **USB TO UART**. Leave BAT empty. The design uses a single cable with an integral elbow, so there is no separate USB adapter, panel socket or battery to buy. See [Waveshare’s connector layout, sheet 2](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf#page=2).
 
+### Classic with the 66 mm speaker
+
+Replace the nose driver and pads with one [Same Sky GF0668 from DigiKey UK](https://www.digikey.co.uk/en/products/detail/same-sky-formerly-cui-devices/GF0668/304440), four soft washers and a rim gasket. Use the same locking GH connector with a flexible wire pair long enough to reach the solder terminals. Add four 3 × 16 mm thread-forming screws with heads up to Ø6.2 × 2.6 mm. This brings the total to six 3 × 16 mm screws, including the two shell screws.
+
+Print the [Classic display half](P4/B-Classic/Display.stl), [replacement back](Rear-66/Back.stl) and [grille](Rear-66/Grille.stl). Follow the [66 mm instructions](Rear-66/) for the test print, STEP checks and assembly. Skip the nose samples and the standard back.
+
 ## Fit evidence
 
 | Part | Evidence and remaining checks |
@@ -37,23 +43,11 @@ The board takes power through **USB TO UART**. Leave BAT empty. The design uses 
 
 [![Standard and optional audio connections](Renders/Audio.svg)](Renders/Audio.svg)
 
-**For the standard speaker**, the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf) shows U15 driving SPK (H4). Pin 1 is speaker positive and pin 2 is speaker negative. Neither lead goes to ground. The [40 mm rear speaker option](Rear-40/) has a separate amplifier and a different parts list.
+**For either 8 Ω speaker**, the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf) shows U15 driving SPK (H4). Pin 1 is speaker positive and pin 2 is speaker negative. Neither lead goes to ground. The [40 mm rear speaker option](Rear-40/) has a separate amplifier and a different parts list.
 
-[See the cutaway and wire path](Renders/B-nose.svg).
+[See the nose speaker cutaway and wire path](Renders/B-nose.svg).
 
 The board needs a **locking GH 1.25 mm** plug. Use a matching prewired pigtail or, if appropriate for your board revision, make one from a [JST GHR-02V-S housing](https://uk.farnell.com/jst-japan-solderless-terminals/ghr-02v-s/conn-housing-rcpt-2pos-1row-1/dp/5113036) and a [JST AGHGH28K152 double-ended lead](https://www.digikey.co.uk/en/products/detail/jst-sales-america-inc/AGHGH28K152/6009449) cut at its midpoint. That yields two pre-crimped tails about 76 mm long. Label polarity before assembly. Compare the latch and pin order against the supplied plug before connecting. Dry-route the wires before trimming, then join them to the speaker leads with power disconnected. The harness is a candidate pending a mating check.
-
-## Parts to printion with 152 mm bare leads. The A and B suffixes use other connector families. |
-| 1 | Speaker harness | Locking two-position GH 1.25 mm plug with tails. Allow about 220 mm of wire overall, including the speaker leads. See [termination options](#speaker-wiring). |
-| 2 | Heat-shrink sleeves | Insulate each splice separately and leave the joints inside the screen opening. |
-| 1 | Right-angle USB-C lead | Slim 90° plug at the board end. Choose a data-capable lead for programming. A pink pre-coiled section forms the tail shown in the renders. Check the plug dimensions below. |
-| 1 | USB power source | A compatible USB supply or powered host port for continuous use. Match the far end of the cable to the source. |
-| 2 | Thread-forming screws for plastic | **3 × 16 mm**, head diameter under 7 mm. The shells have 2.6 mm pilots, 3.6 mm clearance holes and 8 mm driver access. Check the pilot fit in your filament. |
-| 4 | Display machine screws | **M2.5 × 6 mm** measured under the head. Use heads up to Ø5 × 2.4 mm. Verify thread depth with the actual standoffs. |
-| Optional | Soft rim pads | Up to **0.5 mm** thick on the inactive glass rim only, if needed to stop rattling. The screws hold the module. |
-| 1 set | Soft speaker pads | Thin foam or similar compliant material. Trim to the rigid rim to prevent rattling while leaving the diaphragm and nostrils clear. |
-
-The board takes power through **USB TO UART**. Leave BAT empty. The design uses a single cable with an integral elbow, so there is no separate USB adapter, panel socket or battery to buy. See [Waveshare’s connector layout, sheet 2](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf#page=2).
 
 ## Parts to print
 

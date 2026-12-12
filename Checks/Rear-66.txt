@@ -1,0 +1,33 @@
+GF0668 STEP extent X Y Z 68.3 29.0 66.0
+Open area mm2 1276.5 fraction of 60.4 mm throat 0.446
+Constructed well and cap
+display vs wire route mm3 0.0
+STEP ear vs screw (-26.1, -26.1) mm3 0.0
+pilot (-26.1, -26.1) mm3 0.0
+STEP ear vs screw (-26.1, 26.1) mm3 0.0
+pilot (-26.1, 26.1) mm3 0.0
+STEP ear vs screw (26.1, -26.1) mm3 0.0
+pilot (26.1, -26.1) mm3 0.0
+STEP ear vs screw (26.1, 26.1) mm3 0.0
+pilot (26.1, 26.1) mm3 0.0
+shell screw access -35 mm3 0.0
+shell screw access 35 mm3 0.0
+grille vs GF0668 STEP mm3 0.0
+grille vs basket allowance mm3 0.0
+grille vs screw head (-26.1, -26.1) mm3 0.0
+grille vs screw head (-26.1, 26.1) mm3 0.0
+grille vs screw head (26.1, -26.1) mm3 0.0
+grille vs screw head (26.1, 26.1) mm3 0.0
+back vs GF0668 STEP mm3 0.0
+back vs basket allowance mm3 0.0
+back vs screw head (-26.1, -26.1) mm3 0.0
+back vs screw head (-26.1, 26.1) mm3 0.0
+back vs screw head (26.1, -26.1) mm3 0.0
+back vs screw head (26.1, 26.1) mm3 0.0
+outside insertion before fitting grille mm3 0.0
+grille vs back mm3 0.0
+5 mm harness passage to well mm3 0.0
+Back [217.   154.33  69.  ] watertight True
+Grille [88.   87.98  8.5 ] watertight True
+STEP import, two valid solids
+Local assembly with supplier speaker, seven valid solids

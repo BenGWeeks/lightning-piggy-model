@@ -46,11 +46,17 @@ The rear view uses [Waveshare’s 11 April 2026 STEP model](https://files.wavesh
 3. **Secure the display.** Insert the module from the outside. With the shell open, drive four M2.5 × 6 mm screws through the integral mounts into the board’s rear standoffs. No screen adhesive is required.
 4. **Close the pig.** Connect the slim right-angle USB-C lead to the upper USB-to-UART port. Close the halves around the lead and speaker with two 3 × 16 mm screws. See the [assembly guide](BUILD.md) for the sequence.
 
-## Optional music speaker
+## Music on Classic
 
-[![Classic showing a removable lightning bolt grille opposite the screen](Renders/B-grille.png)](Rear-40/)
+| [66 mm · onboard amplifier](Rear-66/) | [40 mm · separate amplifier](Rear-40/) |
+| :---: | :---: |
+| [![Classic with a large lightning bolt grille](Renders/B-grille66.png)](Rear-66/) | [![Classic with a smaller grille](Renders/B-grille.png)](Rear-40/) |
+| Same Sky GF0668 · 8 Ω · 3 W | Adafruit 3968 · 4 Ω · 5 W |
+| Four screws hold the grille and speaker together. | A MAX98357A board sits behind the display. |
 
-The [40 mm speaker prototype](Rear-40/) keeps the pink USB-C tail and adds a rear grille and mounts for an I²S amplifier. The standard 28 mm speaker connects directly to the Waveshare board. [Compare the two connections](Renders/Audio.svg). The music option still needs firmware, power and listening tests.
+Both options keep the Classic body size, screen and pink USB-C tail. Choose one speaker and leave the nose empty for these builds. The 66 mm version connects to the board’s SPK header and needs fewer electronic parts. The 40 mm driver has a lower published resonance. Music playback, volume and bass still need testing. [Compare the wiring](Renders/Audio.svg).
+
+[![Exploded rear assembly showing the 66 mm speaker, grille and four shared screws](Renders/B-speaker66.png)](Rear-66/)
 
 ## A tail that powers the pig
 

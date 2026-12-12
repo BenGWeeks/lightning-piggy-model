@@ -10,7 +10,10 @@ from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[1]
 key, view, width, samples = sys.argv[-4:]
-grille = view == "grille"
+audio_parts = view == "speaker66"
+large = audio_parts or view == "grille66"
+grille = large or view == "grille"
+back_folder = root / ("Rear-66" if large else "Rear-40")
 if grille and key != "B":
     raise ValueError("The optional rear grille fits Classic only")
 rear = view == "mounts"
@@ -31,7 +34,7 @@ s.cycles.diffuse_bounces = 2
 s.cycles.use_denoising = True
 s.cycles.sample_clamp_indirect = 3
 s.render.resolution_x = int(width)
-s.render.resolution_y = int(int(width) * (0.57 if exploded else 0.72))
+s.render.resolution_y = int(int(width) * (0.57 if exploded or audio_parts else 0.72))
 s.render.resolution_percentage = 100
 s.render.image_settings.file_format = "PNG"
 s.render.filepath = str(root / "Renders" / (key + "-" + view + ".png"))
@@ -94,7 +97,7 @@ def cube(loc, dims, m, r=0):
 
 shells = []
 for name, rot in [("Display", 90), ("Back", -90)]:
-    source = root / "Rear-40" if grille and name == "Back" else folder
+    source = back_folder if grille and name == "Back" else folder
     b.ops.wm.stl_import(filepath=str(source / (name + ".stl")))
     o = put(pink)
     shells.append(o)
@@ -131,26 +134,50 @@ def speaker(location):
 
 
 if grille:
-    b.ops.wm.stl_import(filepath=str(root / "Rear-40/Grille.stl"))
+    b.ops.wm.stl_import(filepath=str(back_folder / "Grille.stl"))
     cover = put(mat("Coral grille", (0.84, 0.135, 0.23), 0.42))
     cover.rotation_euler.x = math.pi / 2
     cover.location.y = 69.072
-    bevel = cover.modifiers.new("Print edge", "BEVEL")
-    bevel.width = 0.18
-    bevel.segments = 3
-    b.ops.wm.stl_import(filepath=str(root / ".vendor/3968.stl"))
-    put(ink)
-    for px in [-25.2, 25.2]:
+    if large:
+        # The GF0668 grille has its outer fillet in the CAD already.
+        b.ops.object.shade_smooth_by_angle(angle=0.5)
+    else:
+        bevel = cover.modifiers.new("Print edge", "BEVEL")
+        bevel.width = 0.18
+        bevel.segments = 3
+    b.ops.wm.stl_import(
+        filepath=str(root / ".vendor" / ("GF0668.stl" if large else "3968.stl"))
+    )
+    basket = put(ink)
+    if audio_parts:
+        basket.location.y = 151
+        cover.location.y += 234
+    screws = (
+        [(x, z) for x in (-26.1, 26.1) for z in (-26.1, 26.1)]
+        if large
+        else [(-25.2, 0), (25.2, 0)]
+    )
+    offset = 315 if audio_parts else 0
+    for px, pz in screws:
+        if audio_parts:
+            b.ops.mesh.primitive_cylinder_add(
+                vertices=32,
+                radius=1.5,
+                depth=16,
+                location=(px, 58.2 + offset, pz),
+                rotation=(math.pi / 2, 0, 0),
+            )
+            put(metal)
         b.ops.mesh.primitive_cylinder_add(
             vertices=40,
             radius=3,
             depth=2.5,
-            location=(px, 67.52, 0),
+            location=(px, 67.52 + offset, pz),
             rotation=(math.pi / 2, 0, 0),
         )
         put(metal)
         for angle in [0, 1.571]:
-            cube((px, 68.8, 0), (3.6, 0.1, 0.82), ink, 0.04)
+            cube((px, 68.8 + offset, pz), (3.6, 0.1, 0.82), ink, 0.04)
             b.context.object.rotation_euler.y = angle + 0.2
 elif not exploded:
     speaker((front + 17.5, 0, 0))
@@ -278,6 +305,9 @@ sp.bezier_points[0].handle_right_type = "VECTOR"
 obj = b.data.objects.new("Permanent lead", curve)
 s.collection.objects.link(obj)
 obj.data.materials.append(rubber)
+if audio_parts:
+    for part in set(s.objects) - before_cable:
+        part.hide_render = True
 if exploded:
     cable_parts = set(s.objects) - before_cable
     shells[0].location.y = -75
@@ -360,6 +390,7 @@ if exploded:
                     rotation=(math.pi / 2, 0, 0),
                 )
                 put(ink)
+if exploded or audio_parts:
     # A level backdrop keeps the exploded view legible.
     nt = s.world.node_tree
     bg = nt.nodes["Background"]
@@ -395,16 +426,23 @@ light((-280, 120, 45), 96, 140, (1, 0.47, 0.33))
 light((-30, -170, 45), 14, 130, (1, 0.84, 0.94))
 if rear:
     light((20, 140, 230), 145, 215, (1, 0.91, 0.83), (0, -215, 0))
+if audio_parts:
+    light((-150, 440, 165), 250, 190, (1, 0.94, 0.96), (0, 240, 0))
 b.ops.object.camera_add()
 o = b.context.object
 s.camera = o
 o.data.lens = 66
 o.data.clip_end = 5000
-if exploded:
+if exploded or audio_parts:
     o.location = (620, 855, 295) if rear else (-810, -585, 450)
     aim(o, (0, 0, 0))
     o.data.type = "ORTHO"
     o.data.ortho_scale = 506 if rear else 690
+    if audio_parts:
+        target = Vector((0, 128, 0))
+        o.location = target + Vector((-780, 640, 220))
+        aim(o, target)
+        o.data.ortho_scale = 467
     b.context.view_layer.update()
     R = o.rotation_euler.to_quaternion()
     labelmat = mat("Labels", (0.8, 0.9, 1), 0.5, 1)
@@ -417,7 +455,7 @@ if exploded:
         f = b.data.curves.new(t, "FONT")
         f.font = bpyFont[True]
         f.body = t
-        f.size = 10 if rear else 13.4
+        f.size = 10 if rear or audio_parts else 13.4
         f.align_x = "CENTER"
         f.align_y = "CENTER"
         obj = b.data.objects.new(t, f)
@@ -434,7 +472,17 @@ if exploded:
         b.ops.mesh.primitive_uv_sphere_add(radius=1.7, location=w)
         put(amber)
 
-    if rear:
+    if audio_parts:
+
+        def label(x, y, title, point):
+            v = R.inverted() @ (Vector(point) - target)
+            annotate(x, y, title, v.x, v.y)
+
+        label(-184, 69, "4 screws · 3 × 16 mm", (-26.1, 382, 26.1))
+        label(-138, -106, "Grille", (0, 303, -37))
+        label(-52, 92, "Same Sky GF0668", (0, 210, 29))
+        label(62, -107, "Speaker seat", (0, 60, -38))
+    elif rear:
 
         def mark(x, y, t, point):
             v = R.inverted() @ Vector(point)

@@ -15,16 +15,16 @@
 <text x="874" y="116">One external lead</text><text x="874" y="141" class="d">Check supply under load</text>
 </g>
 <path stroke="#42577a" d="M34 188H1016"/>
-<text x="34" y="226" class="label">A   /   Standard nose speaker</text>
+<text x="34" y="226" class="label">A   /   Onboard amplifier · choose one 8 Ω speaker</text>
 <g text-anchor="middle">
 <rect x="34" y="245" width="280" height="74" rx="13" class="chip"/>
 <text x="174" y="275">Onboard NS4150B</text><text x="174" y="300" class="d">Amplified output at SPK · H4</text>
 <path d="M315 282H735" class="signal"/>
 <text x="525" y="269">GH 1.25 mm · two wires</text><text x="525" y="309" class="d">Pin 1 (+)   /   Pin 2 (−)</text>
 <rect x="743" y="245" width="273" height="74" rx="13" class="node"/>
-<text x="879" y="275">Same Sky 28 mm</text><text x="879" y="300" class="d">8 Ω   ·   2 W</text>
+<text x="879" y="275">28 mm nose or 66 mm rear</text><text x="879" y="300" class="d">Same Sky  ·  2 W or 3 W rated</text>
 </g>
-<text x="34" y="373" class="label">B   /   Optional rear music speaker · prototype</text>
+<text x="34" y="373" class="label">B   /   Separate amplifier · 40 mm rear speaker</text>
 <g text-anchor="middle">
 <rect x="34" y="392" width="214" height="74" rx="13" class="chip"/>
 <text x="141" y="422">ESP32-P4 GPIO</text><text x="141" y="447" class="d">Leave SPK empty</text>
