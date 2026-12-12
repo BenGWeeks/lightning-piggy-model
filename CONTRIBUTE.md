@@ -13,6 +13,8 @@ Please include the details you have.
 
 For a tail fit report, print the [USB trial](One/Print/Trial.stl). Check whether the plug seats fully, the halves close flat and the sleeve holds the jacket without slipping or damaging it. For the speaker, print the [seat trial](One/Print/Seat.stl) and check the driver rim, screws and pads.
 
+For the [detachable tail](One/Panel/), report flange span, height and depth, neck width, external plug housing size and any difference in insertion depth with the trays fitted. Include the supplier and batch if known.
+
 Crop wallet details, QR codes, personal information and private keys out of public screenshots.
 
 ## Change the model

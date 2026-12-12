@@ -22,7 +22,8 @@ For the fewest specialist orders, choose the **40 mm Adafruit speaker and amplif
 
 | When | Qty | Parts | PLA estimate |
 |---|---:|---|---:|
-| Every build | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
+| Fixed tail | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
+| Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.58 g for the rear fit sample. | 529.25 g |
 | 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.4 g |
 | Camera only | 1 + 1 | [Reference](One/Print/Cradle.stl) or [adjustable](One/Print/CradleWide.stl) cradle, plus the same [key](One/Print/Key.stl) | 3.8 g or 3.7 g |
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
@@ -38,14 +39,14 @@ One 1 kg spool of 1.75 mm PLA covers any of these builds and all four tests at t
 | 4 | M2.5 × 6 mm machine screws | Display standoffs. Head up to Ø5 × 2.4 mm. Check thread engagement. |
 | 4 | [M4 × 50 mm black countersunk hex socket screws](https://www.amazon.co.uk/gp/product/B071JGL964) | Shell joint. Length includes the head. Check Ø8 mm, 90° head geometry. |
 | 4 | [M4 brass heat-set inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) | Ø6 mm outside × 6 mm long, threaded through. Fit flush in the display half. Allow one spare for the [joint test](One/PrusaSlicer/Piggy-Joint.3mf). |
-| 1 | Pink right-angle USB-C lead | Trial envelope 14 × 13.4 × 11.6 mm, round Ø4.2 mm jacket and 20 mm bend radius. [Test](One/Print/Trial.stl) the actual lead. A pre-coiled section makes the curl. |
-| 1 | 8 mm length of silicone tubing, Ø4 mm inside × Ø8 mm outside | [RS PRO 273-2528](https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2732528) is a dimensional example. Slit lengthwise off the cable. [Test the grip](BUILD.md#usb-c-strain-relief) with the actual jacket. |
-| 1 | Compatible USB power source | One permanent USB connection. No battery or panel adapter. |
+| 1 | Fixed tail only · Pink right-angle USB-C lead | Trial envelope 14 × 13.4 × 11.6 mm, round Ø4.2 mm jacket and 20 mm bend radius. [Test](One/Print/Trial.stl) the actual lead. A pre-coiled section makes the curl. |
+| 1 | Fixed tail only · 8 mm length of silicone tubing, Ø4 mm inside × Ø8 mm outside | [RS PRO 273-2528](https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2732528) is a dimensional example. Slit lengthwise off the cable. [Test the grip](BUILD.md#usb-c-strain-relief) with the actual jacket. |
+| 1 | Compatible USB power source | Check startup and playback under load with the chosen lead. Leave BAT empty. |
 | 1 recommended | External cable clip sized for the lead | Anchor the lead at the desk with slack while testing the grip. |
 
-**Detachable tail experiment.** A [30 cm right-angle male to female USB-C lead](https://www.newegg.com/p/0TP-031J-000T4) illustrates the connector layout. Its bend direction, overmould and jacket are unverified. A smooth pink version remains unsourced. If testing this idea, leave the socket outside and put a split pink silicone cover on the exposed section only. Keep the original jacket in the clamp. Test both orientations of the detachable plug, the intended lead length, startup and playback under load. The extension is outside the standard [USB Type-C cable assemblies](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=37). Keep the single direct lead for the first build.
+**Detachable tail prototype** · Buy one [Pimoroni CAB0909, USB-C, 25 cm](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) and one external lead with a straight USB-C plug at the pig. Choose your own length and colour. Test with a housing up to 16 × 9 mm. The [split trial and trays](One/Panel/) replace the fixed lead grip. Set the supplied M3 bolts aside. Thin nonconductive shims are optional. Check the actual fit and elbow before printing both halves. The extension is outside the standard [USB Type-C cable assemblies](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=37). Check the chosen combination in both orientations under load.
 
-The [Waveshare packing list](https://www.waveshare.com/product/iot-communication/short-range-wireless/esp32-p4-wifi6-touch-lcd-4.3.htm) includes a small 8 Ω speaker with a short lead. Keep it for bench testing. Both larger drivers below are separate purchases. The silicone sleeve slips on sideways. The two shell halves act as the clamp. No separate clamp screws, USB adapter, battery or external microphones are required.
+The [Waveshare packing list](https://www.waveshare.com/product/iot-communication/short-range-wireless/esp32-p4-wifi6-touch-lcd-4.3.htm) includes a small 8 Ω speaker with a short lead. Keep it for bench testing. Both larger drivers below are separate purchases. On the fixed tail, the silicone sleeve slips on sideways. The two shell halves act as the clamp. No separate clamp screws, USB adapter, battery or external microphones are required.
 
 [Robotechy’s original kit](https://robotechy.com/products/lightning-piggy) lists two screws, two pre-installed inserts and the key. The links above are the shop’s original hardware references. Check the selected variants before ordering. You can reuse the two original screws and add two matching ones. Use four fresh inserts for a new print. The [section drawing](Renders/One-joint.svg) shows why the Ø6 mm insert uses a Ø5.8 mm printed hole.
 

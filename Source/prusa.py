@@ -47,9 +47,10 @@ def block_engraving(target):
             z.writestr(name, data)
 
 
-def generate(cli, source, slices, images, only=None):
+def generate(cli, source, slices, images, only=None, panel=False):
     profile = settings(source)
-    dest = root / "PrusaSlicer"
+    model = root / "Panel" if panel else root
+    dest = model / "PrusaSlicer"
     dest.mkdir(exist_ok=True)
     names = (
         "Display",
@@ -64,6 +65,8 @@ def generate(cli, source, slices, images, only=None):
         "Eye",
         "CradleWide",
     )
+    if panel:
+        names = ("Tray", "Trial", "Display", "Back")
     if only and only not in names:
         raise ValueError(only)
     for name in [only] if only else names:
@@ -74,10 +77,10 @@ def generate(cli, source, slices, images, only=None):
             "support_material_auto": "0",
             "support_material_enforce_layers": "0",
             "filament_colour": "#394665"
-            if name in ("Key", "Cradle", "CradleWide", "Strap", "Adapter")
+            if name in ("Key", "Cradle", "CradleWide", "Strap", "Adapter", "Tray")
             else "#FF779C",
             "perimeters": "3"
-            if name in ("Display", "Back", "Joint", "Trial", "Eye")
+            if name in ("Display", "Back", "Joint", "Trial", "Eye", "Tray")
             else "2",
             "print_settings_id": "Piggy 0.20mm @MK3 - 10% - "
             + ("snug" if supports else "no supports"),
@@ -121,7 +124,7 @@ def generate(cli, source, slices, images, only=None):
                     "--export-3mf",
                     "-o",
                     str(target),
-                    str(root / "Print" / (name + ".stl")),
+                    str(model / "Print" / (name + ".stl")),
                 ],
                 check=True,
             )
@@ -162,5 +165,6 @@ if __name__ == "__main__":
     parser.add_argument("--images", type=Path, help="Directory with print thumbnails")
     parser.add_argument("--one", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--only", help="Regenerate a single project by part name")
+    parser.add_argument("--panel", action="store_true", help="Build the CAB0909 plates")
     args = parser.parse_args()
-    generate(args.cli, args.source, args.slice_dir, args.images, args.only)
+    generate(args.cli, args.source, args.slice_dir, args.images, args.only, args.panel)

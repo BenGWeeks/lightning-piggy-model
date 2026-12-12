@@ -9,12 +9,17 @@ from pathlib import Path
 import bpy as b
 from mathutils import Matrix, Vector
 
+panel_views = ("fixed", "panel", "socket", "capture", "connected", "trays")
 root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
 if view not in ("front", "back", "assembly", "beds", "inside", "speakers", "social"):
-    raise ValueError(f"Unknown view {view}")
+    if view in panel_views:
+        back_folder = root / ".vendor" / ("One" if view == "fixed" else "Panel")
+    else:
+        raise ValueError(f"Unknown view {view}")
+else:
+    back_folder = root / ".vendor/One"
 diagram = view == "assembly"
-back_folder = root / ".vendor" / "One"
 folder = root / "One"
 M = json.loads((folder / "design.json").read_text())
 C, D, E, H, L, inset, front, eye, portY = (
@@ -127,14 +132,17 @@ def cylinder(x, y, z, r, l, m):
     b.ops.object.shade_smooth_by_angle(angle=0.6)
 
 
-b.ops.wm.stl_import(filepath=str(back_folder / "GF0668.stl"))
+b.ops.wm.stl_import(filepath=str(root / ".vendor/One/GF0668.stl"))
 basket = put(ink)
 if not diagram:
     # A dark backing behind the open camera eye when no optic is fitted.
     cylinder(eye[0] - E + 5.5, eye[1], eye[2], 5.6, 0.2, ink)
     from assembly66 import shell_hardware
 
-    shell_hardware(False, ink)
+    if view != "capture":
+        shell_hardware(False, ink)
+    else:
+        basket.hide_render = True
 before_screen = set(s.objects)
 cy = -D + 2 + inset
 # Use the manufacturer's full board for all new renders.
@@ -369,6 +377,10 @@ if view in ("inside", "speakers"):
     from inside import arrange
 
     arrange(root, o, shells, view, ink, metal, bpyFont, mat, cube, light, aim)
+if view in panel_views:
+    from panel_studio import arrange
+
+    arrange(root, view, o, cable_group, shells, cube, mat, light, aim, ink, rubber)
 if view == "beds":
     from plates import arrange
 
@@ -384,6 +396,7 @@ if view == "beds":
         aim,
         bpyFont,
         thumbnails,
+        panel=bool(os.getenv("PIGGY_PANEL")),
     )
     if thumbnails:
         sys.exit(0)

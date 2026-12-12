@@ -7,7 +7,9 @@ import bpy as b
 from mathutils import Vector
 
 
-def arrange(root, camera, pink, coral, mat, cube, light, aim, fonts, thumb_dir=None):
+def arrange(
+    root, camera, pink, coral, mat, cube, light, aim, fonts, thumb_dir=None, panel=False
+):
     scene = b.context.scene
     for obj in list(scene.objects):
         if obj != camera:
@@ -44,6 +46,11 @@ def arrange(root, camera, pink, coral, mat, cube, light, aim, fonts, thumb_dir=N
         if thumb_dir
         else ("Display", "Back")
     )
+    model = root / "One"
+    if panel:
+        model = model / "Panel"
+        if thumb_dir:
+            names = ("Display", "Back", "Tray", "Trial")
     for i, name in enumerate(names):
         x = (i - 0.5) * 268
         cube((x, 0, -2.5), (250, 210, 5), bed, 2)
@@ -51,7 +58,7 @@ def arrange(root, camera, pink, coral, mat, cube, light, aim, fonts, thumb_dir=N
             cube((x + k * 10, 0, 0), (0.22, 202, 0.03), grid)
         for k in range(-10, 11):
             cube((x, k * 10, 0), (242, 0.22, 0.03), grid)
-        b.ops.wm.stl_import(filepath=str(root / "One" / "Print" / (name + ".stl")))
+        b.ops.wm.stl_import(filepath=str(model / "Print" / (name + ".stl")))
         part = b.context.object
         centre = sum((Vector(v) for v in part.bound_box), Vector()) / 8
         part.location = (x - centre.x, -centre.y, 0)

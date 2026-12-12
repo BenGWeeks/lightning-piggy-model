@@ -4,6 +4,8 @@ Use the two halves from [One](One/) for either speaker. The [bill of materials](
 
 ## Print and test
 
+**Detachable USB-C option** · Follow the [socket trial and print order](One/Panel/) in place of the standard tail trial, sleeve and shell files below. Test the board elbow separately. Use the same case inserts, display and speaker instructions.
+
 1. Print the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf). The short block is the display side. The tall block is the back. Remove the brim and check that both bed faces meet flat. Test the insert and screw as described below.
 2. Open the [seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) separately as projects. The seat reproduces the shoulder, 84 mm bay entrance at the shoulder and four pilots. Try the speaker, gasket and screws before printing a shell. The seat has no grille and only the last 6 mm of the bay wall.
 3. Try the unplugged USB elbow in the taller trial piece. Look for droop at the 9 mm bridge. Check that the moulding slides into place. Use the [grip test](#usb-c-strain-relief) below before committing to the shells. The trial omits the board.
@@ -62,7 +64,9 @@ This is a proposed connection. Check available GPIOs against the [board schemati
 
 Insert the screen from outside. With the seam open, fit four M2.5 × 6 mm screws through the mounting ribs into the threaded board standoffs. Check the screw length against the board and avoid pressure on the glass.
 
-Use the USB TO UART port with the elbow pointing towards the seam. The model allows a 14 × 13.4 × 11.6 mm plug body, 7 mm of insertion travel and a 4.2 mm cable following a 20 mm centreline bend. A removable silicone sleeve grips the straight jacket just inside the 5.3 mm split outlet. A pre-coiled pink section gives the illustrated curl. The power lead connects directly to the board. Leave BAT empty.
+For the [rear socket](One/Panel/#install), fit the trays and extension after mounting the display. Skip the sleeve instructions.
+
+For the fixed tail, use the USB TO UART port with the elbow pointing towards the seam. The model allows a 14 × 13.4 × 11.6 mm plug body, 7 mm of insertion travel and a 4.2 mm cable following a 20 mm centreline bend. A removable silicone sleeve grips the straight jacket just inside the 5.3 mm split outlet. A pre-coiled pink section gives the illustrated curl. The power lead connects directly to the board. Leave BAT empty.
 
 ## USB-C strain relief
 
@@ -114,7 +118,7 @@ The adjustable cradle assumes a square head with a centred lens, a 2.07 mm rigid
 
 ## Close and service
 
-Route the harness through the open centre of the case, away from the tail, speaker cone and shell screws. Close the halves around the seated USB sleeve. Start all four **M4 × 50 mm** screws through the holes around the grille into the brass inserts. Tighten gradually by hand in a diagonal pattern. Check for a flat seam and four planted feet. The screen interface and music controls are illustrative. Test sound at low volume and confirm the microphones work with the case closed.
+Route the harness through the open centre of the case, away from the tail, speaker cone and shell screws. Close the halves around the seated USB sleeve or the captured socket trays. Start all four **M4 × 50 mm** screws through the holes around the grille into the brass inserts. Tighten gradually by hand in a diagonal pattern. Check for a flat seam and four planted feet. The screen interface and music controls are illustrative. Test sound at low volume and confirm the microphones work with the case closed.
 
 To service either driver, unplug the supply, remove the four case screws and open the seam slowly. Disconnect the harness before separating the halves fully. The grille stays with the back.
 

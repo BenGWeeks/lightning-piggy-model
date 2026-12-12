@@ -45,6 +45,8 @@ The original meshes show no separate fillet or chamfer at the pocket mouth, shou
 
 ## Tail grip
 
+For a detachable lead, use the [alternative rear socket shells and trays](Panel/). The following dimensions describe the standard fixed lead.
+
 The [sleeve](../BUILD.md#usb-c-strain-relief) sits in the straight run from X = 87 to 95.6 mm. A nominal 8 mm cut rests against the outward shoulder with 0.6 mm spare at the bend end. The 7.6 mm closed jaw spacing around a Ø4.2 jacket leaves 1.7 mm per side for a 2 mm silicone wall. That gives **0.3 mm nominal squeeze per side** across most of the sleeve. The bend relief adds about 0.09 mm on the display side at the inner end. The three sampled sections of the retaining shoulder on each half were at least 2.89 mm thick. Reduce GripDepth to increase squeeze or increase it to reduce squeeze. If the cable diameter changes, check the entire path and confirm that the outlet still retains the sleeve.
 
 The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse with the same cross-sectional area as the tube plus the cable. It checks that the envelope fits and hits the retaining shoulder when translated 1 mm outwards. This geometric check cannot determine grip, compression set or a rated pull force. Recheck with the [actual lead and test pieces](PrusaSlicer/Piggy-Trial.3mf).
