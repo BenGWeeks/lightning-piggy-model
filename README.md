@@ -63,6 +63,14 @@ Print the same [black pupil](One/PrusaSlicer/Piggy-Pupil.3mf) **twice without a 
 
 The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. [See how the camera slides into place](Renders/One-eye.svg). Choose one [camera mount](BUILD.md#choose-the-cradle). **OV REF / 5647** follows the 3.5-inch kit reference. **OV ADJ / 5647** takes three shims for wider compact heads. Check the [camera and cable options](One/Camera.md) before ordering. Test the 4.3-inch module in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first.
 
+## Optional red LED eye
+
+Use a [diffused red LED and printed lens](One/LED/) in the grille-side eye. The opposite eye takes a black pupil or the camera. Choose the LED back **before printing** and keep the matching display half. The [parts list](BOM.md#optional-red-led-eye) uses Adafruit for the electronics.
+
+| Black pupil opposite | Camera opposite |
+|---|---|
+| [![Red indicator and black pupil](Renders/One-led.png)](One/LED/) | [![Red insert opposite the reference camera lens](Renders/One-led-camera.png)](One/LED/) |
+
 ## Assembly
 
 [![Exploded assembly with the integral grille, internal 66 mm driver, two-wire lead to SPK, screws, brass inserts, cable, display shell, Waveshare board and enlarged optional camera assembly](Renders/One-assembly.png)](Renders/One-assembly.png)

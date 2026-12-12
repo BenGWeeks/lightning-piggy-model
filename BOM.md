@@ -1,6 +1,6 @@
 # Bill of materials
 
-For one [Lightning Piggy](README.md), get the common parts, **one speaker option** and **one eye option**. The [exploded view](Renders/One-assembly.png) shows the 66 mm build with the optional camera parts below it.
+For one [Lightning Piggy](README.md), get the common parts, **one speaker option** and **a choice for each eye**. The [exploded view](Renders/One-assembly.png) shows the 66 mm build with the optional camera parts below it.
 
 ## Where to buy in the UK
 
@@ -38,7 +38,7 @@ AVOLT and Same Sky provide the cable and speaker specifications. [Robotechy’s 
 | Fixed tail | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
 | Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.70 g for the rear fit sample. | 529.72 g |
 | 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.4 g |
-| Black eyes | 1 or 2 | [Pupil](One/Print/Pupil.stl) in black PLA. One opposite the camera or two without a camera. | 0.35 g each |
+| Black eyes | 0–2 | [Pupil](One/Print/Pupil.stl) in black PLA. One per unoccupied eye. | 0.35 g each |
 | Camera only | 1 + 1 | [Reference](One/Print/Cradle.stl) or [adjustable](One/Print/CradleWide.stl) cradle, plus the same [key](One/Print/Key.stl) | 3.8 g or 3.7 g |
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
 | Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 61.6 g |
@@ -96,15 +96,29 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 | 1 | Compliant magnet pad | Adafruit lists 20 mm height. The reference STEP is 25 mm deep. Measure the driver and strap gap first. Keep any vent clear. |
 | 2 if needed | Matching strap spacer washers | For a 25 mm deep driver, provide room for the pad and check screw engagement. |
 
+## Optional red LED eye
+
+Use the [LED back and diffuser](One/LED/) instead of the standard back and grille-side pupil. Keep one black pupil for the display side or omit both pupils with a camera. The red LED in the mixed pack has a [dimensioned drawing](https://cdn-shop.adafruit.com/product-files/4202/C176-001_Fedy____FD-3AR40-1.pdf). Test the actual LED in the printed sample before making the shell.
+
+| Qty used | Item | Purpose |
+|---:|---|---|
+| 1 | [Adafruit 4202](https://www.adafruit.com/product/4202), red FD-3AR40-1 from the diffused 3 mm pack | Red indicator behind the closed face |
+| 1 | [Adafruit 4294](https://www.adafruit.com/product/4294), 1 kΩ ¼ W | In series between GPIO48 and the anode |
+| 1 pair | [Adafruit 392](https://www.adafruit.com/product/392), cut two straight male pins together | Removable 2.54 mm plug for J3 |
+| 220 mm each | [Yellow 2004](https://www.adafruit.com/product/2004) and [black 2003](https://www.adafruit.com/product/2003) silicone stranded wire, 30 AWG, Ø0.8 mm | Signal and ground, trim to fit |
+| Short lengths | [Adafruit 4559](https://www.adafruit.com/product/4559) heat-shrink assortment | Insulate joints individually. Check finished joint sizes. |
+| About 1.1 g | [Translucent red PLA, 1.75 mm](https://www.amazon.co.uk/s?k=translucent+red+pla+filament+1.75mm) | Search link. Test light transmission through 1.2 mm of the chosen filament. |
+| Small amounts | Electronics solder, flexible nonconductive adhesive suitable for PLA, insulating tape | Reuse assembly supplies to secure the LED, flange and cable |
+
 ## Optional camera
 
 The [Pi Hut Mini 104802 experiment](One/PiMini/) needs a custom PCB, two FPC sockets, a shorter lead and a modified display half. It is excluded from the standard shopping list.
 
 **For the [black inserts](BUILD.md#black-eye-inserts)** allow a short length of black PLA, a strip of low-tack tape and a small amount of flexible adhesive suitable for PLA. Check adhesion on scrap first. Use a peelable adhesive on the display side for later camera installation.
 
-**Without a camera**, fit two inserts. Omit all camera parts below.
+**Without a camera**, fit two black inserts or one black insert opposite the LED. Omit all camera parts below.
 
-**With a camera**, fit one insert on the grille side and use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. The [adjustable option](BUILD.md#choose-the-cradle) uses a wider pocket and three shims. Both mounts are provisional for the 4.3-inch kit. Confirm the supplied module and print a fit sample before committing to the shells.
+**With a camera**, fit a black insert or the LED on the grille side and use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. The [adjustable option](BUILD.md#choose-the-cradle) uses a wider pocket and three shims. Both mounts are provisional for the 4.3-inch kit. Confirm the supplied module and print a fit sample before committing to the shells.
 
 For a new build, the [Waveshare 33875 bundle at OpenELAB](https://openelab.io/products/waveshare-esp32-p4-wifi6-4) includes the 4.3-inch display and camera. Check shipping to your address and test the supplied camera in the eye sample. If you already have the board, a compatible standalone replacement remains unconfirmed.
 
