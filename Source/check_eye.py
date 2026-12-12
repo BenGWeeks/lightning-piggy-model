@@ -1,29 +1,34 @@
-"""Check the optional camera installation path against the current STEP export."""
+"""Check the eye assembly, including a pre-connected coupler, in the STEP."""
 
+import json
 from pathlib import Path
 
 import cadquery as q
 
-model = Path(__file__).resolve().parents[1] / "One" / "Piggy.step"
-parts = q.importers.importStep(str(model)).val().Solids()
+root = Path(__file__).resolve().parents[1] / "One"
+parts = q.importers.importStep(str(root / "Piggy.step")).val().Solids()
 back, display, _, key, _, cradle = sorted(parts, key=lambda part: -part.Volume())
-y, z = -31.395, 28.397
+_, y, z = json.loads((root / "design.json").read_text())["eye"]
 
 
 def clear(name, tool, *solids):
     for solid in solids:
         assert abs(solid.intersect(tool).Volume()) < 0.001, name
-    print(name, "clear")
+    print(name, "clear", flush=True)
 
 
 def block(x0, x1, y0, y1, z0, z1):
     return q.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, (x0, y0, z0))
 
 
-# The cradle envelope includes the sensor. The stub is checked independently.
+# Swept boxes include 0.1 mm for tape on each rail and an unloaded pad
+# up to 2.5 mm thick plus tape. The free end of the extension stays loose.
 for name, x0, x1, half_width, bottom, top in [
-    ("cradle", -94.55, -86.55, 6.5, z - 6.45, z + 6.45),
-    ("flex", -90.3, -87.75, 4, 11, z - 3.9),
+    ("cradle", -94.55, -86.55, 6.6, z - 6.45, z + 6.45),
+    ("pad", -87.75, -85.15, 2.5, z - 2.5, z + 2.5),
+    ("populated flex", -89.05, -87.75, 4.25, z - 21.25, z - 4.25),
+    ("coupler", -89, -84.6, 7.5, -2, 11),
+    ("extension start", -89, -84.6, 4.25, -6, -2),
 ]:
     clear(
         name + " insertion",
@@ -38,15 +43,39 @@ for name, x0, x1, half_width, bottom, top in [
 clear(
     "key insertion", block(-86, -73.3, y - 6.7, 1, z - 6.45, z + 6.45), display, cradle
 )
-clear("sensor", block(-92.95, -87.75, y - 4, y + 4, z - 4, z + 4), display, cradle, key)
-clear("flex", block(-90.3, -87.75, y - 4, y + 4, 11, z - 3.9), display, cradle, key)
 clear(
-    "lens aperture",
-    q.Solid.makeCylinder(3.39, 14, (-107, y, z), (1, 0, 0)),
+    "head",
+    block(-89.82, -87.75, y - 4.25, y + 4.25, z - 4.25, z + 4.25),
+    display,
+    cradle,
+    key,
+)
+clear(
+    "flex",
+    block(-89.05, -87.75, y - 4.25, y + 4.25, z - 21.25, z - 4.25),
+    display,
+    cradle,
+    key,
+)
+clear(
+    "loaded pad",
+    block(-87.75, -86, y - 2.5, y + 2.5, z - 2.5, z + 2.5),
+    display,
+    cradle,
+    key,
+)
+clear("tape", block(-87.75, -87.65, y - 6.5, y + 6.5, z - 2.5, z + 2.5), cradle, key)
+clear(
+    "barrel clearance", q.Solid.makeCylinder(3.99, 5, (-94.8, y, z), (1, 0, 0)), cradle
+)
+clear(
+    "sight line",
+    q.Solid.makeCylinder(3.39, 15, (-107, y, z), (1, 0, 0)),
     display,
     cradle,
 )
-# 0.3 mm nominal play before the key contacts the back. A rigid pad at full
-# installed thickness cannot pass through the key channel while attached to it.
+# A lip must seat the corners of the head. The shell traps the key.
+assert cradle.isInside((-89.9, y + 3.7, z + 3.7))
 assert back.intersect(key.translate((0, 1, 0))).Volume() > 100
-assert display.intersect(block(-87.75, -84.9, y - 4, 1, z - 4, z + 4)).Volume() > 0
+# Attaching the pad to the key would hit the channel during insertion.
+assert display.intersect(block(-87.75, -86, y - 2.5, 1, z - 2.5, z + 2.5)).Volume() > 0

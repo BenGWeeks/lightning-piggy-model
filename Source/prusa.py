@@ -18,6 +18,35 @@ def settings(file):
     return file.read_text()
 
 
+def block_engraving(target):
+    """Paint only the GF0668 letter floors as support blockers in PrusaSlicer."""
+    model = "3D/3dmodel.model"
+    with ZipFile(target) as z:
+        files = {key: z.read(key) for key in z.namelist()}
+    vertices = []
+    marked = 0
+    lines = files[model].splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        if b"<vertex " in line:
+            vertices.append(tuple(map(float, line.split(b'"')[1:6:2])))
+        if b"<triangle " in line:
+            corners = [vertices[int(j)] for j in line.split(b'"')[1:6:2]]
+            # Back.stl is seam-down. The 0.6 mm-deep lettering lies above
+            # the speaker bay, outside its 42 mm radius.
+            if all(
+                abs(z - 0.6) < 1e-5 and abs(x) < 19 and -60 < y < -48
+                for x, y, z in corners
+            ):
+                lines[i] = line.replace(b"/>", b' slic3rpe:custom_supports="8"/>')
+                marked += 1
+    if not marked:
+        raise ValueError("Check GF0668 location and 3MF coordinates")
+    files[model] = b"".join(lines)
+    with ZipFile(target, "w", compression=ZIP_DEFLATED) as z:
+        for name, data in files.items():
+            z.writestr(name, data)
+
+
 def generate(cli, source, slices, images, only=None):
     profile = settings(source)
     dest = root / "PrusaSlicer"
@@ -32,12 +61,13 @@ def generate(cli, source, slices, images, only=None):
         "Key",
         "Seat",
         "Joint",
+        "Eye",
     )
     if only and only not in names:
         raise ValueError(only)
     for name in [only] if only else names:
         output = dest / f"Piggy-{name}.3mf"
-        supports = name in ("Display", "Back", "Trial")
+        supports = name in ("Display", "Back", "Trial", "Eye")
         overrides = {
             "support_material": "0",
             "support_material_auto": "0",
@@ -45,7 +75,9 @@ def generate(cli, source, slices, images, only=None):
             "filament_colour": "#394665"
             if name in ("Key", "Cradle", "Strap", "Adapter")
             else "#FF779C",
-            "perimeters": "3" if name in ("Display", "Back", "Joint", "Trial") else "2",
+            "perimeters": "3"
+            if name in ("Display", "Back", "Joint", "Trial", "Eye")
+            else "2",
             "print_settings_id": "Piggy 0.20mm @MK3 - 10% - "
             + ("snug" if supports else "no supports"),
         }
@@ -58,7 +90,7 @@ def generate(cli, source, slices, images, only=None):
                 support_material_style="snug",
                 support_material_buildplate_only="1",
                 support_material_threshold="35",
-                support_material_spacing="4",
+                support_material_spacing="6" if name in ("Display", "Back") else "4",
                 support_material_contact_distance="0.2",
                 dont_support_bridges="0",
             )
@@ -92,6 +124,8 @@ def generate(cli, source, slices, images, only=None):
                 ],
                 check=True,
             )
+            if name == "Back":
+                block_engraving(target)
             # CLI mesh export omits the settings and the referenced PNG.
             with ZipFile(target, "a", compression=ZIP_DEFLATED) as archive:
                 archive.writestr(config, data)

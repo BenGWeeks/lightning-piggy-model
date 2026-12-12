@@ -108,7 +108,14 @@ for x in (46.15, 58.85):
     check(rear, Y(x, -14, -8.49, 19, 2.4).val(), "amp driver")
     check(amp, Y(x, -10, -8.49, 24, 1).val(), "amp screw")
 check(face, box(-86.8, -31.395, 4.5, 4.4, 15, 13).val(), "current coupler")
-check(face, box(-90.35, -31.395, 28.397, 5.2, 8, 8).val(), "sensor")
+# Bound the 3.5-inch reference head and lens. See camera_reference.py for
+# the exact supplier shape and check_eye.py for the assembly sweeps.
+check(face, box(-88.785, -31.395, 28.397, 2.07, 8.5, 8.5).val(), "sensor")
+check(
+    face,
+    q.Solid.makeCylinder(3.6, 2.45, (-92.27, -31.395, 28.397), (1, 0, 0)),
+    "barrel",
+)
 
 # Idealised closed sleeve. Preserve the tube wall area in an ellipse around the
 # jacket to check space for sideways bulging. This cannot predict holding force.

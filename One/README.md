@@ -8,7 +8,7 @@ The native document and STEP assembly contain six solids at a common origin. Pri
 
 ## Change a dimension
 
-Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 119 entries and 42 user parameters. Distances are millimetres.
+Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 129 entries and 43 user parameters. Distances are millimetres.
 
 | Change | Parameters and dependencies |
 |---|---|
@@ -19,6 +19,7 @@ Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and 
 | Case | BoltSpan 70, BoltDrop 37. Four screws are spread above and below the speaker. |
 | Display side of joint | InsertBore 5.8, InsertDepth 6, TipBore 4.5 and TipDepth 20. Both depths start at the seam. |
 | Back side of joint | ShellClearance 4.75, HeadDiameter 8, HeadPlane 40 and ToolDiameter 10. The 90° countersink follows the two diameters. |
+| Camera | SensorWidth 9.1 sets the pocket width and top clearance. HeadDepth 2.07 sets the shoulder from the taped back. LensRadius 4 sets the narrow bore. Keep a bearing surface under each head corner. |
 | Speaker | WellRadius 42, FixingPitch 52.2 and GrilleWeb 4.5. Pilot 1.3 sets the radius of the four internal speaker pilots shared with the adapter. Its outside diameter, the pocket for the small driver and the strap are specific to this hardware. |
 | Vents | SlotWidth 2.45 and SlotPitch 4.05. The Lightning grille sketch leaves the bolt in the wall. Check the webs after changing either value. |
 
@@ -58,7 +59,7 @@ The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse wit
 - All four M4 shaft and countersunk head envelopes cleared the shell. The checks probe both sides of the steps and the 90° seat. The installed insert grip, heat displacement and tightening force need a physical test.
 - Both speaker installations passed the [hardware checks](../Source/fit_one.py) with less than 0.001 mm³ intersection per test. The maximum sampled radius for the GF0668 was 40.69 mm in the 42 mm well. The adapter radius is 41 mm. The tool checks use straight cylinders. Verify actual heads, driver shafts, solder joints and leads. The amplifier STEP omits the connector block and header.
 - The [camera guide](../Renders/One-eye.svg) uses sections of the assembly meshes. The cradle and key passed the STEP travel checks. The compliant pad and actual optical path still need physical checks.
-- The [camera loop](Loop.csv) has a minimum sampled centreline distance of 4.85 mm to the printed shell. This leaves about 0.85 mm beyond a nominal 4 mm half-width. The camera and coupler are trial envelopes. Check connector orientation, streaming and twist physically.
+- The [camera loop](Loop.csv) has a minimum sampled centreline distance of 4.85 mm to the printed shell. This leaves about 0.85 mm beyond a nominal 4 mm half-width. The coupler and extension are trial envelopes. Check connector orientation, streaming and twist physically.
 - The footprint spans about 114.5 mm in both axes at the bed. A uniform-density calculation for the two shell solids puts their combined centre projection about 53 mm inside the nearest footprint edge. This excludes actual infill distribution, hardware and cable loads. Test the assembled unit for rocking and tipping.
 
 ## Camera comparison
@@ -70,11 +71,14 @@ To reproduce the check, download the [3.5-inch mechanical ZIP](https://files.wav
     python Source/check_eye.py
     python Source/camera_reference.py ESP32-P4-WIFI6-Touch-LCD-3.5.zip
 
-The [comparison script](../Source/camera_reference.py) checks the source revision and writes the isolated camera STEP, a four-solid eye assembly for SolidWorks and a seam-down eye sample STL to `.vendor/Camera/`. Keep these files local. Use the [Display settings](PrusaSlicer/) at 100% for the sample. Print the cradle and key separately. Check the cradle fit before seating the camera and sliding the key.
+The [comparison script](../Source/camera_reference.py) checks the source revision and writes the isolated camera STEP and render mesh, a four-solid eye assembly for SolidWorks and a seam-down eye sample STL to `.vendor/Camera/`. Keep these files local. Use the [Eye settings](PrusaSlicer/) at 100% for the sample. Print the cradle and key separately. Check the cradle fit before seating the camera and sliding the key.
 
-The reference part measures 8.50 × 25.50 × 4.52 mm including the flex. With the back at X = −87.75 mm, the lens aligned with the pupil and the flex pointing towards the feet, the camera clears the display, cradle and key in CAD. The flex clears the shell during insertion and the 9 mm slide. Two details still need a physical test.
+The [printable sample](Print/Eye.stl) is also available [as a PLA project](PrusaSlicer/Piggy-Eye.3mf) without downloading any supplier data.
 
-- The 8.60 mm slot leaves **0.05 mm on each side**. The Ø7.2 mm barrel sits behind the Ø6.8 mm opening in this position. Check centring, image corners and pad compression before closing.
+The reference part measures 8.50 × 25.50 × 4.52 mm including the flex. With the back at X = −87.75 mm, the lens aligned with the pupil and the flex pointing towards the feet, the camera clears the display, cradle and key in CAD. The flex clears the shell during insertion and the 9 mm slide. These checks distinguish the measured geometry from items still awaiting confirmation.
+
+- The 8.50 mm square head seats at X = −89.82 mm. The 9.10 mm slot provides **0.30 mm per side and above** when centred. The Ø7.2 mm barrel has 0.40 mm radial clearance in the Ø8 mm bore, which flares to Ø9.6 mm at the front. A 45° transition prints with the flared end down. A 6 mm wide recess across both rails makes room for 5 mm tape. The key has a 1.6 mm lead-in radius and flat pressure face. Check centring, image corners and foam compression on the printed assembly.
+- [check_eye.py](../Source/check_eye.py) sweeps the carrier, uncompressed pad up to 2.5 mm plus up to 0.1 mm tape, populated flex, 15 × 13 × 4.4 mm coupler and the start of the extension through both movements. It checks the key channel and the nominal compressed pad space. It cannot predict foam force, latch access or ribbon bending.
 - The flex tip reaches Z = 7.147 mm, 3.853 mm into the nominal coupler envelope from its upper edge. The coupler represents the outside of a proposed part. Its socket and latch have no verified geometry. Check insertion depth, contact side and streaming with the real extension. The CAD comparison excludes the coupler, pad and extension.
 
 ## Rebuild
@@ -89,7 +93,7 @@ Review the two outputs together. To adopt a change, copy both into `One/` and up
 
 ### Meshes and print projects
 
-Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc) and writes the six print meshes and local assembly meshes under `.vendor/One/`. The three trial cutters use [Piggy.step](Piggy.step). PrusaSlicer 2.9.4 uses [PLA.ini](../Source/PLA.ini) as the base profile. [prusa.py](../Source/prusa.py) applies the per-part settings listed in the [print guide](PrusaSlicer/).
+Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc) and writes the six print meshes and local assembly meshes under `.vendor/One/`. The four trial cutters use [Piggy.step](Piggy.step). PrusaSlicer 2.9.4 uses [PLA.ini](../Source/PLA.ini) as the base profile. [prusa.py](../Source/prusa.py) applies the per-part settings listed in the [print guide](PrusaSlicer/).
 
     work=$(mktemp -d)
     python Source/export_one.py > "$work/export.json"
@@ -97,11 +101,15 @@ Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc
     python Source/check_one.py
     python Source/check_eye.py
     python Source/eye_guide.py
+    python Source/eye_trial.py
     python Source/usb_trial.py
     python Source/seat_trial.py
     python Source/joint_trial.py
     mkdir -p /tmp/piggy-slices
     python Source/prusa.py --slice-dir /tmp/piggy-slices
+    python Source/support_report.py /tmp/piggy-slices/{Back,Display}.gcode
+
+For the [support comparison](PrusaSlicer/#support-comparison), slice each main project again with `--support-material-spacing 4` and run [support_report.py](../Source/support_report.py) on both sets. The comparison predates the internal speaker engraving. Do not use the PLA calculation for other materials without updating filament density.
 
 ### Hardware and renders
 
@@ -110,7 +118,7 @@ For hardware tests, obtain the [66 mm driver](https://www.sameskydevices.com/pro
     python Source/board.py Waveshare.stp
     python Source/fit_one.py GF0668.step 3968.step 3006.step Waveshare.stp
 
-The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
+The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded view also requires the [reference extraction](#camera-comparison) for the local camera mesh. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
 
     python Source/studio.py front 1770 10
     python Source/studio.py social 1280 32

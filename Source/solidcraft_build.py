@@ -463,8 +463,10 @@ def display():
 
 def camera():
     # Position the cradle and key at the nominal pupil.
-    param("LensRadius", 3.4)
-    param("SensorWidth", 8.6)
+    param("LensRadius", 4.0)
+    param("SensorWidth", 9.1)
+    param("HeadDepth", 2.07)
+    rear = -87.75
 
     def block(n, body, mode, a, b, c, d, e, f):
         box(n, body, mode, [a, c, e], b - a, d - c, f - e)
@@ -493,16 +495,41 @@ def camera():
         "Flex slot",
         "Cradle",
         "cut",
-        [-92.95, f"{ey}-SensorWidth/2", ez - 7],
-        7.95,
+        [f"{rear}-HeadDepth", f"{ey}-SensorWidth/2", ez - 7],
+        "3+HeadDepth",
         "SensorWidth",
-        11.3,
+        "7+SensorWidth/2",
     )
-    cyl("Lens aperture", "Cradle", "cut", "X", [-96, ey, ez], "LensRadius", 6)
+    # The head seats on its corners. Widen towards the pupil with a 45°
+    # transition so the outer face can print flat without an internal ledge.
+    sketch("Sight line", "XY", ez)
+    line(
+        [
+            [-96, ey],
+            [-96, f"{ey}+LensRadius+0.8"],
+            [-91.7, f"{ey}+LensRadius+0.8"],
+            [-90.9, f"{ey}+LensRadius"],
+            [-88, f"{ey}+LensRadius"],
+            [-88, ey],
+        ],
+        True,
+    )
+    finish()
+    cmd(
+        "solid.revolve",
+        name="Lens aperture",
+        sketch="Sight line",
+        axis={"origin": [-94.55, ey, ez], "dir": [1, 0, 0]},
+        angle=360,
+        **op("cut", "Cradle"),
+    )
+    # Two flush lands for a strip of thin tape during handling. Keep the
+    # original upper and lower rail ends to limit forward/backward movement.
+    block("Tape lands", "Cradle", "cut", rear, -85, ey - 7, ey + 7, ez - 3, ez + 3)
     block("Camera lock", "Key", "new", -86, -73.3, ey - 6.7, -0.3, ez - 6.45, ez + 6.45)
-    block(
-        "Pad recess", "Key", "cut", -87, -84.9, ey - 4.6, ey + 4.6, ez - 4.6, ez + 4.6
-    )
+    # A rounded leading corner cams over the foam on the sensor. The flat
+    # follows it without a lip that could hook the foam during withdrawal.
+    round_edges("Key lead-in", "Key", [[-86, ey - 6.7, ez]], 1.6)
     cmd("appearance.assign", bodies=["Cradle"], color="#263249")
     cmd("appearance.assign", bodies=["Key"], color="#4695dc")
     cmd("body.print_face", body="Cradle", point=[-94.55, ey + 5, ez])
@@ -577,12 +604,78 @@ def inside_audio():
     cmd("appearance.assign", bodies=[plate, strap], color="#506e93")
 
 
+# Simple closed outlines keep the part IDs editable without a font install.
+# Coordinates run left to right, top to bottom on a 3 x 5 grid.
+GLYPHS = {
+    "R": ("0,0 3,0 3,3 2,3 3,5 2,5 1,3 1,5 0,5", "1,1 1,2 2,2 2,1"),
+    "E": ("0,0 3,0 3,1 1,1 1,2 3,2 3,3 1,3 1,4 3,4 3,5 0,5",),
+    "O": ("0,0 3,0 3,5 0,5", "1,1 1,4 2,4 2,1"),
+    "V": ("0,0 1,0 1.5,3 2,0 3,0 2,5 1,5",),
+    "G": ("0,0 3,0 3,1 1,1 1,4 2,4 2,3 1.5,3 1.5,2 3,2 3,5 0,5",),
+    "F": ("0,0 3,0 3,1 1,1 1,2 3,2 3,3 1,3 1,5 0,5",),
+    "3": ("0,0 3,0 3,5 0,5 0,4 2,4 2,3 0,3 0,2 2,2 2,1 0,1",),
+    "4": ("0,0 1,0 1,2 2,2 2,0 3,0 3,5 2,5 2,3 0,3",),
+    "5": ("0,0 3,0 3,1 1,1 1,2 3,2 3,5 0,5 0,4 2,4 2,3 0,3",),
+    "6": ("0,0 3,0 3,1 1,1 1,2 3,2 3,5 0,5", "1,3 1,4 2,4 2,3"),
+    "7": ("0,0 3,0 3,1 1,5 0,5 2,1 0,1",),
+    "8": ("0,0 3,0 3,5 0,5", "1,1 1,2 2,2 2,1", "1,3 1,4 2,4 2,3"),
+    "9": ("0,0 3,0 3,5 0,5 0,4 2,4 2,3 0,3", "1,1 1,2 2,2 2,1"),
+}
+# Open counters join the centres to the rest of the first layer.
+STENCIL = {
+    "0": ("0,0 3,0 3,5 0,5 0,3 1,3 1,4 2,4 2,1 1,1 1,2 0,2",),
+    "6": (
+        "0,0 3,0 3,1 1,1 1,2 3,2 3,3.15 2,3.15 2,3 1,3 1,4 2,4 2,3.85 3,3.85 3,5 0,5",
+    ),
+    "8": (
+        "0,0 3,0 3,3.15 2,3.15 2,3 1,3 1,4 2,4 2,3.85 3,3.85 3,5 0,5 0,1.85 1,1.85 1,2 2,2 2,1 1,1 1,1.15 0,1.15",
+    ),
+    "9": (
+        "0,0 3,0 3,5 0,5 0,4 2,4 2,3 0,3 0,1.85 1,1.85 1,2 2,2 2,1 1,1 1,1.15 0,1.15",
+    ),
+}
+
+
+def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
+    title = body + " " + "".join(rows)
+    sketch(title + " outline", plane, offset)
+    for j, row in enumerate(rows):
+        for i, letter in enumerate(row):
+            glyphs = (
+                STENCIL if body in ("Back", "Strap") and letter in STENCIL else GLYPHS
+            )
+            for loop in glyphs[letter]:
+                points = []
+                for vertex in loop.split():
+                    x, y = map(float, vertex.split(","))
+                    u = (4 * i + x - (4 * len(row) - 1) / 2) * pitch
+                    if row == "OVREF":
+                        u += 0.3 if i >= 2 else -0.3
+                    v = (6 * j + y - (6 * len(rows) - 1) / 2) * pitch
+                    a, b = centre
+                    if plane == "XY":
+                        points.append([a + v, b + u])
+                    else:
+                        points.append([a + u, -b + v])
+                line(points, True)
+    extrude(title, body, "cut", depth + 0.2)
+
+
+def markings():
+    # XZ looks into the open shell. Avoid the gasket, screw seats and strap pad.
+    engrave("Back", ["GF0668"], 1.2, "XZ", -0.2, (0, 52))
+    engrave("Adapter", ["3968"], 1.2, "XZ", "Depth-18.2", (0, 31))
+    engrave("Strap", ["3968"], 1.2, "XZ", "Depth-48.7", (0, 0))
+    engrave("Cradle", ["OVREF", "5647"], 0.6, "XY", ez + 6.05, (-90.55, ey), 0.4)
+
+
 def build():
     form()
     character()
     display()
     inside_audio()
     camera()
+    markings()
     for body in ["Display", "Back"]:
         cmd("body.print_face", body=body, point=[0, 0, -52])
 

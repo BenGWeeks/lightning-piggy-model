@@ -37,9 +37,11 @@ def section(part, side=False):
 
 def sensor(y):
     return f"""<g transform="translate(0 {y})">
-      <rect x="87.75" y="-4" width="2" height="8" fill="#083836"/>
-      <rect x="89.75" y="-3.05" width="3.2" height="6.1" fill="#13dcc0"/>
-      <rect x="84.9" y="-3.6" width="2.85" height="7.2" fill="#ded9fa"/>
+      <rect x="87.75" y="-4.25" width="2.07" height="8.50" fill="#083836"/>
+      <rect x="89.82" y="-3.6" width="1.95" height="7.2" fill="#13dcc0"/>
+      <rect x="91.77" y="-2.75" width=".5" height="5.5" fill="#8affe5"/>
+      <rect x="87.65" y="{-6.5 if y else -2.5}" width=".1" height="{13 if y else 5}" fill="#ffe786"/>
+      <rect x="86" y="-2.5" width="1.65" height="5" fill="#ded9fa"/>
     </g>"""
 
 
@@ -106,23 +108,23 @@ out.append(f"""<g clip-path="url(#side)">
 <g transform="translate(-351 677) scale(7.2)">
 {section("Display", True)}{section("Key", True)}{section("Cradle", True)}
 {sensor(0)}
-<path d="M88.4 4V12Q88.4 14 87 15.5L86.8 17.4" fill="none" stroke="#ffb343" stroke-width=".8"/>
+<path d="M87.85 4.25V20.8" fill="none" stroke="#ffb343" stroke-width=".8"/>
 <rect x="84.6" y="17.4" width="4.4" height="13" rx=".3" fill="#287865"/>
 <path d="M93 0H109" stroke="#13dcc0" stroke-width=".3" stroke-dasharray=".6 .45"/>
 </g></g>
 <text x="41" y="938" class="note">Vertical section · ribbon towards the feet</text>
 <text x="560" y="627" class="title">What holds the camera?</text>
 <rect x="560" y="655" width="22" height="22" fill="#7892b6"/>
-<text x="603" y="674">The cradle centres the lens behind a Ø6.8 mm aperture.</text>
+<text x="603" y="674">The 9.1 mm slot cradles the head. The flex exits below.</text>
 <rect x="560" y="699" width="22" height="22" fill="#13dcc0"/>
-<text x="603" y="718">The camera faces out through the pupil.</text>
+<text x="603" y="718">Seat the rigid corners. Keep the Ø8 mm bore clear of the lens.</text>
 <rect x="560" y="743" width="22" height="22" fill="#ded9fa"/>
-<text x="603" y="762">A soft pad bears on the rigid back of the sensor.</text>
+<text x="603" y="762">Tape across the two rails. Centre soft foam on the rigid back.</text>
 <rect x="560" y="787" width="22" height="22" fill="#419df6"/>
-<text x="603" y="806">The blue key fills the entry channel behind the cradle.</text>
+<text x="603" y="806">Slide the key in rounded edge first, flat face against the foam.</text>
 <rect x="560" y="831" width="22" height="22" fill="#ffb343"/>
-<text x="603" y="850">The short flex drops to the coupler below the eye.</text>
+<text x="603" y="850">Connect the coupler first and guide it with the cradle.</text>
 <text x="560" y="906" class="note">Pink shell, cradle and key are sections of the current CAD.</text>
-<text x="560" y="937" class="note">Camera, pad and interconnect are illustrative. Test the actual parts.</text>
+<text x="560" y="937" class="note">3.5-inch camera outline and trial coupler. Verify the 4.3-inch kit before use.</text>
 </svg>""")
 (root / "Renders/One-eye.svg").write_text("\n".join(out))

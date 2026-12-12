@@ -6,12 +6,13 @@ For one [Lightning Piggy](README.md), get the common parts, **one speaker option
 
 | When | Qty | Parts | PLA estimate |
 |---|---:|---|---:|
-| Every build | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 533 g |
-| 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.2 g |
-| Camera only | 1 each | [Cradle](One/Print/Cradle.stl) and [Key](One/Print/Key.stl) | 3.9 g |
+| Every build | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
+| 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.4 g |
+| Camera only | 1 each | [Cradle](One/Print/Cradle.stl) and [Key](One/Print/Key.stl) | 3.8 g |
+| Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
 | Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 60.4 g |
 
-One 1 kg spool of 1.75 mm PLA covers any of these builds and the three tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
+One 1 kg spool of 1.75 mm PLA covers any of these builds and all four tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
 
 ## Shared hardware
 
@@ -25,6 +26,8 @@ One 1 kg spool of 1.75 mm PLA covers any of these builds and the three tests at 
 | 1 | 8 mm length of silicone tubing, Ø4 mm inside × Ø8 mm outside | [RS PRO 273-2528](https://uk.rs-online.com/web/p/hose-pipe-flexible-tubes/2732528) is a dimensional example. Slit lengthwise off the cable. [Test the grip](BUILD.md#usb-c-strain-relief) with the actual jacket. |
 | 1 | Compatible USB power source | One permanent USB connection. No battery or panel adapter. |
 | 1 recommended | External cable clip sized for the lead | Anchor the lead at the desk with slack while testing the grip. |
+
+**Detachable tail experiment.** A [30 cm right-angle male to female USB-C lead](https://www.newegg.com/p/0TP-031J-000T4) illustrates the connector layout. Its bend direction, overmould and jacket are unverified. A smooth pink version remains unsourced. If testing this idea, leave the socket outside and put a split pink silicone cover on the exposed section only. Keep the original jacket in the clamp. Test both orientations of the detachable plug, the intended lead length, startup and playback under load. The extension is outside the standard [USB Type-C cable assemblies](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=37). Keep the single direct lead for the first build.
 
 The [Waveshare packing list](https://www.waveshare.com/product/iot-communication/short-range-wireless/esp32-p4-wifi6-touch-lcd-4.3.htm) includes a small 8 Ω speaker with a short lead. Keep it for bench testing. Both larger drivers below are separate purchases. The silicone sleeve slips on sideways. The two shell halves act as the clamp. No separate clamp screws, USB adapter, battery or external microphones are required.
 
@@ -61,12 +64,15 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 
 **Without a camera**, use one opaque black patch inside the open pupil. The camera parts below can all be omitted.
 
-**With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves just 0.05 mm per side. Confirm the supplied module and print a fit sample before committing to the shells.
+**With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. This is the only trial camera mount. Confirm the supplied module and print a fit sample before committing to the shells.
+
+The [Arducam Mini OV5647](https://www.arducam.com/b0033b0087-arducam-5mp-ov5647-mini-camera-video-module-with-15-pin-1-0mm-pitch-to-22-pin-0-5mm-and-15pin-to-15pin-1-0mm-ribbon-cable-for-raspberry-pi-model-a-b-b-pi-2-pi-3-pi-4-and-pi-zero.html) comes with a 15-pin 1 mm cable and a 22-pin 0.5 mm option. Neither matches the [Waveshare 15-pin 0.5 mm CSI socket](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3). It is excluded from this build.
 
 | Qty | Item | Fit notes |
 |---:|---|---|
-| 1 | OV5647 camera with integral flex | Included with the 33875 option. The original trial head was 8 × 8 × 5.2 mm. The 3.5-inch kit reference is 8.5 mm wide. Check the 33875 part against the 8.6 mm slot. |
-| 1 | Soft backing pad | Trim to the rigid sensor back. Verify that the key can slide past it without forcing the optics. |
+| 1 | OV5647 camera with integral flex | Included with the 33875 option. Compare with the 8.5 mm head, Ø7.2 mm barrel and 9.1 mm slot. The cradle is marked OV REF / 5647. |
+| 1 strip | 5 mm wide thin insulating tape | Up to 0.1 mm thick, spanning both cradle rails and the head. |
+| 1 | Soft backing pad | Start with 5 × 5 × 2 mm. Trim to suit the measured gap. Verify that the key can slide past it without forcing the optics. |
 | 1 | 100 mm FFC extension, 15 conductors, 0.5 mm pitch | Trial length. Verify contact side, stiffeners and insertion depths. |
 | 1 | Two-socket 15-pin, 0.5 mm pitch flex coupler | Trial envelope 15 × 13 × 4.4 mm. Verify latch access and pin mapping. |
 | 1 | Insulating adhesive pad | Retain the coupler below the eye, clear of the ribbon. |
@@ -75,7 +81,7 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 ## Tools and consumables
 
 - 2.5 mm hex key, long slim drivers to match the selected screws, and an insert-setting iron with a suitable M4 tip. Allow **five brass inserts** if printing the joint test.
-- Calipers, cutters, wire stripper, soldering equipment and solder for the chosen connections. Use a continuity tester to check the leads and any camera extension.
+- Blunt tweezers, calipers, cutters, wire stripper, soldering equipment and solder for the chosen connections. Use a continuity tester to check the leads and any camera extension.
 - Padded clamp for the two USB trial pieces. Allow spare tubing and foam for fit checks.
 
 [Assembly guide](BUILD.md) · [Print projects](One/PrusaSlicer/) · [Exploded assembly](Renders/One-assembly.png)

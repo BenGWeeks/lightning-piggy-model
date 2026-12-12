@@ -1,6 +1,5 @@
-"""Enlarged optional eye assembly. Only the carrier and key come from CAD."""
+"""Enlarged optional eye assembly. Local supplier model, with illustrative coupler and extension."""
 
-import math
 from pathlib import Path
 
 import bpy as b
@@ -34,28 +33,22 @@ def detail(camera, pos, write, mat, cube, light, ink):
         obj.location = pos(x, -272, 1300) - scale * Vector(centre)
         obj.data.materials.append(material)
 
-    # Sensor trial envelope with the optic facing the snout and the short flex down.
-    origin = pos(-153, -248, 1300)
+    # The local 3.5-inch reference is aligned at its rear face.
+    origin = pos(-153, -240, 1300)
+    b.ops.wm.stl_import(filepath=str(root.parent / "Camera" / "Camera.stl"))
+    obj = b.context.object
+    obj.scale = (scale,) * 3
+    obj.location = origin
+    for material in [ink, glass, flex, contact]:
+        obj.data.materials.append(material)
+    for face in obj.data.polygons:
+        x, _, z = face.center
+        face.material_index = (
+            3 if z < -18.75 else 2 if z < -4.25 else 1 if x < -4.02 else 0
+        )
 
     def block(centre, size, material):
         cube(origin + Vector(centre) * scale, Vector(size) * scale, material, 0.24)
-
-    block((1.6, 0, 0), (2, 8, 8), ink)
-    for x, radius, depth, material in [
-        (-0.9, 3.1, 3, ink),
-        (-2.5, 2.15, 0.2, glass),
-    ]:
-        b.ops.mesh.primitive_cylinder_add(
-            vertices=64,
-            radius=scale * radius,
-            depth=scale * depth,
-            location=origin + Vector((scale * x, 0, 0)),
-            rotation=(0, math.pi / 2, 0),
-        )
-        b.context.object.data.materials.append(material)
-    block((2.4, 0, -9), (0.16, 8, 12), flex)
-    for i in range(15):
-        block((2.3, (i - 7) * 0.5, -13.5), (0.05, 0.3, 3), contact)
 
     origin = pos(112, -270, 1300)
     block((1.7, 0, 0), (1, 15, 13), board)
@@ -76,7 +69,7 @@ def detail(camera, pos, write, mat, cube, light, ink):
             strip(289 + sign * 86.5, -270 + (i - 7) * 0.9, 0.8, 7, 0.58, contact)
     for x, name, sub in [
         (-314, "Sliding key", "Printed retainer"),
-        (-153, "OV5647", "Illustrative sensor"),
+        (-153, "Camera", "3.5-inch kit reference"),
         (-34, "Cradle", "Printed eye mount"),
         (112, "Flex coupler", "Trial size"),
         (289, "100 mm extension", "15 contacts · trial length"),

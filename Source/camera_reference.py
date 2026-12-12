@@ -12,7 +12,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import cadquery as cq
-import trimesh
+from eye_trial import section, trial
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / ".vendor" / "Camera"
@@ -66,15 +66,19 @@ def compare(camera):
         .rotate((0, 0, 0), (0, 0, 1), -90)
         .translate((x, y, z))
     )
+    camera.translate((-x, -y, -z)).exportStl(
+        str(DEST / "Camera.stl"), tolerance=0.01, angularTolerance=0.08, relative=False
+    )
     for label, part in [("display", display), ("cradle", cradle), ("key", key)]:
         overlap = camera.intersect(part).Volume()
         print(label, "intersection mm³", round(overlap, 5), flush=True)
         assert abs(overlap) < 0.001
-    print(
-        "Minimum camera-to-cradle gap in mm",
-        round(camera.distance(cradle), 4),
-        flush=True,
-    )
+    # The front face of the rigid head contacts the seat. Lift it away
+    # to measure the residual clearance at the sides and top instead.
+    assert camera.distance(cradle) < 0.001
+    gap = camera.translate((0.4, 0, 0)).distance(cradle)
+    print("Minimum clearance off the seat in mm", round(gap, 4), flush=True)
+    assert abs(gap - 0.30) < 0.001
     # The head fits inside the cradle envelope checked in check_eye.py.
     # Check the longer and wider populated flex through both translations.
     for label, dx, end_y in [("entry", 9, 1), ("slide", 0, y + 4.25)]:
@@ -84,9 +88,7 @@ def compare(camera):
         )
         assert abs(display.intersect(sweep).Volume()) < 0.001, label
         print("Flex", label, "clear", flush=True)
-    # This sample preserves both channels, the full entrance and the shell lip.
-    eye = display.intersect(cq.Solid.makeBox(40, 42, 40, (-110, -42, 0)))
-    assert eye.isValid() and len(eye.Solids()) == 1
+    eye = section(display)
     assembly = cq.Assembly(name="Eye comparison")
     for name, part, rgb in [
         ("Eye section", eye, (1.0, 0.37, 0.53)),
@@ -99,12 +101,7 @@ def compare(camera):
     assembly.export(str(path))
     check = cq.importers.importStep(str(path)).val()
     assert check.isValid() and len(check.Solids()) == 4
-    stl = DEST / "Eye-trial.stl"
-    eye.rotate((0, 0, 0), (1, 0, 0), -90).translate((90, -20, 0)).exportStl(
-        str(stl), tolerance=0.02, angularTolerance=0.1, relative=False
-    )
-    mesh = trimesh.load(stl)
-    assert mesh.is_volume and mesh.body_count == 1 and abs(mesh.bounds[0, 2]) < 0.001
+    trial(eye, DEST / "Eye-trial.stl")
     print("Local comparison files", DEST)
 
 

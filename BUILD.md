@@ -7,7 +7,8 @@ Use the two halves from [One](One/) for either speaker. The [bill of materials](
 1. Print the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf). The short block is the display side. The tall block is the back. Remove the brim and check that both bed faces meet flat. Test the insert and screw as described below.
 2. Open the [seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) separately as projects. The seat reproduces the shoulder, 84 mm bay entrance at the shoulder and four pilots. Try the speaker, gasket and screws before printing a shell. The seat has no grille and only the last 6 mm of the bay wall.
 3. Try the unplugged USB elbow in the taller trial piece. Look for droop at the 9 mm bridge. Check that the moulding slides into place. Use the [grip test](#usb-c-strain-relief) below before committing to the shells. The trial omits the board.
-4. Print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, pilots, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/).
+4. For a camera build, [test the eye](#test-at-the-bench) before printing either shell.
+5. Print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, pilots, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/).
 
 ## Shell inserts
 
@@ -27,7 +28,7 @@ The [original Robotechy hardware](https://robotechy.com/products/lightning-piggy
 
 [![Inside of the shared back, with the larger and smaller driver assemblies](Renders/One-speakers.png)](Renders/One-speakers.png)
 
-Work with the back half open, grille towards the bench. Both cones face the grille. All speaker fasteners enter from the open seam. The four internal Ø2.6 mm pilots on a **52.2 mm square** are separate from the four outer shell fasteners. Test thread engagement in the sample first. The pilots take thread-forming screws for plastic.
+The **GF0668** engraving above the round well identifies the direct mount. Both speakers use this back. The smaller speaker needs the two separate parts engraved **3968**. Work with the back half open, grille towards the bench. Both cones face the grille. All speaker fasteners enter from the open seam. The four internal Ø2.6 mm pilots on a **52.2 mm square** are separate from the four outer shell fasteners. Test thread engagement in the sample first. The pilots take thread-forming screws for plastic.
 
 The [exploded assembly](Renders/One-assembly.png) shows the two-wire lead for the **66 mm** driver. The wire spans the gaps between exploded parts. Measure the route inside the assembled case and leave a service loop. The supplied model represents the H4 housing, and the mating plug and cable are illustrative.
 
@@ -76,19 +77,25 @@ The two printed halves form the clamp. Neither plug passes through the sleeve. T
 
 ## Optional camera
 
-**Check the camera before printing the full shell.** The 4.3-inch kit's mechanical archive omits the camera. The [3.5-inch kit comparison](One/#camera-comparison) shows why the 8.6 mm slot is a close fit. Try the actual module in the cradle first. Confirm that the cover clears the lens, the flex components clear the slot and the contacts seat in the coupler without tension. Stop if insertion requires force.
+**One provisional camera mount.** The [4.3-inch kit](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) specifies an OV5647 option. Its mechanical archive omits the module. The **OV REF / 5647** marking identifies a fit based on [Waveshare’s 3.5-inch camera STEP](One/#camera-comparison). The same sensor can come on different flex assemblies. Check the actual 33875 part before printing the shells.
 
-Find the **Camera entry** arrow in the [open halves](Renders/One-inside.png). With the snout pointing right, the small rectangular opening above the larger cable bay leads to the eye. The lens looks out to the right, around the corner from this slot.
+**Without a camera**, cover the pupil from inside with an opaque black patch. Omit the cradle, key and wiring. Both speaker options take the same display half.
 
-[![Three horizontal sections through the eye and a vertical section showing the ribbon](Renders/One-eye.svg)](Renders/One-eye.svg)
+[![Section views showing the two movements into the eye and the retaining key](Renders/One-eye.svg)](Renders/One-eye.svg)
 
-The [exploded view](Renders/One-assembly.png) shows the optional camera parts enlarged below the main assembly. The eye opening, cradle seat, cable bay and key channel are in every display shell. Without a camera, cover the opening from inside with an opaque black patch. With a camera, use the [cradle](One/Print/Cradle.stl) and [key](One/Print/Key.stl).
+### Test at the bench
 
-1. Bench-test the Waveshare OV5647 kit first. Verify sensor size, lens clearance, 15-pin 0.5 mm pitch, contact sides, coupler mapping, latch clearance and extension compatibility. The camera head and coupler were modelled from trial envelopes. The board STEP omits them.
-2. Put the sensor into the cradle from the open rear, with the lens centred in the Ø6.8 mm hole. The short flex exits through the bottom slot towards the feet. Check that the printed lip clears the lens and the image corners.
-3. Slide the loaded cradle straight into the display half from the flat centre seam. When the cradle reaches the far end of the slot, slide it **9 mm towards the snout** into the eye pocket. Keep the flex in the wider bay below.
-4. Slide the blue key straight down the now-empty entry channel, with its recess towards the sensor. The closed back stops the key from sliding out. Test without a pad first. At the trial sensor position the gap to the key is 1.75 mm at the passing edge and 2.85 mm in the recess. Measure it again with the actual module seated. A thick pad attached to the key can snag the entry. Trial a compliant pad on the rigid sensor back before loading the cradle. Check that it compresses past the key edge without loading the lens, flex or components. Stop if the key binds or the camera moves.
-5. Secure the coupler on an insulating pad in the bay. Its proposed centre is (−86.8, −31.395, 4.5) mm. The [short route](One/Route.csv) is 73.9 mm. The [service loop](One/Loop.csv) uses 94 mm plus two assumed 3 mm insertions. A 100 mm extension is a trial length. Check twist, strain and video before closing. Keep the camera covered when unused.
+1. Print the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf), [cradle](One/PrusaSlicer/Piggy-Cradle.3mf) and [key](One/PrusaSlicer/Piggy-Key.3mf) at 100%. Clear supports from the eye sample. Use the new cradle and key together. Check both slides empty first. The cutaway omits the bottom of the coupler bay and the closing half. Hold the key in place during the trial.
+2. Compare the rigid head, barrel and flex to the [dimensions](One/#camera-comparison). Check connector pitch, pin mapping, contact sides, insertion depth and latch clearance. With power off, connect the short flex to the coupler, then the extension to the coupler and board. Test streaming before fitting anything. Power down and disconnect only the board end. Leave both coupler latches closed.
+3. Stand the cradle on its flared face, **lettering towards the ears** when installed. Lower the camera lens first into the Ø8 mm opening. The rigid corners should rest on the shoulder with the barrel free. Run the short flex out of the open bottom towards the feet. Centre the head and apply one 5 mm wide strip of thin insulating tape across the rigid back onto the two recessed side rails. Keep it off the flex and its components.
+4. Try the assembly without foam first. Check the gap between the taped back and key. The nominal gap before tape is 1.75 mm and the printed parts can move. Start with a 5 × 5 mm piece of soft foam about 2 mm thick, trimmed to compress lightly. Attach it to the tape over the rigid head. Keep the exposed face smooth and free of adhesive. A pad stuck to the key catches in the entry slot.
+
+### Install and remove
+
+1. Leave the halves apart. Find **Camera entry** on the [open display half](Renders/One-inside.png). Support the connected coupler separately while sliding the loaded cradle straight in from the flat seam, lens towards the snout. Guide the coupler into the wider bay below at the same time. Keep the free extension loose.
+2. Move both pieces **9 mm towards the snout**. Push on the cradle and support the coupler with blunt tweezers. Never pull on the flex. Check the lens stays centred. Slide the key in from the seam with its rounded corner leading against the foam. Stop if the key binds or the head shifts. The key should sit just below the seam. The other shell traps it.
+3. Secure the coupler on removable insulating material in the full bay without bending the short flex. The planned centre is (−86.8, −31.395, 4.5) mm. Check the socket positions on the real coupler before sticking it down. The [short route](One/Route.csv) is 73.9 mm. The [loop](One/Loop.csv) allows 94 mm plus two assumed 3 mm insertions. Trial the 100 mm extension with the display mounted. Connect the board end last. Check the image corners, focus, orientation and streaming with the key seated. Power down before closing.
+4. To remove, unplug power, open the seam, release the board end and free the coupler. Use a temporary tape tab on the exposed end of the key to pull it straight out. Move the cradle and coupler 9 mm away from the snout before lifting both out. Release the coupler latches on the bench. Keep the camera covered when unused.
 
 ## Close and service
 

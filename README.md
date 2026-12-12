@@ -47,7 +47,7 @@ The [exploded view](Renders/One-assembly.png) shows the 66 mm speaker wired to S
 
 The pink USB-C tail has a [split silicone sleeve](BUILD.md#usb-c-strain-relief) inside the case. The two halves clamp it behind a narrow outlet. Test the grip with the actual cable before fitting the electronics.
 
-The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. [See how the camera slides into place](Renders/One-eye.svg). Both speaker choices use the same camera-ready display half.
+The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. [See how the camera slides into place](Renders/One-eye.svg). The **OV REF / 5647** cradle uses a 3.5-inch kit reference. Check the 4.3-inch module in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first. The back is marked **GF0668** for direct mounting. The **3968** adapter and strap fit that same back.
 
 ## Assembly
 
@@ -55,7 +55,7 @@ The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key 
 
 [![Grille-side screw passages on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
 
-Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **533 g of PLA and 30 h 22 min** for both shells, including support material.
+Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **523 g of PLA and 29 h 42 min** for both shells, including support material.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 
