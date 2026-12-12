@@ -6,7 +6,7 @@
 
 The **Same Sky GF0668** fits inside the existing Classic outline in CAD. Four screws pass through the removable grille and the speaker’s mounting ears into the printed back. The existing screen half and pink USB-C cable stay in place. Leave the nose empty.
 
-[Classic display half](../P4/B-Classic/Display.stl) · [Replacement back](Back.stl) · [Grille](Grille.stl) · [Test print](Well-test.stl) · [SolidWorks STEP](Rear.step) · [CAD checks](../Checks/Rear-66.txt)
+[Editable SolidCraft model](../SolidCraft/Classic-66.sc) · [Native print set](../SolidCraft/Print/) · [Classic display half](../P4/B-Classic/Display.stl) · [Replacement back](Back.stl) · [Grille](Grille.stl) · [Test print](Well-test.stl) · [SolidWorks STEP](Rear.step) · [CAD checks](../Checks/Rear-66.txt)
 
 [![Exploded view of the full Classic including both board microphones](../Renders/B-assembly66.png)](../Renders/B-assembly66.png)
 

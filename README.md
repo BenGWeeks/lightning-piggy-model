@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://www.lightningpiggy.com/">Lightning Piggy</a> ·
+  <a href="SolidCraft/">SolidCraft files</a> ·
   <a href="BOM.md">Bill of materials</a> ·
   <a href="Camera/">Camera eye</a> ·
   <a href="BUILD.md">Build guide</a> ·
@@ -75,7 +76,14 @@ The plug sits inside the body. A 20 mm bend guides the lead to the centre of the
 
 ## Edit the design
 
-Open the **Piggy.step** assembly in SolidWorks. Add **Hardware.step** at the same origin to see the simplified component layout. For a full board and speaker, [assemble the two supplier models locally](BUILD.md#supplier-models-in-solidworks). For dimensional changes, edit the [CadQuery source](Source/pig.py) and [regenerate the parts](BUILD.md#files-and-checks).
+**SolidCraft** · Start with [Classic-66.sc](SolidCraft/Classic-66.sc) for the rear speaker model. Its 30 user parameters control features including the glass seat, mount holes, cable exit and grille. The [native design guide](SolidCraft/) links all six models, the Classic 66 print files and the [checks](Checks/SolidCraft.md).
+
+<p align="center">
+  <a href="SolidCraft/Display.png"><img src="SolidCraft/Display.png" width="48%" alt="SolidCraft view of the display opening and mounts"></a>
+  <a href="SolidCraft/Back.png"><img src="SolidCraft/Back.png" width="48%" alt="SolidCraft view of the rear speaker grille"></a>
+</p>
+
+**SolidWorks** · Open the **Piggy.step** assembly for a standard nose build. The [66 mm rear build](Rear-66/#fit-evidence-and-solidworks) pairs Rear.step with the Classic display half. Add **Hardware.step** at the same origin to see the simplified component layout. For a full board and speaker, [assemble the two supplier models locally](BUILD.md#supplier-models-in-solidworks). For dimensional changes, edit the [CadQuery source](Source/pig.py) and [regenerate the parts](BUILD.md#files-and-checks).
 
 The shape follows the original Robotechy Lightning Piggy by Isaac Weeks, Ben Weeks and family. The title adapts the pink lettering from [Lightning Piggy Mobile](https://github.com/LightningPiggy/lightning-piggy-mobile). See [CONTRIBUTE.md](CONTRIBUTE.md) to share a print, propose a change or report a fit problem.
 

@@ -1,0 +1,630 @@
+"""Write a SolidCraft 0.61 command script to stdout. See SolidCraft/README.md."""
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("size", choices=["A", "B", "C"])
+parser.add_argument("variant", choices=["standard", "40", "66", "camera66"])
+parser.add_argument(
+    "--save",
+    type=Path,
+    help="Save a native design to a new path when the script is run",
+)
+parser.add_argument(
+    "--cache", action="store_true", help="Include a model cache for faster opening"
+)
+parser.add_argument(
+    "--finish-only",
+    action="store_true",
+    help="Only set the views and save an existing build",
+)
+args = parser.parse_args()
+size, variant = args.size, args.variant
+if size != "B" and variant != "standard":
+    parser.error("Rear speakers and camera are only available for Classic")
+metadata = json.loads(next((ROOT / "P4").glob(size + "-*/design.json")).read_text())
+L, H, D, E, F, N, C, inset, front = [
+    metadata[k] for k in ("L", "H", "D", "E", "F", "N", "C", "inset", "front")
+]
+ex, ey, ez = metadata["eye"]
+cmds = []
+
+
+def cmd(op, **kw):
+    cmds.append({"command": op, "params": kw})
+
+
+def param(name, v):
+    cmd("parameters.add", name=name, expression=f"{v} mm")
+
+
+def op(mode, who):
+    return dict(
+        operation=mode, **({"body_name": who} if mode == "new" else {"targets": [who]})
+    )
+
+
+def cyl(n, who, mode, axis, base, r, h):
+    cmd(
+        "solid.cylinder",
+        name=n,
+        axis=axis,
+        base=base,
+        radius=r,
+        height=h,
+        **op(mode, who),
+    )
+
+
+def box(n, who, mode, corner, l, w, h):
+    cmd(
+        "solid.box", name=n, corner=corner, length=l, width=w, height=h, **op(mode, who)
+    )
+
+
+def round_edges(name, body, edges, r):
+    cmd(
+        "solid.fillet", name=name, body=body, edges=edges, radius=r, tangent_chain=False
+    )
+
+
+def combine(name, body, tools, mode="join"):
+    cmd("solid.combine", name=name, target=body, tools=tools, operation=mode)
+
+
+def sketch(name, plane, offset):
+    cmd("sketch.create", name=name, plane=plane, offset=offset)
+
+
+def finish():
+    cmd("sketch.finish")
+
+
+def extrude(name, body, mode, distance, **kw):
+    finish()
+    cmd("solid.extrude", name=name, distance=distance, **op(mode, body), **kw)
+
+
+def line(points, closed=False):
+    cmd("sketch.line", points=points, closed=closed)
+
+
+def arc(p, q, r):
+    cmd("sketch.arc.three_point", start=p, through=q, end=r)
+
+
+def loft(n, body, mode, sections):
+    cmd(
+        "solid.loft",
+        name=n,
+        sections=[{"sketch": s} for s in sections],
+        **op(mode, body),
+    )
+
+
+def form():
+    param("Depth", D)
+    param("LengthRadius", L)
+    param("HeightRadius", H)
+    sections = []
+    # Recover the full untrimmed surface under the window, including the last
+    # flat section at v=1. Each section becomes an editable native spline.
+    import cadquery as cq
+
+    src = next((ROOT / "P4").glob(size + "-*/Display.step"))
+    part = cq.importers.importStep(str(src)).val()
+    surface = max(
+        (f for f in part.Faces() if f.geomType() == "BSPLINE"), key=lambda f: f.Area()
+    )._geomAdaptor()
+    positions = [
+        0,
+        0.023,
+        0.064,
+        0.128,
+        0.2,
+        0.32,
+        0.46,
+        0.60,
+        0.73,
+        0.84,
+        0.92,
+        0.97,
+        1,
+    ]
+    if size == "C":
+        # Denser around the seam and shoulder of the broader Plump loft.
+        positions = [
+            0,
+            0.012,
+            0.032,
+            0.065,
+            0.103,
+            0.15,
+            0.22,
+            0.30,
+            0.40,
+            0.50,
+            0.60,
+            0.70,
+            0.78,
+            0.85,
+            0.91,
+            0.95,
+            0.98,
+            1,
+        ]
+    for t in positions:
+        name = f"Contour{len(sections) + 1}"
+        sections.append(name)
+        y = surface.Value(0, t).Y()
+        sketch(name, "XZ", f"-Depth*{abs(y) / D:.10f}")
+        points = []
+        for i in range(32):
+            # Equal angular samples round the normalized outline keep the
+            # profile correspondence stable through the loft.
+            a = math.tau * i / 32
+            x0 = surface.Value(0, t).X()
+            z0 = surface.Value(0.25, t).Z()
+            lo, hi = 0, 1
+            for _ in range(40):
+                u = (lo + hi) / 2
+                x, _, z = surface.Value(u, t).Coord()
+                if math.atan2(z / z0, x / x0) % math.tau < a:
+                    lo = u
+                else:
+                    hi = u
+            points.append([f"LengthRadius*{x / L:.10f}", f"HeightRadius*{-z / H:.10f}"])
+        cmd("sketch.spline.fit_point", points=points, periodic=True)
+        finish()
+    loft("Body", "Display", "new", sections)
+
+
+def character():
+    param("SnoutRadius", N)
+    param("SpeakerRadius", 14.5)
+    param("EyeRadius", E)
+    param("FootScale", F)
+    param("PupilRadius", 5)
+    param("NostrilRadius", 5.4)
+    param("Pilot", 1.3)
+    param("TailRadius", 2.65)
+    param("TailHeight", 8.598)
+    cyl("Nose", "Snout", "new", "X", ["-LengthRadius-9", 0, 0], "SnoutRadius", 32)
+    round_edges("Nose edge", "Snout", [[front, 0, N]], 3)
+    box("Split snout", "Snout", "cut", [-145, 0, -42], 110, 45, 84)
+    combine("Attach snout", "Display", ["Snout"])
+    sketch("Sole", "XY", "-HeightRadius-3")
+
+    def footpt(x, y):
+        return [f"FootScale*{x / 20}", f"FootScale*{y / 20}"]
+
+    points = [
+        (-38.301, 0),
+        (-39.33, -7.765),
+        (-42.32, -15),
+        (-25, -45),
+        (-5, -25),
+        (0, -20),
+        (5, -25),
+        (25, -45),
+        (42.32, -15),
+        (39.86, -7.7),
+        (38.87, 0),
+    ]
+    for i in range(0, 10, 2):
+        arc(
+            footpt(*points[i]) if not i else f"a{i // 2}.end",
+            footpt(*points[i + 1]),
+            footpt(*points[i + 2]),
+        )
+    line(["a5.end", "a1.start"])
+    extrude("Round toes", "Feet", "new", "HeightRadius*0.55+3")
+    round_edges(
+        "Sole fillet",
+        "Feet",
+        [[x * F / 20, y * F / 20, -H - 3] for x, y in points[1::2]],
+        1.25,
+    )
+    combine("Attach feet", "Display", ["Feet"])
+    sketch("Ear fold", "YZ", "-LengthRadius*0.52")
+    line(
+        [
+            ["-Depth*.19", "HeightRadius*.55"],
+            ["-Depth*.73", "HeightRadius*1.115"],
+            ["-Depth*.73", "HeightRadius*.46"],
+        ],
+        True,
+    )
+    extrude("Folded ear", "Ear", "new", 10, taper="-9 deg")
+    # Pick the nine edges of the tapered prism before the ear meets the flank.
+    ear = [(-D * 0.19, H * 0.55), (-D * 0.73, H * 1.115), (-D * 0.73, H * 0.46)]
+
+    def normal(i):
+        u, v = ear[i]
+        p, q = ear[(i + 1) % 3]
+        return ((v - q) / math.hypot(p - u, q - v), (p - u) / math.hypot(p - u, q - v))
+
+    def endpt(i):
+        a, b = normal(i - 1), normal(i)
+        t = 10 * math.tan(math.radians(9)) / (1 + a[0] * b[0] + a[1] * b[1])
+        return [ear[i][j] + t * (a[j] + b[j]) for j in range(2)]
+
+    edgepts = []
+    for i in range(3):
+        for x, pts in (
+            (-L * 0.52, ear),
+            (-L * 0.52 + 10, [endpt(j) for j in range(3)]),
+        ):
+            edgepts.append([x] + [(a + b) / 2 for a, b in zip(pts[i], pts[i - 1])])
+        edgepts.append(
+            [-L * 0.52 + 5] + [(a + b) / 2 for a, b in zip(ear[i], endpt(i))]
+        )
+    round_edges("Ear fillet", "Ear", edgepts, 1.5)
+    combine("Attach ear", "Display", ["Ear"])
+    cmd(
+        "solid.sphere",
+        name="Eye",
+        center=["-LengthRadius*.747", "-Depth*.455", "HeightRadius*.389"],
+        radius="EyeRadius",
+        **op("join", "Display"),
+    )
+    cyl(
+        "Pupil recess",
+        "Pupil",
+        "new",
+        "X",
+        ["-LengthRadius*.747-EyeRadius-3", "-Depth*.455", "HeightRadius*.389"],
+        "PupilRadius",
+        10,
+    )
+    round_edges("Pupil edge", "Pupil", [[ex - E + 7, ey, ez + 5]], 1.3)
+    combine("Cut pupil", "Display", ["Pupil"], "cut")
+    for n, x, r, h in [
+        ("Sound chamber", 2.5, "SpeakerRadius", 7),
+        ("Rim land", 9, 12.8, 3),
+        ("Speaker seat", 11.4, "SpeakerRadius", 6.7),
+    ]:
+        cyl(n, "Display", "cut", "X", [f"-LengthRadius-9+{x}", 0, 0], r, h)
+    cyl(
+        "Nostril",
+        "Display",
+        "cut",
+        "X",
+        ["-LengthRadius-10", -9, 0],
+        "NostrilRadius",
+        5,
+    )
+    box(
+        "Lead space",
+        "Display",
+        "cut",
+        ["-LengthRadius+6.4", -2.8, -25.2],
+        11.6,
+        5.6,
+        13.2,
+    )
+    box("Lead bend", "Display", "cut", ["-LengthRadius+11", -3.5, -17], 7, 7, 18)
+    box(
+        "Lead channel",
+        "Display",
+        "cut",
+        ["-LengthRadius+9", -3.5, -3],
+        "LengthRadius-39",
+        7,
+        6,
+    )
+    sketch("Coin recess", "YZ", -12)
+    line(
+        [[0, "HeightRadius-4.8"], [-10, "HeightRadius+5.2"], [10, "HeightRadius+5.2"]],
+        True,
+    )
+    extrude("Blind coin slot", "Display", "cut", 34)
+    cmd("solid.mirror", bodies=["Display"], plane="XZ")
+    cmd("body.rename", body="Display (2)", name="Back")
+
+
+def rect(name, offset, x, w, h, r):
+    sketch(name, "XZ", offset)
+    cmd(
+        "sketch.rectangle.rounded",
+        p0=[f"{x}-({w})/2", f"-({h})/2"],
+        p1=[f"{x}+({w})/2", f"({h})/2"],
+        radius=r,
+    )
+
+
+def display():
+    param("ScreenX", C)
+    param("Recess", inset)
+    param("GlassGap", 0.5)
+    param("MountHole", 3.1)
+    param("DriverBore", 7)
+    param("MountWeb", 3)
+    param("USBTravel", 7)
+    param("BoltSpan", 70)
+    param("BoltDrop", 45)
+    panel = "Display"
+    for part in (panel, "Back"):
+        cmd("appearance.assign", bodies=[part], color="#ff779c")
+    rect("PCB opening", "-Depth-2", "ScreenX+1.25", 109.5, 63.4, 1.2)
+    extrude("Through window", panel, "cut", "Depth+4")
+    rect(
+        "Glass outline",
+        "-Depth+Recess-16.95",
+        "ScreenX",
+        "114.4+2*GlassGap",
+        "66.8+2*GlassGap",
+        "2.1+GlassGap",
+    )
+    extrude("Glass seat", panel, "cut", 20)
+    rect(
+        "Inner bezel",
+        "-Depth+Recess+1.05",
+        "ScreenX",
+        "114.4+2*GlassGap",
+        "66.8+2*GlassGap",
+        "2.1+GlassGap",
+    )
+    rect(
+        "Outer bezel",
+        "-Depth+Recess-13.95",
+        "ScreenX",
+        "144.4+2*GlassGap",
+        "96.8+2*GlassGap",
+        "17.1+GlassGap",
+    )
+    loft("Flared bezel", panel, "cut", ["Inner bezel", "Outer bezel"])
+    sketch("Elbow profile", "YZ", "ScreenX+53")
+    line(
+        [
+            [f"-Depth+Recess+10.32+({p})", f"TailHeight+({z})"]
+            for p, z in [
+                (-5.6, -4.5),
+                (-2.5, -7.6),
+                (80, -7.6),
+                (80, 7.6),
+                (-2.5, 7.6),
+                (-5.6, 4.5),
+            ]
+        ],
+        True,
+    )
+    extrude("USB plug travel", panel, "cut", "17+USBTravel")
+    sketch("Cable path", "XY", "TailHeight-3.25")
+    line([["ScreenX+70", -23], ["ScreenX+73", -23]])
+    arc("l1.end", ["ScreenX+77", -9], ["ScreenX+89", -3])
+    line(["a1.end", ["ScreenX+89", 1], ["ScreenX+70", 1], "l1.start"])
+    extrude("Bend relief", panel, "cut", 6.5)
+    for part, pos in ((panel, 73), ("Back", 54)):
+        cyl(
+            part + " cable exit",
+            part,
+            "cut",
+            "X",
+            [f"ScreenX+{pos}", 0, "TailHeight"],
+            "TailRadius",
+            135 - pos,
+        )
+    for i, x in enumerate(["-BoltSpan/2", "BoltSpan/2"], 1):
+        cyl(f"Pilot {i}", panel, "cut", "Y", [x, -14, "-BoltDrop"], "Pilot", 15)
+        cyl(f"Fastener {i}", "Back", "cut", "Y", [x, -1, "-BoltDrop"], 1.8, 9)
+        cyl(f"Access {i}", "Back", "cut", "Y", [x, 6, "-BoltDrop"], 4, 90)
+    y = "-Depth+Recess+13.15"
+    h = "Depth-Recess-13.15"
+    for i, (x, z) in enumerate(
+        [(x, z) for x in ["ScreenX-43.75", "ScreenX+48.25"] for z in [-25, 25]], 1
+    ):
+        box(
+            f"Support {i}",
+            panel,
+            "join",
+            [x + "-5.25", y, min(z, 1.32 * z)],
+            10.5,
+            h,
+            8,
+        )
+        cyl(f"Boss {i}", panel, "join", "Y", [x, y, z], 5.25, h)
+        cyl(
+            f"Mount {i}",
+            panel,
+            "cut",
+            "Y",
+            [x, y + "-1", z],
+            "MountHole/2",
+            "MountWeb+2",
+        )
+        cyl(
+            f"Counterbore {i}",
+            panel,
+            "cut",
+            "Y",
+            [x, y + "+MountWeb", z],
+            "DriverBore/2",
+            h + "+1",
+        )
+
+
+def audio(large):
+    param("CoverRadius", 44 if large else 29.45)
+    param("CoverGap", 0.35)
+    param("FixingPitch", 52.2 if large else 50.4)
+    param("GrillePilot", 1.3)
+    param("BasketRadius", 33.3 if large else 21.6)
+    param("HarnessRadius", 3.5)
+    param("SlotWidth", 2.2)
+    param("SlotPitch", 3.8 if large else 3.7)
+    param("Plate", 4.4)
+    screws = [
+        (x, z)
+        for x in ["-FixingPitch/2", "FixingPitch/2"]
+        for z in (["-FixingPitch/2", "FixingPitch/2"] if large else [0])
+    ]
+    top = "Depth-Plate"
+    cyl("Grille rebate", "Back", "cut", "Y", [0, top, 0], "CoverRadius+CoverGap", 10)
+    if large:
+        cyl("Speaker flange", "Back", "cut", "Y", [0, 59, 0], 42.3, 12)
+        cyl("Speaker well", "Back", "cut", "Y", [0, 12, 0], "BasketRadius", 51)
+        rect("Terminal relief", 12, 31, 19, 35, 4)
+        extrude("Solder tag clearance", "Back", "cut", 50)
+    else:
+        cyl("Magnet cavity", "Back", "cut", "Y", [0, 26, 0], "BasketRadius", 42)
+        cyl("Pad support", "Back", "join", "Y", [0, 25, 0], 8.5, 10)
+        for i, x in enumerate([-6.35, 6.35]):
+            cyl(f"Amplifier mount {i + 1}", "Back", "cut", "Y", [x, -1, 6.51], 0.85, 8)
+    cyl(
+        "Wiring passage",
+        "Back",
+        "cut",
+        "Y",
+        [30 if large else 17, -1, 0],
+        "HarnessRadius",
+        25 if large else 41,
+    )
+    cap = "Grille"
+    cyl("Grille plate", cap, "new", "Y", [0, top, 0], "CoverRadius", "Plate")
+    if large:
+        round_edges("Rolled grille edge", cap, [[44, 69, 0]], 1.4)
+    cyl(
+        "Rim",
+        cap,
+        "join",
+        "Y",
+        [0, 62.5 if large else 62.6, 0],
+        32.4 if large else 20.4,
+        2.3 if large else 2.2,
+    )
+    cyl("Throat", cap, "cut", "Y", [0, 62, 0], 30.2 if large else 17.5, top + "-62")
+    for i, (x, z) in enumerate(screws, 1):
+        cyl(
+            f"Grille pilot {i}",
+            "Back",
+            "cut",
+            "Y",
+            [x, 47.6, z],
+            "GrillePilot",
+            13 if large else 18,
+        )
+        if large:
+            cyl(f"Ear pad {i}", cap, "join", "Y", [x, 60.5, z], 3.75, 4.3)
+        cyl(f"Grille screw {i}", cap, "cut", "Y", [x, 60, z], 1.8, 10)
+        cyl(f"Screw head {i}", cap, "cut", "Y", [x, 66.2, z], 3.45, 4)
+    rows, r, scale = (7, 29.6, 1.65) if large else (4, 17, 1)
+    sketch("Vent rows", "XZ", 63)
+    for row in range(-rows, rows + 1):
+        z = f"SlotPitch*({row})"
+        length = f"sqrt(({r}-SlotWidth/2)^2-({z})^2)"
+        cmd(
+            "sketch.slot.center_to_center",
+            p0=["-" + length, z],
+            p1=[length, z],
+            width="SlotWidth",
+        )
+    extrude("Horizontal slots", cap, "cut", 7)
+    sketch("Lightning mark", "XZ", top)
+    line(
+        [
+            [x * scale, -z * scale]
+            for x, z in [
+                (-7, 14),
+                (1, 14),
+                (7, -2),
+                (1.3, -2),
+                (5, -15),
+                (-7, 2),
+                (-1, 2),
+            ]
+        ],
+        True,
+    )
+    extrude("Lightning bolt", cap, "join", "Plate")
+    cmd("appearance.assign", bodies=[cap], color="#f74466")
+    cmd("body.print_face", body=cap, point=[0, 69, 0])
+
+
+def camera():
+    # Positions in the original Classic cradle and key at the nominal pupil.
+    param("LensRadius", 3.4)
+    param("SensorWidth", 8.6)
+
+    def block(n, body, mode, a, b, c, d, e, f):
+        box(n, body, mode, [a, c, e], b - a, d - c, f - e)
+
+    for name, dims in [
+        ("Cradle entry", (-86.3, -73, ey - 7.1, 1, ez - 6.8, ez + 6.8)),
+        ("Camera seat", (-94.8, -80, ey - 6.85, ey + 6.85, ez - 6.8, ez + 6.8)),
+        ("Key throat", (-92.8, -76, ey - 8.1, 1, 12, ez - 6.6)),
+        ("Coupler bay", (-92.8, -49, ey - 8.1, 1, -18, 14)),
+        ("Ribbon space", (-73, -49, -46, 1, -18, 14)),
+    ]:
+        block(name, "Display", "cut", *dims)
+    block(
+        "Sensor carrier",
+        "Cradle",
+        "new",
+        -94.55,
+        -86.55,
+        ey - 6.5,
+        ey + 6.5,
+        ez - 6.45,
+        ez + 6.45,
+    )
+    box(
+        "Flex slot",
+        "Cradle",
+        "cut",
+        [-92.95, f"{ey}-SensorWidth/2", ez - 7],
+        7.95,
+        "SensorWidth",
+        11.3,
+    )
+    cyl("Lens aperture", "Cradle", "cut", "X", [-96, ey, ez], "LensRadius", 6)
+    block("Camera lock", "Key", "new", -86, -73.3, ey - 6.7, -0.3, ez - 6.45, ez + 6.45)
+    block(
+        "Pad recess", "Key", "cut", -87, -84.9, ey - 4.6, ey + 4.6, ez - 4.6, ez + 4.6
+    )
+    cmd("appearance.assign", bodies=["Cradle"], color="#263249")
+    cmd("appearance.assign", bodies=["Key"], color="#4695dc")
+    cmd("body.print_face", body="Cradle", point=[-94.55, ey + 5, ez])
+    cmd("body.print_face", body="Key", point=[-73.3, ey, ez])
+
+
+def build():
+    form()
+    character()
+    display()
+    if variant.endswith(("66", "40")):
+        audio(variant.endswith("66"))
+    if variant.startswith("camera"):
+        camera()
+    for body in ["Display", "Back"]:
+        cmd("body.print_face", body=body, point=[0, 0, -52])
+
+
+def finish_design():
+    cmd("browser.visibility", folder="sketches", visible=False)
+    for name, yaw in [("Display side", 0.60), ("Back", 2.54)]:
+        cam = {
+            "target": [-5, 0, 0],
+            "yaw": yaw,
+            "pitch": 0.32,
+            "distance": 345,
+            "fov": 0.79,
+            "up": "z",
+        }
+        cmd("view.save", name=name, camera=cam)
+        if name == "Display side":
+            cmd("view.set_home", camera=cam)
+    cmd("body.print_faces")
+    if args.save:
+        cmd("file.save", path=str(args.save.resolve()), cache=args.cache)
+
+
+if __name__ == "__main__":
+    if not args.finish_only:
+        build()
+    finish_design()
+    print(json.dumps({"commands": cmds}))

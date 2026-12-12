@@ -46,6 +46,8 @@ Each 7 mm access bore narrows to a Ø3.1 mm clearance hole through a 3 mm web. T
 
 ## Files and checks
 
+For a parameter-driven design, open the [SolidCraft version](SolidCraft/). Each native design contains its own sketches, dimensions and features. See the [SolidCraft checks](Checks/SolidCraft.md) before mixing parts across versions.
+
 Open the STEP parts with a shared origin in millimetres. **Piggy.step** contains the two printed shells. Add **Hardware.step** at the same origin to see the simplified purchased parts. The model is a STEP solid assembly without a native SolidWorks history. The screen content in the renders is a visual example.
 
 The test scripts use Open Cascade for STEP round trips, solids, nominal plug travel, internal cable and driver interference. They use the 11 April 2026 [Waveshare mechanical file](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip). The vendor board is rotated to landscape. Solids bounded entirely by the through-opening are screened by bounding box. Remaining geometry is checked by Boolean intersection. See the [board documentation](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3) and [connector layout on sheet 2](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf#page=2). These are nominal CAD checks. Printed fit, harness flexibility and thermal behaviour need bench testing.
