@@ -66,10 +66,16 @@ stem = (
 for name, body in zip(
     ("Display", "Back", "Lower", "Upper"), shells + trays, strict=True
 ):
-    # Sweep the rounded plug housing 2 mm past the trial face. The larger
-    # gauge has less room for offset at the new corner radius.
-    for width, height, dx, dz in [(14, 8, 1, 0.7), (16, 9, 0.35, 0.35)]:
-        gauge = box(105.6, 0, Z, 30, width, height).edges("|X").fillet(2)
+    # Sweep to 2 mm beyond the mating face. Use a square-cornered box
+    # for AVOLT C1CCI1002OP, assuming 17.3 mm along the cable axis.
+    for width, height, radius, dx, dz in [
+        (11.2, 6.5, 0, 1, 0.7),
+        (14, 8, 2, 1, 0.7),
+        (16, 9, 2, 0.35, 0.35),
+    ]:
+        gauge = box(105.6, 0, Z, 30, width, height)
+        if radius:
+            gauge = gauge.edges("|X").fillet(radius)
         for side in (-dx, dx):
             for rise in (-dz, dz):
                 assert overlap(gauge.translate((0, side, rise)), body) < 0.001
