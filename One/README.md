@@ -97,11 +97,14 @@ For hardware tests, obtain the [66 mm driver](https://www.sameskydevices.com/pro
 The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
 
     python Source/studio.py front 1770 10
+    python Source/studio.py social 1280 32
     python Source/studio.py back 1770 10
     python Source/studio.py assembly 2400 7
     python Source/studio.py inside 2400 8
     python Source/studio.py speakers 2048 8
     python Source/studio.py beds 1420 6
+
+The [social preview](../Renders/One-social.png) uses the same model and camera-facing lettering from [social.py](../Source/social.py). When the design changes, render the 1280 × 640 PNG and upload it under **Settings → Social preview** on GitHub. Keep it under 1 MB.
 
 To refresh the embedded 3MF previews with the current STLs, render the thumbnails in the Blender Python environment. Pass the same folder to the PrusaSlicer export using the build environment. Omitting `--images` keeps the existing previews.
 

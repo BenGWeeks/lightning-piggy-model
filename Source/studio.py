@@ -11,7 +11,7 @@ from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
-if view not in ("front", "back", "assembly", "beds", "inside", "speakers"):
+if view not in ("front", "back", "assembly", "beds", "inside", "speakers", "social"):
     raise ValueError(f"Unknown view {view}")
 diagram = view == "assembly"
 back_folder = root / ".vendor" / "One"
@@ -387,4 +387,8 @@ if view == "beds":
     )
     if thumbnails:
         sys.exit(0)
+if view == "social":
+    from social import arrange
+
+    arrange(o, floor, bpyFont)
 b.ops.render.render(write_still=True)
