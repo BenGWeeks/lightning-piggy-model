@@ -6,6 +6,12 @@ The native document and STEP assembly contain six solids at a common origin. Pri
 
 [![Two speaker installations seen from the centre seam](../Renders/One-speakers.png)](../BUILD.md#speaker-installation)
 
+### Pupil insert
+
+[Pupil.sc](Pupil.sc) and [Pupil.step](Pupil.step) contain one optional part in print orientation. For SolidWorks, rotate it −90° about Y and place the flat rear centre at (−95.112, ±31.395, 28.397) mm. Use positive Y on the grille side. Fit the negative Y copy only without a camera. The rounded front sits at the pink lip. The [STEP check](../Source/check_pupil.py) tests insertion and 0.20 mm radial clearance in both shells of both tail variants. Retention depends on [adhesive](../BUILD.md#black-eye-inserts) and needs a physical test.
+
+Adjust PupilDiameter, PupilDepth or PupilRound in the separate file. A deeper part could enter the camera bay. Keep the current shells and reprint just the small part for fit adjustments.
+
 ## Change a dimension
 
 Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 131 entries and 45 user parameters. Distances are millimetres.
@@ -94,6 +100,8 @@ Run from the repository root with Python 3.12, the packages in [requirements.txt
     work=$(mktemp -d)
     python Source/solidcraft_build.py --save "$work/Piggy.sc" --cache > "$work/build.json"
     solidcraft-cli run "$work/build.json" --out "$work/Piggy.step"
+    python Source/solidcraft_build.py --pupil --save "$work/Pupil.sc" --cache > "$work/pupil.json"
+    solidcraft-cli run "$work/pupil.json" --out "$work/Pupil.step"
     python Source/solidcraft_build.py --wide-cradle --save "$work/CradleWide.sc" --cache > "$work/wide.json"
     solidcraft-cli run "$work/wide.json" --out "$work/CradleWide.step"
 
@@ -108,6 +116,9 @@ Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc
     solidcraft-cli run "$work/export.json" --in One/Piggy.sc --results
     python Source/export_one.py --wide-cradle > "$work/export-wide.json"
     solidcraft-cli run "$work/export-wide.json" --in One/CradleWide.sc --results
+    python Source/export_one.py --pupil > "$work/export-pupil.json"
+    solidcraft-cli run "$work/export-pupil.json" --in One/Pupil.sc --results
+    python Source/check_pupil.py
     python Source/check_one.py
     python Source/check_speakers.py
     python Source/check_camera_leads.py
@@ -131,9 +142,11 @@ For hardware tests, obtain the [66 mm driver](https://www.sameskydevices.com/pro
     python Source/check_camera_leads.py --board
     python Source/fit_one.py GF0668.step 3968.step 3006.step Waveshare.stp
 
-The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded view also requires the [reference extraction](#camera-comparison) for the local camera mesh. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
+The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded and optic views also require the [reference extraction](#camera-comparison) for the local camera mesh. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
 
     python Source/studio.py front 1770 10
+    python Source/studio.py pupils 1000 5
+    python Source/studio.py optic 1000 5
     python Source/studio.py social 1280 32
     python Source/studio.py back 1770 10
     python Source/studio.py assembly 2400 7

@@ -42,6 +42,7 @@ def arrange(
             "Joint",
             "Eye",
             "CradleWide",
+            "Pupil",
         )
         if thumb_dir
         else ("Display", "Back")
@@ -62,7 +63,7 @@ def arrange(
         part = b.context.object
         centre = sum((Vector(v) for v in part.bound_box), Vector()) / 8
         part.location = (x - centre.x, -centre.y, 0)
-        part.data.materials.append(coral if i == 2 else pink)
+        part.data.materials.append(coral if i == 2 or name == "Pupil" else pink)
         b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
         pieces.append((part, name, x))
         label = b.data.curves.new(name, "FONT")

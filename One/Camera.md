@@ -2,7 +2,7 @@
 
 **Buying the display too?** Choose the [Waveshare 4.3-inch camera kit, SKU 33875](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4.3.htm) and confirm the OV5647 appears on the selected packing list. [OpenELAB](https://openelab.io/products/waveshare-esp32-p4-wifi6-4) also lists the kit. The camera has a short flex. Test it directly before buying an extension.
 
-**Already have SKU 33874?** Ask for the camera supplied with **33875** as a spare. Searches of Amazon UK, Pimoroni, The Pi Hut, Adafruit, AliExpress and Alibaba did not identify a verified standalone match. Marketplace indexing is incomplete. Request a photo of the flex code and contact face, a pinout and the head drawing or STEP. A listing labelled OV5647 identifies the sensor but leaves the lens, mounting and wiring unspecified. Use the opaque eye patch until a module passes the checks below.
+**Already have SKU 33874?** Ask for the camera supplied with **33875** as a spare. Searches of Amazon UK, Pimoroni, The Pi Hut, Adafruit, AliExpress and Alibaba did not identify a verified standalone match. Marketplace indexing is incomplete. Request a photo of the flex code and contact face, a pinout and the head drawing or STEP. A listing labelled OV5647 identifies the sensor but leaves the lens, mounting and wiring unspecified. Fit [two black inserts](../BUILD.md#black-eye-inserts) until a module passes the checks below.
 
 ## Extension for the kit camera
 

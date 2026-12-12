@@ -14,6 +14,7 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 | [Back](Piggy-Back.3mf) | All builds, includes the grille | 280.3 g | 15 h 40 min |
 | [Adapter](Piggy-Adapter.3mf) | 40 mm speaker only | 14.1 g | 55 min |
 | [Strap](Piggy-Strap.3mf) | 40 mm speaker only | 4.2 g | 37 min |
+| [Pupil](Piggy-Pupil.3mf) | One black insert, flat face down. Duplicate for two eyes without a camera. | 0.35 g | 3 min |
 | [Cradle](Piggy-Cradle.3mf) | OV REF for the 8.5 mm reference head | 0.8 g | 9 min |
 | [CradleWide](Piggy-CradleWide.3mf) | OV ADJ alternative with shims | 0.74 g | 8 min |
 | [Key](Piggy-Key.3mf) | Camera only | 3.0 g | 15 min |
@@ -38,6 +39,8 @@ Values come from support and interface extrusion moves with relative E, 1.75 mm 
 ### Trial pieces
 
 The [joint test](../../BUILD.md#shell-inserts) reproduces both halves of a complete screw path. Print with the same PLA and settings as the shells. Use the short piece for the heat-set insert and feed the screw through the tall piece.
+
+The [black insert](../../BUILD.md#black-eye-inserts) project contains a single part. Load black PLA and use 100% scale. Print another copy for a build without the camera. No multi-material unit is required.
 
 The seat sample prints on its flat cut face. The resulting ring is a fit gauge and stays out of the finished build. Test grip again on the final part. Layer direction, support cleanup and actual hardware can affect the fit.
 

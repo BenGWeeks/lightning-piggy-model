@@ -64,6 +64,7 @@ def generate(cli, source, slices, images, only=None, panel=False):
         "Joint",
         "Eye",
         "CradleWide",
+        "Pupil",
     )
     if panel:
         names = ("Tray", "Trial", "Display", "Back")
@@ -76,7 +77,9 @@ def generate(cli, source, slices, images, only=None, panel=False):
             "support_material": "0",
             "support_material_auto": "0",
             "support_material_enforce_layers": "0",
-            "filament_colour": "#394665"
+            "filament_colour": "#141720"
+            if name == "Pupil"
+            else "#394665"
             if name in ("Key", "Cradle", "CradleWide", "Strap", "Adapter", "Tray")
             else "#FF779C",
             "perimeters": "3"

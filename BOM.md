@@ -38,6 +38,7 @@ AVOLT and Same Sky provide the cable and speaker specifications. [Robotechy’s 
 | Fixed tail | 1 each | [Display](One/Print/Display.stl) and [Back](One/Print/Back.stl) with integral grille and cable jaws | 523 g |
 | Detachable tail | 1 set | [Panel display and back plus two identical trays](One/Panel/). Allow another 14.70 g for the rear fit sample. | 529.72 g |
 | 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 18.4 g |
+| Black eyes | 1 or 2 | [Pupil](One/Print/Pupil.stl) in black PLA. One opposite the camera or two without a camera. | 0.35 g each |
 | Camera only | 1 + 1 | [Reference](One/Print/Cradle.stl) or [adjustable](One/Print/CradleWide.stl) cradle, plus the same [key](One/Print/Key.stl) | 3.8 g or 3.7 g |
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
 | Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 61.6 g |
@@ -99,9 +100,11 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 
 The [Pi Hut Mini 104802 experiment](One/PiMini/) needs a custom PCB, two FPC sockets, a shorter lead and a modified display half. It is excluded from the standard shopping list.
 
-**Without a camera**, use one opaque black patch inside the open pupil. The camera parts below can all be omitted.
+**For the [black inserts](BUILD.md#black-eye-inserts)** allow a short length of black PLA, a strip of low-tack tape and a small amount of flexible adhesive suitable for PLA. Check adhesion on scrap first. Use a peelable adhesive on the display side for later camera installation.
 
-**With a camera**, use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. The [adjustable option](BUILD.md#choose-the-cradle) uses a wider pocket and three shims. Both mounts are provisional for the 4.3-inch kit. Confirm the supplied module and print a fit sample before committing to the shells.
+**Without a camera**, fit two inserts. Omit all camera parts below.
+
+**With a camera**, fit one insert on the grille side and use the printed cradle and key above, plus the following parts. The [camera guide](BUILD.md#optional-camera) shows the fit. The sensor, pad and interconnect dimensions are provisional. The [related Waveshare camera STEP](One/#camera-comparison) leaves 0.30 mm per side when centred. The [adjustable option](BUILD.md#choose-the-cradle) uses a wider pocket and three shims. Both mounts are provisional for the 4.3-inch kit. Confirm the supplied module and print a fit sample before committing to the shells.
 
 For a new build, the [Waveshare 33875 bundle at OpenELAB](https://openelab.io/products/waveshare-esp32-p4-wifi6-4) includes the 4.3-inch display and camera. Check shipping to your address and test the supplied camera in the eye sample. If you already have the board, a compatible standalone replacement remains unconfirmed.
 
@@ -116,7 +119,7 @@ See [camera sourcing and cable checks](One/Camera.md) for the two Molex contact 
 | 1 | One 15-way, 0.5 mm FFC | [102 mm Molex candidates](One/Camera.md#extension-for-the-kit-camera) or the 100 mm trial length. Verify contact side, stiffeners and insertion depths. |
 | 1 | Two-socket 15-pin, 0.5 mm pitch flex coupler | Trial envelope 15 × 13 × 4.4 mm. Verify latch access and pin mapping. |
 | 1 | Insulating adhesive pad | Retain the coupler below the eye, clear of the ribbon. |
-| 1 optional | Removable opaque cover | Cover the eye when unused. |
+| 1 optional | External privacy cover | Cover the lens when unused. Always remove the printed insert before fitting a camera. |
 
 ## Tools and consumables
 

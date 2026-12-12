@@ -45,7 +45,7 @@ The grille is part of the back. All speakers load from the open centre seam. Fou
 | **Sourcing Map · 66 mm** | [Amazon UK alternative](BOM.md#66-mm-direct-mount) on the same four screws. Test the [seat](One/PrusaSlicer/Piggy-Seat.3mf) first. | None |
 | **Adafruit 3968 · 40 mm** | An adapter uses the same four pilots. A padded strap holds the magnet. Requires its own amplifier. | [Adapter and strap](One/PrusaSlicer/) |
 
-The [exploded view](Renders/One-assembly.png) shows the 66 mm speaker wired to SPK / H4. The 40 mm speaker uses the separate amplifier and leaves SPK empty.
+The back is marked **GF0668 SM66** for direct mounting. The **3968** adapter and strap fit that same back. The [exploded view](Renders/One-assembly.png) shows the 66 mm speaker wired to SPK / H4. The 40 mm speaker uses the separate amplifier and leaves SPK empty.
 
 The pink USB-C tail has a [split silicone sleeve](BUILD.md#usb-c-strain-relief) inside the case. The two halves clamp it behind a narrow outlet. Test the grip with the actual cable before fitting the electronics.
 
@@ -53,7 +53,15 @@ Prefer a lead you can unplug at the pig? The [rear USB-C prototype](One/Panel/) 
 
 [![Removable pink USB-C cable connected to the recessed tail socket](Renders/One-connected.png)](One/Panel/)
 
-The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. [See how the camera slides into place](Renders/One-eye.svg). Choose one [camera mount](BUILD.md#choose-the-cradle). **OV REF / 5647** follows the 3.5-inch kit reference. **OV ADJ / 5647** takes three shims for wider compact heads. Check the [camera and cable options](One/Camera.md) before ordering. Test the 4.3-inch module in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first. The back is marked **GF0668 SM66** for direct mounting. The **3968** adapter and strap fit that same back.
+## Black eye inserts
+
+Print the same [black pupil](One/PrusaSlicer/Piggy-Pupil.3mf) **twice without a camera** or **once for the grille side with a camera**. It fits the existing eye recesses on both tail versions. [See how to secure it](BUILD.md#black-eye-inserts).
+
+| Two inserts | One insert and a reference camera |
+|---|---|
+| [![Both printed pupils](Renders/One-pupils.png)](Renders/One-pupils.png) | [![Black pupil at left and the 3.5-inch kit lens at right](Renders/One-optic.png)](Renders/One-optic.png) |
+
+The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key behind the display-side eye. [See how the camera slides into place](Renders/One-eye.svg). Choose one [camera mount](BUILD.md#choose-the-cradle). **OV REF / 5647** follows the 3.5-inch kit reference. **OV ADJ / 5647** takes three shims for wider compact heads. Check the [camera and cable options](One/Camera.md) before ordering. Test the 4.3-inch module in the [eye sample](One/PrusaSlicer/Piggy-Eye.3mf) first.
 
 ## Assembly
 

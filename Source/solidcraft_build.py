@@ -31,7 +31,12 @@ parser.add_argument(
 parser.add_argument(
     "--panel", action="store_true", help="Capture the CAB0909 socket in the rear seam"
 )
+parser.add_argument(
+    "--pupil", action="store_true", help="Build the standalone black eye insert"
+)
 args = parser.parse_args()
+if args.pupil and (args.wide_cradle or args.finish_only or args.panel):
+    parser.error("The pupil is a standalone part")
 if args.panel and args.wide_cradle:
     parser.error("The panel option requires the main assembly")
 if args.finish_only and args.wide_cradle:
@@ -831,14 +836,39 @@ def finish_design(wide=False):
         if name in ("Display side", "Lens"):
             cmd("view.set_home", camera=cam)
     cmd("body.print_faces")
-    if args.save:
-        cmd("file.save", path=str(args.save.resolve()), cache=args.cache)
+
+
+def pupil():
+    param("PupilDiameter", 9.6)
+    param("PupilDepth", 4)
+    param("PupilRound", 0.9)
+    cyl("Pupil blank", "Pupil", "new", "Z", [0, 0, 0], "PupilDiameter/2", "PupilDepth")
+    round_edges("Soft front edge", "Pupil", [[4.8, 0, 4]], "PupilRound")
+    cmd("appearance.assign", bodies=["Pupil"], color="#141720")
+    cmd("body.print_face", body="Pupil", point=[0, 0, 0])
+    cmd("body.print_faces")
+    cmd(
+        "view.set_home",
+        camera={
+            "target": [0, 0, 2],
+            "yaw": 0.7,
+            "pitch": 0.55,
+            "distance": 18,
+            "fov": 0.79,
+            "up": "z",
+        },
+    )
 
 
 if __name__ == "__main__":
-    if args.wide_cradle:
-        camera(wide=True)
-    elif not args.finish_only:
-        build()
-    finish_design(args.wide_cradle)
+    if args.pupil:
+        pupil()
+    else:
+        if args.wide_cradle:
+            camera(wide=True)
+        elif not args.finish_only:
+            build()
+        finish_design(args.wide_cradle)
+    if args.save:
+        cmd("file.save", path=str(args.save.resolve()), cache=args.cache)
     print(json.dumps({"commands": cmds}))
