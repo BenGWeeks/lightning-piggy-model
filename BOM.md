@@ -70,7 +70,7 @@ Quantities below cover one finished pig. For a trial set add one M4, four M3 and
 
 | Part | Amazon UK | The Pi Hut | Pimoroni | Adafruit | Selection and fit |
 |---|---|---|---|---|---|
-| Pink PLA, 1 kg | [eSUN Basic](https://www.amazon.co.uk/dp/B0CR1DJRX7) £13.99 · **Prime** | [Daisy’s Pink](https://thepihut.com/products/daisys-pink-pla-filament-1-75mm-1kg) | — | — | 1.75 mm. Use settings for the actual spool. |
+| Pink PLA or PLA+, 1 kg | [OVERTURE PLA+ Pink · B09QGCKFWH](https://www.amazon.co.uk/s?k=B09QGCKFWH) · **Unavailable** · [OVERTURE High Speed PLA+ 2.0 Pink](https://www.amazon.co.uk/dp/B0GKP9QKX9) £16.99 · **Prime** · [eSUN Basic alternative](https://www.amazon.co.uk/dp/B0CR1DJRX7) £13.99 · **Prime** | [Daisy’s Pink](https://thepihut.com/products/daisys-pink-pla-filament-1-75mm-1kg) | — | — | 1.75 mm. The original OVERTURE link redirected to **01-Black**. Check the selected colour. High Speed PLA+ 2.0 is a different formulation. Choose the version supplied on a spool. |
 | Optional colours | [Black](https://www.amazon.co.uk/dp/B0CR1DBBFN) · [Yellow](https://www.amazon.co.uk/dp/B0F99H9YND) · [Translucent red](https://www.amazon.co.uk/dp/B0GZVRSBR7) · Listed | [Black](https://thepihut.com/products/jet-black-pla-filament-1-75mm-1kg) · [Yellow](https://thepihut.com/products/brick-road-yellow-pla-filament-1-75mm-1kg) | — | — | Use scraps for the pupils. Yellow for MMU bolts, red only for Daddy’s diffuser. |
 | Flat rim seal × 1 | [2 mm EVA](https://www.amazon.co.uk/dp/B0074GOFRW) £4.49 · **Prime** | — | — | — | Trial material. Use the [cutting guide](One/Gaskets.pdf). Check softness and compression. |
 | Foam for four ear washers or one magnet pad | [3 mm foam](https://www.amazon.co.uk/dp/B09KTSPFRX) £6.84 · Listed | [Foam tape](https://thepihut.com/products/double-sided-foam-tape-10m) | — | — | Cut to measured gap. GF0668 ear washers need 2.5 mm compressed. Keep metal spacers off the ears. |
@@ -113,17 +113,17 @@ AVOLT and Same Sky provide the cable and speaker specifications. [Robotechy’s 
 
 | When | Qty | Parts | PLA estimate |
 |---|---:|---|---:|
-| Every build | 1 set | [Display](One/Print/Display.stl), [back](One/Print/Back.stl) and [two trays](One/PrusaSlicer/Piggy-Tray.3mf) | 521.99 g |
-| Raised LED version | 1 set | Replace Back with the [seven-part plate](One/LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf). Includes the open pupil, cap, forked key and camera parts. | 538.52 g including display and trays |
+| Every build | 1 set | [Display](One/Print/Display.stl), [back](One/Print/Back.stl) and [two trays](One/PrusaSlicer/Piggy-Tray.3mf) | 522.27 g |
+| Raised LED version | 1 set | Replace Back with the [seven-part plate](One/LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf). Includes the open pupil, cap, forked key and camera parts. | 538.89 g including display and trays |
 | 40 mm speaker only | 1 each | [Adapter](One/Print/Adapter.stl) and [Strap](One/Print/Strap.stl) | 19.57 g |
 | Black eyes | 0–2 | [Pupil](One/Print/Pupil.stl) in black PLA. One per unoccupied eye. | 0.35 g each |
 | Camera only | 1 + 1 | [Reference](One/Print/Cradle.stl) or [adjustable](One/Print/CradleWide.stl) cradle, plus the same [key](One/Print/Key.stl) | 3.8 g or 3.7 g |
 | Camera fit check | 1 | [Eye cutaway](One/PrusaSlicer/Piggy-Eye.3mf) | 20.1 g |
 | Recommended fit checks | 1 each | [Joint](One/PrusaSlicer/Piggy-Joint.3mf), [Seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) | 55.85 g |
 
-For the [matching yellow forehead and grille bolts](One/Bolt/), replace the two shell projects with their MMU versions. Allow about **536.6 g pink and 22.0 g yellow PLA** for the detachable shells, including purge towers. Add the socket trays. Allow extra for loading and tuning. There is no separate badge or glue.
+For the [matching yellow forehead and grille bolts](One/Bolt/), replace the two shell projects with their MMU versions. Allow about **537.0 g pink and 22.0 g yellow PLA** for the detachable shells, including purge towers. Add the socket trays. Allow extra for loading and tuning. There is no separate badge or glue.
 
-One 1 kg spool of 1.75 mm PLA covers any one of the single-colour builds and all four tests at the [published settings](One/PrusaSlicer/), before reprints. Use pink for the pig. Dark PLA is optional for the internal parts.
+**Printing both sizes?** One full 1 kg spool covers the [standard Daddy shells and trays](One/PrusaSlicer/) at 522.27 g and the [Piglet 66 mm plate](Piglet/PrusaSlicer/Piglet-PLA.3mf) at 280.80 g. That leaves about **197 g** for test pieces, accessories and reprints. These are slicer estimates for the single-colour PLA projects. Check the temperature range on the spool when using PLA+.
 
 ## Shared hardware
 
