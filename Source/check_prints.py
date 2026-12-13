@@ -1,5 +1,6 @@
 """Check USB sockets and heat-set mounts in the published STLs and PLA projects."""
 
+from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
@@ -11,6 +12,26 @@ import trimesh as tm
 from panel_route import Z
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def mesh_signatures(path):
+    # The plate builder copies mesh XML (including support paint) verbatim
+    # apart from namespace prefixes. Placement lives outside the mesh.
+    with ZipFile(path) as archive:
+        model = ET.fromstring(archive.read("3D/3dmodel.model"))
+    return [sha256(ET.tostring(mesh)).digest() for mesh in model.findall(".//{*}mesh")]
+
+
+def check_piglet_plates(folder):
+    expected = [
+        mesh_signatures(folder / f"Piglet-{part}.3mf")[0]
+        for part in ("Display", "Back")
+    ]
+    for name in ("Piglet-PLA.3mf", "Piglet-PLA-106.3mf"):
+        assert mesh_signatures(folder / name)[:2] == expected, (
+            f"{name} has stale shells or support paint. "
+            "Run python Source/piglet_plate.py --both"
+        )
 
 
 def project(path, min_width=140):
@@ -167,6 +188,7 @@ def verify(folder):
 
 
 if __name__ == "__main__":
+    check_piglet_plates(ROOT / "Piglet/PrusaSlicer")
     check_accessories()
     for folder in ("Piglet", "One"):
         verify(ROOT / folder)

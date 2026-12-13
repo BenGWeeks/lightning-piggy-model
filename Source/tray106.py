@@ -5,7 +5,7 @@ from itertools import product
 import cadquery as cq
 import trimesh as tm
 from panel_route import Z
-from panel_trial import export, root
+from panel_trial import export, root, write_stl
 
 
 def block(x, depth, width, height, radius=0):
@@ -79,9 +79,7 @@ def check(lower, mini):
         trimmed.exportStep(str(root / "Strap106.step"))
         printable = trimmed.translate((0, -0.5, 0)).rotate((0, 0, 0), (1, 0, 0), 90)
         path = root / "Print/Strap106.stl"
-        printable.exportStl(
-            str(path), tolerance=0.02, angularTolerance=0.1, relative=False
-        )
+        write_stl(printable, path, tolerance=0.02, angularTolerance=0.1, relative=False)
         mesh = tm.load(path)
         assert (
             mesh.is_volume and mesh.body_count == 1 and abs(mesh.bounds[0, 2]) < 0.001
@@ -101,10 +99,10 @@ if __name__ == "__main__":
         ("Lower", lower),
         ("Upper", lower.rotate((0, 0, Z), (1, 0, Z), 180)),
     ]:
-        part.exportStl(str(scratch / (name + ".stl")))
+        write_stl(part, scratch / (name + ".stl"))
     flange, stem = socket(92.3)
     for side in (-1, 1):  # Illustrative holes only. No fasteners in the mount.
         flange = flange.cut(
             cq.Solid.makeCylinder(1.6, 7, (86.5, 8.5 * side, Z), (1, 0, 0))
         )
-    flange.fuse(stem).exportStl(str(scratch / "Socket.stl"))
+    write_stl(flange.fuse(stem), scratch / "Socket.stl")

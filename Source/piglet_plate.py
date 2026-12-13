@@ -93,5 +93,12 @@ def build(yingayou=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--yingayou", action="store_true")
-    build(parser.parse_args().yingayou)
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--yingayou", action="store_true", help="Only the 106 plate")
+    variants.add_argument(
+        "--both", action="store_true", help="Rebuild both USB options"
+    )
+    args = parser.parse_args()
+    build(args.yingayou)
+    if args.both:
+        build(True)

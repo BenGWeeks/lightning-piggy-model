@@ -118,7 +118,7 @@ Use the [shared toolchain](../One/#rebuild) from the repository root. Edit [desi
     solidcraft-cli run "$work/export.json" --in Piglet/Piglet.sc --results
     python Source/forehead.py --piglet Piglet/Piglet.step
     python Source/prusa.py --piglet
-    python Source/piglet_plate.py
+    python Source/piglet_plate.py --both
     python Source/bolt_project.py --piglet ~/.config/PrusaSlicer/vendor/PrusaResearch.ini
     python Source/check_piglet.py
     python Source/check_amplifier.py
@@ -130,7 +130,7 @@ For the supplier checks, extract the archive and set BOARD to the path of ESP32-
     python Source/piglet_board.py "$BOARD"
     python Source/check_piglet.py --board "$BOARD" --camera .vendor/Piglet/Camera.step
 
-For Blender, also prepare the [Daddy render assets](../One/#hardware-and-renders). Run these in the Blender Python environment. To refresh the project previews, pass the thumbnails directory as the value of the Prusa exporter’s --images option and rerun the MMU exporter. Run `python Source/piglet_plate.py` last to embed the new combined plate preview.
+For Blender, also prepare the [Daddy render assets](../One/#hardware-and-renders). Run these in the Blender Python environment. To refresh the project previews, pass the thumbnails directory as the value of the Prusa exporter’s --images option and rerun the MMU exporter. Run `python Source/piglet_plate.py --both` last to refresh both combined plates and their previews. Run `python Source/check_prints.py` to check the shells and painted supports against the individual projects.
 
     python Source/studio.py piglet 1500 7
     python Source/studio.py piglet-back 1500 8
