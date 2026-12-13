@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 565" width="1080" height="565" role="img" aria-labelledby="title desc">
+  <title id="title">Piglet camera, looking towards the snout</title>
+  <desc id="desc">A straight Adafruit 4524 crosses the bay wall. Rolling the camera and extender eight degrees about the lens moves the lower end towards the seam.</desc>
+  <defs>
+    <!-- Ten pixels per millimetre. Coordinates relative to the optical centre. -->
+    <g id="bay">
+      <rect x="-125" y="120" width="44" height="220" rx="3" fill="#fa90a8"/>
+      <path d="M-81 120V340" stroke="#ffc7d5" stroke-width="2"/>
+      <path d="M230 0V340" stroke="#95b3cc" stroke-dasharray="5 6"/>
+      <rect x="-65" y="-64.5" width="130" height="129" rx="8" fill="#405b86"/>
+      <text x="-101" y="103" text-anchor="middle">Wall</text>
+      <text x="230" y="-12" text-anchor="middle">Seam</text>
+    </g>
+    <g id="module">
+      <path d="M-32.5 40H32.5V110H62.5V164.5H-62.5V110H-32.5Z" fill="#f5b452"/>
+      <rect x="-43" y="-43" width="86" height="86" rx="6" fill="#12192b"/>
+      <circle r="33" fill="#060a16" stroke="#7388a2" stroke-width="3"/>
+      <circle r="17" fill="#173762"/>
+      <circle cx="-8" cy="-9" r="6" fill="#a5dcff"/>
+      <rect x="-62.5" y="223" width="125" height="84" fill="#d3e7fa"/>
+      <rect x="-91.5" y="131" width="183" height="103" fill="#456993" stroke="#9bbada" stroke-width="1.5"/>
+      <path d="M-88 146H88M-88 219H88" stroke="#0b1427" stroke-width="14"/>
+      <text y="189" text-anchor="middle" font-weight="bold">ADA4524</text>
+    </g>
+  </defs>
+  <rect width="1080" height="565" rx="22" fill="#091d39"/>
+  <g font-family="DejaVu Sans,sans-serif" fill="#eff6ff" font-size="17">
+    <text x="40" y="42" font-weight="bold" font-size="24">Piglet   /   Camera clearance at the inner wall</text>
+    <text x="40" y="78" fill="#ff9cac" font-weight="bold">01   Upright cradle</text>
+    <text x="564" y="78" fill="#78e6cf" font-weight="bold">02   8° cradle</text>
+    <path d="M530 76V505" stroke="#415b7c"/>
+    <g transform="translate(204,161)">
+      <use href="#bay"/>
+      <use href="#module"/>
+      <path d="M-91.5 131H-81V234H-91.5Z" fill="#ff4949"/>
+      <path d="M-86 230L-62 327H-30" fill="none" stroke="#ff7077" stroke-width="2"/>
+      <text x="-20" y="334" fill="#ff9097">Shell interference</text>
+    </g>
+    <g transform="translate(728,161)">
+      <use href="#bay"/>
+      <use href="#module" transform="rotate(-8)"/>
+      <path d="M-77 143L-56 327H-29" fill="none" stroke="#78e6cf" stroke-width="2"/>
+      <text x="-20" y="334" fill="#78e6cf">0.79 mm CAD gap</text>
+    </g>
+    <text x="40" y="542" fill="#bdcee3" font-size="16">Nominal coupler outline shown. Gap includes the trial size allowance. Check fit and picture rotation on the bench.</text>
+  </g>
+</svg>

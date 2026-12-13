@@ -12,12 +12,12 @@ from speaker_mount import HALF
 
 def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
     scene = b.context.scene
-    scene.render.resolution_y = round(scene.render.resolution_x * 0.61)
+    scene.render.resolution_y = round(scene.render.resolution_x * 0.99)
     camera.location = (-980, 840, 223)
     camera.rotation_euler = (-camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"
     camera.data.ortho_scale = 820
-    camera.data.shift_y = -0.077
+    camera.data.shift_y = -0.267
     pos, write, _, label = callouts(camera, fonts)
     base = root / ".vendor/Piglet"
     yellow = mat("Lemon", (0.88, 0.70, 0.001))
@@ -138,8 +138,8 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
     label(124, 127, "USB-C extension", "CAB0909", (12, -164, 56))
     label(224, 135, "Display half", "Camera eye", (-64, -257, 22))
     label(340, 127, "Waveshare 2-C", "2-inch touchscreen", (0, -440, 10))
-    label(-198, -120, "Amp inserts", "2 × M2 × 4 mm", (X, 113, -69.35))
-    label(-105, -130, "MAX98357A", "2 × M2 × 6 screws", (X, 52, -69.35))
+    label(-221, -127, "Amp inserts", "2 × M2 × 4 mm", (X, 113, -69.35))
+    label(-115, -130, "MAX98357A", "2 × M2 × 6 screws", (X, 52, -69.35))
     label(-196, 59, "Black pupil", "Grille side", (-116, 312, 22))
     label(-20, -109, "Speaker screws", "4 × M3 × 10 mm", (26.1, 8, -26.1))
     label(88, -123, "Display screws", "4 × M2 × 4 mm", (-20.89, -78, -14.5))
@@ -147,15 +147,31 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
 
     # Use the supplier camera and the actual short key in an enlarged detail.
     cube(pos(0, -157, 525), (755, 1, 1), slate).rotation_euler = camera.rotation_euler
-    write(0, -179, "Optional OV5640 eye    /    4× detail")
+    write(
+        0,
+        -179,
+        "Camera only    /    OV5640 eye at 4×    ·    Leave amplifier unplugged",
+    )
     for part, paint, centre, x, title, sub in (
         ("Key", blue, (-53, -15, 22), -244, "Sliding key", "Install last"),
         ("Camera", graphite, (-63, -23, 17), -10, "Waveshare OV5640", "2-C kit camera"),
-        ("Cradle", slate, (-64, -23, 22), 229, "Cradle", "Lens towards snout"),
+        ("Cradle8", slate, (-64, -23, 22), 229, "8° cradle", "Trial insert"),
     ):
-        obj = mesh(base / (part + ".stl"), paint)
+        file = (
+            root / "Piglet/Camera/Cradle8.stl"
+            if part == "Cradle8"
+            else base / (part + ".stl")
+        )
+        obj = mesh(file, paint)
         obj.scale = (4, 4, 4)
         obj.location = pos(x, -232, 1300) - 4 * Vector(centre)
+        pivot = Vector((-68.05, -23, 22))
+        if part == "Cradle8":
+            obj.rotation_euler.y = math.pi / 2
+            obj.location += 4 * pivot
+        if part == "Camera":
+            obj.rotation_euler.x = math.radians(8)
+            obj.location += 4 * (pivot - obj.rotation_euler.to_matrix() @ pivot)
         if part == "Camera":
             obj.data.materials.append(copper)
             obj.data.materials.append(glass)
@@ -166,3 +182,99 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
                     f.material_index = 2
         write(x + 104, -227, title)
         write(x + 104, -244, sub, True)
+
+    # Keep the seal and isolators visibly separate from the speaker and inserts.
+    def ring(x, z, outer, inner, thick):
+        verts, faces = [], []
+        for i in range(80):
+            a = math.tau * i / 80
+            for r, dy in [(outer, -1), (outer, 1), (inner, 1), (inner, -1)]:
+                verts.append(
+                    (x + r * math.cos(a), 139 + dy * thick / 2, z + r * math.sin(a))
+                )
+            for j in range(4):
+                k, n = (j + 1) % 4, (i + 1) % 80
+                faces.append((4 * i + j, 4 * i + k, 4 * n + k, 4 * n + j))
+        data = b.data.meshes.new("Rim seal" if x == 0 else "Ear washer")
+        data.from_pydata(verts, [], faces)
+        data.materials.append(graphite)
+        scene.collection.objects.link(b.data.objects.new(data.name, data))
+
+    ring(0, 0, 32, 30.1, 2)
+    for x in (-HALF, HALF):
+        for z in (-HALF, HALF):
+            ring(x, z, 4, 1.5, 3)
+    label(-128, 59, "Rim seal", "4 washers", (-HALF, 139, HALF))
+
+    def block(x, y, w, h, paint, depth=1000):
+        o = cube(pos(x, y, depth), (w, h, 1), paint, min(w, h, 1) * 0.35)
+        o.rotation_euler = camera.rotation_euler
+
+    # Face-on schematic, deliberately separate from the four-times camera detail.
+    cream = mat("Ribbon", (0.82, 0.85, 0.94), 0.4, 0.2)
+    gold = mat("Finger", (1, 0.55, 0.07), 0.4, 0.3)
+    block(-337, -321, 32, 52, slate)
+    for x in (-350, -324):
+        block(x, -321, 9, 52, cream, 997)
+        block(x, -321, 6, 36, graphite, 994)
+    block(-224, -321, 130, 32, cream)
+    for side in (-1, 1):
+        for pin in range(24):
+            block(-224 + side * 57, -321 + (pin - 11.5) * 1.28, 15, 0.8, gold, 997)
+    write(94, -304, "Adafruit 4524 + 24-way Type A ribbon    /    Trial parts")
+    write(
+        94,
+        -322,
+        "Use the 8° insert for clearance. The standard cradle holds the camera upright.",
+        True,
+    )
+    write(
+        94,
+        -338,
+        "Check fit, contact faces and pin order before powering the camera.",
+        True,
+    )
+
+    block(0, -361, 755, 1, slate)
+    write(0, -382, "Sound only    /    Disconnect the camera from J1")
+    # Diagram of the two removable plugs. Wire colours are illustrative.
+    block(-167, -437, 63, 65, b.data.materials["Amplifier"])
+    block(-147, -437, 18, 35, blue, 997)
+    for y in (-444, -430):
+        block(-147, y, 9, 9, steel, 994)
+        block(-147, y, 6, 1, graphite, 991)
+    for i, paint in enumerate((red, steel, yellow, blue, cream)):
+        y = -413 - 12 * i
+        block(-340, y, 38, 11, slate)
+        block(-258, y, 134, 4, paint, 996)
+        block(-191, y, 6, 6, steel, 993)
+    write(123, -414, "P1   ·   14 / 13     →     VIN / GND")
+    write(123, -436, "P2   ·   7 / 8 / 9     →     BCLK / LRC / DIN")
+    write(
+        123,
+        -458,
+        "2.54 mm female sockets at the S3    ·    Solder at the amplifier",
+        True,
+    )
+
+    block(0, -484, 755, 1, slate)
+    write(0, -506, "USB-C tail    /    Choose one extension and its matching trays")
+    for folder, x, centre, title, detail in (
+        (base, -326, 58.6, "Pimoroni CAB0909", "250 mm   ·   Standard trays"),
+        (root / ".vendor/Tray106", 55, 85.8, "YINGAYOU-106", "300 mm   ·   106 trays"),
+    ):
+        origin = pos(x, -550, 1300) - 1.8 * Vector((centre, 0, 8.598))
+        parts = set(scene.objects)
+        for name, dz in (("Lower", -9), ("Upper", 9)):
+            mesh(folder / (name + ".stl"), slate).location.z = dz
+        if folder == base:
+            cube((58.6, 0, 8.598), (6, 24.6, 8.6), ink, 1.7)
+            cube((45, 0, 8.598), (22, 13, 9), ink, 1.9)
+            cube((60, 0, 8.598), (10, 8.4, 3), steel, 1.1)
+        else:
+            mesh(folder / "Socket.stl", ink)
+        for part in set(scene.objects) - parts:
+            part.scale *= 1.8
+            part.location = origin + 1.8 * part.location
+        write(x + 166, -541, title)
+        write(x + 166, -560, detail, True)
