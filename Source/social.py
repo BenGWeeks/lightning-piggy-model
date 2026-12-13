@@ -57,9 +57,9 @@ def arrange(camera, floor, fonts):
     pink = paint("Candy", (1, 0.152, 0.335))
     pale = paint("Mist", (0.64, 0.76, 1))
     amber = paint("Lightning", (1, 0.48, 0.018))
-    title("Lightning", 512, 83, 92, white)
-    title("Piggy", 793, 83, 92, pink)
-    bolt(909, 23, 0.58, amber)
+    title("Lightning", 529, 83, 92, white)
+    title("Piggy", 775, 83, 92, pink)
+    bolt(885, 23, 0.58, amber)
     for x, name, screen in [
         (359, "Classic v2", "4.3″   /   ESP32-P4"),
         (892, "Classic v2 Piglet", "2″   /   ESP32-S3"),
