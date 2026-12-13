@@ -16,8 +16,8 @@ For [yellow bolts](../Bolt/#add-the-red-eye), use the MMU3 display and LED back 
 |---|---|---:|---:|
 | Start here | [Eye trial](PrusaSlicer/Piggy-Trial.3mf) | 29.17 g | 2 h 04 min |
 | Printed diffuser only | [RedEye](PrusaSlicer/Piggy-RedEye.3mf) | 1.06 g | 11 min |
-| Raised lightning bolt, open pupil | [Back and six small parts](PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) | 298.96 g | 17 h 50 min |
-| Standard grille, LED pocket | [Back](PrusaSlicer/Piggy-Back.3mf) | 287.14 g | 16 h 36 min |
+| Raised lightning bolt, open pupil | [Back and six small parts](PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) | 299.80 g | 17 h 57 min |
+| Standard grille, LED pocket | [Back](PrusaSlicer/Piggy-Back.3mf) | 287.95 g | 16 h 45 min |
 
 Estimates cover each named project alone. Open at 100% in PrusaSlicer 2.9.4 with PLA, a 0.4 mm nozzle and 0.20 mm layers. The insert prints flange down without supports. The trial and backs print seam down with snug supports. Clear the side passage, roof and wire channel before assembly. The trial includes the seat and first bend only. Check extrusion and light transmission with your actual filament and hardened nozzle.
 
@@ -100,4 +100,4 @@ Use [Piggy-USB-Back-LED-Camera-Bolt.3mf](PrusaSlicer/Piggy-USB-Back-LED-Camera-B
 | [LEDKeeper](Print/LEDKeeper.stl) | 182, 18 | 0° | 3 |
 | [OpenEye](Print/OpenEye.stl) | 205, 18 | 0° | 3 |
 
-Keep supports off for the six small parts. Use the LED back profile for the shell. Check the support paint on the speaker lettering and outer eye lip after replacing the mesh. Keep support under the eye channel, grille and USB pocket. In Preview, check for a clear pupil opening, three solid layers of raised bolt at Z = 64.2–64.6 mm and separation between the front row and the shell supports.
+Keep supports off for the six small parts. Use the LED back profile for the shell. Check the support paint on the speaker lettering and outer eye lip after replacing the mesh. Block the four Ø4.1 mm M3 pocket roofs at 60 mm and the two Ø3.2 mm amplifier bore roofs at 20.8 mm above the bed. Keep the rings at 15.2 mm supported. Keep support under the eye channel, grille and USB pocket. In Preview, check for a clear pupil opening, three solid layers of raised bolt at Z = 64.2–64.6 mm and separation between the front row and the shell supports.

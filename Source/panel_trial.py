@@ -19,10 +19,20 @@ def parts():
     return shells, trays
 
 
+def write_stl(shape, path, **options):
+    """A failed CadQuery write can leave an older, still readable mesh."""
+    if not shape.exportStl(str(path), **options):
+        raise OSError(f"Could not export STL to {path}")
+
+
 def export(pair, name):
     path = root / "Print" / (name + ".stl")
-    cq.Compound.makeCompound(pair).exportStl(
-        str(path), tolerance=0.02, angularTolerance=0.1, relative=False
+    write_stl(
+        cq.Compound.makeCompound(pair),
+        path,
+        tolerance=0.02,
+        angularTolerance=0.1,
+        relative=False,
     )
     mesh = tm.load(path)
     assert mesh.is_volume and mesh.body_count == 2

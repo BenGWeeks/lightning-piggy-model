@@ -4,22 +4,46 @@
 
 <p align="center">
   <a href="https://www.lightningpiggy.com/">Lightning Piggy</a> ·
-  <a href="One/">SolidCraft files</a> ·
-  <a href="One/PrusaSlicer/">PrusaSlicer PLA</a> ·
+  <a href="One/">P3 ROBOTECHY — Daddy</a> ·
+  <a href="Piglet/">P1 ROBOTECHY — Piglet</a> ·
   <a href="BOM.md">Bill of materials</a> ·
   <a href="BOM.md#where-to-buy-in-the-uk">UK suppliers</a> ·
   <a href="BUILD.md#optional-camera">Camera eye</a> ·
   <a href="BUILD.md">Build guide</a> ·
   <a href="https://github.com/BenGWeeks/lightning-piggy-model/archive/refs/heads/main.zip">Download ZIP</a> ·
+  <a href="Media/">Media kit</a> ·
   <a href="CONTRIBUTE.md">Contribute</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
-One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3. The two halves share a smooth crown, curved feet and a recessed glass seat. The removable pink power lead curls into the tail. The case measures **207 × 126 × 144 mm** to the nearest millimetre, excluding the cable.
+[![Lightning Piggy • P3 ROBOTECHY — Daddy with a 4.3-inch ESP32-P4 and P1 ROBOTECHY — Piglet with a 2-inch ESP32-S3, shown at the same scale](Renders/One-family.png)](Renders/One-family.png)
 
-[![Lightning Piggy with a flush yellow forehead bolt and pink USB-C tail](Renders/One-bolt.png)](One/Bolt/)
+Choose your [Lightning Piggy](https://www.lightningpiggy.com/) by screen size. Both pigs have curved feet, an integrated speaker grille and a detachable pink USB-C tail. The Piglet has taller ears relative to its body and keeps the full-size pupils.
 
-Every build uses the **Pimoroni CAB0909 USB-C extension**. The pink tail unplugs at the pig. Two printed trays hold the socket when the case closes. Print the [socket trial and both trays](One/USB.md) first. The fit still needs testing with the real extension and your external plug.
+| Model | Waveshare display | Snout to rump × width × height | Files |
+|---|---|---|---|
+| [P3 ROBOTECHY — Daddy](One/) | ESP32-P4 · 4.3″ | 207 × 126 × 144 mm | [PLA projects](One/PrusaSlicer/) · [Build guide](BUILD.md) |
+| [P1 ROBOTECHY — Piglet](Piglet/) | ESP32-S3 · 2″ | 145 × 98 × 114 mm | [One MK3S+ plate](Piglet/PrusaSlicer/Piglet-PLA.3mf) · [Prototype guide](Piglet/#assembly) |
+
+Both cases are **v1.0**. Turn either half over with the snout on the left. The front sole identifies the model and maker, and the rear sole shows the name and case version. The 0.6 mm recesses print in the shell colour. The preview uses darker shading to show the cuts.
+
+[![Soles of P3 Daddy and P1 Piglet with the model, ROBOTECHY, nickname and V1.0 on each half](Renders/One-soles.png)](Renders/One-soles.png)
+
+See the [Lightning Piggy case guide](https://lightningpiggy.com/build/cases/) for other enclosures. P2 is reserved for the 3.5″ ESP32-S3. The original Classic uses a different board.
+
+The **Piglet** takes up 46% less desk space, measured by the enclosing rectangle without the cable. It accepts the same 66 mm and 40 mm speakers. Sound requires an external amplifier on the S3. The [Piglet shopping list](BOM.md#p1-robotechy--piglet) covers the different display screws, amplifier and optional OV5640 eye.
+
+Choose the standard **Pimoroni CAB0909** or the [YINGAYOU-106 trial mount](One/USB106.md) for the Amazon UK 30 cm cable. Both fit the same shell pocket. The pink tail unplugs at the pig. Two printed trays hold the socket when the case closes. Check the [socket trial](One/USB.md) before printing the shells. The fit still needs testing with the real extension and your external plug.
+
+## P1 ROBOTECHY — Piglet
+
+[![P1 ROBOTECHY — Piglet exploded assembly with the 66 mm speaker, I²S amplifier and optional OV5640 eye](Renders/One-piglet-assembly.png)](Renders/One-piglet-assembly.png)
+
+The [standard single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 34 min and 281 g** for the 66 mm build. The 40 mm driver needs a separate [adapter and strap](BUILD.md#40-mm-adapter-mount). See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
+
+## P3 ROBOTECHY — Daddy
+
+The following plates, wiring and exploded view cover the **4.3-inch P4**. For the 2-inch S3, use the [Piglet guide](Piglet/).
 
 | Choose a print | Display half | Grille half |
 |---|---|---|
@@ -45,7 +69,7 @@ Allow **78% more desk space** for the rectangle around the shell, plus room for 
 
 [![Matching yellow bolt inside the speaker slots](Renders/One-grille.png)](One/Bolt/)
 
-The grille is part of the back. All speakers load from the open centre seam. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
+The grille is part of the back. All speakers load from the open centre seam. Both sizes use [four M3 brass inserts](BUILD.md#speaker-inserts) inside the speaker well. The 40 mm adapter takes two more for its strap. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
 
 [![Inside views of the 66 mm driver screwed directly into the shell and the 40 mm driver in its adapter](Renders/One-speakers.png)](BUILD.md#speaker-installation)
 
@@ -53,7 +77,9 @@ The grille is part of the back. All speakers load from the open centre seam. Fou
 |---|---|---|
 | **Same Sky GF0668 · 66 mm** | Four mounting ears attach to the internal shoulder. Uses the board amplifier. | None |
 | **Sourcing Map · 66 mm** | [Amazon UK alternative](BOM.md#66-mm-direct-mount) on the same four screws. Test the [seat](One/PrusaSlicer/Piggy-Seat.3mf) first. | None |
-| **Adafruit 3968 · 40 mm** | An adapter uses the same four pilots. A padded strap holds the magnet. Requires its own amplifier. | [Adapter and strap](One/PrusaSlicer/) |
+| **Adafruit 3968 · 40 mm** | An adapter uses the same four inserts. A padded strap holds the magnet. Requires its own amplifier. | [Adapter and strap](One/PrusaSlicer/) |
+
+[Test the amplifier mount](One/PrusaSlicer/Piggy-Amp.3mf) before printing Piglet or the 40 mm Daddy build. Both use [two M2 brass inserts and printed standoffs](BUILD.md#amplifier-mount).
 
 The back is marked **GF0668 SM66** for direct mounting. The **3968** adapter and strap fit that same back. The [exploded view](Renders/One-assembly.png) shows the 66 mm speaker wired to SPK / H4. The 40 mm speaker uses the separate amplifier and leaves SPK empty.
 
@@ -85,6 +111,17 @@ The [open LED eye](One/LED/#open-pupil-and-lock) also accepts a diffused red LED
 |---|---|
 | [![Red indicator and black pupil](Renders/One-led.png)](One/LED/) | [![Red insert opposite the reference camera lens](Renders/One-led-camera.png)](One/LED/) |
 
+### Connecting both eyes on Daddy
+
+Disconnect power before fitting the ribbons or the two-pin LED plug. These use separate connectors on the [4.3-inch P4 board](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3#pinout-definition).
+
+| Eye | Connection | Before closing |
+|---|---|---|
+| Display side · OV5647 | Camera flex → 15-way, 0.5 mm coupler → approximately 102 mm ribbon → J1 | [Match the contact faces and pin order](One/Camera.md#extension-for-the-kit-camera). The extension pair still needs a streaming test. |
+| Grille side · red LED | J3 pin 39 (GPIO48) → 1 kΩ resistor → LED anode (+). LED cathode (−) → J3 pin 40 (GND). | [Check plug orientation](One/LED/#connect-to-the-board), keep GPIO48 free for the LED and leave slack to open the shell. |
+
+Piglet uses a [different 24-way OV5640 connection](Piglet/#optional-camera) and has no LED holder.
+
 ## Assembly
 
 [![Exploded assembly with the integral grille, internal 66 mm driver, two-wire lead to SPK, screws, brass inserts, cable, display shell, Waveshare board and enlarged camera and LED harness details](Renders/One-assembly.png)](Renders/One-assembly.png)
@@ -95,7 +132,7 @@ The top row shows the two-colour back with a black pupil. The enlarged rows show
 
 The display half has four short, sloping ribs for [M2.5 × 6 mm countersunk screws](BUILD.md#display-and-tail). The four brass inserts take the longer M4 screws that join the case.
 
-Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **521 g and 29 h 31 min** for the standard pair or **538 g and 31 h 22 min** for the display and seven-part LED plate. These estimates exclude test pieces.
+Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **522 g and 29 h 46 min** for the standard pair or **539 g and 31 h 35 min** for the display and seven-part LED plate. These estimates exclude test pieces.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

@@ -1,6 +1,8 @@
-# Building Lightning Piggy
+# Building Lightning Piggy P3 ROBOTECHY — Daddy
 
-Every pig needs the [CAB0909 extension and two socket trays](One/USB.md). Choose the [single-colour shells](One/PrusaSlicer/) or [MMU pair](One/Bolt/) with pink in slot 1 and yellow in slot 2. Keep both yellow regions in the back project. Clear all 22 vents on the raised and two-colour grilles, or 24 on the standard grille.
+This guide covers the **4.3-inch ESP32-P4**. Use the [P1 ROBOTECHY — Piglet guide](Piglet/) for the 2-inch S3, its mounting screws and audio wiring.
+
+Choose one extension and its matching trays, either [CAB0909](One/USB.md) or [YINGAYOU-106](One/USB106.md). Piglet with a 40 mm driver and the 106 cable also needs [Strap106](One/PrusaSlicer/Piggy-Strap106.3mf). Choose the [single-colour shells](One/PrusaSlicer/) or [MMU pair](One/Bolt/) with pink in slot 1 and yellow in slot 2. Keep both yellow regions in the back project. Clear all 22 vents on the raised and two-colour grilles, or 24 on the standard grille.
 
 Each shell pair accepts all speaker options. The [bill of materials](BOM.md) lists the screws separately for the case, display and speaker. The case screw holes are visible on the grille side. The speaker screws are hidden inside.
 
@@ -9,10 +11,10 @@ Each shell pair accepts all speaker options. The [bill of materials](BOM.md) lis
 **Light-up eye** · Start with the [LED trial and board connection](One/LED/). Choose the open pupil with its sliding lock or the printed diffuser. Install the eye before the speaker. Reserve GPIO48 for the indicator and keep J3 accessible until the LED test passes.
 
 1. Print the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf). The short block is the display side. The tall block is the back. Remove the brim and check that both bed faces meet flat. Test the insert and screw as described below.
-2. Open the [seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) separately as projects. The seat reproduces the shoulder, Ø84 mm opening with rounded corner reliefs and four pilots. Try the speaker, gasket and screws before printing a shell. The seat has no grille and only the last 6 mm of the bay wall.
+2. Open the [seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) separately as projects. The seat reproduces the shoulder, Ø84 mm opening with rounded corner reliefs and four M3 pockets. Install four spare speaker inserts before testing the screws. Try the speaker, gasket and screws before printing a shell. The seat has no grille and only the last 6 mm of the bay wall.
 3. [Test the socket trays](One/USB.md) on the actual extension. Check that the external plug seats to the same depth as it does in the loose socket, in both orientations. Test the right-angle male end on the board.
 4. For a camera build, [test the eye](#test-at-the-bench) before printing either shell.
-5. Print your chosen pair. For the standard single-colour build, print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, pilots, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/). Fit any [black eye inserts](#black-eye-inserts) before installing the electronics.
+5. Print your chosen pair. For the standard single-colour build, print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, insert pockets, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/). Fit any [black eye inserts](#black-eye-inserts) before installing the electronics.
 
 ## Shell inserts
 
@@ -26,33 +28,58 @@ The [original Robotechy hardware](https://robotechy.com/products/lightning-piggy
 
 1. With the electronics out, check the insert turns freely on the screw. The **Ø6 × 6 mm** knurled insert has a **Ø5.8 × 6 mm** pocket in the flat mating face of the short test block. Follow the insert supplier’s heat-setting instructions for PLA. Seat it square and flush, keeping the thread clear. Let it cool before loading it.
 2. Put the flat faces together. Feed the screw from the curved side of the tall block and use the long arm of a **2.5 mm hex key**. Check that the countersunk head seats, the seam closes and the insert stays put when the screw is removed. Stop if the screw binds or the plastic bulges. Check the insert specification and printed hole before adjusting the CAD.
-3. Repeat on the **four outer pockets of the display half** before fitting the screen. Leave the four internal speaker pilots in the back clear of brass. The [speaker comparison](Renders/One-speakers.png) shows two installations in the same back half.
+3. Repeat on the **four outer pockets of the display half** before fitting the screen. Use the smaller M3 inserts inside the speaker well. The [speaker comparison](Renders/One-speakers.png) shows two installations in the same back half.
 
 ## Speaker installation
 
 [![Inside of the shared back, with the larger and smaller driver assemblies](Renders/One-speakers.png)](Renders/One-speakers.png)
 
-The **GF0668 SM66** marking identifies the shared 66 mm seat. SM66 is our short label for the Amazon Sourcing Map driver. The smaller speaker needs the two separate parts engraved **3968**. Work with the back half open, grille towards the bench. The cone faces the grille. All speaker fasteners enter from the open seam. The four internal Ø2.6 mm pilots on a **52.2 mm square** are separate from the four outer shell fasteners. Test thread engagement in the sample first. The pilots take thread-forming screws for plastic.
+The **GF0668 SM66** marking identifies the shared 66 mm seat. SM66 is our short label for the Amazon Sourcing Map driver. The smaller speaker needs the two separate parts engraved **3968**. Work with the back half open, grille towards the bench. The cone faces the grille. All speaker fasteners enter from the open seam. The four M3 pockets form a **52.2 mm square** inside the well.
+
+### Speaker inserts
+
+Use [Ruthex RX-M3x5.7](BOM.md#speaker-fasteners) for every speaker fixing on both pigs. Use four in the back for either speaker. The 40 mm build adds two in the removable adapter.
+
+1. **Check the print revision.** The new grille half has Ø4.1 × 9 mm pockets. Older backs with Ø2.6 mm pilots use their original thread-forming screws. Keep an existing display half of the matching size and tail version. The new adapter and strap are a matched pair.
+2. **Test the [seat sample](One/PrusaSlicer/Piggy-Seat.3mf).** Each Ø4.1 mm CAD bore includes 0.1 mm of printing allowance over a 4 mm target. Check for debris, a snug starting fit and a rim that stays flat after setting. With an M3 tip, press each insert straight into the seat from the open side, stopping flush. Let the plastic cool. Check the four lands with a straightedge. Test all screws by hand through the selected driver or adapter. Stop if an insert turns or a screw bottoms out.
+3. **Install before the electronics.** Support the grille half face down without loading the grille or bolt. Repeat on the four recessed lands from the seam. The 9 mm pockets allow 2 mm beyond the nominal 7 mm screw penetration. Keep displaced plastic out of the thread. For the 40 mm build also set two inserts flush into the raised bosses on the loose adapter from the strap side. Its 8 mm through holes let the screw tips pass beyond the brass. Check the flat face sits flush.
+4. Fit the M2 amplifier inserts where needed, then the optional eye hardware, the amplifier and finally the driver. The M4 inserts remain in the display half.
 
 The [exploded assembly](Renders/One-assembly.png) shows the two-wire lead for the **66 mm** driver. The wire spans the gaps between exploded parts. Measure the route inside the assembled case and leave a service loop. The supplied model represents the H4 housing, and the mating plug and cable are illustrative.
 
+### Amplifier mount
+
+**Use this mount for either Piglet speaker and for Daddy with the 40 mm driver.** Daddy with a 66 mm driver uses its onboard amplifier. Leave the two small posts empty in that build. The four M4 shell inserts are separate.
+
+[![Two heat-set inserts, M2 screws through the Adafruit PCB and the speaker wire exit](Renders/One-amp.png)](Renders/One-amp.png)
+
+1. **Try the [pocket sample](One/PrusaSlicer/Piggy-Amp.3mf) first.** Print at 100%. Its open face points up. The full shell prints seam down, so check the two post faces again after removing supports. Older backs with two small pilot holes and no posts need the revised back for this mount. Keep your existing display half of the same size and USB version.
+2. **Set the inserts before installing electronics.** With the grille down, fit two [Ruthex RX-M2x4 inserts](BOM.md#amplifier-fasteners) into the Ø3.2 mm bores on the raised posts. Use a narrow insertion tip, keep the inserts square and stop flush with the post faces. Let the plastic cool. Check that both posts support the board evenly.
+3. **Prepare the leads off the mount.** Direct-solder flexible power and I²S leads to the pin row. Keep solder tails below the 3.2 mm gap underneath the board. Attach the speaker pair to the green terminal with the board free, observing polarity. Leave enough slack to lower the driver into place.
+4. **Mount the board.** Point the green terminal towards the speaker opening and the components towards the display. Run the pair through the open side of the pocket. Fit two M2 × 6 mm pan-head machine screws directly through the PCB into the brass. Turn each in by hand. Stop if a screw bottoms out or the board flexes. The posts provide the spacing.
+5. **Check closure.** Keep wires clear of the cone, gasket, USB trays and screw paths. Lay a straightedge across the seam to check terminal and wire height. Close the halves by hand before tightening. Verify the actual header and lead bends if you use plug-in connectors.
+
+Adafruit’s [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3006%20MAX98357) predates the [pre-soldered terminal block](https://www.adafruit.com/product/3006). The green block in the render is illustrative. The pocket provides 13.63 mm from the PCB face to the seam. A 12 mm high test block leaves 1.63 mm. Physical fit and wire bends still need testing.
+
 ### 66 mm direct mount
 
-**Amazon trial** — [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX) lists 52 mm hole spacing. Verify this in both directions. The pilots are 0.14 mm off each nominal hole centre on a centred 52 mm square. Test all four screws together in the [seat sample](One/PrusaSlicer/Piggy-Seat.3mf). Check that the heads bear on metal, the corners drop freely into the reliefs and the terminals and insulated wires clear the wall. The sample omits the grille. Check the moving surround against the Ø60.2 mm throat and the full cone travel in the final shell.
+**Amazon trial** — [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX) lists 52 mm hole spacing. Verify this in both directions. The M3 centres are 0.14 mm off each nominal hole centre on a centred 52 mm square. Test all four screws together in the [seat sample](One/PrusaSlicer/Piggy-Seat.3mf). Check that the heads bear on metal, the corners drop freely into the reliefs and the terminals and insulated wires clear the wall. The sample omits the grille. Check the moving surround against the Ø60.2 mm throat and the full cone travel in the final shell.
 
-Measure from the fixed front rim to each ear. Add that setback to the compressed gasket thickness for the ear washer. The GF0668 measurements below are specific to that driver. Subtract the ear, compressed washer and any head washer thicknesses from the screw length. Keep penetration below the 9 mm pilot depth with room for the tip. Test grip on the sample, using shorter screws if necessary. Stop if the rim cannot seal without touching the suspension or the frame needs forcing.
+Measure from the fixed front rim to each ear. Add that setback to the compressed gasket thickness for the ear washer. The GF0668 measurements below are specific to that driver. Subtract the ear, compressed washer and any head washer thicknesses from the screw length. Keep penetration below the 9 mm pocket depth with room for the tip. Test grip on the sample, using shorter screws if necessary. Stop if the rim cannot seal without touching the suspension or the frame needs forcing.
 
-1. Dry-fit the [GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) or the SM66 through the relieved opening, with its terminals towards the tail. The internal shoulder is 51 mm from the seam. The driver has four mounting ears. Check hole alignment on the actual driver before applying force.
-2. Place a soft gasket on the stationary rim. On the GF0668 STEP, the ears sit **1 mm behind the rim**. The seat is 51 mm from the seam, the rim is at 49.5 mm and the ears are at 48.5 mm. Use **1.5 mm compressed at the rim and 2.5 mm compressed under each ear**. Measure the actual setback and add it to the compressed gasket thickness. All four ears should be supported before tightening. Keep the cone and surround clear. Connect and insulate the two-wire harness with the driver out, then lower it into the well.
-3. Install four **3 × 10 mm** screws through the ears into the pilots, tightening evenly across opposite corners. Stop if the frame bows. Check that the leads cannot rattle against the basket. Connect the two speaker terminals to the Waveshare **SPK / H4** socket using a 2-pin GH 1.25 mm harness. Check the pinout before connecting. Pin 1 is positive and pin 2 negative. Keep both wires separate from ground. See the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf).
+1. Dry-fit the [GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) or the SM66 through the relieved opening, with its terminals towards the tail. The internal shoulder is 51 mm from the seam on Daddy and 36 mm on Piglet. The driver has four mounting ears. Check hole alignment on the actual driver before applying force.
+2. Place a soft gasket on the stationary rim. On the GF0668 STEP, the ears sit **1 mm behind the rim**. On Daddy the rim and ear faces sit 49.5 and 48.5 mm from the seam. On Piglet they sit 34.5 and 33.5 mm from the seam. Use **1.5 mm compressed at the rim and 2.5 mm compressed under each ear**. Measure the actual setback and add it to the compressed gasket thickness. All four ears should be supported before tightening. Keep the cone and surround clear. Connect and insulate the two-wire harness with the driver out, then lower it into the well.
+3. Install four **M3 × 10 mm** pan-head machine screws through the ears into the brass inserts, tightening evenly across opposite corners. Stop if the frame bows. Check that the leads cannot rattle against the basket. On Piglet, connect the pair to the [external amplifier](Piglet/#amplifier-connection). On Daddy, connect the two speaker terminals to the Waveshare **SPK / H4** socket using a [locking 2-pin GH 1.25 mm harness](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3). The battery socket uses a different MX1.25 connector. Check the pinout before connecting. Pin 1 is positive and pin 2 negative. Keep both wires separate from ground. See the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf).
 
 ### 40 mm adapter mount
 
-1. Fit the [adapter](One/Print/Adapter.stl) against the same seat using four **3 × 12 mm** screws. The raised locating ring faces you. The two extra pilots lie horizontally. Check that the flat face seals against the shoulder.
-2. Place a thin gasket on the fixed rim and insert the [3968](https://www.adafruit.com/product/3968) into the 41.3 mm pocket. Route its leads clear of the two strap posts.
+[![Adafruit 3968 assembly for both pigs with four brass inserts in the grille seat and two in the adapter](Renders/One-adapter.png)](Renders/One-adapter.png)
+
+1. Install the [amplifier](#amplifier-mount) and route the speaker pair first. Fit the [adapter](One/Print/Adapter.stl) against the same seat using four **M3 × 12 mm** pan-head machine screws into the same four inserts. The raised locating ring faces you. The two raised M3 bosses must lie horizontally so the screw heads clear the display half. Check that the flat face seals against the shoulder.
+2. Place a thin gasket on the fixed rim and insert the [3968](https://www.adafruit.com/product/3968) into the 41.3 mm pocket. If the speaker has bare tabs, solder on a pair of flexible wires and insulate the joints before seating it. Route the pair clear of the two strap posts.
 3. Lay a compliant pad against the magnet, clear of any vent. The strap leaves **25 mm** from the nominal driver front to its inner surface. Measure the actual assembly before fitting the pad. The 25 mm STEP leaves no nominal gap. A 21 mm driver leaves 4 mm and the [listed 20 mm version](https://www.adafruit.com/product/3968) leaves 5 mm before tolerances. For the deeper part use equal spacers under both posts to allow a compressible pad and check screw engagement. Avoid clamping the magnet hard.
-4. Fasten the [strap](One/Print/Strap.stl) with two **3 × 35 mm** screws through its posts. The 30.5 mm posts leave 4.5 mm nominal engagement before adding spacers. Subtract the spacer thickness from that figure and test the stack on the adapter. Check the driver stays centred without rocking or stressing the frame.
-5. Fit the MAX98357A on 3 mm insulating spacers with two M2 × 10 mm screws in the rectangular bay. Its components face the display. Confirm connector height and wiring clearance. Wire it as described below.
+4. Fasten the [strap](One/Print/Strap.stl) with two **M3 × 35 mm** pan-head machine screws through the 27.5 mm posts. Each reaches 7.5 mm into an 8 mm boss. Subtract the spacer thickness from 7.5 mm to find the reach. Up to 1.8 mm of spacers preserves full nominal coverage of the 5.7 mm insert. Verify the tips stay below the rear face and that the strap clears the USB neck during closure. Check the driver stays centred without rocking or stressing the frame.
+5. Check the leads run freely beside the adapter. Use the P4 wiring below for Daddy or the [S3 wiring guide](Piglet/#amplifier-connection) for Piglet.
 
 ### 40 mm amplifier wiring
 
@@ -63,6 +90,10 @@ Leave the Waveshare **SPK / H4** socket empty. It carries amplified audio. The [
 | Verified 5 V supply and common ground | VIN and GND |
 | ESP32-P4 I²S bit clock, word select and data out | BCLK, LRC and DIN respectively |
 | Amplifier + and − speaker terminals | 3968 + and − respectively. Keep both isolated from ground. |
+
+Use **male** 2.54 mm contacts at Daddy’s female J3. Keep the male ends of three [pre-wired jumpers](BOM.md#electronics-and-power) for the signals. For power, the [Waveshare pinout](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3#pinout-definition) shows **3 (5 V) and 5 (GND)** next to each other along the odd row. Pin 4 is SDA. Use a separate 1×2 male pair with insulated power wires only after checking the current rating and available supply. Mark ground on the unkeyed plug and confirm polarity before connecting. Reserve pins 39 and 40 for the [optional LED](One/LED/).
+
+Trim the five leads to leave a service loop and solder directly to the amplifier pads. Leave the loose header off. Clamp the two stripped speaker wires in the fitted screw terminal. No inline plug or crimp tool is needed.
 
 This is a proposed connection. Check available GPIOs against the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf) and your firmware before making the harness. Verify that USB power can handle the amplifier, display and radio together. The project includes no tested GPIO assignment or audio firmware.
 

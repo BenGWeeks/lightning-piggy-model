@@ -1,12 +1,14 @@
 """Exploded view of the shared shell with the 66 mm speaker, in mm."""
 
 import math
+from pathlib import Path
 
 import bpy as b
 from mathutils import Vector
+from speaker_mount import HALF
 
 
-def shell_hardware(exploded, ink):
+def shell_hardware(exploded, ink, half_pitch=37):
     """Show the nominal M4 x 50 profile and the four hollow knurled inserts."""
 
     def finish(name, colour, metallic):
@@ -20,9 +22,9 @@ def shell_hardware(exploded, ink):
 
     black = finish("Black oxide", (0.062, 0.073, 0.092), 0.6)
     brass = finish("Brass", (0.95, 0.48, 0.075), 0.58)
-    y = 456 if exploded else 40
+    y = 484 if exploded else 40
     for x in (-35, 35):
-        for z in (-37, 37):
+        for z in (-half_pitch, half_pitch):
             for top, bottom, depth, dy, sides, material in (
                 (2, 2, 48, -26, 48, black),
                 (4, 2, 2, -1, 64, black),
@@ -78,6 +80,19 @@ def brass_insert(x, y, z, brass):
     b.context.scene.collection.objects.link(b.data.objects.new(mesh.name, mesh))
 
 
+def speaker_inserts():
+    """Show the same four M3 inserts in both 66 mm exploded views."""
+    src = Path(__file__).resolve().parents[1] / ".vendor/One/M3.stl"
+    b.ops.wm.stl_import(filepath=str(src))
+    insert = b.context.object
+    insert.data.materials.append(b.data.materials["Brass"])
+    for i, (x, z) in enumerate((x, z) for x in (-HALF, HALF) for z in (-HALF, HALF)):
+        obj = insert if i == 0 else insert.copy()
+        if i:
+            b.context.scene.collection.objects.link(obj)
+        obj.location = (x, 164, z)
+
+
 def speaker_harness(ink):
     """Diagram route across the exploded offsets. Dimensions are not cut lengths."""
     # H4 is solid 11 on the 20260411 board. Its mouth faces down at Z=24.142.
@@ -126,13 +141,12 @@ def speaker_harness(ink):
 
 
 def arrange(camera, shells, screen, lead, driver, fonts, metal, ink):
-    scene = b.context.scene
     camera.location = (-980, 840, 223)
     camera.rotation_euler = (-camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"
     camera.data.ortho_scale = 870
     # Keep each part in its assembly orientation. Offset along the seam normal.
-    for shell, dy in zip(shells, [-211, 242]):
+    for shell, dy in zip(shells, [-211, 298]):
         shell.location.y = dy
     for obj in screen:
         obj.location.y -= 400
@@ -179,9 +193,35 @@ def arrange(camera, shells, screen, lead, driver, fonts, metal, ink):
                 slot.data.materials.append(ink)
     shell_hardware(True, ink)
     speaker_harness(ink)
+    speaker_inserts()
     for x in (-26.1, 26.1):
         for z in (-26.1, 26.1):
             screw(x, 4, z, 1.5, 10, -1)
+
+    pos, write, link, label = callouts(camera, fonts)
+    write(0, 196, "P3 ROBOTECHY — Daddy    /    4.3-inch ESP32-P4")
+    label(33, -78, "Speaker lead", "Two wires to SPK", (10, -72, -14))
+    label(276, 111, "SPK  /  H4", "2-pin · 1.25 mm", (34.246, -445.67, 23.1))
+    label(-354, 111, "Shell screws", "4 × M4 × 50 mm", (-35, 484, 37))
+    label(172, -126, "Shell inserts", "4 × M4 · Ø6 × 6 mm", (-35, -150, -37))
+    label(-258, 159, "Back half", "Integral grille", (0, 360, 24))
+    label(-178, -132, "Black pupil", "One per unused eye", (-154, 329.395, 28.397))
+    label(-161, 106, "Speaker inserts", "4 × M3 × 5.7 mm", (HALF, 166, HALF))
+    label(-56, 104, "66 mm speaker", "Same Sky GF0668", (0, 105, 29))
+    label(-36, 163, "Socket trays", "Two printed halves", (91.6, -106, 86.598))
+    label(67, 163, "CAB0909", "USB-C extension", (65, -154, 87))
+    label(203, 163, "Display half", "Camera-ready eye", (-78, -241, 32))
+    label(344, 163, "Waveshare ESP32-P4", "4.3-inch touchscreen", (1, -449, 23))
+    label(-12, -135, "Speaker screws", "4 × M3 × 10 mm", (26.1, 4, -26.1))
+    label(108, -150, "Display · PH1", "4 × M2.5 × 6 CSK", (-40.75, -67, -25))
+    label(283, -96, "Onboard microphones", "MIC1 and MIC2", (45.296, -447, -27.342))
+    link(283, -77, (45.292, -447, 27.508))
+    label(359, -51, "LED  /  J3", "Pins 39 and 40", (21.96, -442.65, -25.77))
+    return pos, write
+
+
+def callouts(camera, fonts, scale=1):
+    scene = b.context.scene
 
     def pigment(name, rgb):
         m = b.data.materials.new(name)
@@ -206,7 +246,7 @@ def arrange(camera, shells, screen, lead, driver, fonts, metal, ink):
         data.font = fonts[0 if small else 1]
         data.body = t
         data.align_x = data.align_y = "CENTER"
-        data.size = 11.7 if small else 14.5
+        data.size = scale * (11.7 if small else 14.5)
         obj = b.data.objects.new(t, data)
         scene.collection.objects.link(obj)
         obj.rotation_euler = camera.rotation_euler
@@ -217,38 +257,24 @@ def arrange(camera, shells, screen, lead, driver, fonts, metal, ink):
         v = rotation.inverted() @ Vector(end)
         line = b.data.curves.new("Callout", "CURVE")
         line.dimensions = "3D"
-        line.bevel_depth = 0.45
+        line.bevel_depth = 0.45 * scale
         line.bevel_resolution = 2
         pts = line.splines.new("POLY")
         pts.points.add(2)
-        bend = y + (12 if v.y > y else -12)
+        bend = y + scale * (12 if v.y > y else -12)
         for p, xy in zip(pts.points, [(x, y), (x, bend), (v.x, v.y)]):
             p.co = (*pos(*xy), 1)
         obj = b.data.objects.new("Callout", line)
         scene.collection.objects.link(obj)
         line.materials.append(rule)
-        b.ops.mesh.primitive_uv_sphere_add(radius=2.25, location=pos(v.x, v.y, 499))
+        b.ops.mesh.primitive_uv_sphere_add(
+            radius=2.25 * scale, location=pos(v.x, v.y, 499)
+        )
         b.context.object.data.materials.append(gold)
 
     def label(x, y, title, sub, point):
-        write(x, y + 7, title)
-        write(x, y - 7, sub, True)
-        link(x, y - math.copysign(19, y), point)
+        write(x, y + 7 * scale, title)
+        write(x, y - 7 * scale, sub, True)
+        link(x, y - math.copysign(19 * scale, y), point)
 
-    label(33, -78, "Speaker lead", "Two wires to SPK", (10, -72, -14))
-    label(276, 111, "SPK  /  H4", "2-pin · 1.25 mm", (34.246, -445.67, 23.1))
-    label(-354, 111, "Shell screws", "4 × M4 × 50 mm", (-35, 456, 37))
-    label(172, -126, "Brass inserts", "4 × M4 · Ø6 × 6 mm", (-35, -150, -37))
-    label(-201, 159, "Back half", "Integral grille", (0, 304, 24))
-    label(-130, -132, "Black pupil", "One per unused eye", (-156, 273.395, 28.397))
-    label(-64, 104, "66 mm speaker", "Same Sky GF0668", (0, 105, 29))
-    label(-36, 163, "Socket trays", "Two printed halves", (91.6, -106, 86.598))
-    label(67, 163, "CAB0909", "USB-C extension", (65, -154, 87))
-    label(203, 163, "Display half", "Camera-ready eye", (-78, -241, 32))
-    label(344, 163, "Waveshare ESP32-P4", "4.3-inch touchscreen", (1, -449, 23))
-    label(-12, -135, "Speaker screws", "4 × 3 × 10 mm", (26.1, 4, -26.1))
-    label(108, -150, "Display · PH1", "4 × M2.5 × 6 CSK", (-40.75, -67, -25))
-    label(283, -96, "Onboard microphones", "MIC1 and MIC2", (45.296, -447, -27.342))
-    link(283, -77, (45.292, -447, 27.508))
-    label(359, -51, "LED  /  J3", "Pins 39 and 40", (21.96, -442.65, -25.77))
-    return pos, write
+    return pos, write, link, label

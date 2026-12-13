@@ -10,8 +10,9 @@ parser.add_argument(
     "--wide-cradle", action="store_true", help="Export from CradleWide.sc"
 )
 parser.add_argument("--pupil", action="store_true", help="Export from Pupil.sc")
+parser.add_argument("--piglet", action="store_true")
 args = parser.parse_args()
-if sum([args.pupil, args.wide_cradle]) > 1:
+if sum([args.pupil, args.wide_cradle, args.piglet]) > 1:
     parser.error("Choose one source document")
 parts = (
     ("Pupil",)
@@ -21,11 +22,13 @@ parts = (
     else ("Display", "Back", "Adapter", "Strap", "Cradle", "Key", "Lower", "Upper")
 )
 commands = []
-name_root = "One"
-output = root / "One"
+name_root = "Piglet" if args.piglet else "One"
+output = root / name_root
 for folder, bed in [(output / "Print", True), (root / ".vendor" / name_root, False)]:
     folder.mkdir(exist_ok=True, parents=True)
     for name in parts:
+        if args.piglet and bed and name in ("Adapter", "Strap"):
+            continue  # shared prints
         if not bed and name == "Pupil":
             continue  # Reuse the print mesh in both eyes
         if bed and name in ("Lower", "Upper"):

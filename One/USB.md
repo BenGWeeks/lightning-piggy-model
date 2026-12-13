@@ -2,6 +2,8 @@
 
 [SolidCraft](Piggy.sc) · [SolidWorks STEP](Piggy.step) · [Single tray STEP](Tray.step) · [STLs](Print/) · [PrusaSlicer](PrusaSlicer/)
 
+For Amazon UK B0GF6GF366 use the [YINGAYOU-106 pair and routing guide](USB106.md). This page covers Pimoroni CAB0909.
+
 The USB-C socket sits on the centre seam. Two identical printed trays capture the ends of the socket flange. The four M4 case screws hold the shells around the trays. You can change the external lead without opening the pig.
 
 **Prototype. Print the trays and the split sample first.** Pimoroni lists the [25 cm USB-C extension, CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595). The [product photo](https://cdn.shopify.com/s/files/1/0174/1800/files/cab0909-new.jpg?v=1764340206) shows a wide flange and a nearly flush socket. We could not verify dimensions from a drawing, manufacturer CAD or a physical cable. The black moulding in these renders is an estimate. The screw pitch and head profile do not affect this mount.
@@ -13,14 +15,14 @@ The USB-C socket sits on the centre seam. Two identical printed trays capture th
 
 ## Print order
 
-Use the trays and trial below with every build. The [yellow bolts](Bolt/) and [LED versions](LED/) share this socket. Keep the same [display, speaker, camera and case hardware](../BOM.md).
+Use the trays and trial below with CAB0909. The [yellow bolts](Bolt/) and [LED versions](LED/) share this socket. Keep the same [display, speaker, camera and case hardware](../BOM.md).
 
 | Project | Contents | PLA | Normal time |
 |---|---|---:|---:|
 | [Tray](PrusaSlicer/Piggy-Tray.3mf) | Two identical pieces, open side up, supports off | 4.65 g | 27 min |
 | [Trial](PrusaSlicer/Piggy-Trial.3mf) | Both sides of the rear pocket, seam down | 14.70 g | 1 h 17 min |
-| [Display](PrusaSlicer/Piggy-Display.3mf) | Screen half | 234.26 g | 13 h 06 min |
-| [Back](PrusaSlicer/Piggy-Back.3mf) | Grille half | 282.24 g | 15 h 58 min |
+| [Display](PrusaSlicer/Piggy-Display.3mf) | Screen half | 234.44 g | 13 h 11 min |
+| [Back](PrusaSlicer/Piggy-Back.3mf) | Grille half | 283.18 g | 16 h 09 min |
 
 These are PrusaSlicer 2.9.4 estimates for MK3S+ with a 0.4 mm nozzle, 0.20 mm layers, three walls and 10% infill. Open each as a project at 100%. The sample and shells use snug supports from the bed. Remove supports from the seam and clear the corners. Reuse the trays in the finished pig if they fit.
 

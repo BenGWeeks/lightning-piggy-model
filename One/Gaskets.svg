@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<title>Lightning Piggy / Speaker gasket cutting guide</title>
+<rect width="210" height="297" fill="white"/>
+<g font-family="DejaVu Sans" fill="#142844" font-size="3.7">
+<path d="M14 12h9l-5 7h4l-10 10 3-8h-4z" fill="#ffb628"/>
+<text x="28" y="18" font-size="3.8" font-weight="bold" fill="#b12a61">LIGHTNING PIGGY   /   P3 ROBOTECHY DADDY + P1 ROBOTECHY PIGLET</text>
+<text x="28" y="28" font-size="7" font-weight="bold">Speaker gasket cutting guide</text>
+<text x="14" y="41">Print on A4 at actual size (100%). Turn off “Fit to page”. Check the scale bar with a ruler.</text>
+<path d="M14 49h100M14 46v6m100 0v-6" stroke="#142844" stroke-width=".28"/>
+<text x="120" y="50.4" font-weight="bold">100 mm</text>
+<path d="M14 59H196M14 155H196M14 232H196" stroke="#b6c2ce" stroke-width=".35"/>
+<text x="14" y="71" font-size="5.2" font-weight="bold">66 mm  /  Same Sky GF0668</text>
+<text x="14" y="85" font-weight="bold">Ø63.6 outside  ×  Ø60.6 inside</text>
+<text x="14" y="93">Ring width 1.5 mm</text>
+<text x="14" y="101">Installed thickness about 1.5 mm</text>
+<text x="14" y="115">Support all four mounting ears evenly.</text>
+<text x="14" y="122">With a 1 mm ear setback, use 2.5 mm</text>
+<text x="14" y="129">compressed washers under the ears.</text>
+<text x="14" y="142" font-weight="bold" fill="#b12a61">For SM66, measure the rim and ears first.</text>
+<text x="14" y="168" font-size="5.2" font-weight="bold">40 mm  /  Adafruit 3968</text>
+<text x="14" y="182" font-weight="bold">Ø39.6 outside  ×  Ø36.6 inside</text>
+<text x="14" y="190">Ring width 1.5 mm</text>
+<text x="14" y="198">Installed thickness about 1.5 mm</text>
+<text x="14" y="211">Centre on the adapter’s Ø35 opening.</text>
+<text x="14" y="218">Check the magnet pad and strap clearance.</text>
+<rect x="14" y="241" width="182" height="40" rx="3" fill="#f0f4fa"/>
+<text x="20" y="251" font-weight="bold">Use one flat ring for the chosen speaker. All dimensions are in millimetres.</text>
+<text x="20" y="259">Try 2 mm soft closed-cell foam, including any adhesive. Check compression first.</text>
+<text x="20" y="266">Cut the inner circle first, then the outer circle. Follow the centre of each black line.</text>
+<text x="20" y="273">Seat the ring on the fixed rim. Check the moving surround stays clear all round.</text>
+<text x="14" y="290" fill="#495367" font-size="3.1">lightning-piggy-model   /   Rim fit 02     •     Nominal CAD dimensions     •     Verify on your speaker before assembly</text>
+</g>
+<g fill="none" stroke="#000" stroke-width=".15">
+<circle cx="155" cy="107" r="31.8"/><circle cx="155" cy="107" r="30.3"/>
+<circle cx="155" cy="194" r="19.8"/><circle cx="155" cy="194" r="18.3"/>
+<path d="M152 107h6m-3 -3v6M152 194h6m-3 -3v6"/>
+</g>
+</svg>

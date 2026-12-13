@@ -10,30 +10,38 @@ from OCP.IFSelect import IFSelect_RetDone
 
 ROOT = Path(__file__).resolve().parents[1]
 # Local X points to the viewer's right on both faces, local Y points up.
-PLANE = cq.Plane(origin=(-80, 0, 48), xDir=(0, -1, 0), normal=(-0.64, 0, 0.768))
+PLANE = cq.Plane(origin=(-80, 0, 48), xDir=(0, -1, 0), normal=(-0.64, 0, 0.678))
 DEPTH = 1.4
 
 
-def build(source):
+def build(source, piglet=False):
     sub = Path("Bolt")
-    mesh_dir = ROOT / ".vendor" / sub
-    out = ROOT / "One" / sub
+    mesh_dir = ROOT / ".vendor" / ("Piglet/Bolt" if piglet else sub)
+    out = ROOT / ("Piglet" if piglet else "One") / sub
     mesh_dir.mkdir(parents=True, exist_ok=True)
     out.mkdir(exist_ok=True, parents=True)
-    prism = cq.Workplane(PLANE).polyline(FLASH).close().extrude(9, both=True).val()
-    rear = cq.Plane(origin=(0, 64 - DEPTH, 0), xDir=(-1, 0, 0), normal=(0, 1, 0))
+    plane = PLANE
+    outline = FLASH
+    depth = 64
+    if piglet:
+        plane = cq.Plane(origin=(-53, 0, 39), xDir=(0, -1, 0), normal=(-0.64, 0, 0.678))
+        outline = [(x * 0.67, y * 0.67) for x, y in FLASH]
+        depth = 49
+    prism = cq.Workplane(plane).polyline(outline).close().extrude(9, both=True).val()
+    rear = cq.Plane(origin=(0, depth - DEPTH, 0), xDir=(-1, 0, 0), normal=(0, 1, 0))
     badge = cq.Workplane(rear).polyline(FLASH).close().extrude(DEPTH + 1).val()
     parts = sorted(
         cq.importers.importStep(str(source)).val().Solids(),
         key=lambda b: -b.Volume(),
     )
     assert len(parts) == 8
+    parts[:2] = sorted(parts[:2], key=lambda s: -s.Center().y)
     inlays = []
     for name, body in [("Display", parts[1]), ("Back", parts[0])]:
         outer = body.intersect(prism)
         # Translating a copy of the skin preserves the curvature and avoids
         # thinning the forehead bolt to a blade at its tips.
-        core = body.translate(PLANE.zDir.multiply(-DEPTH).toTuple())
+        core = body.translate(plane.zDir.multiply(-DEPTH).toTuple())
         bolt = outer.cut(core).clean()
         inlays.append(bolt)
         yellow = [bolt]
@@ -76,5 +84,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "source", type=Path, help="SolidCraft STEP built with --bolt-grille"
     )
+    parser.add_argument("--piglet", action="store_true")
     args = parser.parse_args()
-    build(args.source)
+    build(args.source, args.piglet)
