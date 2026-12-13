@@ -18,6 +18,65 @@ def settings(file):
     return file.read_text()
 
 
+def block_inserts(target):
+    """Block blind M4 pockets and isolated first-layer pads on seam-down displays."""
+    model = "3D/3dmodel.model"
+    with ZipFile(target) as z:
+        files = {key: z.read(key) for key in z.namelist()}
+    lines = files[model].splitlines(keepends=True)
+    verts = [
+        tuple(map(float, line.split(b'"')[1:6:2]))
+        for line in lines
+        if b"<vertex " in line
+    ]
+    # Single-colour exports recenter the mesh. MMU volumes use assembly X/Z.
+    dx = min(x for x, _, _ in verts) + 108
+    dy = min(y for _, y, _ in verts) + 71
+    hits = set()
+    ribs = set()
+    eye = False
+    for i, line in enumerate(lines):
+        if b"<triangle " not in line:
+            continue
+        pts = [verts[int(j)] for j in line.split(b'"')[1:6:2]]
+        # At 35 degrees the eye lip and ribs can leave detached first-layer
+        # support pads. Limit the paint to those faces, clear of the camera bay.
+        x0, y0, height = (sum(coord) / 3 for coord in zip(*pts))
+        x0 -= dx
+        y0 -= dy
+        rib = (
+            min(abs(x0 + 40.75), abs(x0 - 51.25)) < 5.4
+            and 19 < abs(y0) < 31.71
+            and 16.9 < height < 43.86
+        )
+        lip = -101 < x0 < -94.75 and 22 < y0 < 35 and height > 32
+        if rib:
+            ribs.add((x0 > 0, y0 > 0))
+        if lip:
+            eye = True
+        if rib or lip:
+            lines[i] = line.replace(b"/>", b' slic3rpe:custom_supports="8"/>')
+            continue
+        shoulder = all(abs(z - 6) < 0.001 for _, _, z in pts)
+        if not shoulder and not all(19.999 <= z <= 21.36 for _, _, z in pts):
+            continue
+        for x in (-35, 35):
+            for y in (-37, 37):
+                if all(
+                    (u - dx - x) ** 2 + (v - dy - y) ** 2 < 2.91**2 for u, v, _ in pts
+                ):
+                    hits.add((x, y, shoulder))
+                    lines[i] = line.replace(b"/>", b' slic3rpe:custom_supports="8"/>')
+    if len(ribs) != 4 or not eye:
+        raise ValueError("Check support paint on the display ribs and outer eye lip")
+    if len(hits) != 8:
+        raise ValueError(f"Check M4 shoulders and tips before slicing: {hits}")
+    files[model] = b"".join(lines)
+    with ZipFile(target, "w", compression=ZIP_DEFLATED) as z:
+        for name, data in files.items():
+            z.writestr(name, data)
+
+
 def block_engraving(target):
     """Paint only the speaker ID letter floors as support blockers in PrusaSlicer."""
     model = "3D/3dmodel.model"
@@ -139,6 +198,8 @@ def generate(cli, source, slices, images, only=None, panel=False, led=False):
             )
             if name in ("Back", "PanelBack"):
                 block_engraving(target)
+            if name == "Display":
+                block_inserts(target)
             # CLI mesh export omits the settings and the referenced PNG.
             with ZipFile(target, "a", compression=ZIP_DEFLATED) as archive:
                 archive.writestr(config, data)

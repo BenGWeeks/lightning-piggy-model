@@ -18,13 +18,13 @@ Adjust PupilDiameter, PupilDepth or PupilRound in the separate file. A deeper pa
 
 ## Change a dimension
 
-Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. The timeline has 131 entries and 45 user parameters. Distances are millimetres.
+Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and Back views for orientation. Distances are millimetres.
 
 | Change | Parameters and dependencies |
 |---|---|
 | Body | LengthRadius 99, HeightRadius 68, Depth 64. The eye location is fixed to the camera holder. The original sole curves use FootScale 26. |
 | Screen | GlassWidth 114.4, GlassHeight 66.8, GlassGap 0.5 and Recess 7. The bezel follows the glass. The PCB opening and plug shape are board-specific. |
-| Display mounting | MountPitchX 92 and MountPitchZ 50 drive all four holes, ribs and driver clearances. |
+| Display mounting | MountPitchX 92 and MountPitchZ 50 locate the four board standoffs. RibStart 17 sets the start of each 60° slope from the seam. WindowHeight 63.4 sets the root position. MountHead 4.7 and MountWeb 3 locate the nominal screw head relative to the board seat. |
 | USB grip | GripLength 8.6 along the cable, GripWidth 9.5 across it and GripDepth 3.8 per half. TailRadius 2.65 sets half the outlet width. Keep a shoulder between the pocket and the outlet. |
 | Case | BoltSpan 70, BoltDrop 37. Four screws are spread above and below the speaker. |
 | Display side of joint | InsertBore 5.8, InsertDepth 6, TipBore 4.5 and TipDepth 20. Both depths start at the seam. |
@@ -34,6 +34,12 @@ Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and 
 | Vents | SlotWidth 2.45 and SlotPitch 4.05. The Lightning grille sketch leaves the bolt in the wall. Check the webs after changing either value. |
 
 Recheck all purchased parts and cable paths after edits. The camera holder, coupler bay, amplifier, USB relief and trial cuts use the stock hardware coordinates.
+
+## Display mounts
+
+The four ribs rise from the window wall at 60° to the print bed. The standoffs still seat 43.85 mm from the seam. Each Ø7 driver passage narrows continuously to the Ø3.1 clearance hole through a 90° cone, from depth 39.70 to 41.65 mm. This lets each new perimeter overlap the previous layer. No stepped bridge or removable support column is needed inside the screw seat.
+
+With a 6 mm overall screw, the ideal Ø4.4–4.7 head gives 3.15–3.00 mm of nominal projection into the standoff. The [assembly checks](../Source/fit_one.py) model the screw envelope and a slim driver. The retail screw dimensions come from the [listing](https://www.amazon.co.uk/dp/B0FBMG9GWD). No supplier STEP for this screw was available. Check thread depth, head seating and rib strength on a print.
 
 ## Shell joint geometry
 

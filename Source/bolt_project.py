@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import numpy as np
 import trimesh as tm
-from prusa import block_engraving
+from prusa import block_engraving, block_inserts
 
 ROOT = Path(__file__).resolve().parents[1]
 ONE = ROOT / "One"
@@ -168,6 +168,8 @@ def project(name, profile, panel, led=False):
                 z.writestr(key, value)
         if name == "Back":
             block_engraving(staged)
+        else:
+            block_inserts(staged)
         staged.replace(target)
     print(target, flush=True)
 

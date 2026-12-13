@@ -500,14 +500,17 @@ def display():
     param("MountPitchZ", 50)
     param("MountHole", 3.1)
     param("DriverBore", 7)
-    param("MountWeb", 3)
+    param("MountWeb", 3)  # Standoff to top face of the countersunk screw
+    param("MountHead", 4.7)
+    param("RibStart", 17)
+    param("WindowHeight", 63.4)
     param("USBTravel", 7)
     param("BoltSpan", 70)
     param("BoltDrop", 37)
     panel = "Display"
     for part in (panel, "Back"):
         cmd("appearance.assign", bodies=[part], color="#ff779c")
-    rect("PCB opening", "-Depth-2", "ScreenX+1.25", 109.5, 63.4, 1.2)
+    rect("PCB opening", "-Depth-2", "ScreenX+1.25", 109.5, "WindowHeight", 1.2)
     extrude("Through window", panel, "cut", "Depth+4")
 
     def glass(name, offset, gap="GlassGap"):
@@ -564,23 +567,44 @@ def display():
             8,
         )
         cyl(f"Boss {i}", panel, "join", "Y", [x, y, z], 5.25, h)
-        cyl(
-            f"Mount {i}",
-            panel,
-            "cut",
-            "Y",
-            [x, y + "-1", z],
-            "MountHole/2",
-            "MountWeb+2",
+        # Trim just the part inside the window. Y is negative print height.
+        sign = "-" if z.startswith("-") else ""
+        edge = sign + "WindowHeight/2"
+        toe = sign + "(MountPitchZ/2-6)"
+        sketch(f"Rib angle {i}", "YZ", x + "-5.4")
+        line(
+            [
+                [1, edge],
+                ["-RibStart", edge],
+                ["-RibStart-(WindowHeight/2-MountPitchZ/2+6)*1.732050808", toe],
+                [1, toe],
+            ],
+            True,
         )
-        cyl(
-            f"Counterbore {i}",
-            panel,
-            "cut",
-            "Y",
-            [x, y + "+MountWeb", z],
-            "DriverBore/2",
-            h + "+1",
+        extrude(f"60 degree rib {i}", panel, "cut", 10.8)
+        # A 90 degree cone runs all the way to the tool bore. No flat ledge.
+        head = y + "+MountWeb"
+        section = f"Display screw profile {i}"
+        sketch(section, "XY", z)
+        line(
+            [
+                [x, y + "-1"],
+                [x + "+MountHole/2", y + "-1"],
+                [x + "+MountHole/2", head + "-(MountHead-MountHole)/2"],
+                [x + "+DriverBore/2", head + "+(DriverBore-MountHead)/2"],
+                [x + "+DriverBore/2", 1],
+                [x, 1],
+            ],
+            True,
+        )
+        finish()
+        cmd(
+            "solid.revolve",
+            name=f"Display countersink {i}",
+            sketch=section,
+            axis={"origin": [x, 0, z], "dir": [0, 1, 0]},
+            angle=360,
+            **op("cut", panel),
         )
 
 

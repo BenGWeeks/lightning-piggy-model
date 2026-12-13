@@ -133,7 +133,15 @@ for shell in (rear, face):
     check(shell, lead(3, -46.68).val(), "tail")
 check(face, plug(3, -46.68, 7).val(), "elbow travel")
 for x, z in mounts(3):
-    check(face, Y(x, -40.84, z, 42, 3).val(), "display driver")
+    check(face, Y(x, -39.69, z, 41, 3).val(), "display driver shaft")
+    check(face, Y(x, -41.01, z, 1.4, 1.8).val(), "PH1 tip envelope")
+    for radius in (2.2, 2.35):
+        # 6 mm measured from the head face, with a 90 degree included angle.
+        seat = -40.85 + radius - 2.35
+        screw = q.Solid.makeCone(radius, 1.25, radius - 1.25, (x, seat, z), (0, -1, 0))
+        check(face, screw, "display head")
+        check(face, Y(x, seat - 6, z, 6, 1.25).val(), "display thread")
+        assert face.intersect(screw.translate((0, -0.10, 0))).Volume() > 0.1
 w = (
     q.Shape.importBrep(str(args.waveshare))
     if args.waveshare.suffix == ".brep"
