@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector
 
 def build(
     root,
-    classic,
+    daddy,
     cable_group,
     camera,
     view,
@@ -31,7 +31,7 @@ def build(
     two = view in ("family", "social")
     right = Vector((0.8, -0.6, 0))
     # Use a common orthographic scale and ground plane for an honest size comparison.
-    for obj in classic:
+    for obj in daddy:
         if not two:
             obj.hide_render = True
         elif obj.parent is None:
@@ -68,6 +68,11 @@ def build(
         b.ops.object.shade_smooth_by_angle(angle=0.55)
         return part
 
+    if view == "piglet-assembly":
+        from piglet_assembly import arrange
+
+        arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber)
+        return
     yellow = mat("Piglet • lemon", (0.88, 0.70, 0.001), 0.5)
     for side, direction in (("Display", -1), ("Back", 1)):
         for tone, surface in (("Pink", pink), ("Yellow", yellow)):
@@ -80,6 +85,11 @@ def build(
             direction * (abs(Y) + 0.062),
             Z,
         )
+    if view == "piglet-back":
+        from assembly66 import shell_hardware
+
+        mesh(root / ".vendor/One/GF0668.stl", ink).location.y = -15
+        shell_hardware(False, ink, half_pitch=35.5)
     cy = -data["D"] + data["inset"]
     for name, paint in (
         ("glass", glass),
@@ -148,6 +158,10 @@ def build(
         camera.data.ortho_scale = 504
         camera.location = (-450, -600, 276)
         aim(camera, (0, 0, -5))
+    elif view == "piglet-back":
+        camera.location = (-269, 416, 135)
+        camera.data.lens = 68
+        aim(camera, (23, 0, -15))
     else:
         camera.location = (-332, -353, 155)
         camera.data.lens = 66

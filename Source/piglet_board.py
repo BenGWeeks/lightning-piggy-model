@@ -11,6 +11,17 @@ REFERENCE = "e9a717ea12152fb3983b68b0758853315f5d503b7d88bca700dc47f753cefae8"
 OUT = Path(__file__).resolve().parents[1] / ".vendor/Piglet"
 
 
+def eye_camera(path):
+    """Place the detached 2-C camera in the Piglet lens seat."""
+    return (
+        cq.importers.importStep(str(path))
+        .val()
+        .rotate((0, 0, 0), (0, 1, 0), -90)
+        .rotate((0, 0, 0), (1, 0, 0), 90)
+        .translate((-54.32, -6.86719638, -62.95))
+    )
+
+
 def extract(path):
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != REFERENCE:
@@ -36,6 +47,10 @@ def extract(path):
     (OUT / "Camera.step").write_bytes(
         header + b"\nDATA;\n" + chunk + b"ENDSEC;\nEND-ISO-10303-21;\n"
     )
+    if not eye_camera(OUT / "Camera.step").exportStl(
+        str(OUT / "Camera.stl"), tolerance=0.04, angularTolerance=0.2, relative=False
+    ):
+        raise RuntimeError("Failed to export the Piglet camera")
     s = cq.importers.importStep(str(path)).val().Solids()
     assert len(s) == 326
     hardware = [310, 311, 314, 315, 316, 317]

@@ -13,9 +13,9 @@ panel_views = ("panel", "socket", "capture", "connected", "trays")
 root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
 output_view = view
-piglet_inside = view == "piglet-inside"
+piglet_inside = view in ("piglet-inside", "piglet-speakers")
 if piglet_inside:
-    view = "inside"
+    view = view.removeprefix("piglet-")
 forehead = view in ("bolt", "plain")
 bolt = view in ("bolt", "grille", "both", "feature", "social", "family", "assembly")
 if view in ("grille", "both"):
@@ -39,6 +39,9 @@ if (
         "social",
         "family",
         "piglet",
+        "piglet-back",
+        "piglet-assembly",
+        "piglet-plate",
     )
     and view not in panel_views
 ):
@@ -47,7 +50,7 @@ back_folder = root / (".vendor/Piglet" if piglet_inside else ".vendor/One")
 lit_eye = view in ("led", "led-camera", "feature")
 if lit_eye:
     back_folder = root / ".vendor/LED"
-diagram = view == "assembly"
+diagram = view in ("assembly", "piglet-assembly")
 folder = root / "One"
 M = json.loads((folder / "design.json").read_text())
 C, D, E, H, L, inset, front, eye, portY = (
@@ -428,7 +431,7 @@ if not diagram:
         0.44,
         1,
     )
-    side = 1 if view in ("back", "led", "feature") else -1
+    side = 1 if view in ("back", "led", "feature", "piglet-back") else -1
     light((-250, side * 210, 360), 305, 240, (1, 0.84, 0.76))
     light((205, side * 215, 145), 115, 285, (0.72, 0.86, 1))
     light((60, -side * 270, 245), 430, 220, (1, 0.79, 0.69))
@@ -445,7 +448,7 @@ o = b.context.object
 s.camera = o
 o.data.lens = 66
 o.data.clip_end = 5000
-if diagram:
+if view == "assembly":
     from assembly66 import arrange
 
     assembly_coords = arrange(
@@ -510,7 +513,7 @@ if view in panel_views:
     from panel_studio import arrange
 
     arrange(view, o, shells, light, aim)
-if view == "beds":
+if view in ("beds", "piglet-plate"):
     from plates import arrange
 
     thumbnails = os.getenv("PIGGY_THUMBNAILS")
@@ -526,10 +529,11 @@ if view == "beds":
         bpyFont,
         thumbnails,
         led=bool(os.getenv("PIGGY_LED")),
+        combined=view == "piglet-plate",
     )
     if thumbnails:
         sys.exit(0)
-if view in ("family", "social", "piglet"):
+if view in ("family", "social", "piglet", "piglet-back", "piglet-assembly"):
     from piglet_studio import build
 
     build(
@@ -550,7 +554,7 @@ if view in ("family", "social", "piglet"):
         ink,
         bpyFont,
     )
-    if view != "piglet":
+    if view in ("family", "social"):
         from social import arrange
 
         arrange(o, floor, bpyFont)

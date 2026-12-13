@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.lightningpiggy.com/">Lightning Piggy</a> ·
-  <a href="One/">Classic v2</a> ·
+  <a href="One/">Classic v2 Daddy</a> ·
   <a href="Piglet/">Classic v2 Piglet</a> ·
   <a href="BOM.md">Bill of materials</a> ·
   <a href="BOM.md#where-to-buy-in-the-uk">UK suppliers</a> ·
@@ -15,20 +15,26 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-[![Lightning Piggy • Classic v2 with a 4.3-inch ESP32-P4 and Classic v2 Piglet with a 2-inch ESP32-S3, shown at the same scale](Renders/One-family.png)](Renders/One-family.png)
+[![Lightning Piggy • Classic v2 Daddy with a 4.3-inch ESP32-P4 and Classic v2 Piglet with a 2-inch ESP32-S3, shown at the same scale](Renders/One-family.png)](Renders/One-family.png)
 
 Choose your [Lightning Piggy](https://www.lightningpiggy.com/) by screen size. Both pigs have curved feet, an integrated speaker grille and a detachable pink USB-C tail. The Piglet has taller ears relative to its body and keeps the full-size pupils.
 
 | Model | Waveshare display | Snout to rump × width × height | Files |
 |---|---|---|---|
-| [Classic v2](One/) | ESP32-P4 · 4.3″ | 207 × 126 × 144 mm | [PLA projects](One/PrusaSlicer/) · [Build guide](BUILD.md) |
-| [Classic v2 Piglet](Piglet/) | ESP32-S3 · 2″ | 145 × 98 × 114 mm | [PLA projects](Piglet/PrusaSlicer/) · [Prototype guide](Piglet/#assembly) |
+| [Classic v2 Daddy](One/) | ESP32-P4 · 4.3″ | 207 × 126 × 144 mm | [PLA projects](One/PrusaSlicer/) · [Build guide](BUILD.md) |
+| [Classic v2 Piglet](Piglet/) | ESP32-S3 · 2″ | 145 × 98 × 114 mm | [One MK3S+ plate](Piglet/PrusaSlicer/Piglet-PLA.3mf) · [Prototype guide](Piglet/#assembly) |
 
 The **Piglet** takes up 46% less desk space, measured by the enclosing rectangle without the cable. It accepts the same 66 mm and 40 mm speakers. Sound requires an external amplifier on the S3. The [Piglet shopping list](BOM.md#classic-v2-piglet) covers the different display screws, amplifier and optional OV5640 eye.
 
-Every build uses the **Pimoroni CAB0909 USB-C extension**. The pink tail unplugs at the pig. Two printed trays hold the socket when the case closes. Print the [socket trial and both trays](One/USB.md) first. The fit still needs testing with the real extension and your external plug.
+Every build uses the **Pimoroni CAB0909 USB-C extension**. The pink tail unplugs at the pig. Two printed trays hold the socket when the case closes. Check the [socket trial](One/USB.md) before printing the shells. The fit still needs testing with the real extension and your external plug.
 
-## Classic v2
+## Classic v2 Piglet
+
+[![Classic v2 Piglet exploded assembly with the 66 mm speaker, I²S amplifier and optional OV5640 eye](Renders/One-piglet-assembly.png)](Renders/One-piglet-assembly.png)
+
+The [single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 21 min and 280 g** for the 66 mm build. The 40 mm driver needs a separate adapter and strap. See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
+
+## Classic v2 Daddy
 
 The following plates, wiring and exploded view cover the **4.3-inch P4**. For the 2-inch S3, use the [Piglet guide](Piglet/).
 

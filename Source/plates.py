@@ -20,6 +20,7 @@ def arrange(
     fonts,
     thumb_dir=None,
     led=False,
+    combined=False,
 ):
     scene = b.context.scene
     for obj in list(scene.objects):
@@ -39,6 +40,32 @@ def arrange(
     pink.node_tree.nodes["Principled BSDF"].inputs["Normal"].links[0].from_node.inputs[
         "Strength"
     ].default_value = 0
+    if combined:
+        from piglet_plate import PARTS
+
+        cube((0, 0, -2.5), (250, 210, 5), bed, 2)
+        for k in range(-12, 13):
+            cube((k * 10, 0, 0), (0.22, 202, 0.03), grid)
+        for k in range(-10, 11):
+            cube((0, k * 10, 0), (242, 0.22, 0.03), grid)
+        for name, x, y, rotate in PARTS:
+            folder = "One" if name in ("Tray", "Pupil") else "Piglet"
+            b.ops.wm.stl_import(filepath=str(root / folder / "Print" / (name + ".stl")))
+            part = b.context.object
+            centre = sum((Vector(v) for v in part.bound_box), Vector()) / 8
+            part.rotation_euler.z = math.pi / 2 if rotate else 0
+            centre = part.rotation_euler.to_matrix() @ centre
+            part.location = (x - 125 - centre.x, y - 105 - centre.y, 0)
+            part.data.materials.append(pink)
+            b.ops.object.shade_smooth_by_angle(angle=0.55)
+        light((-125, -140, 300), 170, 220, (1, 0.85, 0.78), (0, 0, 0))
+        light((120, 180, 210), 110, 190, (0.68, 0.8, 1), (0, 0, 0))
+        camera.data.type = "ORTHO"
+        camera.data.ortho_scale = 276
+        camera.location = (0, -220, 720)
+        aim(camera, (0, 0, 5))
+        scene.render.resolution_y = round(scene.render.resolution_x * 0.81)
+        return
     pieces = []
     names = (
         (

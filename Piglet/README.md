@@ -2,11 +2,13 @@
 
 [SolidCraft](Piglet.sc) · [STEP for SolidWorks](Piglet.step) · [STLs](Print/) · [PLA projects](PrusaSlicer/) · [Two-colour files](Bolt/) · [Shopping list](../BOM.md#classic-v2-piglet)
 
-[![Piglet with its two-inch landscape screen, full-size black pupils and detachable tail](../Renders/One-piglet.png)](../Renders/One-piglet.png)
+| Display side | Speaker side |
+|---|---|
+| [![Piglet with its two-inch screen and detachable tail](../Renders/One-piglet.png)](../Renders/One-piglet.png) | [![Piglet with the yellow bolt set into the grille](../Renders/One-piglet-back.png)](../Renders/One-piglet-back.png) |
 
 **Prototype for the [Waveshare ESP32-S3-Touch-LCD-2-C, SKU 29668](https://www.waveshare.com/esp32-s3-touch-lcd-2.htm?sku=29668).** The screen graphic is illustrative. This release covers the enclosure. Firmware, camera extension, audio and a physical build still need testing. Start with two black pupils.
 
-The shell measures **145 × 97.6 × 114.0 mm** from snout to rump, display to grille and soles to ear tips. It is 30% shorter than the [4.3-inch Classic v2](../One/). The ears stand taller relative to the body, the eye domes are 41 mm across and the pupils retain the full 10 mm openings. The two halves mate only with each other.
+The shell measures **145 × 97.6 × 114.0 mm** from snout to rump, display to grille and soles to ear tips. It is 30% shorter than the [4.3-inch Classic v2 Daddy](../One/). The ears stand taller relative to the body, the eye domes are 41 mm across and the pupils retain the full 10 mm openings. The two halves mate only with each other.
 
 ## Packing the Piglet
 
@@ -20,11 +22,19 @@ Use a box measuring **120 × 150 × 100 mm inside**. Unplug the external tail. L
 
 These are nominal CAD clearances before print tolerances, packaging and any liner. A 90 mm lid height is too shallow. Allow a larger box for protective padding.
 
-Print both halves and the key from the same revision. The 145 mm Piglet moves the four shell screws to a 70 × 71 mm pattern and shortens the camera key. Keep the Classic USB trays, pupils and speaker hardware at 100%.
+Print both halves and the key from the same revision. The 145 mm Piglet moves the four shell screws to a 70 × 71 mm pattern and shortens the camera key. Keep the shared USB trays, pupils and speaker hardware at 100%.
 
 ## Print list
 
-Open each 3MF as a **project** at 100%. The single-colour plates use an Original Prusa MK3S/+, 0.4 mm nozzle, PLA and 0.20 mm layers. Shells print seam down with three walls, 10% infill and snug supports from the bed. Check the supports around the bezel and eye in preview. Print one shell per plate.
+Open each 3MF as a **project** at 100%. The single-colour plates use an Original Prusa MK3S/+, 0.4 mm nozzle, PLA and 0.20 mm layers. Shells print seam down with three walls, 10% infill and snug supports from the bed. Check the supports around the bezel and eye in preview. Keep the saved layout when slicing the combined project.
+
+**One MK3S+ print** · [Piglet-PLA.3mf](PrusaSlicer/Piglet-PLA.3mf) · **279.54 g · 19 h 21 min** in PrusaSlicer 2.9.4. This eight-piece plate covers the 66 mm build. Choose two pupils or one pupil and the camera cradle and key during assembly. Paint the pupils black or print them separately in black PLA. For the 40 mm speaker, also print the adapter and strap below.
+
+[![Both shells seam down, two pupils, two USB trays, a sliding key and a camera cradle on the MK3S+ bed](../Renders/One-piglet-plate.png)](../Renders/One-piglet-plate.png)
+
+### Individual plates
+
+Use these projects to print parts separately or in different colours.
 
 | Quantity | Project | PrusaSlicer 2.9.4 estimate |
 |---|---|---:|
@@ -32,12 +42,16 @@ Open each 3MF as a **project** at 100%. The single-colour plates use an Original
 | 1 | [Back with integral grille](PrusaSlicer/Piglet-Back.3mf) | 140 g · 9 h 59 min |
 | 1 plate | [Both USB trays](../One/PrusaSlicer/Piggy-Tray.3mf) | 4.65 g · 27 min |
 | 2, or 1 with camera | [Black pupil](../One/PrusaSlicer/Piggy-Pupil.3mf) | Print one per eye without a lens |
-| 1 each for 40 mm only | [Adapter](../One/PrusaSlicer/Piggy-Adapter.3mf) and [strap](../One/PrusaSlicer/Piggy-Strap.3mf) | Reuse the Classic prints |
+| 1 each for 40 mm only | [Adapter](../One/PrusaSlicer/Piggy-Adapter.3mf) and [strap](../One/PrusaSlicer/Piggy-Strap.3mf) | Reuse the shared prints |
 | 1 each for camera only | [OV5640 cradle](PrusaSlicer/Piglet-Cradle.3mf) and [key](PrusaSlicer/Piglet-Key.3mf) | 3.20 g · 23 min combined |
 
 For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Display.3mf) and [MMU3 back](Bolt/Back.3mf). Allow roughly 300 g of PLA and 22 hours including purges. Load pink in slot 1 and yellow in slot 2. Keep the two yellow islands on the back together. If using the [split STLs](Bolt/), import both colours of each half as a single multipart object with a shared origin. The single-colour option has a smooth forehead and a lightning silhouette in the vents.
 
 ## Assembly
+
+[![Exploded Classic v2 Piglet with GF0668, amplifier, USB trays, brass inserts, S3 display and enlarged OV5640 parts](../Renders/One-piglet-assembly.png)](../Renders/One-piglet-assembly.png)
+
+The diagram shows the 66 mm build. The optional eye parts below it are enlarged four times. The USB moulding and speaker leads are illustrative. See the steps below for the gasket, amplifier mounting hardware, power and signal wiring, and camera extension.
 
 [![Piglet mating faces with the back on the left and the display, brass inserts and OV5640 slot on the right](../Renders/One-piglet-inside.png)](../Renders/One-piglet-inside.png)
 
@@ -45,10 +59,16 @@ For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Di
 2. **Prepare the shells.** Remove support, clear all 22 vents and check both seam planes meet without rocking. Fit [four M4 inserts](../BUILD.md#shell-inserts) flush in the display half. The Ø5.8 × 6 mm pockets continue into screw-tip reliefs. Fit Ø9.6 × 4 mm black pupils level with each lip using small dots of flexible adhesive on the sides. Keep the display-side eye clear for a camera.
 3. **Fit the display from outside.** With the snout on your left, orient the USB-C socket towards the tail. The 58.8 × 37.1 mm cover has a nominal 0.45 mm perimeter gap. Support the frame and start all four M2 × 4 mm countersunk screws from the seam. The post pattern is 42.2 × 29 mm. Check that the 90° heads sit flush, the nominal 1.7 mm protrusion engages the threads and no screw bottoms out. Tighten gently in diagonal pairs. Stop if glass lifts or a rib spreads.
 4. **Fit the optional camera** before the power lead covers the wiring bay. Follow the [camera checks](#optional-camera) below.
-5. **Install the speaker from the seam.** Use the Classic [66 mm hardware](../BUILD.md#66-mm-direct-mount) for Same Sky GF0668 or the trial Sourcing Map SM66. For Adafruit 3968 use the [40 mm adapter and strap](../BUILD.md#40-mm-adapter-mount). Check gasket compression and cone travel. The 25 mm reference speaker leaves zero space for a magnet pad. Add equal spacer washers under the posts for that depth and verify screw engagement. Measure the real driver first.
+5. **Install the speaker from the seam.** Use the shared [66 mm hardware](../BUILD.md#66-mm-direct-mount) for Same Sky GF0668 or the trial Sourcing Map SM66. For Adafruit 3968 use the [40 mm adapter and strap](../BUILD.md#40-mm-adapter-mount). Check gasket compression and cone travel. The 25 mm reference speaker leaves zero space for a magnet pad. Add equal spacer washers under the posts for that depth and verify screw engagement. Measure the real driver first.
 6. **Connect sound.** For every Piglet speaker fit one [MAX98357A](https://www.adafruit.com/product/3006) in the rectangular pocket on 3 mm insulating spacers. Run the driver pair to the two amplifier output terminals. Connect VIN and ground to a compatible supply with a common ground to the S3. Connect BCLK, LRC and DIN to three available S3 outputs configured for I²S clock, word select and data. Check the [board revision and schematic](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2), camera pin use, header clearance and supply capacity before soldering. The P4 H4 speaker harness and GPIO48 LED instructions apply only to the larger pig. No S3 pin assignment has been bench tested.
 7. **Route USB-C.** Insert the right-angle plug with power disconnected. Run a relaxed loop towards the snout in the bay behind the display, then return to the tail at the seam. [Capture the socket between the two trays](../One/USB.md#install) without the supplied panel screws. Check for pinched wires, full insertion both ways and strain on the board socket. Keep the speaker leads and camera ribbon clear of the loop and seam.
 8. **Close the shell.** Check the seam meets by hand. Start four M4 × 50 mm countersunk screws from the grille side. Tighten evenly without drawing a gap closed by force. Check all four feet, plug retention, touch response, audio and heat under load.
+
+### Speaker options
+
+[![Internal mounts for the 66 mm Same Sky GF0668 and the 40 mm Adafruit 3968 with its adapter and strap](../Renders/One-piglet-speakers.png)](../Renders/One-piglet-speakers.png)
+
+Both options use the same grille half and a separate MAX98357A amplifier. Check the gasket and any spacers on the real hardware before tightening the strap.
 
 ## Optional camera
 
@@ -60,13 +80,13 @@ With power off, seat the camera in the black cradle, lens towards the snout and 
 
 ## Verification
 
-The STEP has eight solids. The checks rotate each STL reference to its print orientation and compare both surfaces to within 0.12 mm at mesh vertices. The camera check sweeps separate bounding boxes for the housing and flex through the entry slot and the entire 9 mm seating stroke. The two trays, adapter and strap match the Classic parts after translation. The [fit check](../Source/check_piglet.py) tests the speaker envelope, pilots, shell screws, USB gauges, board parts, camera, cradle and key. The reference assembly comes from [Waveshare's 2-C archive](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2-C.rar). The supplier geometry stays local. STEP imports into SolidWorks as solids without feature history.
+The STEP has eight solids. The checks rotate each STL reference to its print orientation and compare both surfaces to within 0.12 mm at mesh vertices. The camera check sweeps separate bounding boxes for the housing and flex through the entry slot and the entire 9 mm seating stroke. The two trays, adapter and strap match the Daddy parts after translation. The [fit check](../Source/check_piglet.py) tests the speaker envelope, pilots, shell screws, USB gauges, board parts, camera, cradle and key. The reference assembly comes from [Waveshare's 2-C archive](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2-C.rar). The supplier geometry stays local. STEP imports into SolidWorks as solids without feature history.
 
-The [USB route check](../Source/piglet_route.py) samples two example lengths of free jacket, 189 and 195 mm, at Ø5 mm with a minimum centreline radius of 15.6 mm. Both are assumptions for a nominal 25 cm extension. Measure the flexible length between mouldings. A full 250 mm of flexible jacket, simultaneous routing with the camera extension, and the actual socket and elbow still need checking. The [Classic trial](../One/USB.md) checks the connector interface only. Make sure the moulded neck clears the speaker basket and the end of the strap when closing the halves.
+The [USB route check](../Source/piglet_route.py) samples two example lengths of free jacket, 189 and 195 mm, at Ø5 mm with a minimum centreline radius of 15.6 mm. Both are assumptions for a nominal 25 cm extension. Measure the flexible length between mouldings. A full 250 mm of flexible jacket, simultaneous routing with the camera extension, and the actual socket and elbow still need checking. The [USB trial](../One/USB.md) checks the connector interface only. Make sure the moulded neck clears the speaker basket and the end of the strap when closing the halves.
 
 ## Rebuild
 
-Use the [Classic toolchain](../One/#rebuild) from the repository root. Edit [design.json](design.json) and the Piglet features in [solidcraft_build.py](../Source/solidcraft_build.py). Generate the new pair in a scratch directory. After inspection copy both native and STEP files into this directory before regenerating the other files.
+Use the [shared toolchain](../One/#rebuild) from the repository root. Edit [design.json](design.json) and the Piglet features in [solidcraft_build.py](../Source/solidcraft_build.py). Generate the new pair in a scratch directory. After inspection copy both native and STEP files into this directory before regenerating the other files.
 
     work=$(mktemp -d)
     python Source/solidcraft_build.py --piglet --save "$work/Piglet.sc" --cache > "$work/build.json"
@@ -76,6 +96,7 @@ Use the [Classic toolchain](../One/#rebuild) from the repository root. Edit [des
     solidcraft-cli run "$work/export.json" --in Piglet/Piglet.sc --results
     python Source/forehead.py --piglet Piglet/Piglet.step
     python Source/prusa.py --piglet
+    python Source/piglet_plate.py
     python Source/bolt_project.py --piglet ~/.config/PrusaSlicer/vendor/PrusaResearch.ini
     python Source/check_piglet.py
     python Source/piglet_route.py
@@ -86,10 +107,14 @@ For the supplier checks, extract the archive and set BOARD to the path of ESP32-
     python Source/piglet_board.py "$BOARD"
     python Source/check_piglet.py --board "$BOARD" --camera .vendor/Piglet/Camera.step
 
-For Blender, also prepare the [Classic render assets](../One/#hardware-and-renders). Run these in the Blender Python environment. To refresh the project previews, pass the thumbnails directory as the value of the Prusa exporter’s --images option and rerun the MMU exporter.
+For Blender, also prepare the [Daddy render assets](../One/#hardware-and-renders). Run these in the Blender Python environment. To refresh the project previews, pass the thumbnails directory as the value of the Prusa exporter’s --images option and rerun the MMU exporter. Run `python Source/piglet_plate.py` last to embed the new combined plate preview.
 
     python Source/studio.py piglet 1500 7
+    python Source/studio.py piglet-back 1500 8
     python Source/studio.py piglet-inside 1600 6
+    python Source/studio.py piglet-speakers 1600 6
+    python Source/studio.py piglet-assembly 2400 8
+    python Source/studio.py piglet-plate 1200 5
     python Source/studio.py family 2000 8
     python Source/studio.py social 1280 6
     mkdir -p "$work/thumbs"

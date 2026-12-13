@@ -44,7 +44,7 @@ mini = args.piglet
 if mini and not args.finish_only:
     args.bolt_grille = True
 if mini and (args.wide_cradle or args.pupil):
-    parser.error("Use the dedicated OV5640 cradle and shared Classic pupil")
+    parser.error("Use the dedicated OV5640 cradle and shared pupil")
 if args.bolt_grille and (args.pupil or args.wide_cradle or args.finish_only):
     parser.error("The lightning grille requires a shell build")
 if args.pupil and (args.wide_cradle or args.finish_only):

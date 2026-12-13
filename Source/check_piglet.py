@@ -170,7 +170,7 @@ for x in [-35, 35]:
         clear(display, Y(x, -11, z, 11, 2).val(), "M4 tip")
         clear(back, Y(x, 0, z, 38, 2).val(), "M4 shank")
         assert back.isInside((x + 4.5, 39.95, z))
-# Same 66 mm gauge and same 40 mm adapter as the Classic, 15 mm further in.
+# Same 66 mm gauge and same 40 mm adapter as Daddy, 15 mm further in.
 clear(back, swept_frame().translate((0, -15, 0)), "66 mm speaker envelope")
 for part in (adapter, strap):
     clear(back, part, "40 mm hardware")
@@ -218,12 +218,9 @@ if args.board:
         clear(display, body, f"S3 part {i}")
 if args.camera:
     # CAMER coordinates in the 2-C mechanical archive. Transform the lens axis to -X.
-    cam = (
-        read(args.camera)
-        .rotate((0, 0, 0), (0, 1, 0), -90)
-        .rotate((0, 0, 0), (1, 0, 0), 90)
-        .translate((-54.32, -6.86719638, -62.95))
-    )
+    from piglet_board import eye_camera
+
+    cam = eye_camera(args.camera)
     for shape, label in [(carrier, "cradle"), (display, "shell"), (key, "key")]:
         clear(cam, shape, "OV5640 " + label)
     swept_camera(cam, display)

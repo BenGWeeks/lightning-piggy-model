@@ -61,7 +61,7 @@ def arrange(camera, floor, fonts):
     title("Piggy", 775, 83, 92, pink)
     bolt(885, 23, 0.58, amber)
     for x, name, screen in [
-        (359, "Classic v2", "4.3″   /   ESP32-P4"),
+        (359, "Classic v2 Daddy", "4.3″   /   ESP32-P4"),
         (892, "Classic v2 Piglet", "2″   /   ESP32-S3"),
     ]:
         title(name, x, 584, 45, white)

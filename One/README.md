@@ -1,4 +1,4 @@
-# Lightning Piggy Classic v2
+# Lightning Piggy Classic v2 Daddy
 
 [SolidCraft 0.61](Piggy.sc) · [STEP for SolidWorks](Piggy.step) · [Print STLs](Print/) · [PLA projects](PrusaSlicer/) · [Build guide](../BUILD.md)
 

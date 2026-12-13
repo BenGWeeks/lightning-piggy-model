@@ -138,7 +138,10 @@ def arrange(
         return
 
     shell = shells[1]
-    for x in (-110, 116):
+    offset = -15 if piglet else 0
+    if piglet:
+        camera.data.ortho_scale = 368
+    for x in (-85, 92) if piglet else (-110, 116):
         obj = shell.copy()
         obj.hide_render = False
         obj.location = (x, 0, 0)
@@ -146,25 +149,28 @@ def arrange(
         direct = x < 0
         mesh(
             "One/GF0668.stl" if direct else "One/3968.stl",
-            (x, 0, 0),
+            (x, offset, 0),
             driver,
         )
         for dx in (-26.1, 26.1):
             for z in (-26.1, 26.1):
-                screw(x + dx, 48 if direct else 46, z)
+                screw(x + dx, offset + (48 if direct else 46), z)
         if not direct:
-            mesh("One/Adapter.stl", (x, 0, 0), baffle)
-            mesh("One/Strap.stl", (x, 0, 0), accent)
-            mesh("One/Amplifier.stl", (x, 0, 0), copper)
+            mesh("One/Adapter.stl", (x, offset, 0), baffle)
+            mesh("One/Strap.stl", (x, offset, 0), accent)
             for dx in (-28, 28):
-                screw(x + dx, 15.5, 0)
+                screw(x + dx, offset + 15.5, 0)
+            if not piglet:
+                cube((x, 19.5, 0), (13, 2, 8), rubber, 0.6)
+        if piglet or not direct:
+            amp_x = x - 2 if piglet else x
+            mesh("One/Amplifier.stl", (amp_x, 0, 0), copper)
             for dx in (46.15, 58.85):
-                screw(x + dx, 7.43, -8.49, 1.85)
-            cube((x, 19.5, 0), (13, 2, 8), rubber, 0.6)
+                screw(amp_x + dx, 7.43, -8.49, 1.85)
         label(
             x - 3,
-            92,
-            11,
+            74 if piglet else 92,
+            10 if piglet else 11,
             "Back half   /   66 mm GF0668"
             if direct
             else "Back half   /   40 mm Adafruit 3968",
@@ -172,11 +178,19 @@ def arrange(
         )
         label(
             x - 3,
-            -94,
+            -74 if piglet else -94,
             7.7,
-            "Four screws through the mounting ears"
+            (
+                "Direct mount and amplifier"
+                if piglet
+                else "Four screws through the mounting ears"
+            )
             if direct
-            else "Adapter, padded strap and amplifier",
+            else (
+                "Adapter, strap and amplifier"
+                if piglet
+                else "Adapter, padded strap and amplifier"
+            ),
             mint,
         )
         light((x - 52, -255, 120), 108, 145, (1, 0.84, 0.74), (x, 40, 0))

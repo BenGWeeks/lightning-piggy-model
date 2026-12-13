@@ -252,7 +252,7 @@ if __name__ == "__main__":
     parser.add_argument("--piglet", action="store_true")
     args = parser.parse_args()
     if args.piglet and args.led:
-        parser.error("The LED back is only available for Classic v2")
+        parser.error("The LED back is only available for Classic v2 Daddy")
     generate(
         args.cli,
         args.source,

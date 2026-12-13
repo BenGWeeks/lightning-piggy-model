@@ -1,4 +1,4 @@
-# Building Lightning Piggy Classic v2
+# Building Lightning Piggy Classic v2 Daddy
 
 This guide covers the **4.3-inch ESP32-P4**. Use the [Classic v2 Piglet guide](Piglet/) for the 2-inch S3, its mounting screws and audio wiring.
 

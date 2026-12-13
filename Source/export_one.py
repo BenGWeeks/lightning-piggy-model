@@ -28,7 +28,7 @@ for folder, bed in [(output / "Print", True), (root / ".vendor" / name_root, Fal
     folder.mkdir(exist_ok=True, parents=True)
     for name in parts:
         if args.piglet and bed and name in ("Adapter", "Strap"):
-            continue  # unchanged Classic prints
+            continue  # shared prints
         if not bed and name == "Pupil":
             continue  # Reuse the print mesh in both eyes
         if bed and name in ("Lower", "Upper"):
