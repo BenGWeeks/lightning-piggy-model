@@ -91,6 +91,14 @@ Use the same **Ruthex RX-M3x5.7** insert in both pigs. Buy **four for a 66 mm dr
 
 Use M3 × 0.5 pan-head machine screws measured under the head. The links below are Amazon UK searches. Verify the screw length, Ø6.2 mm maximum head and actual ear thickness. Older Ø2.6 mm pilot backs take their original plastic screws.
 
+## Speaker gaskets
+
+Choose **one flat foam ring** for either pig. Print the [A4 cutting guide](One/Gaskets.pdf) at actual size and measure the 100 mm scale bar. The [SVG](One/Gaskets.svg) uses millimetres. Both rings are 1.5 mm wide. Cut the inside first and centre the ring on the fixed speaker rim.
+
+Start with 2 mm soft closed-cell foam including any adhesive. Aim for about 1.5 mm installed. Test a scrap under light pressure before cutting. [Black A4 EVA](https://www.amazon.co.uk/dp/B0074GOFRW) and [self-adhesive EVA](https://www.amazon.co.uk/dp/B0C24888Y6) are Amazon UK trial options. Stock, softness and compression are unverified. Stop if the frame bows, the seal lifts or the foam touches the moving surround.
+
+The GF0668 CAD rim spans Ø60–64 mm and the shell opening is Ø60.2 mm. The Adafruit 3968 CAD rim spans Ø36–40 mm and its adapter opening is Ø35 mm. The patterns allow for these edges when centred. Check the actual driver before cutting, especially the SM66. Neither seat has a retaining groove for a round O-ring.
+
 ## 66 mm direct mount
 
 Choose **one** 8 Ω driver. Both use the onboard amplifier and the same wiring on Classic v2 Daddy. On Piglet, connect either driver to the external amplifier. The power rating describes what the driver can handle. Loudness at a given volume setting depends on sensitivity and the enclosure. No comparable sensitivity measurement was available for the Amazon driver.
@@ -102,7 +110,7 @@ Choose **one** 8 Ω driver. Both use the onboard amplifier and the same wiring o
 | 1 alternative | [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX) · Amazon UK, pack of two | 8 Ω, 5 W rated, 33 mm high, Ø37.5 mm magnet. Marked SM66 on the back. [Check the ears and washers](BUILD.md#66-mm-direct-mount) before printing either shell. |
 | 4 | [M3 × 10 mm pan-head machine screws](https://www.amazon.co.uk/s?k=M3+x+10mm+pan+head+machine+screw+DIN+7985) | Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
 | 4 | Compliant ear washers | Ø3.6 mm clearance, about Ø7.5 mm outside. For GF0668 allow **2.5 mm compressed** with the 1.5 mm rim gasket. For SM66 add the measured ear setback to the compressed rim thickness. |
-| 1 | Soft rim gasket | GF0668 starting size Ø60.4 mm inside, Ø64.8 mm outside, about 1.5 mm compressed. Size to the fixed rim of your driver. |
+| 1 | [Soft rim gasket](#speaker-gaskets) | GF0668 Ø63.6 mm outside × Ø60.6 mm inside, about 1.5 mm compressed. Measure the SM66 separately. |
 | 1 | **Two-wire speaker harness** with a 2-pin locking GH 1.25 mm plug | Board SPK / H4 to the speaker tabs. Allow about 220 mm including slack, then check against the assembled route. |
 | 2 | Short heat-shrink sleeves | Insulate the two speaker terminations separately. Mark the positive wire. |
 
@@ -119,7 +127,7 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 | 4 | [M3 × 12 mm pan-head machine screws](https://www.amazon.co.uk/s?k=M3+x+12mm+pan+head+machine+screw+DIN+7985) | Adapter to shell. Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
 | 2 | [M3 × 35 mm pan-head machine screws](https://www.amazon.co.uk/s?k=M3+x+35mm+pan+head+machine+screw+DIN+7985) | Strap to adapter. Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
 | 1 set | [Amplifier fasteners](#amplifier-fasteners) | Count once per amplifier. |
-| 1 | Soft rim gasket | Ø35.2 mm inside, Ø39.6 mm outside, about 1.5 mm compressed. |
+| 1 | [Soft rim gasket](#speaker-gaskets) | Ø39.6 mm outside × Ø36.6 mm inside, about 1.5 mm compressed. |
 | 1 | Compliant magnet pad | Adafruit lists 20 mm height. The reference STEP is 25 mm deep. Measure the driver and strap gap first. Keep any vent clear. |
 | 2 if needed | Matching strap spacer washers | For a 25 mm deep driver, provide room for the pad and check screw engagement. |
 
