@@ -46,13 +46,15 @@ def extract(path):
         ("bits", [i for i in range(3, 324) if i not in hardware]),
     ]:
         group = cq.Compound.makeCompound([s[i] for i in idx])
-        group.exportStl(
-            str(OUT / (name + ".stl")),
+        target = OUT / (name + ".stl")
+        if not group.exportStl(
+            str(target),
             tolerance=0.04,
             angularTolerance=0.2,
             relative=False,
             parallel=False,
-        )
+        ):
+            raise RuntimeError(f"Failed to export {target}")
 
 
 if __name__ == "__main__":

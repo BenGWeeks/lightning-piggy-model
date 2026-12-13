@@ -135,14 +135,14 @@ def build(
     ]
     sp.bezier_points.add(len(coords) - 1)
     for pt, pos in zip(sp.bezier_points, coords, strict=True):
-        pt.co = pos
+        pt.co = (pos[0] - 12, pos[1], pos[2] + (8 if pos[2] < -50 else 0))
         pt.handle_right_type = pt.handle_left_type = "AUTO"
     curve.materials.append(rubber)
     scene.collection.objects.link(b.data.objects.new("Piglet USB tail", curve))
     for ob in set(scene.objects) - prior:
-        ob.location.z -= 8
+        ob.location.z -= 16
         if two:
-            ob.location += right * 100
+            ob.location += right * 91
     if two:
         camera.data.type = "ORTHO"
         camera.data.ortho_scale = 504
@@ -150,5 +150,5 @@ def build(
         aim(camera, (0, 0, -5))
     else:
         camera.location = (-332, -353, 155)
-        camera.data.lens = 61
-        aim(camera, (18, 0, -8))
+        camera.data.lens = 66
+        aim(camera, (18, 0, -17))

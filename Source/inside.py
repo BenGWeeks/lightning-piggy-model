@@ -101,7 +101,7 @@ def arrange(
                 white,
             )
             for dx in (-35, 35):
-                for z in (-37, 37):
+                for z in (-35.5, 35.5) if piglet else (-37, 37):
                     if x > 0:
                         brass_insert(x + dx, 3, z, brass)
                     # Thin outlines float in front of the seam without filling holes.
@@ -120,7 +120,7 @@ def arrange(
             light((x + 63, -155, -40), 30, 118, (0.66, 0.81, 1), (x, 42, 0))
         # The cradle enters from the seam at this slot. The pupil is around
         # the corner, so it cannot be seen from the direction of this view.
-        arrow = 174 if piglet else 190
+        arrow = 163 if piglet else 190
         label(arrow + 2, 63, 7.3, "OV5640 entry" if piglet else "Camera entry", white)
         for a, end in [
             ((arrow, 56), (arrow, 37)),

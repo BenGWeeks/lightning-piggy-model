@@ -163,11 +163,14 @@ def form():
         sections.append(name)
         sketch(name, "XZ", f"-Depth*{t}")
         radius = (1 - 0.18 * t**2 - 0.82 * t**4) ** 0.25 if t < 1 else 0.185
+        if mini and t < 1:
+            # Full shoulders leave material behind the four screw heads.
+            radius = (1 - 0.1 * t**2 - 0.9 * t**6) ** 0.25
         pts = []
         for i in range(40):
             a = math.tau * i / 40
             x, z = math.cos(a), math.sin(a)
-            n = 2.52
+            n = 2.7 if mini else 2.52
             r = radius * (abs(x) ** n + abs(z) ** n) ** (-1 / n)
             pts.append([f"LengthRadius*{x * r:.10f}", f"HeightRadius*{-z * r:.10f}"])
         cmd("sketch.spline.fit_point", points=pts, periodic=True)
@@ -390,8 +393,8 @@ def socket_tail():
             body + " socket stem",
             body,
             "cut",
-            [49 if mini else 55, -9, "TailHeight-6.5"],
-            face + ("-63" if mini else "-69"),
+            [37 if mini else 55, -9, "TailHeight-6.5"],
+            face + ("-51" if mini else "-69"),
             18,
             13,
         )
@@ -404,7 +407,15 @@ def socket_tail():
             34.5,
             17.5,
         )
-    box("Loop return", "Back", "cut", [38, -1, "TailHeight-11"], 20, 5, 16)
+    box(
+        "Loop return",
+        "Back",
+        "cut",
+        [26 if mini else 38, -1, "TailHeight-11"],
+        20,
+        5,
+        16,
+    )
 
     def slot(body, name, start, length, w, h):
         box(
@@ -484,11 +495,11 @@ def piglet_display():
             extrude("Glass seat", "Display", "cut", 10)
     loft("Flared bezel", "Display", "cut", ["Inner bezel", "Outer bezel"])
     # Cavity beneath board for the extension service loop and flex coupler.
-    box("Cable bay", "Display", "cut", [-50, -32, -28.5], 102, 33, 57)
+    box("Cable bay", "Display", "cut", [-48, -26, -28.5], 96, 27, 57)
     box("Elbow travel", "Display", "cut", [24.75, glass + "+1.5", -7.5], 23, 52, 15)
-    box("Tail return", "Display", "cut", [45, -14, -4], 16, 15, 21)
+    box("Tail return", "Display", "cut", [33, -14, -4], 16, 15, 21)
     socket_tail()
-    shell_joints([(x, z) for x in [-35, 35] for z in [-37, 37]])
+    shell_joints([(x, z) for x in [-35, 35] for z in [-35.5, 35.5]])
     seat = glass + "+9.7"
     for i, (x, z) in enumerate(
         [
@@ -562,20 +573,20 @@ def piglet_camera():
         box(n, body, mode, [a, c, e], b - a, d - c, f - e)
 
     for name, dims in [
-        ("Cradle entry", (-70.3, -57, ey - 7.1, 1, ez - 6.8, ez + 6.8)),
-        ("Camera seat", (-78.8, -64, ey - 6.85, ey + 6.85, ez - 6.8, ez + 6.8)),
-        ("Flex throat", (-74, -57, ey - 7.6, 1, 10, ez - 6.6)),
-        ("Coupler bay", (-72, -47, ey - 8.1, 1, -12, 12)),
-        ("Ribbon space", (-57, -47, -31, 1, -10, 12)),
+        ("Cradle entry", (-59.8, -46.5, ey - 7.1, 1, ez - 6.8, ez + 6.8)),
+        ("Camera seat", (-68.3, -53.5, ey - 6.85, ey + 6.85, ez - 6.8, ez + 6.8)),
+        ("Flex throat", (-63.5, -46.5, ey - 7.6, 1, 7, ez - 6.6)),
+        ("Coupler bay", (-61.5, -47, ey - 8.1, 1, -12, 10)),
+        ("Ribbon space", (-50, -41, -30, 1, -10, 10)),
     ]:
         block(name, "Display", "cut", *dims)
-    cyl("Open pupil", "Display", "cut", "X", [-86, ey, ez], 5, 9)
+    cyl("Open pupil", "Display", "cut", "X", [-75.5, ey, ez], 5, 9)
     block(
         "Sensor carrier",
         "Cradle",
         "new",
-        -78.55,
-        -70.55,
+        -68.05,
+        -60.05,
         ey - 6.5,
         ey + 6.5,
         ez - 6.45,
@@ -585,8 +596,8 @@ def piglet_camera():
         "Head and flex",
         "Cradle",
         "cut",
-        -73.82,
-        -69,
+        -63.32,
+        -58.5,
         ey - 4.65,
         ey + 4.65,
         ez - 7,
@@ -595,12 +606,12 @@ def piglet_camera():
     sketch("Piglet optics", "XY", ez)
     line(
         [
-            [-80, ey],
-            [-80, ey + 4.85],
-            [-76, ey + 4.85],
-            [-75.4, ey + 4.25],
-            [-72, ey + 4.25],
-            [-72, ey],
+            [-69.5, ey],
+            [-69.5, ey + 4.85],
+            [-65.5, ey + 4.85],
+            [-64.9, ey + 4.25],
+            [-61.5, ey + 4.25],
+            [-61.5, ey],
         ],
         True,
     )
@@ -609,16 +620,18 @@ def piglet_camera():
         "solid.revolve",
         name="Lens clearance",
         sketch="Piglet optics",
-        axis={"origin": [-78.55, ey, ez], "dir": [1, 0, 0]},
+        axis={"origin": [-68.05, ey, ez], "dir": [1, 0, 0]},
         angle=360,
         **op("cut", "Cradle"),
     )
-    block("Camera lock", "Key", "new", -70, -57.3, ey - 6.7, -0.3, ez - 6.45, ez + 6.45)
-    round_edges("Key lead-in", "Key", [[-70, ey - 6.7, ez]], 1.6)
+    block(
+        "Camera lock", "Key", "new", -59.5, -46.8, ey - 6.7, -0.3, ez - 6.45, ez + 6.45
+    )
+    round_edges("Key lead-in", "Key", [[-59.5, ey - 6.7, ez]], 1.6)
     cmd("appearance.assign", bodies=["Cradle"], color="#263249")
     cmd("appearance.assign", bodies=["Key"], color="#4695dc")
-    cmd("body.print_face", body="Cradle", point=[-78.55, ey + 5.6, ez])
-    cmd("body.print_face", body="Key", point=[-57.3, ey, ez])
+    cmd("body.print_face", body="Cradle", point=[-68.05, ey + 5.6, ez])
+    cmd("body.print_face", body="Key", point=[-46.8, ey, ez])
 
 
 def display():
@@ -873,8 +886,16 @@ def inside_audio():
         for a, b in intervals:
             cmd("sketch.slot.center_to_center", p0=[a, z], p1=[b, z], width="SlotWidth")
     extrude("Through vents", back, "cut", "GrilleWeb+3")
-    box("Optional amplifier pocket", back, "cut", [37, -1, -28], 29, 13, 25)
-    for i, x in enumerate([46.15, 58.85], 1):
+    box(
+        "Optional amplifier pocket",
+        back,
+        "cut",
+        [37, -1, -27 if mini else -28],
+        24 if mini else 29,
+        13,
+        24 if mini else 25,
+    )
+    for i, x in enumerate([44.15, 56.85] if mini else [46.15, 58.85], 1):
         cyl(f"Optional amp pilot {i}", back, "cut", "Y", [x, 11, -8.49], 0.85, 8)
     # Optional 40 mm driver. Four identical fixing positions, plus a
     # magnet strap with a footprint clear of the 40 mm frame.
@@ -964,11 +985,11 @@ def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
 
 def markings():
     # XZ looks into the open shell. Avoid the gasket, screw seats and strap pad.
-    engrave("Back", ["GF0668 SM66"], 1, "XZ", -0.2, (0, 52))
+    engrave("Back", ["GF0668 SM66"], 1, "XZ", -0.2, (0, 47 if mini else 52))
     engrave("Adapter", ["3968"], 1.2, "XZ", "Depth-18.2", (0, 31))
     engrave("Strap", ["3968"], 1.2, "XZ", "Depth-48.7", (0, 0))
     if mini:
-        engrave("Cradle", ["OVREF", "5640"], 0.6, "XY", ez + 6.05, (-74.55, ey), 0.4)
+        engrave("Cradle", ["OVREF", "5640"], 0.6, "XY", ez + 6.05, (-64.05, ey), 0.4)
         return
     engrave("Cradle", ["OVREF", "5647"], 0.6, "XY", ez + 6.05, (-90.55, ey), 0.4)
 
@@ -987,7 +1008,7 @@ def build():
         camera()
     markings()
     for body in ["Display", "Back"]:
-        cmd("body.print_face", body=body, point=[0, 0, -52])
+        cmd("body.print_face", body=body, point=[0, 0, -49 if mini else -52])
 
 
 def finish_design(wide=False):

@@ -9,41 +9,59 @@ assets = Path(__file__).resolve().parents[1] / ".vendor/Piglet"
 
 
 def route(x):
-    # right-angle male, relaxed turn towards the snout
-    t = np.linspace(0, 1, 151)[:, None]
-    a = (
-        (1 - t) ** 3 * [34.5, -28.13, 0]
-        + 3 * t * (1 - t) ** 2 * [34.5, -14, 0]
-        + 3 * t**2 * (1 - t) * [24, -5, -9.5]
-        + t**3 * [9, -5, -9.5]
+    # Turn the jacket out of the elbow on two tangent circular arcs.
+    # The first is tilted downwards. The next levels the run towards the snout.
+    angle = 0.72
+    c, s = np.cos(angle), np.sin(angle)
+    r = 16.63
+    a = np.linspace(0, np.pi / 2, 101)
+    elbow = np.column_stack(
+        (
+            34.5 - r * c * (1 - np.cos(a)),
+            -20.13 + r * np.sin(a),
+            -r * s * (1 - np.cos(a)),
+        )
     )
-    # tangent 180 degree loop
-    b = t * np.pi
-    h = np.column_stack(
-        (x - 15 * np.sin(b), -17 + 12 * np.cos(b), -0.5 - 9 * np.cos(b))
+    b = np.linspace(angle, 0, 61)
+    level = elbow[-1] + np.column_stack(
+        (r * (np.sin(b) - s), np.zeros_like(b), r * (c - np.cos(b)))
     )
-    # return up to the socket
-    rise = np.hypot(29, 8.598 - 8.5)
-    r = (44**2 + rise**2) / (4 * rise)
-    angle = 2 * np.arctan(rise / 44)
+    # U-turn in an inclined plane to clear the display ribs and return
+    # towards the socket. The cable enters the neck at (30, 0, 8.598).
+    radius = 15.6
+    dz = np.sqrt(radius**2 - 9.5**2)
+    h = np.linspace(0, np.pi, 151)
+    bend = np.column_stack(
+        (
+            x - radius * np.sin(h),
+            -13 + 9.5 * np.cos(h),
+            level[-1, 2] + dz * (1 - np.cos(h)),
+        )
+    )
+    gap = 8.598 - bend[-1, 2]
+    rise = np.hypot(22.5, gap)
+    run = 30
+    radius = (run**2 + rise**2) / (4 * rise)
+    turn = 2 * np.arctan(rise / run)
 
     def arc(i):
-        theta = (t if i == 1 else 1 - t) * angle
-        d = r * (1 - np.cos(theta)) / rise
+        theta = np.linspace(0, turn, 91) if i == 1 else np.linspace(turn, 0, 91)
+        d = radius * (1 - np.cos(theta)) / rise
         return np.column_stack(
             (
-                -2 + 44 * (i < 0) + i * r * np.sin(theta),
-                -29 * (i > 0) + i * 29 * d,
-                8.5 + 0.098 * (i < 0) + i * 0.098 * d,
+                run * (i < 0) + i * radius * np.sin(theta),
+                -22.5 * (i > 0) + i * 22.5 * d,
+                8.598 - gap * ((i > 0) - i * d),
             )
         )
 
     return np.vstack(
         [
-            a,
-            np.linspace(a[-1], h[0], 111)[1:-1],
-            h,
-            np.linspace(h[-1], arc(1)[0], 111)[1:-1],
+            elbow,
+            level[1:],
+            np.linspace(level[-1], bend[0], 111)[1:-1],
+            bend,
+            np.linspace(bend[-1], arc(1)[0], 111)[1:-1],
             arc(1),
             arc(-1)[1:],
         ]
@@ -51,7 +69,7 @@ def route(x):
 
 
 if __name__ == "__main__":
-    for turn in [-22.465, -30.965]:
+    for turn in [-25.313, -28.313]:
         pts = route(turn)
         d = np.diff(pts, axis=0)
         dr = np.linalg.norm(d, axis=1)

@@ -15,7 +15,7 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-[![Lightning Piggy • Classic v2 with a 4.3-inch ESP32-P4 and Classic v2 Piglet with a 2-inch ESP32-S3, shown at the same scale](Renders/One-social.png)](Renders/One-social.png)
+[![Lightning Piggy • Classic v2 with a 4.3-inch ESP32-P4 and Classic v2 Piglet with a 2-inch ESP32-S3, shown at the same scale](Renders/One-family.png)](Renders/One-family.png)
 
 Choose your [Lightning Piggy](https://www.lightningpiggy.com/) by screen size. Both pigs have curved feet, an integrated speaker grille and a detachable pink USB-C tail. The Piglet has taller ears relative to its body and keeps the full-size pupils.
 

@@ -30,8 +30,8 @@ def block_inserts(target, piglet=False):
         if b"<vertex " in line
     ]
     # Single-colour exports recenter the mesh. MMU volumes use assembly X/Z.
-    dx = min(x for x, _, _ in verts) + (89 if piglet else 108)
-    dy = min(y for _, y, _ in verts) + (63 if piglet else 71)
+    dx = min(x for x, _, _ in verts) + (77 if piglet else 108)
+    dy = min(y for _, y, _ in verts) + (55 if piglet else 71)
     hits = set()
     ribs = set()
     eye = False
@@ -54,9 +54,9 @@ def block_inserts(target, piglet=False):
             rib = (
                 min(abs(x0 + 20.89), abs(x0 - 21.31)) < 3.1
                 and 11.4 < abs(y0) < 28.51
-                and 2.9 < height < 42.31
+                and 2.9 < height < 34.31
             )
-            lip = -84 < x0 < -78.8 and 19 < y0 < 30 and height > 27
+            lip = -74 < x0 < -68.3 and 16 < y0 < 28 and height > 23
         if rib:
             ribs.add((x0 > 0, y0 > 0))
         if lip:
@@ -68,7 +68,7 @@ def block_inserts(target, piglet=False):
         if not shoulder and not all(19.999 <= z <= 21.36 for _, _, z in pts):
             continue
         for x in (-35, 35):
-            for y in (-37, 37):
+            for y in (-35.5, 35.5) if piglet else (-37, 37):
                 if all(
                     (u - dx - x) ** 2 + (v - dy - y) ** 2 < 2.91**2 for u, v, _ in pts
                 ):
@@ -100,7 +100,7 @@ def block_engraving(target):
             # Back.stl is seam-down. The 0.6 mm-deep lettering lies above
             # the speaker bay, outside its 42 mm radius.
             if all(
-                abs(z - 0.6) < 1e-5 and abs(x) < 24 and -60 < y < -48
+                abs(z - 0.6) < 1e-5 and abs(x) < 24 and -60 < y < -42
                 for x, y, z in corners
             ):
                 lines[i] = line.replace(b"/>", b' slic3rpe:custom_supports="8"/>')

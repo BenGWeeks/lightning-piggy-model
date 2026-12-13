@@ -154,8 +154,8 @@ The board script prepares the Waveshare materials. The fit check exports both dr
     python Source/studio.py front 1770 10
     python Source/studio.py pupils 1000 5
     python Source/studio.py optic 1000 5
-    python Source/studio.py family 2000 10
-    python Source/studio.py social 1280 9
+    python Source/studio.py family 2000 8
+    python Source/studio.py social 1280 6
     python Source/studio.py feature 1840 10
     python Source/studio.py back 1770 10
     python Source/studio.py assembly 2400 8

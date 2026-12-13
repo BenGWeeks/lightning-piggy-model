@@ -6,9 +6,21 @@
 
 **Prototype for the [Waveshare ESP32-S3-Touch-LCD-2-C, SKU 29668](https://www.waveshare.com/esp32-s3-touch-lcd-2.htm?sku=29668).** The screen graphic is illustrative. This release covers the enclosure. Firmware, camera extension, audio and a physical build still need testing. Start with two black pupils.
 
-The shell measures **169 × 113.6 × 131.7 mm** from snout to rump, display to grille and soles to ear tips. It is 18% shorter than the [4.3-inch Classic v2](../One/). The ears stand taller relative to the body, the eye domes are 41 mm across and the pupils retain the full 10 mm openings. The two halves mate only with each other.
+The shell measures **145 × 97.6 × 114.0 mm** from snout to rump, display to grille and soles to ear tips. It is 30% shorter than the [4.3-inch Classic v2](../One/). The ears stand taller relative to the body, the eye domes are 41 mm across and the pupils retain the full 10 mm openings. The two halves mate only with each other.
 
-For light packing, allow **180 × 130 × 150 mm internal** with the USB lead removed. A 120 × 150 × 90 mm box is too small even for an individual half.
+## Packing the Piglet
+
+Use a box measuring **120 × 150 × 100 mm inside**. Unplug the external tail. Lay the Piglet on its grille with the display facing up and its snout pointing along the 150 mm side. Keep the cable separate. Check that the lid clears the bezel without pressure on the glass.
+
+| Box axis | Piglet dimension | Total clearance |
+|---|---:|---:|
+| 120 mm | Soles to ear tips · 114.0 mm | 6.0 mm |
+| 150 mm | Snout to rump · 145.0 mm | 5.0 mm |
+| 100 mm | Grille to display surround · 97.6 mm | 2.4 mm |
+
+These are nominal CAD clearances before print tolerances, packaging and any liner. A 90 mm lid height is too shallow. Allow a larger box for protective padding.
+
+Print both halves and the key from the same revision. The 145 mm Piglet moves the four shell screws to a 70 × 71 mm pattern and shortens the camera key. Keep the Classic USB trays, pupils and speaker hardware at 100%.
 
 ## Print list
 
@@ -16,14 +28,14 @@ Open each 3MF as a **project** at 100%. The single-colour plates use an Original
 
 | Quantity | Project | PrusaSlicer 2.9.4 estimate |
 |---|---|---:|
-| 1 | [Display](PrusaSlicer/Piglet-Display.3mf) | 187 g · 11 h 22 min |
-| 1 | [Back with integral grille](PrusaSlicer/Piglet-Back.3mf) | 194 g · 12 h 38 min |
+| 1 | [Display](PrusaSlicer/Piglet-Display.3mf) | 132 g · 8 h 35 min |
+| 1 | [Back with integral grille](PrusaSlicer/Piglet-Back.3mf) | 140 g · 9 h 59 min |
 | 1 plate | [Both USB trays](../One/PrusaSlicer/Piggy-Tray.3mf) | 4.65 g · 27 min |
 | 2, or 1 with camera | [Black pupil](../One/PrusaSlicer/Piggy-Pupil.3mf) | Print one per eye without a lens |
 | 1 each for 40 mm only | [Adapter](../One/PrusaSlicer/Piggy-Adapter.3mf) and [strap](../One/PrusaSlicer/Piggy-Strap.3mf) | Reuse the Classic prints |
-| 1 each for camera only | [OV5640 cradle](PrusaSlicer/Piglet-Cradle.3mf) and [key](PrusaSlicer/Piglet-Key.3mf) | 3.45 g · 24 min combined |
+| 1 each for camera only | [OV5640 cradle](PrusaSlicer/Piglet-Cradle.3mf) and [key](PrusaSlicer/Piglet-Key.3mf) | 3.20 g · 23 min combined |
 
-For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Display.3mf) and [MMU3 back](Bolt/Back.3mf). The pair uses about 414 g of PLA and takes 27 h 29 min including purges. Load pink in slot 1 and yellow in slot 2. Keep the two yellow islands on the back together. If using the [split STLs](Bolt/), import both colours of each half as a single multipart object with a shared origin. The single-colour option has a smooth forehead and a lightning silhouette in the vents.
+For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Display.3mf) and [MMU3 back](Bolt/Back.3mf). Allow roughly 300 g of PLA and 22 hours including purges. Load pink in slot 1 and yellow in slot 2. Keep the two yellow islands on the back together. If using the [split STLs](Bolt/), import both colours of each half as a single multipart object with a shared origin. The single-colour option has a smooth forehead and a lightning silhouette in the vents.
 
 ## Assembly
 
@@ -48,9 +60,9 @@ With power off, seat the camera in the black cradle, lens towards the snout and 
 
 ## Verification
 
-The STEP has eight solids. The two trays, adapter and strap match the Classic parts after translation. The [fit check](../Source/check_piglet.py) tests the speaker envelope, pilots, shell screws, USB gauges, board parts, camera, cradle and key. The reference assembly comes from [Waveshare's 2-C archive](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2-C.rar). The supplier geometry stays local. STEP imports into SolidWorks as solids without feature history.
+The STEP has eight solids. The checks rotate each STL reference to its print orientation and compare both surfaces to within 0.12 mm at mesh vertices. The camera check sweeps separate bounding boxes for the housing and flex through the entry slot and the entire 9 mm seating stroke. The two trays, adapter and strap match the Classic parts after translation. The [fit check](../Source/check_piglet.py) tests the speaker envelope, pilots, shell screws, USB gauges, board parts, camera, cradle and key. The reference assembly comes from [Waveshare's 2-C archive](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2-C.rar). The supplier geometry stays local. STEP imports into SolidWorks as solids without feature history.
 
-The [USB route check](../Source/piglet_route.py) samples two example lengths of free jacket, 195 and 212 mm, at Ø5 mm with a minimum centreline radius of 15 mm. Both are assumptions for a nominal 25 cm extension. Measure the flexible length between mouldings. A full 250 mm of flexible jacket, simultaneous routing with the camera extension, and the actual socket and elbow still need checking. The [Classic trial](../One/USB.md) checks the connector interface only.
+The [USB route check](../Source/piglet_route.py) samples two example lengths of free jacket, 189 and 195 mm, at Ø5 mm with a minimum centreline radius of 15.6 mm. Both are assumptions for a nominal 25 cm extension. Measure the flexible length between mouldings. A full 250 mm of flexible jacket, simultaneous routing with the camera extension, and the actual socket and elbow still need checking. The [Classic trial](../One/USB.md) checks the connector interface only. Make sure the moulded neck clears the speaker basket and the end of the strap when closing the halves.
 
 ## Rebuild
 
@@ -76,10 +88,10 @@ For the supplier checks, extract the archive and set BOARD to the path of ESP32-
 
 For Blender, also prepare the [Classic render assets](../One/#hardware-and-renders). Run these in the Blender Python environment. To refresh the project previews, pass the thumbnails directory as the value of the Prusa exporter’s --images option and rerun the MMU exporter.
 
-    python Source/studio.py piglet 1500 8
-    python Source/studio.py piglet-inside 1600 7
-    python Source/studio.py family 2000 10
-    python Source/studio.py social 1280 9
+    python Source/studio.py piglet 1500 7
+    python Source/studio.py piglet-inside 1600 6
+    python Source/studio.py family 2000 8
+    python Source/studio.py social 1280 6
     mkdir -p "$work/thumbs"
     PIGGY_PIGLET=1 PIGGY_THUMBNAILS="$work/thumbs" python Source/studio.py beds 640 3
     PIGGY_PIGLET=1 PIGGY_THUMBNAILS="$PWD/.vendor/Piglet/Bolt" python Source/studio.py bolt 500 3

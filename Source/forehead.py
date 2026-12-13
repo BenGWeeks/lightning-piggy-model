@@ -10,7 +10,7 @@ from OCP.IFSelect import IFSelect_RetDone
 
 ROOT = Path(__file__).resolve().parents[1]
 # Local X points to the viewer's right on both faces, local Y points up.
-PLANE = cq.Plane(origin=(-80, 0, 48), xDir=(0, -1, 0), normal=(-0.64, 0, 0.768))
+PLANE = cq.Plane(origin=(-80, 0, 48), xDir=(0, -1, 0), normal=(-0.64, 0, 0.678))
 DEPTH = 1.4
 
 
@@ -24,9 +24,9 @@ def build(source, piglet=False):
     outline = FLASH
     depth = 64
     if piglet:
-        plane = cq.Plane(origin=(-63, 0, 44), xDir=(0, -1, 0), normal=(-0.64, 0, 0.768))
-        outline = [(x * 0.76, y * 0.76) for x, y in FLASH]
-        depth = 57
+        plane = cq.Plane(origin=(-53, 0, 39), xDir=(0, -1, 0), normal=(-0.64, 0, 0.678))
+        outline = [(x * 0.67, y * 0.67) for x, y in FLASH]
+        depth = 49
     prism = cq.Workplane(plane).polyline(outline).close().extrude(9, both=True).val()
     rear = cq.Plane(origin=(0, depth - DEPTH, 0), xDir=(-1, 0, 0), normal=(0, 1, 0))
     badge = cq.Workplane(rear).polyline(FLASH).close().extrude(DEPTH + 1).val()

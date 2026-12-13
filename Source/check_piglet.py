@@ -2,12 +2,18 @@
 
 import argparse
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import cadquery as cq
+import numpy as np
 import trimesh as tm
 from check_speakers import swept_frame
 from led_parts import read, root
 from pig import Y, box
+from vtkmodules.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray
+from vtkmodules.vtkCommonCore import vtkPoints
+from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
+from vtkmodules.vtkFiltersModeling import vtkHausdorffDistancePointSetFilter
 
 folder = root / "Piglet"
 parser = argparse.ArgumentParser(description=__doc__)
@@ -24,11 +30,103 @@ def clear(a, b, label):
         failures.append(label)
 
 
+# SolidCraft rotates each selected print face onto the bed and recentres XY.
+# Keep the orientation fixed. Fitting a scale here could hide a distorted part.
+def compare_surface(name, solid, mesh):
+    axes, signs = {
+        "Display": ((0, 2, 1), (1, 1, -1)),
+        "Back": ((0, 2, 1), (1, -1, 1)),
+        "Cradle": ((2, 1, 0), (-1, 1, 1)),
+        "Key": ((2, 1, 0), (1, 1, -1)),
+    }[name]
+    with TemporaryDirectory() as temp:
+        stl = str(Path(temp) / "reference.stl")
+        if not solid.exportStl(
+            stl, tolerance=0.025, angularTolerance=0.12, relative=False, parallel=False
+        ):
+            raise RuntimeError("Cannot mesh " + name)
+        ref = tm.load(stl)
+    ref.vertices = np.asarray(ref.vertices)[:, axes] * signs
+    ref.apply_translation(mesh.bounds.mean(axis=0) - ref.bounds.mean(axis=0))
+    assert np.max(abs(ref.extents - mesh.extents)) < 0.12, (
+        name,
+        ref.extents,
+        mesh.extents,
+    )
+    distance = vtkHausdorffDistancePointSetFilter()
+    distance.SetTargetDistanceMethodToPointToCell()
+    for index, model in enumerate((ref, mesh)):
+        pts = vtkPoints()
+        pts.SetData(numpy_to_vtk(np.ascontiguousarray(model.vertices), deep=True))
+        faces = vtkCellArray()
+        faces.SetData(
+            3,
+            numpy_to_vtkIdTypeArray(
+                np.ascontiguousarray(model.faces, dtype=np.int64).ravel(), deep=True
+            ),
+        )
+        data = vtkPolyData()
+        data.SetPoints(pts)
+        data.SetPolys(faces)
+        distance.SetInputData(index, data)
+    distance.Update()
+    deviation = distance.GetHausdorffDistance()
+    print(
+        name,
+        "bidirectional vertex-to-surface deviation (mm)",
+        round(deviation, 4),
+        flush=True,
+    )
+    assert deviation < 0.12, (name, deviation)
+
+
+def swept_camera(camera, shell):
+    # Bound head and flex separately so the lens cannot mask a flex clash.
+    # Each bounding prism includes the full 9 mm translation, plus the
+    # approach from the split at the retracted end of the travel.
+    extent = camera.BoundingBox()
+    assert -80 < extent.xmin < extent.xmax < -30
+    assert -43 < extent.ymin < extent.ymax < -3
+    assert 0 < extent.zmin < extent.zmax < 32
+    for low, high in [(0, 15.3), (15.3, 32)]:
+        section = camera.intersect(
+            box(-55, -23, (low + high) / 2, 50, 40, high - low).val()
+        )
+        b = section.BoundingBox()
+        for label, x0, x1, y1 in [
+            ("seat", b.xmin, b.xmax + 9, b.ymax),
+            ("entry", b.xmin + 9, b.xmax + 9, 0),
+        ]:
+            envelope = box(
+                (x0 + x1) / 2,
+                (b.ymin + y1) / 2,
+                (b.zmin + b.zmax) / 2,
+                x1 - x0,
+                y1 - b.ymin,
+                b.zlen,
+            )
+            clear(shell, envelope.val(), f"camera sweep {low} {label}")
+
+
 parts = read(folder / "Piglet.step").Solids()
 assert len(parts) == 8
-display, back, adapter, key, strap, lower, upper, carrier = sorted(
-    parts, key=lambda p: -p.Volume()
+shells = [part for part in parts if part.BoundingBox().xlen > 100]
+display, back = sorted(shells, key=lambda part: part.Center().y)
+carrier, key = sorted(
+    [part for part in parts if part.Center().x < -45], key=lambda part: part.Center().x
 )
+lower, upper = sorted(
+    [part for part in parts if part.Center().x > 45], key=lambda part: part.Center().z
+)
+adapter, strap = sorted(
+    [part for part in parts if 50 < part.BoundingBox().xlen < 100],
+    key=lambda part: -part.BoundingBox().xlen,
+)
+# The detachable lead is removed. Lay the grille down in the box.
+bounds = cq.Compound.makeCompound(parts).BoundingBox()
+packed = np.array([bounds.zlen, bounds.xlen, bounds.ylen])
+print("Box clearance (mm)", [120, 150, 100] - packed, flush=True)
+assert np.all(packed <= [115, 146, 98])
 assert all(s.isValid() for s in parts)
 print(
     "Solids",
@@ -49,10 +147,12 @@ for name, part in [
         and abs(m.bounds[0, 2]) < 0.001
         and abs(m.volume / part.Volume() - 1) < 0.002
     )
+    compare_surface(name, part, m)
 # Match the shared prints by geometry. The two shells change volume order.
 classic = sorted(read(root / "One/Piggy.step").Solids(), key=lambda p: -p.Volume())
+classic[5:7] = sorted(classic[5:7], key=lambda part: part.Center().z)
 for i, part in [(2, adapter), (4, strap), (5, lower), (6, upper)]:
-    shift = (0, -7, 0) if i in (2, 4) else (-19, 0, 0)
+    shift = (0, -15, 0) if i in (2, 4) else (-31, 0, 0)
     reference = classic[i].translate(shift)
     error = reference.Volume() + part.Volume() - 2 * reference.intersect(part).Volume()
     print("Shared part", i, "difference", error, flush=True)
@@ -61,37 +161,44 @@ for tray in (lower, upper):
     clear(display, tray, "display tray")
     clear(back, tray, "back tray")
 for shell in (back, display):
-    clear(shell, box(68.75, 0, 8.598, 14.1, 34, 17).val(), "closed trays")
-    clear(shell, box(85, 0, 8.598, 20, 14, 8).edges("|X").fillet(2).val(), "plug")
-    clear(shell, box(46.5, 0, 8.598, 9, 8, 8).val(), "socket neck")
-    clear(shell, box(59.3, 0, 8.598, 16.6, 13, 9).val(), "socket stem")
+    clear(shell, box(56.75, 0, 8.598, 14.1, 34, 17).val(), "closed trays")
+    clear(shell, box(73, 0, 8.598, 20, 14, 8).edges("|X").fillet(2).val(), "plug")
+    clear(shell, box(34.5, 0, 8.598, 9, 8, 8).val(), "socket neck")
+    clear(shell, box(47.3, 0, 8.598, 16.6, 13, 9).val(), "socket stem")
 for x in [-35, 35]:
-    for z in [-37, 37]:
+    for z in [-35.5, 35.5]:
         clear(display, Y(x, -11, z, 11, 2).val(), "M4 tip")
         clear(back, Y(x, 0, z, 38, 2).val(), "M4 shank")
         assert back.isInside((x + 4.5, 39.95, z))
-# Same 66 mm gauge and same 40 mm adapter as the Classic, 7 mm further in.
-clear(back, swept_frame().translate((0, -7, 0)), "66 mm speaker envelope")
+# Same 66 mm gauge and same 40 mm adapter as the Classic, 15 mm further in.
+clear(back, swept_frame().translate((0, -15, 0)), "66 mm speaker envelope")
 for part in (adapter, strap):
     clear(back, part, "40 mm hardware")
 for x in (-26.1, 26.1):
     for z in (-26.1, 26.1):
-        assert back.isInside((x, 53.1, z)) and not back.isInside((x, 52.9, z))
-        clear(back, Y(x, -1, z, 44.9, 3.1).val(), "speaker driver")
+        assert back.isInside((x, 45.1, z)) and not back.isInside((x, 44.9, z))
+        clear(back, Y(x, -1, z, 36.9, 3.1).val(), "speaker driver")
+# The amplifier must clear both the back and the speaker. The tightest
+# corner of its pocket still needs a closed outer wall at the centre seam.
+amp = box(50.5, 7.7, -15.475, 17.78, 2.6, 19.05).val()
+for component in (back, adapter, strap):
+    clear(component, amp, "amplifier")
+for y in (0.1, 6, 12):
+    assert back.isInside((62.3, y, -27.6))
 for x in (-20.89, 21.31):
     for z in (-14.5, 14.5):
-        clear(display, Y(x, -44, z, 5, 1).val(), "M2 shank")
-        clear(display, Y(x, -39.5, z, 40, 2.3).val(), "M2 driver")
-        clear(display, cq.Solid.makeCone(2, 1, 1, (x, -40, z), (0, -1, 0)), "M2 head")
+        clear(display, Y(x, -36, z, 5, 1).val(), "M2 shank")
+        clear(display, Y(x, -31.5, z, 32, 2.3).val(), "M2 driver")
+        clear(display, cq.Solid.makeCone(2, 1, 1, (x, -32, z), (0, -1, 0)), "M2 head")
 # Bound a 14 mm overmould and 7 mm insertion stroke into the S3.
-clear(display, box(36, -40.63, 0, 21, 13.4, 11.6).val(), "USB elbow")
-clear(display, box(38, -31.63, 0, 14, 7, 7).val(), "elbow neck")
+clear(display, box(36, -32.63, 0, 21, 13.4, 11.6).val(), "USB elbow")
+clear(display, box(38, -23.63, 0, 14, 7, 7).val(), "elbow neck")
 for part in (carrier, key):
     clear(display, part, "eye insert")
 clear(key, carrier, "camera key")
-clear(display, box(-63.65, -16.7, 24.6, 12.7, 33.4, 12.9).val(), "key insertion")
-clear(display, box(-65.55, -16.45, 24.6, 8, 32.9, 12.9).val(), "carrier insertion")
-clear(display, box(-70.05, -26.4, 24.6, 17, 13, 12.9).val(), "carrier travel")
+clear(display, box(-53.15, -15, 22, 12.7, 30, 12.9).val(), "key insertion")
+clear(display, box(-55.05, -14.75, 22, 8, 29.5, 12.9).val(), "carrier insertion")
+clear(display, box(-59.55, -23, 22, 17, 13, 12.9).val(), "carrier travel")
 if args.board:
     model = (
         cq.Shape.importBrep(str(args.board))
@@ -106,7 +213,7 @@ if args.board:
             items[i]
             .rotate((0, 0, 0), (1, 0, 0), 90)
             .rotate((0, 0, 0), (0, 1, 0), -90)
-            .translate((-1.49, -48.4, 0))
+            .translate((-1.49, -40.4, 0))
         )
         clear(display, body, f"S3 part {i}")
 if args.camera:
@@ -115,11 +222,10 @@ if args.camera:
         read(args.camera)
         .rotate((0, 0, 0), (0, 1, 0), -90)
         .rotate((0, 0, 0), (1, 0, 0), 90)
-        .translate((-64.82, -10.26719638, -60.35))
+        .translate((-54.32, -6.86719638, -62.95))
     )
     for shape, label in [(carrier, "cradle"), (display, "shell"), (key, "key")]:
         clear(cam, shape, "OV5640 " + label)
-    for x in (9, 6, 3, 0):
-        clear(display, cam.translate((x, 0, 0)), "camera travel")
+    swept_camera(cam, display)
 if failures:
     raise ValueError(failures)
