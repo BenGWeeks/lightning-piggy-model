@@ -18,11 +18,14 @@ def swept_frame():
     return corners.translate((0, 24.25, 0)).fuse(rim)
 
 
-def check(path):
+def check(path, back=None):
     model = cq.importers.importStep(str(path)).val()
     assert model.isValid()
     parts = sorted(model.Solids(), key=lambda s: -s.Volume())
     rear, _, adapter = parts[:3]
+    if back:
+        rear = cq.importers.importStep(str(back)).val()
+        assert rear.isValid()
     assert abs(adapter.BoundingBox().xlen - 82) < 0.01
     for tool in (swept_frame(), adapter):
         assert abs(rear.intersect(tool).Volume()) < 0.001
@@ -43,5 +46,5 @@ def check(path):
 
 
 if __name__ == "__main__":
-    for directory in (root, root / "Panel"):
-        check(directory / "Piggy.step")
+    check(root / "Piggy.step")
+    check(root / "Piggy.step", root / "LED/BackBolt.step")

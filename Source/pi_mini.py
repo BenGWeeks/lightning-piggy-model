@@ -129,7 +129,7 @@ def stl(o, name):
 
 def main():
     parts = cq.importers.importStep(str(ONE / "Piggy.step")).val().Solids()
-    back, stock, _, key, _, _ = sorted(parts, key=lambda s: -s.Volume())
+    back, stock, _, key, *_ = sorted(parts, key=lambda s: -s.Volume())
     cradle = cq.importers.importStep(str(ONE / "CradleWide.step")).val()
     tool = cutout()
     face = stock.cut(tool).clean()

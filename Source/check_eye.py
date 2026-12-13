@@ -7,7 +7,7 @@ import cadquery as q
 
 root = Path(__file__).resolve().parents[1] / "One"
 parts = q.importers.importStep(str(root / "Piggy.step")).val().Solids()
-back, display, _, key, _, cradle = sorted(parts, key=lambda part: -part.Volume())
+back, display, _, key, *_, cradle = sorted(parts, key=lambda part: -part.Volume())
 _, y, z = json.loads((root / "design.json").read_text())["eye"]
 
 

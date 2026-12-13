@@ -33,10 +33,10 @@ def area(wires):
     return sum(cq.Face.makeFromWires(w).Area() for w in wires)
 
 
-def check(folder):
-    main = cq.importers.importStep(str(ROOT / folder / "Piggy.step")).val()
+def check():
+    main = cq.importers.importStep(str(ROOT / "Piggy.step")).val()
     base = area(vents(max(main.Solids(), key=lambda s: s.Volume())))
-    model = cq.importers.importStep(str(ROOT / "Bolt" / folder / "Back.step")).val()
+    model = cq.importers.importStep(str(ROOT / "Bolt" / "Back.step")).val()
     assert model.isValid() and len(model.Solids()) == 3
     pink, grille, forehead = sorted(model.Solids(), key=lambda s: -s.Volume())
     assert forehead.BoundingBox().ymax < 15
@@ -51,7 +51,7 @@ def check(folder):
     assert len(slots) == 22 and gap >= 0.649
     assert opened >= 0.97 * base
     print(
-        folder or "Fixed",
+        "CAB0909",
         "slot area mm²",
         round(opened, 2),
         "stock",
@@ -62,5 +62,4 @@ def check(folder):
 
 
 if __name__ == "__main__":
-    for variant in ("", "Panel"):
-        check(variant)
+    check()

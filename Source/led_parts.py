@@ -35,11 +35,11 @@ def bed(part):
     return part.rotate((0, 0, 0), (1, 0, 0), 90)
 
 
-def build(panel):
+def build():
     assets.mkdir(exist_ok=True, parents=True)
     print_dir.mkdir(exist_ok=True)
-    stock = root / ("One/Panel" if panel else "One")
-    name = "PanelBack" if panel else "Back"
+    stock = root / "One"
+    name = "Back"
     old, display = sorted(
         read(stock / "Piggy.step").Solids(), key=lambda s: -s.Volume()
     )[:2]
@@ -51,19 +51,18 @@ def build(panel):
         raise RuntimeError(target)
     mesh(back, assets / (name + ".stl"))
     mesh(bed(back), print_dir / (name + ".stl"))
-    if not panel:
-        mesh(display, assets / "Display.stl")
-        mesh(read(out / "RedEye.step"), print_dir / "RedEye.stl")
-        # Clip the accessory before the wider passage into the screen bay.
-        trial = back.intersect(cq.Solid.makeBox(55, 49, 31, (-106, 0, 9)))
-        assert trial.isValid() and len(trial.Solids()) == 1
-        mesh(bed(trial.translate((78, 0, -25))), print_dir / "Trial.stl")
-        mesh(bed(cutter), out / "Subtract.stl")
+    mesh(display, assets / "Display.stl")
+    mesh(read(out / "RedEye.step"), print_dir / "RedEye.stl")
+    # Clip the accessory before the wider passage into the screen bay.
+    trial = back.intersect(cq.Solid.makeBox(55, 49, 31, (-106, 0, 9)))
+    assert trial.isValid() and len(trial.Solids()) == 1
+    mesh(bed(trial.translate((78, 0, -25))), print_dir / "Trial.stl")
+    mesh(bed(cutter), out / "Subtract.stl")
 
 
-def bolt_back(panel):
+def bolt_back():
     """Reuse the released MMU split so only the pink back needs a new mesh."""
-    sub = Path("Bolt/Panel" if panel else "Bolt")
+    sub = Path("Bolt")
     folder = root / "One" / sub
     mesh_dir = root / ".vendor" / sub
     mesh_dir.mkdir(parents=True, exist_ok=True)
@@ -86,10 +85,9 @@ def bolt_back(panel):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--panel", action="store_true")
     parser.add_argument("--bolt", action="store_true", help="Cut the two-colour back")
     args = parser.parse_args()
     if args.bolt:
-        bolt_back(args.panel)
+        bolt_back()
     else:
-        build(args.panel)
+        build()

@@ -13,9 +13,14 @@ from scipy.spatial import cKDTree
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--hardware", action="store_true")
+parser.add_argument(
+    "--raised", action="store_true", help="Check the raised grille and LED back"
+)
 args = parser.parse_args()
 shells, trays = parts()
-vendor = root.parents[1] / ".vendor"
+if args.raised:
+    shells[1] = cq.importers.importStep(str(root / "LED/BackBolt.step")).val()
+vendor = root.parent / ".vendor"
 
 
 def overlap(gauge, body):
@@ -23,7 +28,11 @@ def overlap(gauge, body):
 
 
 for name, body in zip(("Display", "Back"), shells, strict=True):
-    mesh = tm.load(root / "Print" / (name + ".stl"))
+    mesh = tm.load(
+        root / "LED/Print/BackBolt.stl"
+        if args.raised and name == "Back"
+        else root / "Print" / (name + ".stl")
+    )
     assert mesh.is_volume and mesh.body_count == 1 and abs(mesh.bounds[0, 2]) < 0.001
     assert abs(mesh.volume / body.Volume() - 1) < 0.002
     print(name, mesh.extents)
@@ -115,12 +124,12 @@ def samples(length):
 
 pts = np.vstack([samples(n) for n in (195, 250)])
 for name in ("Route", "Loop", "Loop102"):
-    ribbon = np.loadtxt(root.parent / (name + ".csv"), delimiter=",", skiprows=1)
+    ribbon = np.loadtxt(root / (name + ".csv"), delimiter=",", skiprows=1)
     gap = min(cKDTree(pts).query(ribbon)[0])
     print(name, "centre spacing", round(gap, 2))
     assert gap > 2.5 + 4 + 1
 
-checks = [("Panel", name) for name in ("Display", "Back")]
+checks = [("One", name) for name in ("Display", "Back")]
 if args.hardware:
     checks += [
         ("One", name)
@@ -139,7 +148,11 @@ if args.hardware:
         for name in ("glass", "pcb", "posts", "pins", "silver", "nylon", "chip")
     ]
 for folder, name in checks:
-    mesh = tm.load(vendor / folder / (name + ".stl"), process=False)
+    if name == "Back" and args.raised:
+        mesh = tm.load(root / "LED/Print/BackBolt.stl")
+        mesh.apply_transform(tm.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
+    else:
+        mesh = tm.load(vendor / folder / (name + ".stl"), process=False)
     if not folder:
         mesh.apply_transform(
             [[0, 1, 0, 3], [0, 0, -1, -55], [-1, 0, 0, 0], [0, 0, 0, 1]]

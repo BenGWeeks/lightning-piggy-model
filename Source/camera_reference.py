@@ -57,7 +57,7 @@ def extract(archive):
 def compare(camera):
     _, y, z = json.loads((ROOT / "One/design.json").read_text())["eye"]
     parts = cq.importers.importStep(str(ROOT / "One/Piggy.step")).val().Solids()
-    _, display, _, key, _, cradle = sorted(parts, key=lambda p: -p.Volume())
+    _, display, _, key, *_, cradle = sorted(parts, key=lambda p: -p.Volume())
     # Align the supplier lens axis with the pupil, keep the flex pointing
     # towards the feet and use the trial sensor back plane from check_eye.py.
     x = -87.75

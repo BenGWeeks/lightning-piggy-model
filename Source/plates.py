@@ -18,7 +18,6 @@ def arrange(
     aim,
     fonts,
     thumb_dir=None,
-    panel=False,
     led=False,
 ):
     scene = b.context.scene
@@ -49,6 +48,7 @@ def arrange(
             "Cradle",
             "Key",
             "Trial",
+            "Tray",
             "Seat",
             "Joint",
             "Eye",
@@ -61,12 +61,8 @@ def arrange(
     model = root / "One"
     if led and thumb_dir:
         model = model / "LED"
-        names = ("RedEye", "Trial", "Back", "PanelBack")
+        names = ("RedEye", "Trial", "Back")
         coral = mat("Red PLA", (0.66, 0.008, 0.016), 0.55)
-    elif panel:
-        model = model / "Panel"
-        if thumb_dir:
-            names = ("Display", "Back", "Tray", "Trial")
     for i, name in enumerate(names):
         x = (i - 0.5) * 268
         cube((x, 0, -2.5), (250, 210, 5), bed, 2)

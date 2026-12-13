@@ -73,12 +73,12 @@ def settings(data, profile):
     return "".join(f"; {k} = {v}\n" for k, v in cfg.items()).encode()
 
 
-def project(name, profile, panel, led=False):
+def project(name, profile, led=False):
     if led and name != "Back":
         raise ValueError("The LED changes only the back")
     stem = "BackLED" if led else name
-    stock = ONE / "Panel" if panel else ONE
-    variant = Path("Bolt/Panel" if panel else "Bolt")
+    stock = ONE
+    variant = Path("Bolt")
     out = ONE / variant
     mesh = ROOT / ".vendor" / variant
     with ZipFile(stock / "PrusaSlicer" / f"Piggy-{name}.3mf") as f:
@@ -177,8 +177,7 @@ def project(name, profile, panel, led=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path)
-    parser.add_argument("--panel", action="store_true")
     parser.add_argument("--led", action="store_true", help="Build only the LED back")
     args = parser.parse_args()
     for shell in ["Back"] if args.led else ["Display", "Back"]:
-        project(shell, args.profile.read_text(), args.panel, args.led)
+        project(shell, args.profile.read_text(), args.led)

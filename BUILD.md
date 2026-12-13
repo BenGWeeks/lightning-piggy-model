@@ -1,20 +1,18 @@
 # Building Lightning Piggy
 
-**Choose the shell files before slicing.** Choose the [fixed cable](One/PrusaSlicer/) or [detachable USB-C tail](One/Panel/). For either tail you can substitute the matching [two-colour shell pair](One/Bolt/). For the two-colour pair, use pink PLA in slot 1 and yellow PLA in slot 2. Keep both yellow regions in the back project. Check the forehead alignment at the seam and clear supports from the 22 slots around the yellow grille bolt or the 24 slots on the single-colour grille.
+Every pig needs the [CAB0909 extension and two socket trays](One/USB.md). Choose the [single-colour shells](One/PrusaSlicer/) or [MMU pair](One/Bolt/) with pink in slot 1 and yellow in slot 2. Keep both yellow regions in the back project. Clear all 22 vents on the raised and two-colour grilles, or 24 on the standard grille.
 
-Either matched pair accepts all speaker options. The [bill of materials](BOM.md) lists the screws separately for the case, display and speaker. The case screw holes are visible on the grille side. The speaker screws are hidden inside.
+Each shell pair accepts all speaker options. The [bill of materials](BOM.md) lists the screws separately for the case, display and speaker. The case screw holes are visible on the grille side. The speaker screws are hidden inside.
 
 ## Print and test
 
-**Light-up eye** · Start with the [LED trial and board connection](One/LED/). For yellow bolts, select the [MMU3 LED back](One/Bolt/#add-the-red-eye) in place of the standard MMU3 back. Replace its grille-side black pupil with the diffuser. Install the wired insert before the speaker. Reserve GPIO48 for the indicator and keep J3 accessible until the LED test passes.
-
-**Detachable USB-C option** · Follow the [socket trial and print order](One/Panel/) in place of the standard tail trial, sleeve and shell files below. Test the board elbow separately. Use the same case inserts, display and speaker instructions.
+**Light-up eye** · Start with the [LED trial and board connection](One/LED/). Choose the open pupil with its sliding lock or the printed diffuser. Install the eye before the speaker. Reserve GPIO48 for the indicator and keep J3 accessible until the LED test passes.
 
 1. Print the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf). The short block is the display side. The tall block is the back. Remove the brim and check that both bed faces meet flat. Test the insert and screw as described below.
 2. Open the [seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf) separately as projects. The seat reproduces the shoulder, Ø84 mm opening with rounded corner reliefs and four pilots. Try the speaker, gasket and screws before printing a shell. The seat has no grille and only the last 6 mm of the bay wall.
-3. Try the unplugged USB elbow in the taller trial piece. Look for droop at the 9 mm bridge. Check that the moulding slides into place. Use the [grip test](#usb-c-strain-relief) below before committing to the shells. The trial omits the board.
+3. [Test the socket trays](One/USB.md) on the actual extension. Check that the external plug seats to the same depth as it does in the loose socket, in both orientations. Test the right-angle male end on the board.
 4. For a camera build, [test the eye](#test-at-the-bench) before printing either shell.
-5. Print your chosen pair. For a single colour and fixed lead, print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, pilots, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/). Fit any [black eye inserts](#black-eye-inserts) before installing the electronics.
+5. Print your chosen pair. For the standard single-colour build, print the [display](One/PrusaSlicer/Piggy-Display.3mf) and [back](One/PrusaSlicer/Piggy-Back.3mf) at 100%, flat centre seams down. Remove supports from the open side. Check the camera bay, pilots, amplifier recess, slots and mounting surfaces for debris. See the [plate settings](One/PrusaSlicer/). Fit any [black eye inserts](#black-eye-inserts) before installing the electronics.
 
 ## Shell inserts
 
@@ -76,20 +74,7 @@ The four short ribs have **90° countersinks** for [M2.5 × 6 mm Phillips machin
 2. Insert the display from outside and support its frame. Keep pressure off the glass. With the seam open, start all four screws by hand from inside using a slim PH1 driver.
 3. Tighten evenly in diagonal pairs, just enough to seat the board. Stop if a screw binds, the PLA spreads or the glass lifts. A tapered head can wedge the rib apart if overtightened.
 
-For the [rear socket](One/Panel/#install), fit the trays and extension after mounting the display. Skip the sleeve instructions.
-
-For the fixed tail, use the USB TO UART port with the elbow pointing towards the seam. The model allows a 14 × 13.4 × 11.6 mm plug body, 7 mm of insertion travel and a 4.2 mm cable following a 20 mm centreline bend. A removable silicone sleeve grips the straight jacket just inside the 5.3 mm split outlet. A pre-coiled pink section gives the illustrated curl. The power lead connects directly to the board. Leave BAT empty.
-
-## USB-C strain relief
-
-[![How the sleeve wraps the jacket and sits behind the tail stop](Renders/One-tail.svg)](Renders/One-tail.svg)
-
-The two printed halves form the clamp. Neither plug passes through the sleeve. The reduced opening catches the sleeve and the silicone grips the cable by friction. There are no extra fasteners. **The cable can still slip.** Until tested, use an external desk cable clip as a second anchor with slack between the clip and the pig.
-
-1. **Prepare the sleeve.** Check the jacket diameter on the straight section of your actual lead. The starting dimensions assume a round 4.2 mm jacket. Cut 8 mm from loose soft silicone tube with a 4 mm bore and 8 mm outside diameter. Slit one wall lengthwise while the tube is off the cable. Flex the slit open and press the jacket in sideways. Both moulded plugs stay on the lead. Keep it off the moulded boot and the curved section.
-2. **Try the [USB sample](One/PrusaSlicer/Piggy-Trial.3mf) first.** Clear support residue, bridge droop and the brim. Seat the sleeve against the outer stop in the taller piece, slit facing sideways along the seam. Leave the inner lead relaxed. Check the plug stays seated without spring pressure. Hold the two sample halves together with a padded clamp on the flat faces. The faces must meet without forcing them. Keep the plug free of the board.
-3. **Check for slip.** Mark the jacket at the exit. Apply a gentle, gradual pull to the external lead, straight and then at an angle. Watch the mark and the loose plug. Reject the fit if the mark moves, the plug shifts, the sleeve escapes, or the seam lifts. Reopen and inspect the jacket for lasting dents, cuts or flattening. Repeat after the sleeve has been compressed for a while. Never test by pulling on a connected USB port.
-4. **Fit in the pig.** With power disconnected, seat the plug fully, leave a relaxed bend inside and place the sleeve in the matching pockets. Make sure its edges stay inside the recess as the halves meet. If the grip is loose or the seam resists closing, adjust the sleeve or [pocket dimensions](One/#change-a-dimension) and retest. Do not use the case screws to force the seam shut. Opening the shell releases the grip, so support the lead when servicing.
+Plug the elbow into USB TO UART with power disconnected. [Seat the socket between its two trays](One/USB.md#install), route the loop and check that the shells meet without force. Keep the cable clear of the speaker cone, camera flex and screw passages. Test plug insertion and withdrawal before tightening the case.
 
 ## Black eye inserts
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import cadquery as cq
 import trimesh as tm
 
-root = Path(__file__).resolve().parents[1] / "One/Panel"
+root = Path(__file__).resolve().parents[1] / "One"
 
 
 def parts():

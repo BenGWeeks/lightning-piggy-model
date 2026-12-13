@@ -29,9 +29,6 @@ parser.add_argument(
     help="Build only the interchangeable, shim-adjustable camera carrier",
 )
 parser.add_argument(
-    "--panel", action="store_true", help="Capture the CAB0909 socket in the rear seam"
-)
-parser.add_argument(
     "--pupil", action="store_true", help="Build the standalone black eye insert"
 )
 parser.add_argument(
@@ -42,10 +39,8 @@ parser.add_argument(
 args = parser.parse_args()
 if args.bolt_grille and (args.pupil or args.wide_cradle or args.finish_only):
     parser.error("The lightning grille requires a shell build")
-if args.pupil and (args.wide_cradle or args.finish_only or args.panel):
+if args.pupil and (args.wide_cradle or args.finish_only):
     parser.error("The pupil is a standalone part")
-if args.panel and args.wide_cradle:
-    parser.error("The panel option requires the main assembly")
 if args.finish_only and args.wide_cradle:
     parser.error("Choose either the full assembly finishing pass or the wide cradle")
 metadata = json.loads((ROOT / "One" / "design.json").read_text())
@@ -177,7 +172,6 @@ def character():
     param("PupilRadius", 5)
     param("NostrilRadius", 5.4)
     param("Pilot", 1.3)
-    param("TailRadius", 2.65)
     param("TailHeight", 8.598)
     cyl("Nose", "Snout", "new", "X", ["-LengthRadius-9", 0, 0], "SnoutRadius", 32)
     round_edges("Nose edge", "Snout", [[front, 0, N]], 3)
@@ -348,56 +342,6 @@ def shell_joints(fasteners):
             )
 
 
-def direct_tail(panel):
-    sketch("Cable path", "XY", "TailHeight-3.25")
-    line([["ScreenX+70", -23], ["ScreenX+73", -23]])
-    arc("l1.end", ["ScreenX+77", -9], ["ScreenX+89", -3])
-    line(["a1.end", ["ScreenX+89", 1], ["ScreenX+70", 1], "l1.start"])
-    extrude("Bend relief", panel, "cut", 6.5)
-    sketch("Tail clearance", "YZ", "ScreenX+73")
-    # Flat crown leaves a shoulder behind the sleeve. Both halves print
-    # seam down, with a short bridge between the 45 degree corners.
-    line(
-        [
-            [y, f"TailHeight+({z})"]
-            for y, z in [
-                ("TailRadius", "TailRadius-1"),
-                ("TailRadius-1", "TailRadius"),
-                ("1-TailRadius", "TailRadius"),
-                ("-TailRadius", "TailRadius-1"),
-                ("-TailRadius", "1-TailRadius"),
-                ("1-TailRadius", "-TailRadius"),
-                ("TailRadius-1", "-TailRadius"),
-                ("TailRadius", "1-TailRadius"),
-            ]
-        ],
-        True,
-    )
-    finish()
-    cmd(
-        "solid.extrude",
-        name="Split tail exit",
-        distance=62,
-        operation="cut",
-        targets=[panel, "Back"],
-    )
-    # Split silicone tube wraps the jacket at the end of the bend.
-    # Its outer end bears against the step down to the 5.3 mm opening.
-    param("GripLength", 8.6)
-    param("GripDepth", 3.8)
-    param("GripWidth", 9.5)
-    for target in (panel, "Back"):
-        box(
-            target + " sleeve pocket",
-            target,
-            "cut",
-            ["ScreenX+84", "-GripDepth", "TailHeight-GripWidth/2"],
-            "GripLength",
-            "GripDepth*2",
-            "GripWidth",
-        )
-
-
 def socket_tail():
     """Two identical open trays, one turned over around the socket axis."""
     for key, value in (
@@ -544,10 +488,7 @@ def display():
         True,
     )
     extrude("USB plug travel", panel, "cut", "17+USBTravel")
-    if args.panel:
-        socket_tail()
-    else:
-        direct_tail(panel)
+    socket_tail()
     fasteners = [
         (x, z) for x in ["-BoltSpan/2", "BoltSpan/2"] for z in ["-BoltDrop", "BoltDrop"]
     ]
