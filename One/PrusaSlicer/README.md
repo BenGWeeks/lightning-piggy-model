@@ -32,7 +32,7 @@ Both shells use build-plate-only snug supports at 35°, 6 mm spacing, two interf
 
 The Display project blocks support on the shoulders and tips of the four blind M4 pockets. Blockers on the four [M2.5 ribs](../#display-mounts) and the outer eye lip also prevent five detached patches on the first layer. In Preview, check that all eight screw openings are clear and that the camera and USB supports still reach the shell. Repeat this check if you replace the mesh.
 
-[![Screen half in PrusaSlicer with clear display mounts and a green support beside the USB opening](../../Renders/One-display-slice.png)](../../Renders/One-display-slice.png)
+[![First-layer paths from the sliced display and seven-part LED back projects, with support in green](../../Renders/One-display-slice.png)](../../Renders/One-display-slice.png)
 
 The 3MF for Back includes painted blockers only on the shallow floors of the GF0668 SM66 letters. The bare STL has no support settings. If slicing it yourself, block the engraving to avoid picking support out of the digits. The strap and back use open stencil digits so the centres stay attached on the first layer.
 

@@ -27,7 +27,7 @@ Every build uses the **Pimoroni CAB0909 USB-C extension**. The pink tail unplugs
 | Single colour with a black grille-side pupil | [Display](One/PrusaSlicer/Piggy-Display.3mf) | [Standard back](One/PrusaSlicer/Piggy-Back.3mf) |
 | Flush yellow bolts on the forehead and grille | [MMU display](One/Bolt/Display.3mf) | [Black pupil or LED back](One/Bolt/) |
 
-The seven-part plate includes both camera cradles, their shared key, the raised grille bolt moulded into the back, and the [open LED holder, cap and sliding key](One/LED/#open-pupil-and-lock). Choose one cradle to install. The [two trays](One/PrusaSlicer/Piggy-Tray.3mf) print separately for every build.
+The seven-part plate includes both camera cradles, their shared key, the raised grille bolt moulded into the back, and the [open LED holder, cap and sliding key](One/LED/#open-pupil-and-lock). Choose one cradle to install. The [two trays](One/PrusaSlicer/Piggy-Tray.3mf) print separately for every build. [Preview the first layer of both large plates](Renders/One-display-slice.png).
 
 **Download** · [SolidCraft](One/Piggy.sc) · [SolidWorks STEP](One/Piggy.step) · [PrusaSlicer PLA projects](One/PrusaSlicer/) · [STLs](One/Print/) · [Assembly instructions](BUILD.md)
 

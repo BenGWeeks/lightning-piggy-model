@@ -58,7 +58,7 @@ For the closed RedEye diffuser only, use the adhesive method below.
 
 For SolidWorks replace the original back at the assembly origin with [Back.step](Back.step) or [BackBolt.step](BackBolt.step). Rotate [RedEye.step](RedEye.step) −90° about Y and place the rear centre at (−85, 31.395, 28.397) mm. The Ø9.6 body has 0.20 mm nominal clearance per side. Edit the [diffuser](RedEye.sc) or [cut tool](EyeCut.sc) separately in SolidCraft.
 
-For a custom back, subtract [EyeCut.step](EyeCut.step) from the pink solid at the original assembly origin. [Subtract.stl](Subtract.stl) is the same **negative volume** in back print coordinates. Preserve its relative origin. Neither cutter is printable hardware. The supplied LED backs already include the cut. The [two-colour LED backs](../Bolt/#add-the-red-eye) use the same cut in the pink solid. Both yellow solids remain unchanged. Both projects have been sliced digitally.
+For a custom back, subtract [EyeCut.step](EyeCut.step) from the pink solid at the original assembly origin. [Subtract.stl](Subtract.stl) is the same **negative volume** in back print coordinates. Preserve its relative origin. Neither cutter is printable hardware. The supplied LED backs already include the cut. The [two-colour LED back](../Bolt/#add-the-red-eye) uses the same cut in the pink solid. Both yellow solids remain unchanged.
 
 The [clearance check](../../Source/check_led.py) uses an envelope from the [Adafruit 4202 red LED drawing](https://cdn-shop.adafruit.com/product-files/4202/C176-001_Fedy____FD-3AR40-1.pdf). No supplier STEP was available for this part. The envelope uses a Ø3.2 × 5.5 mm cylinder and a Ø5 mm flange allowance including flash. At 5.85 mm insertion the minimum CAD gap is 0.177 mm. Check actual flash and print tolerances. Both backs passed the two insertion sweeps. The optional route check samples a wire centreline against local meshes, two camera paths and two panel lead lengths. It excludes plug and resistor geometry, slack, solder variation and wire bending forces.
 
@@ -85,3 +85,19 @@ Start with the [CAD dependencies, local supplier meshes and render setup](../#ha
     python Source/support_report.py "$work"/*.gcode
 
 Run the [MMU build](../Bolt/) first if the grille or LED cut has changed. The raised back uses its BackLED.step. Omit the route flag to check just the supplied STEP files without local supplier meshes.
+
+### Update the seven-part project
+
+Use [Piggy-USB-Back-LED-Camera-Bolt.3mf](PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) as the layout template. The single-part project generator leaves this file alone. Export the three eye parts from their SolidCraft files in print orientation. After regenerating the raised back, replace each changed part in PrusaSlicer, keeping its position. Save a new project and run [check_prints.py](../../Source/check_prints.py).
+
+| Object | Bed centre X, Y in mm | Rotation about Z | Walls |
+|---|---|---:|---:|
+| [BackBolt](Print/BackBolt.stl) | 125, 105 | 0° | 3 |
+| [LEDKey](Print/LEDKey.stl) | 51, 18 | 90° | 3 |
+| [Cradle](../Print/Cradle.stl) | 87, 18 | 0° | 2 |
+| [CradleWide](../Print/CradleWide.stl) | 110, 18 | 0° | 2 |
+| [Key](../Print/Key.stl) | 145, 18 | 90° | 2 |
+| [LEDKeeper](Print/LEDKeeper.stl) | 182, 18 | 0° | 3 |
+| [OpenEye](Print/OpenEye.stl) | 205, 18 | 0° | 3 |
+
+Keep supports off for the six small parts. Use the LED back profile for the shell. Check the support paint on the speaker lettering and outer eye lip after replacing the mesh. Keep support under the eye channel, grille and USB pocket. In Preview, check for a clear pupil opening, three solid layers of raised bolt at Z = 64.2–64.6 mm and separation between the front row and the shell supports.
