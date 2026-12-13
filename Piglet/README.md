@@ -60,9 +60,23 @@ The diagram shows the 66 mm build. The optional eye parts below it are enlarged 
 3. **Fit the display from outside.** With the snout on your left, orient the USB-C socket towards the tail. The 58.8 × 37.1 mm cover has a nominal 0.45 mm perimeter gap. Support the frame and start all four M2 × 4 mm countersunk screws from the seam. The post pattern is 42.2 × 29 mm. Check that the 90° heads sit flush, the nominal 1.7 mm protrusion engages the threads and no screw bottoms out. Tighten gently in diagonal pairs. Stop if glass lifts or a rib spreads.
 4. **Fit the optional camera** before the power lead covers the wiring bay. Follow the [camera checks](#optional-camera) below.
 5. **Fit the [amplifier](../BUILD.md#amplifier-mount) before the speaker.** Point the terminal towards the speaker well and route the leads through the open edge. Use the shared [66 mm hardware](../BUILD.md#66-mm-direct-mount) for Same Sky GF0668 or the trial Sourcing Map SM66. For Adafruit 3968 use the [40 mm adapter and strap](../BUILD.md#40-mm-adapter-mount). The shoulder is 36 mm from the seam. Use M3 × 10 mm screws for the 66 mm ears or M3 × 12 mm for the adapter and M3 × 35 mm for its strap. Check gasket compression and cone travel. The 25 mm reference speaker leaves zero space for a magnet pad. Add equal spacer washers under the posts for that depth and verify screw engagement. Measure the real driver first.
-6. **Connect sound.** Use the [MAX98357A](https://www.adafruit.com/product/3006) for both speaker options. Connect the driver pair to its two output terminals. Connect VIN and ground to a compatible supply with a common ground to the S3. Connect BCLK, LRC and DIN to three available S3 outputs configured for I²S clock, word select and data. Check the [board revision and schematic](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2), camera pin use, header clearance and supply capacity before soldering. The P4 H4 speaker harness and GPIO48 LED instructions apply only to the larger pig. No S3 pin assignment has been bench tested.
+6. **Connect sound.** Follow the [S3 amplifier wiring](#amplifier-connection) for either speaker. Leave the camera disconnected for the proposed audio test. The P4 H4 harness and GPIO48 LED instructions apply only to Daddy.
 7. **Route USB-C.** Insert the right-angle plug with power disconnected. Run a relaxed loop towards the snout in the bay behind the display, then return to the tail at the seam. [Capture the socket between the two trays](../One/USB.md#install) without the supplied panel screws. Check for pinched wires, full insertion both ways and strain on the board socket. Keep the speaker leads and camera ribbon clear of the loop and seam.
 8. **Close the shell.** Check the seam meets by hand. Start four M4 × 50 mm countersunk screws from the grille side. Tighten evenly without drawing a gap closed by force. Check all four feet, plug retention, touch response, audio and heat under load.
+
+### Amplifier connection
+
+Use **female 2.54 mm sockets** on Piglet’s two rows of male pins. The table uses the connector numbering in the [Waveshare V2 schematic](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2_V2.pdf). Check the [board markings](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2) and revision before wiring.
+
+| S3 connection | Adafruit 3006 | Check before use |
+|---|---|---|
+| P1 pin 14 (5 V) and pin 13 (GND) | VIN and GND | Use a 1×2 socket and a separate power pair. Mark ground and verify polarity. Confirm USB supply headroom and contact ratings under load. Avoid the VBAT pin on P2. |
+| P2 pins 7, 8, 9 (GPIO15, GPIO13, GPIO11) | BCLK, LRC, DIN respectively | **Camera disconnected only.** These pins also carry OV5640 data D2, D1 and D3. Configure the I²S outputs in firmware before testing. |
+| Speaker + and − | Screw terminal + and − | Clamp the stripped wires separately. Keep both isolated from ground. |
+
+Keep the female ends of three [pre-wired jumpers](../BOM.md#electronics-and-power) for the signals, or solder a 1×3 socket to three wires. Trim to fit and solder all five inputs directly to the amplifier pads. Omit the loose header. This leaves the display removable without a crimp tool.
+
+A CAD check with 15 mm socket bodies and 8 mm straight wire exits cleared the printed parts and both modelled USB routes. Test the actual plugs and wire bends before closing. **No bench test has confirmed this pin assignment or simultaneous camera and audio operation.** Leave P2 pins 7–9 free when fitting the camera.
 
 ### Speaker options
 

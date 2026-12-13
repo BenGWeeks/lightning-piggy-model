@@ -69,17 +69,17 @@ Measure from the fixed front rim to each ear. Add that setback to the compressed
 
 1. Dry-fit the [GF0668](https://www.sameskydevices.com/product/resource/gf0668.pdf) or the SM66 through the relieved opening, with its terminals towards the tail. The internal shoulder is 51 mm from the seam on Daddy and 36 mm on Piglet. The driver has four mounting ears. Check hole alignment on the actual driver before applying force.
 2. Place a soft gasket on the stationary rim. On the GF0668 STEP, the ears sit **1 mm behind the rim**. On Daddy the rim and ear faces sit 49.5 and 48.5 mm from the seam. On Piglet they sit 34.5 and 33.5 mm from the seam. Use **1.5 mm compressed at the rim and 2.5 mm compressed under each ear**. Measure the actual setback and add it to the compressed gasket thickness. All four ears should be supported before tightening. Keep the cone and surround clear. Connect and insulate the two-wire harness with the driver out, then lower it into the well.
-3. Install four **M3 × 10 mm** pan-head machine screws through the ears into the brass inserts, tightening evenly across opposite corners. Stop if the frame bows. Check that the leads cannot rattle against the basket. On Piglet, connect the pair to the [external amplifier](Piglet/#assembly). On Daddy, connect the two speaker terminals to the Waveshare **SPK / H4** socket using a 2-pin GH 1.25 mm harness. Check the pinout before connecting. Pin 1 is positive and pin 2 negative. Keep both wires separate from ground. See the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf).
+3. Install four **M3 × 10 mm** pan-head machine screws through the ears into the brass inserts, tightening evenly across opposite corners. Stop if the frame bows. Check that the leads cannot rattle against the basket. On Piglet, connect the pair to the [external amplifier](Piglet/#amplifier-connection). On Daddy, connect the two speaker terminals to the Waveshare **SPK / H4** socket using a [locking 2-pin GH 1.25 mm harness](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3). The battery socket uses a different MX1.25 connector. Check the pinout before connecting. Pin 1 is positive and pin 2 negative. Keep both wires separate from ground. See the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf).
 
 ### 40 mm adapter mount
 
 [![Adafruit 3968 assembly for both pigs with four brass inserts in the grille seat and two in the adapter](Renders/One-adapter.png)](Renders/One-adapter.png)
 
 1. Install the [amplifier](#amplifier-mount) and route the speaker pair first. Fit the [adapter](One/Print/Adapter.stl) against the same seat using four **M3 × 12 mm** pan-head machine screws into the same four inserts. The raised locating ring faces you. The two raised M3 bosses must lie horizontally so the screw heads clear the display half. Check that the flat face seals against the shoulder.
-2. Place a thin gasket on the fixed rim and insert the [3968](https://www.adafruit.com/product/3968) into the 41.3 mm pocket. Route its leads clear of the two strap posts.
+2. Place a thin gasket on the fixed rim and insert the [3968](https://www.adafruit.com/product/3968) into the 41.3 mm pocket. If the speaker has bare tabs, solder on a pair of flexible wires and insulate the joints before seating it. Route the pair clear of the two strap posts.
 3. Lay a compliant pad against the magnet, clear of any vent. The strap leaves **25 mm** from the nominal driver front to its inner surface. Measure the actual assembly before fitting the pad. The 25 mm STEP leaves no nominal gap. A 21 mm driver leaves 4 mm and the [listed 20 mm version](https://www.adafruit.com/product/3968) leaves 5 mm before tolerances. For the deeper part use equal spacers under both posts to allow a compressible pad and check screw engagement. Avoid clamping the magnet hard.
 4. Fasten the [strap](One/Print/Strap.stl) with two **M3 × 35 mm** pan-head machine screws through the 27.5 mm posts. Each reaches 7.5 mm into an 8 mm boss. Subtract the spacer thickness from 7.5 mm to find the reach. Up to 1.8 mm of spacers preserves full nominal coverage of the 5.7 mm insert. Verify the tips stay below the rear face and that the strap clears the USB neck during closure. Check the driver stays centred without rocking or stressing the frame.
-5. Check the leads run freely beside the adapter. Use the P4 wiring below for Daddy or the [S3 wiring guide](Piglet/#assembly) for Piglet.
+5. Check the leads run freely beside the adapter. Use the P4 wiring below for Daddy or the [S3 wiring guide](Piglet/#amplifier-connection) for Piglet.
 
 ### 40 mm amplifier wiring
 
@@ -90,6 +90,10 @@ Leave the Waveshare **SPK / H4** socket empty. It carries amplified audio. The [
 | Verified 5 V supply and common ground | VIN and GND |
 | ESP32-P4 I²S bit clock, word select and data out | BCLK, LRC and DIN respectively |
 | Amplifier + and − speaker terminals | 3968 + and − respectively. Keep both isolated from ground. |
+
+Use **male** 2.54 mm contacts at Daddy’s female J3. Keep the male ends of three [pre-wired jumpers](BOM.md#electronics-and-power) for the signals. For power, the [Waveshare pinout](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3#pinout-definition) shows **3 (5 V) and 5 (GND)** next to each other along the odd row. Pin 4 is SDA. Use a separate 1×2 male pair with insulated power wires only after checking the current rating and available supply. Mark ground on the unkeyed plug and confirm polarity before connecting. Reserve pins 39 and 40 for the [optional LED](One/LED/).
+
+Trim the five leads to leave a service loop and solder directly to the amplifier pads. Leave the loose header off. Clamp the two stripped speaker wires in the fitted screw terminal. No inline plug or crimp tool is needed.
 
 This is a proposed connection. Check available GPIOs against the [board schematic](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3-schematic.pdf) and your firmware before making the harness. Verify that USB power can handle the amplifier, display and radio together. The project includes no tested GPIO assignment or audio firmware.
 
