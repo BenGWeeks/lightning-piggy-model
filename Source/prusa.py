@@ -106,15 +106,16 @@ def block_engraving(target):
             z.writestr(name, data)
 
 
-def generate(cli, source, slices, images, only=None, panel=False, led=False):
+def generate(cli, source, slices, images, only=None, led=False):
     profile = settings(source)
-    model = root / "LED" if led else root / "Panel" if panel else root
+    model = root / "LED" if led else root
     dest = model / "PrusaSlicer"
     dest.mkdir(exist_ok=True)
     names = (
         "Display",
         "Back",
         "Trial",
+        "Tray",
         "Adapter",
         "Strap",
         "Cradle",
@@ -125,15 +126,13 @@ def generate(cli, source, slices, images, only=None, panel=False, led=False):
         "CradleWide",
         "Pupil",
     )
-    if panel:
-        names = ("Tray", "Trial", "Display", "Back")
     if led:
-        names = ("RedEye", "Trial", "Back", "PanelBack")
+        names = ("RedEye", "Trial", "Back")
     if only and only not in names:
         raise ValueError(only)
     for name in [only] if only else names:
         output = dest / f"Piggy-{name}.3mf"
-        supports = name in ("Display", "Back", "PanelBack", "Trial", "Eye")
+        supports = name in ("Display", "Back", "Trial", "Eye")
         overrides = {
             "support_material": "0",
             "support_material_auto": "0",
@@ -146,7 +145,7 @@ def generate(cli, source, slices, images, only=None, panel=False, led=False):
             if name in ("Key", "Cradle", "CradleWide", "Strap", "Adapter", "Tray")
             else "#FF779C",
             "perimeters": "3"
-            if name in ("Display", "Back", "PanelBack", "Joint", "Trial", "Eye", "Tray")
+            if name in ("Display", "Back", "Joint", "Trial", "Eye", "Tray")
             else "2",
             "print_settings_id": "Piggy 0.20mm @MK3 - 10% - "
             + ("snug" if supports else "no supports"),
@@ -160,9 +159,7 @@ def generate(cli, source, slices, images, only=None, panel=False, led=False):
                 support_material_style="snug",
                 support_material_buildplate_only="1",
                 support_material_threshold="35",
-                support_material_spacing="6"
-                if name in ("Display", "Back", "PanelBack")
-                else "4",
+                support_material_spacing="6" if name in ("Display", "Back") else "4",
                 support_material_contact_distance="0.2",
                 dont_support_bridges="0",
             )
@@ -196,7 +193,7 @@ def generate(cli, source, slices, images, only=None, panel=False, led=False):
                 ],
                 check=True,
             )
-            if name in ("Back", "PanelBack"):
+            if name == "Back":
                 block_engraving(target)
             if name == "Display":
                 block_inserts(target)
@@ -235,21 +232,17 @@ if __name__ == "__main__":
     parser.add_argument("--images", type=Path, help="Directory with print thumbnails")
     parser.add_argument("--one", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--only", help="Regenerate a single project by part name")
-    parser.add_argument("--panel", action="store_true", help="Build the CAB0909 plates")
     parser.add_argument(
         "--led",
         action="store_true",
         help="Optional lit eye projects, including both backs",
     )
     args = parser.parse_args()
-    if args.led and args.panel:
-        parser.error("--led includes PanelBack")
     generate(
         args.cli,
         args.source,
         args.slice_dir,
         args.images,
         args.only,
-        args.panel,
         args.led,
     )

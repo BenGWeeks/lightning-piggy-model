@@ -14,8 +14,8 @@ PLANE = cq.Plane(origin=(-80, 0, 48), xDir=(0, -1, 0), normal=(-0.64, 0, 0.768))
 DEPTH = 1.4
 
 
-def build(source, panel):
-    sub = Path("Bolt/Panel" if panel else "Bolt")
+def build(source):
+    sub = Path("Bolt")
     mesh_dir = ROOT / ".vendor" / sub
     out = ROOT / "One" / sub
     mesh_dir.mkdir(parents=True, exist_ok=True)
@@ -27,7 +27,7 @@ def build(source, panel):
         cq.importers.importStep(str(source)).val().Solids(),
         key=lambda b: -b.Volume(),
     )
-    assert len(parts) == (8 if panel else 6)
+    assert len(parts) == 8
     inlays = []
     for name, body in [("Display", parts[1]), ("Back", parts[0])]:
         outer = body.intersect(prism)
@@ -76,8 +76,5 @@ if __name__ == "__main__":
     parser.add_argument(
         "source", type=Path, help="SolidCraft STEP built with --bolt-grille"
     )
-    parser.add_argument(
-        "--panel", action="store_true", help="Use the matching --panel build"
-    )
     args = parser.parse_args()
-    build(args.source, args.panel)
+    build(args.source)

@@ -33,12 +33,7 @@ def check_seat(bolt=False):
     # towards the nose. The second box includes both insulated joints.
     across = cq.Solid.makeBox(14, y + 6.4, 12.8, (-86.5, 0, z - 6.4))
     joints = cq.Solid.makeBox(10, y + 2.3, 4.6, (-73, 0, z - 2.3))
-    variants = (
-        ("Bolt/BackLED", "Bolt/Panel/BackLED")
-        if bolt
-        else ("LED/Back", "LED/PanelBack")
-    )
-    for name in variants:
+    for name in ("Bolt/BackLED",) if bolt else ("LED/Back", "LED/BackBolt"):
         model = read(out.parent / (name + ".step"))
         assert model.isValid() and len(model.Solids()) == (3 if bolt else 1)
         back = max(model.Solids(), key=lambda b: b.Volume())
@@ -86,9 +81,7 @@ def check_route(bolt=False):
     )
     for name in (
         "Bolt/BackLEDPink" if bolt else "LED/Back",
-        "Bolt/Panel/BackLEDPink" if bolt else "LED/PanelBack",
         "One/Display",
-        "Panel/Display",
         "One/Key",
         "One/Cradle",
         "One/CradleWide",
@@ -133,7 +126,7 @@ if __name__ == "__main__":
         "--route", action="store_true", help="Requires local board and assembly meshes"
     )
     parser.add_argument(
-        "--bolt", action="store_true", help="Check both MMU3 backs with LED pocket"
+        "--bolt", action="store_true", help="Check the MMU3 back with LED pocket"
     )
     args = parser.parse_args()
     check_seat(args.bolt)

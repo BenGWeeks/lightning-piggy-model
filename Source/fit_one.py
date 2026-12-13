@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 import cadquery as q
-from lead import lead, plug
+from lead import plug
 from pig import Y, box, mounts
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -19,8 +19,10 @@ def step(f):
 
 
 a = step("One/Piggy.step")
-assert a.isValid() and len(a.Solids()) == 6
-rear, face, plate, key, strap, cradle = sorted(a.Solids(), key=lambda s: -s.Volume())
+assert a.isValid() and len(a.Solids()) == 8
+rear, face, plate, key, strap, _, _, cradle = sorted(
+    a.Solids(), key=lambda s: -s.Volume()
+)
 gf = step(args.gf0668).rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 49.5, 0))
 sm = step(args.adafruit3968).rotate((0, 0, 0), (1, 0, 0), 90).translate((0, 44.5, 0))
 amp = (
@@ -117,20 +119,6 @@ check(
     "barrel",
 )
 
-# Idealised closed sleeve. Preserve the tube wall area in an ellipse around the
-# jacket to check space for sideways bulging. This cannot predict holding force.
-jaw_radius = 3.8
-side_radius = (4**2 - 2**2 + 2.1**2) / jaw_radius
-sleeve = (
-    q.Workplane("YZ", origin=(87.6, 0, 8.598))
-    .ellipse(jaw_radius, side_radius)
-    .extrude(8)
-    .val()
-)
-for shell in (rear, face):
-    check(shell, sleeve, "compressed sleeve envelope")
-    assert shell.intersect(sleeve.translate((1, 0, 0))).Volume() > 8
-    check(shell, lead(3, -46.68).val(), "tail")
 check(face, plug(3, -46.68, 7).val(), "elbow travel")
 for x, z in mounts(3):
     check(face, Y(x, -39.69, z, 41, 3).val(), "display driver shaft")

@@ -15,11 +15,19 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3. The two halves share a smooth crown, curved feet and a recessed glass seat. The pink power lead curls into the tail. The case measures **207 × 126 × 144 mm** to the nearest millimetre, excluding the cable.
+One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3. The two halves share a smooth crown, curved feet and a recessed glass seat. The removable pink power lead curls into the tail. The case measures **207 × 126 × 144 mm** to the nearest millimetre, excluding the cable.
 
 [![Lightning Piggy with a flush yellow forehead bolt and pink USB-C tail](Renders/One-bolt.png)](One/Bolt/)
 
-Print [matching yellow bolts](One/Bolt/) on the forehead and speaker grille with a multi-colour printer. Both are flush with the shell. Choose the fixed lead or detachable USB-C tail. For a single-colour printer use the original [all-pink shells](One/PrusaSlicer/) shown in the [side view](Renders/One-front.png).
+Every build uses the **Pimoroni CAB0909 USB-C extension**. The pink tail unplugs at the pig. Two printed trays hold the socket when the case closes. Print the [socket trial and both trays](One/USB.md) first. The fit still needs testing with the real extension and your external plug.
+
+| Choose a print | Display half | Grille half |
+|---|---|---|
+| Single colour with the open LED eye and camera parts | [Display](One/PrusaSlicer/Piggy-Display.3mf) | [Seven-part plate](One/LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) |
+| Single colour with a black grille-side pupil | [Display](One/PrusaSlicer/Piggy-Display.3mf) | [Standard back](One/PrusaSlicer/Piggy-Back.3mf) |
+| Flush yellow bolts on the forehead and grille | [MMU display](One/Bolt/Display.3mf) | [Black pupil or LED back](One/Bolt/) |
+
+The seven-part plate includes both camera cradles, their shared key, the raised grille bolt moulded into the back, and the [open LED holder, cap and sliding key](One/LED/#open-pupil-and-lock). Choose one cradle to install. The [two trays](One/PrusaSlicer/Piggy-Tray.3mf) print separately for every build.
 
 **Download** · [SolidCraft](One/Piggy.sc) · [SolidWorks STEP](One/Piggy.step) · [PrusaSlicer PLA projects](One/PrusaSlicer/) · [STLs](One/Print/) · [Assembly instructions](BUILD.md)
 
@@ -49,15 +57,15 @@ The grille is part of the back. All speakers load from the open centre seam. Fou
 
 The back is marked **GF0668 SM66** for direct mounting. The **3968** adapter and strap fit that same back. The [exploded view](Renders/One-assembly.png) shows the 66 mm speaker wired to SPK / H4. The 40 mm speaker uses the separate amplifier and leaves SPK empty.
 
-The pink USB-C tail has a [split silicone sleeve](BUILD.md#usb-c-strain-relief) inside the case. The two halves clamp it behind a narrow outlet. Test the grip with the actual cable before fitting the electronics.
+## Detachable USB-C tail
 
-Prefer a lead you can unplug at the pig? The [rear USB-C prototype](One/Panel/) captures a Pimoroni extension in two replaceable printed trays. Print the small fit samples first. The socket dimensions are estimates.
+[Fit the extension and check plug clearance](One/USB.md) with the split sample. A rounded 18 × 11 mm opening lets the external plug housing reach the recessed socket.
 
-[![Removable pink USB-C cable connected to the recessed tail socket](Renders/One-connected.png)](One/Panel/)
+[![Removable pink USB-C cable connected to the recessed tail socket](Renders/One-connected.png)](One/USB.md)
 
 ## Black eye inserts
 
-Print the same [black pupil](One/PrusaSlicer/Piggy-Pupil.3mf) **twice without a camera** or **once for the grille side with a camera**. It fits the existing eye recesses on both tail versions. [See how to secure it](BUILD.md#black-eye-inserts).
+Print the same [black pupil](One/PrusaSlicer/Piggy-Pupil.3mf) **twice without a camera** or **once for the grille side with a camera**. With the LED back, only the display side can take this insert. [See how to secure it](BUILD.md#black-eye-inserts).
 
 | Two inserts | One insert and a reference camera |
 |---|---|
@@ -71,7 +79,7 @@ The [optional camera](BUILD.md#optional-camera) uses an internal cradle and key 
 
 For the build shown here, choose the [two-colour LED back and matching display](One/Bolt/#add-the-red-eye). Print the [red diffuser](One/LED/PrusaSlicer/Piggy-RedEye.3mf) separately. The glow is illustrative.
 
-Use a [diffused red LED and printed lens](One/LED/) in the grille-side eye. The opposite eye takes a black pupil or the camera. Choose the LED back **before printing** and keep the matching display half. The [parts list](BOM.md#optional-red-led-eye) uses Adafruit for the electronics.
+The [open LED eye](One/LED/#open-pupil-and-lock) also accepts a diffused red LED. Its printed holder leaves the light path open. Choose the LED back before printing. The [parts list](BOM.md#optional-red-led-eye) uses Adafruit for the electronics.
 
 | Black pupil opposite | Camera opposite |
 |---|---|
@@ -87,11 +95,11 @@ The top row shows the two-colour back with a black pupil. The enlarged rows show
 
 The display half has four short, sloping ribs for [M2.5 × 6 mm countersunk screws](BUILD.md#display-and-tail). The four brass inserts take the longer M4 screws that join the case.
 
-Start with the [shell joint test](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [USB trial](One/PrusaSlicer/Piggy-Trial.3mf). The main parts print flat on their seams. PrusaSlicer estimates about **514 g of PLA and 28 h 43 min** for both single-colour shells, including support material. The fixed-tail [MMU3 option](One/Bolt/) takes about 556 g and 33 h 48 min including purging.
+Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **521 g and 29 h 31 min** for the standard pair or **538 g and 31 h 22 min** for the display and seven-part LED plate. These estimates exclude test pieces.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 
-**Prototype status** · The CAD and slicer checks are [documented here](One/#verification). The printed fit, screw grip, cable, camera, stability, microphone pickup and audio still need physical tests. The screen graphics are illustrative.
+**Prototype status** · The CAD and slicer checks are [documented here](One/#verification). The screen fitted a first print with this display seat. The extension, shell closure, screw grip, camera, stability, microphone pickup and audio still need physical tests. The screen graphics are illustrative.
 
 Open **Compare.html** in the downloaded repository to browse the renders, wiring and assembly diagrams offline.
 

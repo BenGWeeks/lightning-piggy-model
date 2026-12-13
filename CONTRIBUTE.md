@@ -11,9 +11,9 @@ Please include the details you have.
 - **Print** — Printer, material, nozzle, layer height, orientation, supports and any slicer scaling.
 - **Result** — What fitted, where it rubbed or sagged, and the measured gap or interference in millimetres. A photo with a ruler helps.
 
-For a tail fit report, print the [USB trial](One/Print/Trial.stl). Check whether the plug seats fully, the halves close flat and the sleeve holds the jacket without slipping or damaging it. For the speaker, print the [seat trial](One/Print/Seat.stl) and check the driver rim, screws and pads.
+For a tail fit report, print the [split sample and trays](One/USB.md). Compare insertion depth with the socket loose and mounted, in both orientations.
 
-For the [detachable tail](One/Panel/), report flange span, height and depth, neck width, external plug housing size and any difference in insertion depth with the trays fitted. Include the supplier and batch if known.
+For the [detachable tail](One/USB.md), report flange span, height and depth, neck width, external plug housing size and any difference in insertion depth with the trays fitted. Include the supplier and batch if known.
 
 Crop wallet details, QR codes, personal information and private keys out of public screenshots.
 

@@ -10,10 +10,13 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 |---|---|---:|---:|
 | [Joint](Piggy-Joint.3mf) | Test one M4 × 50 screw and one brass insert | 15.0 g | 1 h 28 min |
 | [Seat](Piggy-Seat.3mf) | Test any speaker option and the four pilot holes | 20.2 g | 1 h 24 min |
-| [Trial](Piggy-Trial.3mf) | Test the USB elbow and split silicone grip | 26.0 g | 2 h 00 min |
+| [Tray](Piggy-Tray.3mf) | Both halves of the socket holder, required | 4.65 g | 27 min |
+| [Trial](Piggy-Trial.3mf) | [Test the extension](../USB.md) with the two trays | 14.70 g | 1 h 17 min |
 | [Eye](Piggy-Eye.3mf) | Optional fit test for the camera channel and key | 20.1 g | 1 h 36 min |
-| [Display](Piggy-Display.3mf) | Single colour | 233.8 g | 13 h 03 min |
-| [Back](Piggy-Back.3mf) | Single colour, includes the grille | 280.3 g | 15 h 40 min |
+| [Display](Piggy-Display.3mf) | Single colour | 234.26 g | 13 h 06 min |
+| [Back](Piggy-Back.3mf) | Standard grille | 282.24 g | 15 h 58 min |
+| [LED back kit](../LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) | Replaces Back and includes the open eye, cap, LED key, both camera cradles and camera key | 298.96 g | 17 h 50 min |
+| [Eyes and speaker](Piggy-Eyes-Speaker.3mf) | Two spare pupils, 40 mm adapter and strap | 18.77 g | 1 h 35 min |
 | [Adapter](Piggy-Adapter.3mf) | 40 mm speaker only | 14.1 g | 55 min |
 | [Strap](Piggy-Strap.3mf) | 40 mm speaker only | 4.2 g | 37 min |
 | [Pupil](Piggy-Pupil.3mf) | One black insert, flat face down. Duplicate for two eyes without a camera. | 0.35 g | 3 min |
@@ -21,13 +24,13 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 | [CradleWide](Piggy-CradleWide.3mf) | OV ADJ alternative with shims | 0.74 g | 8 min |
 | [Key](Piggy-Key.3mf) | Camera only | 3.0 g | 15 min |
 
-The two main shells take about **514 g and 28 h 43 min** including supports. Slicer estimates can vary by a few minutes. Each row is rounded independently. Allow extra for trials. The projects retain the original Generic PLA temperatures of 215 °C on layer one, then 210 °C, on a 60 °C bed. Use 1.75 mm PLA, 0.20 mm layers, and 10% grid infill. Display, Back, Joint, Trial and Eye use three perimeters for reinforcement around the fasteners and cable pockets. The other projects use two. The nozzle material is recorded in the project notes. Check actual flow with your nozzle and filament.
+The standard display, back and two trays take about **521 g and 29 h 31 min** including supports. The trays print together, open sides up. Use them to test the socket before printing the shells.
 
-Both shells use build-plate-only snug supports at 35°, 6 mm spacing, two interface layers and 0.2 mm contact distance. The USB and eye samples retain 4 mm spacing. Print one [camera cradle](../../BUILD.md#choose-the-cradle) and the common key without supports. Use the flared opening on the bed for the cradle and the broad flat rear face for the key. Check the camera bay, elbow, speaker shoulder and underside of the grille in preview. Remove material through the open seam and clear the vents. The USB trial uses about 2.1 g of supports to address a floating bridge anchor warning. Clear the sleeve pockets and outlet before trial assembly. The eye sample needs support removal from the seam side, especially at the key channel. The remaining projects slice without supports. The USB and joint trials each use a 4 mm brim. Remove the brim before testing the fit.
+Both shells use build-plate-only snug supports at 35°, 6 mm spacing, two interface layers and 0.2 mm contact distance. The USB and eye samples retain 4 mm spacing. Print one [camera cradle](../../BUILD.md#choose-the-cradle) and the common key without supports. Use the flared opening on the bed for the cradle and the broad flat rear face for the key. Check the camera bay, elbow, speaker shoulder and underside of the grille in preview. Remove material through the open seam and clear the vents. Clear the tray pockets and outlet before trial assembly. The eye sample needs support removal from the seam side, especially at the key channel. The remaining projects slice without supports. The USB and joint trials each use a 4 mm brim. Remove the brim before testing the fit.
 
 ### Support comparison
 
-The final marked projects use an estimated **33.6 g of supports** in total, 8.2 g for Display and 25.4 g for Back. The Display project blocks support on the shoulders and tips of the four blind M4 pockets. Blockers on the four [M2.5 ribs](../#display-mounts) and the outer eye lip also prevent five detached patches on the first layer. In Preview, check that all eight screw openings are clear and that the camera and USB supports still reach the shell. Repeat this check if you replace the mesh.
+The Display project blocks support on the shoulders and tips of the four blind M4 pockets. Blockers on the four [M2.5 ribs](../#display-mounts) and the outer eye lip also prevent five detached patches on the first layer. In Preview, check that all eight screw openings are clear and that the camera and USB supports still reach the shell. Repeat this check if you replace the mesh.
 
 [![Screen half in PrusaSlicer with clear display mounts and a green support beside the USB opening](../../Renders/One-display-slice.png)](../../Renders/One-display-slice.png)
 

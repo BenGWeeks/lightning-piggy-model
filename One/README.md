@@ -4,7 +4,7 @@
 
 The [optional two-colour shells](Bolt/) use the same mounting points. The SolidCraft build spaces the speaker vents around the full forehead outline. Each bolt prints flush in yellow PLA.
 
-The native document and STEP assembly contain six solids at a common origin. Print **Display** and **Back** once. Hide **Adapter** and **Strap** for the 66 mm speaker. Hide **Cradle** and **Key** without the camera. For the [adjustable camera mount](../BUILD.md#choose-the-cradle), hide only the original Cradle and insert [CradleWide.step](CradleWide.step) at the shared assembly origin. Its [standalone SolidCraft file](CradleWide.sc) keeps the alternate part out of the default assembly. The plastic parts contain no supplier models. The STEP file imports as solids with no SolidWorks feature history.
+The native document and STEP assembly contain eight solids at a common origin. Print **Display**, **Back** and the paired [Tray](PrusaSlicer/Piggy-Tray.3mf) once each. Hide **Adapter** and **Strap** for the 66 mm speaker. Hide **Cradle** and **Key** without the camera. For the [adjustable camera mount](../BUILD.md#choose-the-cradle), hide only the original Cradle and insert [CradleWide.step](CradleWide.step) at the shared assembly origin. Its [standalone SolidCraft file](CradleWide.sc) keeps the alternate part out of the default assembly. The plastic parts contain no supplier models. The STEP file imports as solids with no SolidWorks feature history.
 
 [![Two speaker installations seen from the centre seam](../Renders/One-speakers.png)](../BUILD.md#speaker-installation)
 
@@ -12,7 +12,7 @@ The native document and STEP assembly contain six solids at a common origin. Pri
 
 For a light-up grille-side eye, see [LED variants, CAD and wiring](LED/). The standard back has a blind recess and needs replacing to use this option.
 
-[Pupil.sc](Pupil.sc) and [Pupil.step](Pupil.step) contain one optional part in print orientation. For SolidWorks, rotate it −90° about Y and place the flat rear centre at (−95.112, ±31.395, 28.397) mm. Use positive Y on the grille side. Fit the negative Y copy only without a camera. The rounded front sits at the pink lip. The [STEP check](../Source/check_pupil.py) tests insertion and 0.20 mm radial clearance in both shells of both tail variants. Retention depends on [adhesive](../BUILD.md#black-eye-inserts) and needs a physical test.
+[Pupil.sc](Pupil.sc) and [Pupil.step](Pupil.step) contain one optional part in print orientation. For SolidWorks, rotate it −90° about Y and place the flat rear centre at (−95.112, ±31.395, 28.397) mm. Use positive Y on the grille side. Fit the negative Y copy only without a camera. The rounded front sits at the pink lip. The [STEP check](../Source/check_pupil.py) tests insertion and 0.20 mm radial clearance in both shells. Retention depends on [adhesive](../BUILD.md#black-eye-inserts) and needs a physical test.
 
 Adjust PupilDiameter, PupilDepth or PupilRound in the separate file. A deeper part could enter the camera bay. Keep the current shells and reprint just the small part for fit adjustments.
 
@@ -25,7 +25,7 @@ Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and 
 | Body | LengthRadius 99, HeightRadius 68, Depth 64. The eye location is fixed to the camera holder. The original sole curves use FootScale 26. |
 | Screen | GlassWidth 114.4, GlassHeight 66.8, GlassGap 0.5 and Recess 7. The bezel follows the glass. The PCB opening and plug shape are board-specific. |
 | Display mounting | MountPitchX 92 and MountPitchZ 50 locate the four board standoffs. RibStart 17 sets the start of each 60° slope from the seam. WindowHeight 63.4 sets the root position. MountHead 4.7 and MountWeb 3 locate the nominal screw head relative to the board seat. |
-| USB grip | GripLength 8.6 along the cable, GripWidth 9.5 across it and GripDepth 3.8 per half. TailRadius 2.65 sets half the outlet width. Keep a shoulder between the pocket and the outlet. |
+| USB-C socket | PlugWidth 18 and PlugHeight 11 with 4 mm corner radii. SocketSetback 4, WingSpan 25.6, WingHeight 9.4 and WingDepth 6.6. See the [tray dimensions and test](USB.md). |
 | Case | BoltSpan 70, BoltDrop 37. Four screws are spread above and below the speaker. |
 | Display side of joint | InsertBore 5.8, InsertDepth 6, TipBore 4.5 and TipDepth 20. Both depths start at the seam. |
 | Back side of joint | ShellClearance 4.75, HeadDiameter 8, HeadPlane 40 and ToolDiameter 10. The 90° countersink follows the two diameters. |
@@ -59,20 +59,16 @@ Both fastener axes on the original Robotechy left and right STLs were measured a
 
 The original meshes show no separate fillet or chamfer at the pocket mouth, shoulder or access rim. The countersink is conical. Very small edge breaks below mesh resolution cannot be ruled out. The [joint sample](Print/Joint.stl) is a cut through the upper front joint of the current STEP.
 
-## Tail grip
+## USB-C tail
 
-For a detachable lead, use the [alternative rear socket shells and trays](Panel/). The following dimensions describe the standard fixed lead.
-
-The [sleeve](../BUILD.md#usb-c-strain-relief) sits in the straight run from X = 87 to 95.6 mm. A nominal 8 mm cut rests against the outward shoulder with 0.6 mm spare at the bend end. The 7.6 mm closed jaw spacing around a Ø4.2 jacket leaves 1.7 mm per side for a 2 mm silicone wall. That gives **0.3 mm nominal squeeze per side** across most of the sleeve. The bend relief adds about 0.09 mm on the display side at the inner end. The three sampled sections of the retaining shoulder on each half were at least 2.89 mm thick. Reduce GripDepth to increase squeeze or increase it to reduce squeeze. If the cable diameter changes, check the entire path and confirm that the outlet still retains the sleeve.
-
-The [STEP check](../Source/fit_one.py) approximates the sleeve by an ellipse with the same cross-sectional area as the tube plus the cable. It checks that the envelope fits and hits the retaining shoulder when translated 1 mm outwards. This geometric check cannot determine grip, compression set or a rated pull force. Recheck with the [actual lead and test pieces](PrusaSlicer/Piggy-Trial.3mf).
+All shells capture the [CAB0909 extension](USB.md) in two identical trays. Print the pair once, then reuse them after testing the split socket sample. The supplier moulding is modelled from estimates.
 
 ## Verification
 
-- SolidCraft evaluated the native timeline without warnings or imported base features. All six bodies stayed closed. STL export reports some triangles below its 25° target, down to 19.85° on the display half. Open Cascade read back six valid solids. Each main STL is watertight, on the bed and within 0.2% of the CAD volume.
-- [check_one.py](../Source/check_one.py) reports the combined minimum and maximum extents of the two assembled shell meshes. The result is 207.000 × 125.839 × 143.741 mm. The screen recess trims the display side to 61.839 mm from the seam. The back extends 64 mm. The same calculation on the original Robotechy left and right STLs gives 145.000 × 100.976 × 99.998 mm. The desk comparison multiplies length by width.
+- SolidCraft evaluated all eight bodies without timeline warnings or imported base features. Each shell STL is watertight, on the bed and within 0.2% of the CAD volume. The STEP contains the two shells, two trays, adapter, strap, cradle and camera key.
+- [check_one.py](../Source/check_one.py) reports the combined minimum and maximum extents of the two assembled shell meshes. The result is 207.000 × 125.839 × 143.741 mm. The screen recess trims the display side to 61.839 mm from the seam. The back extends 64 mm, or 64.6 mm with the raised bolt. The same calculation on the original Robotechy left and right STLs gives 145.000 × 100.976 × 99.998 mm. The desk comparison multiplies length by width.
 - Both sides use the same smooth cross-sections with an even radius function across the seam. The previous forehead dipped about 3.2 mm at X = −60 near the joint. In the new mesh the height falls only about 0.05 mm over the first 5 mm there. There is no decorative coin recess. A printed joint line can still show.
-- The bezel is cut into the shell. At the four samples just outside the glass corners the body sits 2.3–3.7 mm beyond the Y = −55 glass reference. The sampled USB elbow roof and end walls were at least 2.0 and 3.1 mm. The 7 mm insertion envelope and 4.2 mm lead cleared the plastic.
+- The bezel is cut into the shell. At the four samples just outside the glass corners the body sits 2.3–3.7 mm beyond the Y = −55 glass reference. The sampled USB elbow roof and end walls were at least 2.0 and 3.1 mm. The 7 mm insertion envelope cleared the plastic.
 - The display glass and four standoffs from the [20260411 Waveshare model](https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4.3/ESP32-P4-WIFI6-Touch-LCD-4.3.zip) cleared the display half. These checks cover five selected solids. Other board components, moulded connectors, wire bends and battery hardware were outside this check.
 - All four M4 shaft and countersunk head envelopes cleared the shell. The checks probe both sides of the steps and the 90° seat. The installed insert grip, heat displacement and tightening force need a physical test.
 - The [shared seat check](../Source/check_speakers.py) sweeps a Ø67 mm disc combined with a 64 mm square with 5 mm corner radii from the seam to the gasket plane in both STEPs. The 65 mm relief leaves at least 0.5 mm around the trial corners and about 2.1 mm of plastic to the Ø10 case access. With a 1.5 mm gasket and 33 mm speaker depth, 16.5 mm remains to the seam. The trial outline is an allowance for the squarer ears seen in the Amazon photo. The actual corner radii, terminal shape, holes, setback and suspension need checking on a sample. No supplier STEP was available for SM66.
@@ -119,7 +115,7 @@ Review each native document and its matching STEP together. To adopt a change, c
 
 ### Meshes and print projects
 
-Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc) and writes the six print meshes and local assembly meshes under `.vendor/One/`. The four trial cutters use [Piggy.step](Piggy.step). PrusaSlicer 2.9.4 uses [PLA.ini](../Source/PLA.ini) as the base profile. [prusa.py](../Source/prusa.py) applies the per-part settings listed in the [print guide](PrusaSlicer/).
+Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc) and writes the six individual print meshes under `One/Print/` and eight assembly meshes under `.vendor/One/`. The panel trial script exports the two trays together. The four trial cutters use [Piggy.step](Piggy.step). PrusaSlicer 2.9.4 uses [PLA.ini](../Source/PLA.ini) as the base profile. [prusa.py](../Source/prusa.py) applies the per-part settings listed in the [print guide](PrusaSlicer/).
 
     work=$(mktemp -d)
     python Source/export_one.py > "$work/export.json"
@@ -135,7 +131,8 @@ Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc
     python Source/check_eye.py
     python Source/eye_guide.py
     python Source/eye_trial.py
-    python Source/usb_trial.py
+    python Source/panel_trial.py
+    python Source/check_panel.py
     python Source/seat_trial.py
     python Source/joint_trial.py
     mkdir -p /tmp/piggy-slices

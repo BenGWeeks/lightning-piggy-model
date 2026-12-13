@@ -18,7 +18,7 @@ def check(report, wide=False):
     expected = (
         {"CradleWide"}
         if wide
-        else {"Display", "Back", "Adapter", "Strap", "Cradle", "Key"}
+        else {"Display", "Back", "Adapter", "Strap", "Cradle", "Key", "Lower", "Upper"}
     )
     assert set(b) == expected
     assert not any(
@@ -54,6 +54,8 @@ def samples(m, origins, direction):
 
 def check_parts(b):
     for name, body in b.items():
+        if name in ("Lower", "Upper"):
+            continue  # checked as a pair by check_panel.py
         part = tm.load(dest / "Print" / (name + ".stl"))
         assert (
             part.is_volume and part.body_count == 1 and abs(part.bounds[0, 2]) < 0.001
@@ -100,39 +102,7 @@ def check_parts(b):
     )
     print("Corner samples", rim)
     assert rim[:, 1].max() < -55
-    check_tail(panel, tm.load(assets / "Back.stl"))
     return panel
-
-
-def check_tail(display, back):
-    """Check the stock grip, exit and retaining shoulder on both export meshes."""
-    z = 8.598
-    for shell, sign in [(display, -1), (back, 1)]:
-        # The bottoms of the two pockets act as jaws around the tube.
-        probes = [
-            (x, 0.01 * sign, z + dz)
-            for x in (87.05, 87.6, 88, 91, 95.55)
-            for dz in (-4.6, 0, 4.6)
-        ]
-        floors = samples(shell, probes, (0, sign, 0))
-        expected = np.full(len(probes), sign * 3.8)
-        if sign == -1:
-            # The curved bend relief opens into the display jaw at its
-            # inboard end. Probe the lead-in and the actual sleeve start.
-            expected[1], expected[4] = -4.11, -3.89
-        assert np.allclose(floors[:, 1], expected, atol=0.02)
-        throat = samples(
-            shell, [(x, 0.01 * sign, z) for x in (95.65, 97, 98)], (0, sign, 0)
-        )
-        assert np.allclose(throat[:, 1], sign * 2.65, atol=0.01)
-        # At the closed end the sleeve must bear against solid plastic.
-        ring = [(y * sign, dz) for y, dz in [(3.2, 0), (0.5, 3.4), (0.5, -3.4)]]
-        step = samples(shell, [(91, y, z + dz) for y, dz in ring], (1, 0, 0))
-        outer = samples(shell, [(105, y, z + dz) for y, dz in ring], (-1, 0, 0))
-        assert np.allclose(step[:, 0], 95.6, atol=0.01)
-        thickness = (outer - step)[:, 0].min()
-        assert thickness > 2.5
-        print("Tail shoulder min sampled thickness", sign, thickness)
 
 
 def ribbon(panel):

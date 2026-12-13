@@ -9,7 +9,7 @@ from pathlib import Path
 import bpy as b
 from mathutils import Matrix, Vector
 
-panel_views = ("fixed", "panel", "socket", "capture", "connected", "trays")
+panel_views = ("panel", "socket", "capture", "connected", "trays")
 root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
 output_view = view
@@ -19,26 +19,26 @@ if view in ("grille", "both"):
     view = "back"
 if forehead:
     view = "front"
-if view not in (
-    "front",
-    "feature",
-    "back",
-    "pupils",
-    "optic",
-    "led",
-    "led-camera",
-    "assembly",
-    "beds",
-    "inside",
-    "speakers",
-    "social",
+if (
+    view
+    not in (
+        "front",
+        "feature",
+        "back",
+        "pupils",
+        "optic",
+        "led",
+        "led-camera",
+        "assembly",
+        "beds",
+        "inside",
+        "speakers",
+        "social",
+    )
+    and view not in panel_views
 ):
-    if view in panel_views:
-        back_folder = root / ".vendor" / ("One" if view == "fixed" else "Panel")
-    else:
-        raise ValueError(f"Unknown view {view}")
-else:
-    back_folder = root / ".vendor/One"
+    raise ValueError(f"Unknown view {view}")
+back_folder = root / ".vendor/One"
 lit_eye = view in ("led", "led-camera", "feature")
 if lit_eye:
     back_folder = root / ".vendor/LED"
@@ -125,8 +125,6 @@ inlays = []
 for name, rot in [("Display", 90), ("Back", -90)]:
     if bolt:
         path = root / ".vendor/Bolt"
-        if os.getenv("PIGGY_PANEL"):
-            path = path / "Panel"
         b.ops.wm.stl_import(filepath=str(path / (name + "Yellow.stl")))
         inset_part = put(mat("Golden yellow PLA", (0.88, 0.70, 0.001), 0.5))
         inlays.append(inset_part)
@@ -320,9 +318,12 @@ for i in range(39):
 screen_parts = set(s.objects) - before_screen
 before_cable = set(s.objects)
 z = 8.598
-# Low-profile 90 degree overmould and pink coiled lead.
-cube((C + 62, portY + 3, z), (14, 13.4, 11.6), rubber, 1.6)
-cube((C + 64, portY + 12, z), (7, 7, 7), rubber, 2)
+from panel_studio import extension
+
+extension(root, view, cube, mat, ink)
+external = set(s.objects)
+cube((103.6, 0, z), (22, 14, 8), rubber, 2)
+cube((117.6, 0, z), (10, 8, 7), rubber, 2.5)
 curve = b.data.curves.new("USB C", "CURVE")
 curve.dimensions = "3D"
 curve.bevel_depth = 2.1
@@ -331,12 +332,8 @@ curve.resolution_u = 32
 sp = curve.splines.new("BEZIER")
 base = -H - 3
 pts = [
-    (C + 64, portY + 13, z),
-    (C + 64, -20, z),
-    (C + 69.86, -5.86, z),
-    (C + 84, 0, z),
-    (L + 6, 0, z),
-    (L + 24, 0, z + 5),
+    (119, 0, z),
+    (125, 0, z),
     (L + 44, 1, z + 28),
     (L + 63, 3, z + 34),
     (L + 82, 5, z + 15),
@@ -352,7 +349,7 @@ pts = [
 ]
 if view == "feature":
     # Let the flexible tail curl clear of the rump and run off the left edge.
-    pts[5:] = [
+    pts[2:] = [
         (L + 28, 16, z + 6),
         (L + 39, 40, z + 29),
         (L + 49, 61, z + 37),
@@ -367,28 +364,18 @@ if view == "feature":
         (L + 299, 144, base + 2.14),
     ]
 if diagram:
-    pts = pts[:5] + [(L + 28, 1, z + 5), (L + 45, 3, z + 15)]
+    pts = pts[:2] + [(L + 45, 3, z + 15)]
 sp.bezier_points.add(len(pts) - 1)
 for p, xyz in zip(sp.bezier_points, pts):
     p.co = xyz
     p.handle_right_type = p.handle_left_type = "AUTO"
 sp.bezier_points[0].handle_right_type = "VECTOR"
-obj = b.data.objects.new("Permanent lead", curve)
+obj = b.data.objects.new("Removable lead", curve)
 s.collection.objects.link(obj)
 obj.data.materials.append(rubber)
-# The sleeve sits on the straight tangent of the tail. Keep the jacket
-# centred between the end of the bend and the outside face.
-sp.bezier_points[3].handle_right_type = "VECTOR"
-sp.bezier_points[4].handle_left_type = "VECTOR"
-b.ops.mesh.primitive_cylinder_add(
-    vertices=64,
-    radius=1,
-    depth=8,
-    location=(C + 88.6, 0, z),
-    rotation=(0, math.pi / 2, 0),
-)
-sleeve = put(mat("Silicone sleeve", (0.12, 0.72, 0.66), 0.5))
-sleeve.scale = (4.32, 3.8, 1)
+if view in panel_views and view != "connected":
+    for part in set(s.objects) - external:
+        part.hide_render = True
 cable_group = set(s.objects) - before_cable
 if diagram:
     # A level backdrop keeps the exploded view legible.
@@ -501,7 +488,7 @@ if view in ("inside", "speakers"):
 if view in panel_views:
     from panel_studio import arrange
 
-    arrange(root, view, o, cable_group, shells, cube, mat, light, aim, ink, rubber)
+    arrange(view, o, shells, light, aim)
 if view == "beds":
     from plates import arrange
 
@@ -517,7 +504,6 @@ if view == "beds":
         aim,
         bpyFont,
         thumbnails,
-        panel=bool(os.getenv("PIGGY_PANEL")),
         led=bool(os.getenv("PIGGY_LED")),
     )
     if thumbnails:

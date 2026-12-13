@@ -20,7 +20,9 @@ assert all(abs(a - b) < 0.001 for a, b in zip(mesh.extents, (9.6, 9.6, 4), stric
 depth = blank.BoundingBox().zlen
 assert isclose(depth, 4, abs_tol=0.001)
 assert lip + depth < -94.8  # Keep the insert within the straight camera bore.
-for path in (root / "Piggy.step", root / "Panel/Piggy.step"):
+
+
+def check(path):
     parts = cq.importers.importStep(str(path)).val().Solids()
     back, display = sorted(parts, key=lambda s: -s.Volume())[:2]
     for shell, centre in ((display, y), (back, -y)):
@@ -32,3 +34,6 @@ for path in (root / "Piggy.step", root / "Panel/Piggy.step"):
         gap = shell.distance(pupil)
         assert isclose(gap, 0.2, abs_tol=0.001)
         print(path, "eye Y", centre, "gap", round(gap, 3), "mm")
+
+
+check(root / "Piggy.step")
