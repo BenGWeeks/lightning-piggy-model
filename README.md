@@ -11,6 +11,7 @@
   <a href="BUILD.md#optional-camera">Camera eye</a> ·
   <a href="BUILD.md">Build guide</a> ·
   <a href="https://github.com/BenGWeeks/lightning-piggy-model/archive/refs/heads/main.zip">Download ZIP</a> ·
+  <a href="Media/">Media kit</a> ·
   <a href="CONTRIBUTE.md">Contribute</a> ·
   <a href="LICENSE">MIT</a>
 </p>
