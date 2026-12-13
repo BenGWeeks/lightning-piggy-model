@@ -1,0 +1,85 @@
+# Classic v2 Piglet
+
+[SolidCraft](Piglet.sc) · [STEP for SolidWorks](Piglet.step) · [STLs](Print/) · [PLA projects](PrusaSlicer/) · [Two-colour files](Bolt/) · [Shopping list](../BOM.md#classic-v2-piglet)
+
+[![Piglet with its two-inch landscape screen, full-size black pupils and detachable tail](../Renders/One-piglet.png)](../Renders/One-piglet.png)
+
+**Prototype for the [Waveshare ESP32-S3-Touch-LCD-2-C, SKU 29668](https://www.waveshare.com/esp32-s3-touch-lcd-2.htm?sku=29668).** The screen graphic is illustrative. This release covers the enclosure. Firmware, camera extension, audio and a physical build still need testing. Start with two black pupils.
+
+The shell measures **169 × 113.6 × 131.7 mm** from snout to rump, display to grille and soles to ear tips. It is 18% shorter than the [4.3-inch Classic v2](../One/). The ears stand taller relative to the body, the eye domes are 41 mm across and the pupils retain the full 10 mm openings. The two halves mate only with each other.
+
+For light packing, allow **180 × 130 × 150 mm internal** with the USB lead removed. A 120 × 150 × 90 mm box is too small even for an individual half.
+
+## Print list
+
+Open each 3MF as a **project** at 100%. The single-colour plates use an Original Prusa MK3S/+, 0.4 mm nozzle, PLA and 0.20 mm layers. Shells print seam down with three walls, 10% infill and snug supports from the bed. Check the supports around the bezel and eye in preview. Print one shell per plate.
+
+| Quantity | Project | PrusaSlicer 2.9.4 estimate |
+|---|---|---:|
+| 1 | [Display](PrusaSlicer/Piglet-Display.3mf) | 187 g · 11 h 22 min |
+| 1 | [Back with integral grille](PrusaSlicer/Piglet-Back.3mf) | 194 g · 12 h 38 min |
+| 1 plate | [Both USB trays](../One/PrusaSlicer/Piggy-Tray.3mf) | 4.65 g · 27 min |
+| 2, or 1 with camera | [Black pupil](../One/PrusaSlicer/Piggy-Pupil.3mf) | Print one per eye without a lens |
+| 1 each for 40 mm only | [Adapter](../One/PrusaSlicer/Piggy-Adapter.3mf) and [strap](../One/PrusaSlicer/Piggy-Strap.3mf) | Reuse the Classic prints |
+| 1 each for camera only | [OV5640 cradle](PrusaSlicer/Piglet-Cradle.3mf) and [key](PrusaSlicer/Piglet-Key.3mf) | 3.45 g · 24 min combined |
+
+For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Display.3mf) and [MMU3 back](Bolt/Back.3mf). The pair uses about 414 g of PLA and takes 27 h 29 min including purges. Load pink in slot 1 and yellow in slot 2. Keep the two yellow islands on the back together. If using the [split STLs](Bolt/), import both colours of each half as a single multipart object with a shared origin. The single-colour option has a smooth forehead and a lightning silhouette in the vents.
+
+## Assembly
+
+[![Piglet mating faces with the back on the left and the display, brass inserts and OV5640 slot on the right](../Renders/One-piglet-inside.png)](../Renders/One-piglet-inside.png)
+
+1. **Test the interfaces.** Print the [shell joint](../One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](../One/PrusaSlicer/Piggy-Seat.3mf) and [split USB sample](../One/USB.md). Check the CAB0909 flange, elbow direction and external plug insertion on real parts. Confirm the screen, amp and optional camera work on the bench.
+2. **Prepare the shells.** Remove support, clear all 22 vents and check both seam planes meet without rocking. Fit [four M4 inserts](../BUILD.md#shell-inserts) flush in the display half. The Ø5.8 × 6 mm pockets continue into screw-tip reliefs. Fit Ø9.6 × 4 mm black pupils level with each lip using small dots of flexible adhesive on the sides. Keep the display-side eye clear for a camera.
+3. **Fit the display from outside.** With the snout on your left, orient the USB-C socket towards the tail. The 58.8 × 37.1 mm cover has a nominal 0.45 mm perimeter gap. Support the frame and start all four M2 × 4 mm countersunk screws from the seam. The post pattern is 42.2 × 29 mm. Check that the 90° heads sit flush, the nominal 1.7 mm protrusion engages the threads and no screw bottoms out. Tighten gently in diagonal pairs. Stop if glass lifts or a rib spreads.
+4. **Fit the optional camera** before the power lead covers the wiring bay. Follow the [camera checks](#optional-camera) below.
+5. **Install the speaker from the seam.** Use the Classic [66 mm hardware](../BUILD.md#66-mm-direct-mount) for Same Sky GF0668 or the trial Sourcing Map SM66. For Adafruit 3968 use the [40 mm adapter and strap](../BUILD.md#40-mm-adapter-mount). Check gasket compression and cone travel. The 25 mm reference speaker leaves zero space for a magnet pad. Add equal spacer washers under the posts for that depth and verify screw engagement. Measure the real driver first.
+6. **Connect sound.** For every Piglet speaker fit one [MAX98357A](https://www.adafruit.com/product/3006) in the rectangular pocket on 3 mm insulating spacers. Run the driver pair to the two amplifier output terminals. Connect VIN and ground to a compatible supply with a common ground to the S3. Connect BCLK, LRC and DIN to three available S3 outputs configured for I²S clock, word select and data. Check the [board revision and schematic](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2), camera pin use, header clearance and supply capacity before soldering. The P4 H4 speaker harness and GPIO48 LED instructions apply only to the larger pig. No S3 pin assignment has been bench tested.
+7. **Route USB-C.** Insert the right-angle plug with power disconnected. Run a relaxed loop towards the snout in the bay behind the display, then return to the tail at the seam. [Capture the socket between the two trays](../One/USB.md#install) without the supplied panel screws. Check for pinched wires, full insertion both ways and strain on the board socket. Keep the speaker leads and camera ribbon clear of the loop and seam.
+8. **Close the shell.** Check the seam meets by hand. Start four M4 × 50 mm countersunk screws from the grille side. Tighten evenly without drawing a gap closed by force. Check all four feet, plug retention, touch response, audio and heat under load.
+
+## Optional camera
+
+The **eye opening** is shared. The Piglet uses the 2-C kit's OV5640 with its own cradle marked **OVREF 5640** and a shorter key. The S3 parallel camera connector differs from the 15-contact P4 CSI interface. The larger pig's OV5647 carriers, ribbon and LED holder are unsuitable here.
+
+Test the camera directly first. The supplied short flex needs a compatible extension to reach the eye. Verify 24 contacts, pitch, flex thickness, exposed faces, pin 1 and continuity end to end using the [schematic](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2_V2.pdf) and your board. Check the coupler including latches in the bay below the eye. No complete extension has been verified.
+
+With power off, seat the camera in the black cradle, lens towards the snout and flex exiting downwards through the open edge. Hold the sides with thin insulating tape clear of the glass. Feed the flex into the throat as you slide the carrier in from the seam. Shift the assembly about 9 mm towards the snout until it seats. Slide the key in behind it, rounded end first. Check for movement and size a soft shim to the measured gap at the rigid housing. Keep pressure off the sensor, lens and flex. Stop if the key binds. Test for clipped image corners, focus and reliable streaming with the case loosely closed.
+
+## Verification
+
+The STEP has eight solids. The two trays, adapter and strap match the Classic parts after translation. The [fit check](../Source/check_piglet.py) tests the speaker envelope, pilots, shell screws, USB gauges, board parts, camera, cradle and key. The reference assembly comes from [Waveshare's 2-C archive](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2-C.rar). The supplier geometry stays local. STEP imports into SolidWorks as solids without feature history.
+
+The [USB route check](../Source/piglet_route.py) samples two example lengths of free jacket, 195 and 212 mm, at Ø5 mm with a minimum centreline radius of 15 mm. Both are assumptions for a nominal 25 cm extension. Measure the flexible length between mouldings. A full 250 mm of flexible jacket, simultaneous routing with the camera extension, and the actual socket and elbow still need checking. The [Classic trial](../One/USB.md) checks the connector interface only.
+
+## Rebuild
+
+Use the [Classic toolchain](../One/#rebuild) from the repository root. Edit [design.json](design.json) and the Piglet features in [solidcraft_build.py](../Source/solidcraft_build.py). Generate the new pair in a scratch directory. After inspection copy both native and STEP files into this directory before regenerating the other files.
+
+    work=$(mktemp -d)
+    python Source/solidcraft_build.py --piglet --save "$work/Piglet.sc" --cache > "$work/build.json"
+    solidcraft-cli run "$work/build.json" --out "$work/Piglet.step"
+    cp "$work/Piglet.sc" "$work/Piglet.step" Piglet/
+    python Source/export_one.py --piglet > "$work/export.json"
+    solidcraft-cli run "$work/export.json" --in Piglet/Piglet.sc --results
+    python Source/forehead.py --piglet Piglet/Piglet.step
+    python Source/prusa.py --piglet
+    python Source/bolt_project.py --piglet ~/.config/PrusaSlicer/vendor/PrusaResearch.ini
+    python Source/check_piglet.py
+    python Source/piglet_route.py
+    python Source/check_prints.py
+
+For the supplier checks, extract the archive and set BOARD to the path of ESP32-S3-Touch-LCD-2-C.stp. The extractor checks the file digest before isolating the camera.
+
+    python Source/piglet_board.py "$BOARD"
+    python Source/check_piglet.py --board "$BOARD" --camera .vendor/Piglet/Camera.step
+
+For Blender, also prepare the [Classic render assets](../One/#hardware-and-renders). Run these in the Blender Python environment. To refresh the project previews, pass the thumbnails directory as the value of the Prusa exporter’s --images option and rerun the MMU exporter.
+
+    python Source/studio.py piglet 1500 8
+    python Source/studio.py piglet-inside 1600 7
+    python Source/studio.py family 2000 10
+    python Source/studio.py social 1280 9
+    mkdir -p "$work/thumbs"
+    PIGGY_PIGLET=1 PIGGY_THUMBNAILS="$work/thumbs" python Source/studio.py beds 640 3
+    PIGGY_PIGLET=1 PIGGY_THUMBNAILS="$PWD/.vendor/Piglet/Bolt" python Source/studio.py bolt 500 3

@@ -13,8 +13,11 @@ panel_views = ("panel", "socket", "capture", "connected", "trays")
 root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
 output_view = view
+piglet_inside = view == "piglet-inside"
+if piglet_inside:
+    view = "inside"
 forehead = view in ("bolt", "plain")
-bolt = view in ("bolt", "grille", "both", "feature", "social", "assembly")
+bolt = view in ("bolt", "grille", "both", "feature", "social", "family", "assembly")
 if view in ("grille", "both"):
     view = "back"
 if forehead:
@@ -34,11 +37,13 @@ if (
         "inside",
         "speakers",
         "social",
+        "family",
+        "piglet",
     )
     and view not in panel_views
 ):
     raise ValueError(f"Unknown view {view}")
-back_folder = root / ".vendor/One"
+back_folder = root / (".vendor/Piglet" if piglet_inside else ".vendor/One")
 lit_eye = view in ("led", "led-camera", "feature")
 if lit_eye:
     back_folder = root / ".vendor/LED"
@@ -124,7 +129,9 @@ shells = []
 inlays = []
 for name, rot in [("Display", 90), ("Back", -90)]:
     if bolt:
-        path = root / ".vendor/Bolt"
+        path = root / (
+            ".vendor/Piglet/Bolt" if os.getenv("PIGGY_PIGLET") else ".vendor/Bolt"
+        )
         b.ops.wm.stl_import(filepath=str(path / (name + "Yellow.stl")))
         inset_part = put(mat("Golden yellow PLA", (0.88, 0.70, 0.001), 0.5))
         inlays.append(inset_part)
@@ -377,6 +384,7 @@ if view in panel_views and view != "connected":
     for part in set(s.objects) - external:
         part.hide_render = True
 cable_group = set(s.objects) - before_cable
+product_objects = set(s.objects)
 if diagram:
     # A level backdrop keeps the exploded view legible.
     nt = s.world.node_tree
@@ -484,7 +492,20 @@ if view == "assembly":
 if view in ("inside", "speakers"):
     from inside import arrange
 
-    arrange(root, o, shells, view, ink, metal, bpyFont, mat, cube, light, aim)
+    arrange(
+        root,
+        o,
+        shells,
+        view,
+        ink,
+        metal,
+        bpyFont,
+        mat,
+        cube,
+        light,
+        aim,
+        piglet=piglet_inside,
+    )
 if view in panel_views:
     from panel_studio import arrange
 
@@ -508,12 +529,31 @@ if view == "beds":
     )
     if thumbnails:
         sys.exit(0)
-if view == "social":
-    from social import arrange
+if view in ("family", "social", "piglet"):
+    from piglet_studio import build
 
-    o.location = (-417, -335, 218)
-    aim(o, (17, 0, -5))
-    arrange(o, floor, bpyFont)
+    build(
+        root,
+        product_objects,
+        cable_group,
+        o,
+        view,
+        aim,
+        mat,
+        cube,
+        pink,
+        glass,
+        lcd,
+        white,
+        amber,
+        rubber,
+        ink,
+        bpyFont,
+    )
+    if view != "piglet":
+        from social import arrange
+
+        arrange(o, floor, bpyFont)
 if bolt and os.getenv("PIGGY_THUMBNAILS"):
     s.render.resolution_x = s.render.resolution_y = 256
     s.render.film_transparent = True

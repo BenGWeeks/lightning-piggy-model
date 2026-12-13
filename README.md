@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://www.lightningpiggy.com/">Lightning Piggy</a> ·
-  <a href="One/">SolidCraft files</a> ·
-  <a href="One/PrusaSlicer/">PrusaSlicer PLA</a> ·
+  <a href="One/">Classic v2</a> ·
+  <a href="Piglet/">Classic v2 Piglet</a> ·
   <a href="BOM.md">Bill of materials</a> ·
   <a href="BOM.md#where-to-buy-in-the-uk">UK suppliers</a> ·
   <a href="BUILD.md#optional-camera">Camera eye</a> ·
@@ -15,11 +15,22 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-One compact, USB-powered enclosure for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3. The two halves share a smooth crown, curved feet and a recessed glass seat. The removable pink power lead curls into the tail. The case measures **207 × 126 × 144 mm** to the nearest millimetre, excluding the cable.
+[![Lightning Piggy • Classic v2 with a 4.3-inch ESP32-P4 and Classic v2 Piglet with a 2-inch ESP32-S3, shown at the same scale](Renders/One-family.png)](Renders/One-family.png)
 
-[![Lightning Piggy with a flush yellow forehead bolt and pink USB-C tail](Renders/One-bolt.png)](One/Bolt/)
+Choose your [Lightning Piggy](https://www.lightningpiggy.com/) by screen size. Both pigs have curved feet, an integrated speaker grille and a detachable pink USB-C tail. The Piglet has taller ears relative to its body and keeps the full-size pupils.
+
+| Model | Waveshare display | Snout to rump × width × height | Files |
+|---|---|---|---|
+| [Classic v2](One/) | ESP32-P4 · 4.3″ | 207 × 126 × 144 mm | [PLA projects](One/PrusaSlicer/) · [Build guide](BUILD.md) |
+| [Classic v2 Piglet](Piglet/) | ESP32-S3 · 2″ | 169 × 114 × 132 mm | [PLA projects](Piglet/PrusaSlicer/) · [Prototype guide](Piglet/#assembly) |
+
+The **Piglet** takes up 26% less desk space, measured by the enclosing rectangle without the cable. It accepts the same 66 mm and 40 mm speakers. Sound requires an external amplifier on the S3. The [Piglet shopping list](BOM.md#classic-v2-piglet) covers the different display screws, amplifier and optional OV5640 eye.
 
 Every build uses the **Pimoroni CAB0909 USB-C extension**. The pink tail unplugs at the pig. Two printed trays hold the socket when the case closes. Print the [socket trial and both trays](One/USB.md) first. The fit still needs testing with the real extension and your external plug.
+
+## Classic v2
+
+The following plates, wiring and exploded view cover the **4.3-inch P4**. For the 2-inch S3, use the [Piglet guide](Piglet/).
 
 | Choose a print | Display half | Grille half |
 |---|---|---|

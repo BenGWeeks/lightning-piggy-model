@@ -1,6 +1,7 @@
 """Print layouts and PrusaSlicer thumbnails, one centred STL per MK3S plate."""
 
 import math
+import os
 from pathlib import Path
 
 import bpy as b
@@ -59,6 +60,9 @@ def arrange(
         else ("Display", "Back")
     )
     model = root / "One"
+    if thumb_dir and os.getenv("PIGGY_PIGLET"):
+        model = root / "Piglet"
+        names = ("Display", "Back", "Cradle", "Key")
     if led and thumb_dir:
         model = model / "LED"
         names = ("RedEye", "Trial", "Back")

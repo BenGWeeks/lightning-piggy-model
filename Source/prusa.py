@@ -18,7 +18,7 @@ def settings(file):
     return file.read_text()
 
 
-def block_inserts(target):
+def block_inserts(target, piglet=False):
     """Block blind M4 pockets and isolated first-layer pads on seam-down displays."""
     model = "3D/3dmodel.model"
     with ZipFile(target) as z:
@@ -30,8 +30,8 @@ def block_inserts(target):
         if b"<vertex " in line
     ]
     # Single-colour exports recenter the mesh. MMU volumes use assembly X/Z.
-    dx = min(x for x, _, _ in verts) + 108
-    dy = min(y for _, y, _ in verts) + 71
+    dx = min(x for x, _, _ in verts) + (89 if piglet else 108)
+    dy = min(y for _, y, _ in verts) + (63 if piglet else 71)
     hits = set()
     ribs = set()
     eye = False
@@ -50,6 +50,13 @@ def block_inserts(target):
             and 16.9 < height < 43.86
         )
         lip = -101 < x0 < -94.75 and 22 < y0 < 35 and height > 32
+        if piglet:
+            rib = (
+                min(abs(x0 + 20.89), abs(x0 - 21.31)) < 3.1
+                and 11.4 < abs(y0) < 28.51
+                and 2.9 < height < 42.31
+            )
+            lip = -84 < x0 < -78.8 and 19 < y0 < 30 and height > 27
         if rib:
             ribs.add((x0 > 0, y0 > 0))
         if lip:
@@ -106,9 +113,11 @@ def block_engraving(target):
             z.writestr(name, data)
 
 
-def generate(cli, source, slices, images, only=None, led=False):
+def generate(cli, source, slices, images, only=None, led=False, piglet=False):
     profile = settings(source)
     model = root / "LED" if led else root
+    if piglet:
+        model = root.parent / "Piglet"
     dest = model / "PrusaSlicer"
     dest.mkdir(exist_ok=True)
     names = (
@@ -128,10 +137,13 @@ def generate(cli, source, slices, images, only=None, led=False):
     )
     if led:
         names = ("RedEye", "Trial", "Back")
+    if piglet:
+        names = ("Display", "Back", "Cradle", "Key")
+    prefix = "Piglet" if piglet else "Piggy"
     if only and only not in names:
         raise ValueError(only)
     for name in [only] if only else names:
-        output = dest / f"Piggy-{name}.3mf"
+        output = dest / f"{prefix}-{name}.3mf"
         supports = name in ("Display", "Back", "Trial", "Eye")
         overrides = {
             "support_material": "0",
@@ -196,7 +208,7 @@ def generate(cli, source, slices, images, only=None, led=False):
             if name == "Back":
                 block_engraving(target)
             if name == "Display":
-                block_inserts(target)
+                block_inserts(target, piglet)
             # CLI mesh export omits the settings and the referenced PNG.
             with ZipFile(target, "a", compression=ZIP_DEFLATED) as archive:
                 archive.writestr(config, data)
@@ -237,7 +249,10 @@ if __name__ == "__main__":
         action="store_true",
         help="Optional lit eye projects, including both backs",
     )
+    parser.add_argument("--piglet", action="store_true")
     args = parser.parse_args()
+    if args.piglet and args.led:
+        parser.error("The LED back is only available for Classic v2")
     generate(
         args.cli,
         args.source,
@@ -245,4 +260,5 @@ if __name__ == "__main__":
         args.images,
         args.only,
         args.led,
+        args.piglet,
     )

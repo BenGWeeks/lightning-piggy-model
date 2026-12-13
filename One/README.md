@@ -1,4 +1,4 @@
-# One shared enclosure
+# Lightning Piggy Classic v2
 
 [SolidCraft 0.61](Piggy.sc) · [STEP for SolidWorks](Piggy.step) · [Print STLs](Print/) · [PLA projects](PrusaSlicer/) · [Build guide](../BUILD.md)
 
@@ -154,7 +154,8 @@ The board script prepares the Waveshare materials. The fit check exports both dr
     python Source/studio.py front 1770 10
     python Source/studio.py pupils 1000 5
     python Source/studio.py optic 1000 5
-    python Source/studio.py social 1280 7
+    python Source/studio.py family 2000 10
+    python Source/studio.py social 1280 9
     python Source/studio.py feature 1840 10
     python Source/studio.py back 1770 10
     python Source/studio.py assembly 2400 8
@@ -162,7 +163,7 @@ The board script prepares the Waveshare materials. The fit check exports both dr
     python Source/studio.py speakers 2048 8
     python Source/studio.py beds 1420 6
 
-The [social preview](../Renders/One-social.png) uses the same model and camera-facing lettering from [social.py](../Source/social.py). When the design changes, render the 1280 × 640 PNG and upload it under **Settings → Social preview** on GitHub. Keep it under 1 MB.
+The [social preview](../Renders/One-social.png) and README image need the [Piglet render assets](../Piglet/#rebuild) as well. Both use the same camera-facing lettering from [social.py](../Source/social.py). When the design changes, render the 1280 × 640 PNG and upload it under **Settings → Social preview** on GitHub. Keep it under 1 MB.
 
 To refresh the embedded 3MF previews with the current STLs, render the thumbnails in the Blender Python environment. Pass the same folder to the PrusaSlicer export using the build environment. Omitting `--images` keeps the existing previews.
 

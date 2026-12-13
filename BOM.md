@@ -1,17 +1,31 @@
 # Bill of materials
 
-For one [Lightning Piggy](README.md), get the common parts, **one speaker option** and **a choice for each eye**. The [exploded view](Renders/One-assembly.png) shows the 66 mm build with the optional camera parts below it.
+For one [Classic v2](README.md) with the 4.3-inch P4, get the common parts, **one speaker option** and **a choice for each eye**. The [exploded view](Renders/One-assembly.png) shows the 66 mm build with the optional camera parts below it.
+
+## Classic v2 Piglet
+
+For the **2-inch ESP32-S3**, start with the [Piglet print list](Piglet/#print-list). The Classic v2 tables below describe the 4.3-inch P4. Only carry over the following items.
+
+| Qty | Piglet part | Selection and fit |
+|---:|---|---|
+| 1 | [Waveshare ESP32-S3-Touch-LCD-2-C, SKU 29668](https://www.waveshare.com/esp32-s3-touch-lcd-2.htm?sku=29668) | The mechanical reference includes the OV5640. Check the [board revision](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2) and the four rear posts. |
+| 4 | [M2 × 4 mm countersunk machine screws](https://www.amazon.co.uk/s?k=M2+x+4mm+DIN+965+countersunk+machine+screws) | Amazon UK search only. Prototype assumes 90°, Ø4 mm head and 4 mm overall. Verify thread, usable depth and head size on one post before fitting the display. |
+| 1 set | [Shell hardware and power](#shared-hardware) | Use the four M4 × 50 screws, four brass inserts, Pimoroni CAB0909, USB-C lead, supply and optional clip. Skip the P4 display and its M2.5 screws. |
+| 1 | [66 mm driver](#66-mm-direct-mount) or [40 mm driver](#40-mm-adapter-mount) | Use the corresponding gaskets, washers, speaker and strap fasteners. Skip the P4 GH harness. Connect the driver pair to the amplifier output. |
+| 1 set | [Adafruit 3006](https://www.adafruit.com/product/3006) for **either** speaker size | Include two M2 × 10 thread-forming screws, two 3 mm insulating spacers, five insulated power and I²S leads, paired speaker wire and heat shrink. See [UK sources](#where-to-buy-in-the-uk). Check S3 pins and power before wiring. |
+| 1 set | Pink and black PLA, optional yellow PLA, adhesive and [tools](#tools-and-consumables) | Print two black pupils for the first build. |
+| Optional | OV5640 from the 2-C kit, thin insulating tape, compliant pad and compatible 24-way extension and coupler | [Check the flex first](Piglet/#optional-camera). A working extension pair has yet to be confirmed. Omit the P4 camera accessories and LED parts. |
 
 ## Where to buy in the UK
 
-The **66 mm Same Sky** has a manufacturer model and plugs into the board via a two-wire harness. Amazon UK sells a **66 mm Sourcing Map** alternative. Test its frame in the [seat sample](One/PrusaSlicer/Piggy-Seat.3mf) first. The **40 mm Adafruit** option uses an extra amplifier and requires I²S setup. Decide on the camera before ordering the screen.
+On the **Classic v2**, the **66 mm Same Sky** has a manufacturer model and plugs into the board via a two-wire harness. Amazon UK sells a **66 mm Sourcing Map** alternative. Test its frame in the [seat sample](One/PrusaSlicer/Piggy-Seat.3mf) first. The **40 mm Adafruit** option uses an extra amplifier and requires I²S setup. Decide on the camera before ordering the screen.
 
 ### Preferred suppliers
 
 | Supplier | Shopping list | Check before ordering |
 |---|---|---|
 | [Amazon UK](https://www.amazon.co.uk/) | [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX), [Screws City M2.5 × 6 countersunk](https://www.amazon.co.uk/dp/B0FBMG9GWD), [M4 × 50 screws](https://www.amazon.co.uk/gp/product/B071JGL964), [M4 inserts](https://www.amazon.co.uk/gp/product/B09MCVW4GQ) and the optional [AVOLT New Pink 2 m lead](https://www.amazon.co.uk/dp/B0DMPC34WZ) | Check the [hardware dimensions](#shared-hardware). Use a straight USB-C plug at the pig. |
-| [Pimoroni](https://shop.pimoroni.com/) | [CAB0909 USB-C extension](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595), [Adafruit 3006](https://shop.pimoroni.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [paired silicone wire](https://shop.pimoroni.com/products/dual-silicone-wire-per-metre) | Every build uses this [extension](One/USB.md). Choose the USB-C variant and test the fit. The amplifier is for the 40 mm speaker only. |
+| [Pimoroni](https://shop.pimoroni.com/) | [CAB0909 USB-C extension](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595), [Adafruit 3006](https://shop.pimoroni.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [paired silicone wire](https://shop.pimoroni.com/products/dual-silicone-wire-per-metre) | Every build uses this [extension](One/USB.md). Choose the USB-C variant and test the fit. Use an amplifier for the 40 mm Classic or either Piglet speaker. |
 | [The Pi Hut](https://thepihut.com/) | [3DQF Daisy’s Pink PLA, 1 kg](https://thepihut.com/products/daisys-pink-pla-filament-1-75mm-1kg), [15 mm polyimide tape](https://thepihut.com/products/polyimide-tape), [wire and heat shrink](https://thepihut.com/collections/prototyping-wire-heat-shrink), [Adafruit 3006](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) and [Ansmann UK USB supply](https://thepihut.com/products/ansmann-65w-usb-pd-travel-charger-uk-eu-us) | Trim camera tape to 5 mm. Match the supply to the lead and check the build under load. |
 | [Adafruit](https://www.adafruit.com/) | [3968 speaker](https://www.adafruit.com/product/3968), [3006 amplifier](https://www.adafruit.com/product/3006) and [flexible hookup wire](https://www.adafruit.com/product/1877) | For the [40 mm option](#40-mm-adapter-mount). Buy only one amplifier. Measure the speaker before cutting the pad and verify pin assignments. |
 
@@ -69,7 +83,7 @@ The [Waveshare packing list](https://www.waveshare.com/product/iot-communication
 
 ## 66 mm direct mount
 
-Choose **one** 8 Ω driver. Both use the onboard amplifier and the same wiring. The power rating describes what the driver can handle. Loudness at a given volume setting depends on sensitivity and the enclosure. No comparable sensitivity measurement was available for the Amazon driver.
+Choose **one** 8 Ω driver. Both use the onboard amplifier and the same wiring on Classic v2. On Piglet, connect either driver to the external amplifier. The power rating describes what the driver can handle. Loudness at a given volume setting depends on sensitivity and the enclosure. No comparable sensitivity measurement was available for the Amazon driver.
 
 | Qty | Item | Fit and wiring |
 |---:|---|---|

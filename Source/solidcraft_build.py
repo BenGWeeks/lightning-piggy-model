@@ -36,14 +36,24 @@ parser.add_argument(
     action="store_true",
     help="Space the vents around the full mascot outline for MMU printing",
 )
+parser.add_argument(
+    "--piglet", action="store_true", help="Classic v2 Piglet with ESP32-S3-Touch-LCD-2"
+)
 args = parser.parse_args()
+mini = args.piglet
+if mini and not args.finish_only:
+    args.bolt_grille = True
+if mini and (args.wide_cradle or args.pupil):
+    parser.error("Use the dedicated OV5640 cradle and shared Classic pupil")
 if args.bolt_grille and (args.pupil or args.wide_cradle or args.finish_only):
     parser.error("The lightning grille requires a shell build")
 if args.pupil and (args.wide_cradle or args.finish_only):
     parser.error("The pupil is a standalone part")
 if args.finish_only and args.wide_cradle:
     parser.error("Choose either the full assembly finishing pass or the wide cradle")
-metadata = json.loads((ROOT / "One" / "design.json").read_text())
+metadata = json.loads(
+    (ROOT / ("Piglet" if mini else "One") / "design.json").read_text()
+)
 L, H, D, E, F, N, C, inset, front = [
     metadata[k] for k in ("L", "H", "D", "E", "F", "N", "C", "inset", "front")
 ]
@@ -170,9 +180,10 @@ def character():
     param("EyeRadius", E)
     param("FootScale", F)
     param("PupilRadius", 5)
-    param("NostrilRadius", 5.4)
+    param("NostrilRadius", 4.6 if mini else 5.4)
     param("Pilot", 1.3)
     param("TailHeight", 8.598)
+    tip = 1.205 if mini else 1.115
     cyl("Nose", "Snout", "new", "X", ["-LengthRadius-9", 0, 0], "SnoutRadius", 32)
     round_edges("Nose edge", "Snout", [[front, 0, N]], 3)
     box("Split snout", "Snout", "cut", [-145, 0, -42], 110, 45, 84)
@@ -214,14 +225,14 @@ def character():
     line(
         [
             ["-Depth*.19", "HeightRadius*.55"],
-            ["-Depth*.73", "HeightRadius*1.115"],
+            ["-Depth*.73", f"HeightRadius*{tip}"],
             ["-Depth*.73", "HeightRadius*.46"],
         ],
         True,
     )
     extrude("Folded ear", "Ear", "new", 10, taper="-9 deg")
     # Pick the nine edges of the tapered prism before the ear meets the flank.
-    ear = [(-D * 0.19, H * 0.55), (-D * 0.73, H * 1.115), (-D * 0.73, H * 0.46)]
+    ear = [(-D * 0.19, H * 0.55), (-D * 0.73, H * tip), (-D * 0.73, H * 0.46)]
 
     def normal(i):
         u, v = ear[i]
@@ -269,7 +280,7 @@ def character():
         "Display",
         "cut",
         "X",
-        ["-LengthRadius-10", -9, 0],
+        ["-LengthRadius-10", -8 if mini else -9, 0],
         "NostrilRadius",
         5,
     )
@@ -379,8 +390,8 @@ def socket_tail():
             body + " socket stem",
             body,
             "cut",
-            [55, -9, "TailHeight-6.5"],
-            face + "-69",
+            [49 if mini else 55, -9, "TailHeight-6.5"],
+            face + ("-63" if mini else "-69"),
             18,
             13,
         )
@@ -431,7 +442,183 @@ def socket_tail():
         # Continue into the seat to admit a plug even with a thin flange.
         slot(tray, "plug", mouth + "-2", 5, "PlugWidth", "PlugHeight")
         cmd("appearance.assign", bodies=[tray], color="#454d67")
-        cmd("body.print_face", body=tray, point=[87, 0, bed])
+        cmd("body.print_face", body=tray, point=[L - 12, 0, bed])
+
+
+def piglet_display():
+    """Landscape USB to the right. Dimensions from the S3 2-C STEP."""
+    for part in ("Display", "Back"):
+        cmd("appearance.assign", bodies=[part], color="#ff779c")
+    for key, value in (
+        ("ScreenX", C),
+        ("GlassWidth", 58.8),
+        ("GlassHeight", 37.1),
+        ("GlassGap", 0.45),
+        ("Recess", inset),
+        ("MountPitchX", 42.2),
+        ("MountPitchZ", 29),
+        ("MountHole", 2.4),
+        ("MountHead", 4),
+        ("MountWeb", 2.3),
+        ("DriverBore", 4.9),
+    ):
+        param(key, value)
+    glass = "-Depth+Recess"
+    # Seat the 1.1 mm glass lip, leaving the exposed edges free of pressure.
+    rect("Board passage", "-Depth-2", "ScreenX", 52.4, 36, 1.0)
+    extrude("Through window", "Display", "cut", "Depth+4")
+    for name, offset, gap in (
+        ("Glass outline", "-8.65", "GlassGap"),
+        ("Inner bezel", "+0.25", "GlassGap"),
+        ("Outer bezel", "-10", "GlassGap+10.25"),
+    ):
+        rect(
+            name,
+            glass + offset,
+            "ScreenX",
+            f"GlassWidth+2*({gap})",
+            f"GlassHeight+2*({gap})",
+            "2.6+" + gap,
+        )
+        if name == "Glass outline":
+            extrude("Glass seat", "Display", "cut", 10)
+    loft("Flared bezel", "Display", "cut", ["Inner bezel", "Outer bezel"])
+    # Cavity beneath board for the extension service loop and flex coupler.
+    box("Cable bay", "Display", "cut", [-50, -32, -28.5], 102, 33, 57)
+    box("Elbow travel", "Display", "cut", [24.75, glass + "+1.5", -7.5], 23, 52, 15)
+    box("Tail return", "Display", "cut", [45, -14, -4], 16, 15, 21)
+    socket_tail()
+    shell_joints([(x, z) for x in [-35, 35] for z in [-37, 37]])
+    seat = glass + "+9.7"
+    for i, (x, z) in enumerate(
+        [
+            (x, z)
+            for x in ("ScreenX+0.21-MountPitchX/2", "ScreenX+0.21+MountPitchX/2")
+            for z in ("-MountPitchZ/2", "MountPitchZ/2")
+        ],
+        1,
+    ):
+        # A short gusset ending outside the header row. Rise from the
+        # edge of the rear wiring cavity at 60 degrees to the bed.
+        sign = "-" if z.startswith("-") else ""
+        box(
+            f"Standoff web {i}",
+            "Display",
+            "join",
+            [x + "-2.95", seat, -29 if sign else z],
+            5.9,
+            "Depth-Recess-9.7",
+            14.5,
+        )
+        cyl(
+            f"Standoff {i}",
+            "Display",
+            "join",
+            "Y",
+            [x, seat, z],
+            2.95,
+            "Depth-Recess-9.7",
+        )
+        sketch(f"Rib angle {i}", "YZ", x + "-3.1")
+        line(
+            [
+                [1, sign + "28.5"],
+                [-3, sign + "28.5"],
+                [-34, sign + "10.6"],
+                [1, sign + "10.6"],
+            ],
+            True,
+        )
+        extrude(f"Rib slope {i}", "Display", "cut", 6.2)
+        head = seat + "+MountWeb"
+        profile = f"M2 seat {i}"
+        sketch(profile, "XY", z)
+        line(
+            [
+                [x, seat + "-1"],
+                [x + "+MountHole/2", seat + "-1"],
+                [x + "+MountHole/2", head + "-(MountHead-MountHole)/2"],
+                [x + "+DriverBore/2", head + "+(DriverBore-MountHead)/2"],
+                [x + "+DriverBore/2", 1],
+                [x, 1],
+            ],
+            True,
+        )
+        finish()
+        cmd(
+            "solid.revolve",
+            name=f"M2 countersink {i}",
+            sketch=profile,
+            axis={"origin": [x, 0, z], "dir": [0, 1, 0]},
+            angle=360,
+            **op("cut", "Display"),
+        )
+
+
+def piglet_camera():
+    """Keep the 10 mm pupil. A wider lens and flex need their own insert."""
+
+    def block(n, body, mode, a, b, c, d, e, f):
+        box(n, body, mode, [a, c, e], b - a, d - c, f - e)
+
+    for name, dims in [
+        ("Cradle entry", (-70.3, -57, ey - 7.1, 1, ez - 6.8, ez + 6.8)),
+        ("Camera seat", (-78.8, -64, ey - 6.85, ey + 6.85, ez - 6.8, ez + 6.8)),
+        ("Flex throat", (-74, -57, ey - 7.6, 1, 10, ez - 6.6)),
+        ("Coupler bay", (-72, -47, ey - 8.1, 1, -12, 12)),
+        ("Ribbon space", (-57, -47, -31, 1, -10, 12)),
+    ]:
+        block(name, "Display", "cut", *dims)
+    cyl("Open pupil", "Display", "cut", "X", [-86, ey, ez], 5, 9)
+    block(
+        "Sensor carrier",
+        "Cradle",
+        "new",
+        -78.55,
+        -70.55,
+        ey - 6.5,
+        ey + 6.5,
+        ez - 6.45,
+        ez + 6.45,
+    )
+    block(
+        "Head and flex",
+        "Cradle",
+        "cut",
+        -73.82,
+        -69,
+        ey - 4.65,
+        ey + 4.65,
+        ez - 7,
+        ez + 4.65,
+    )
+    sketch("Piglet optics", "XY", ez)
+    line(
+        [
+            [-80, ey],
+            [-80, ey + 4.85],
+            [-76, ey + 4.85],
+            [-75.4, ey + 4.25],
+            [-72, ey + 4.25],
+            [-72, ey],
+        ],
+        True,
+    )
+    finish()
+    cmd(
+        "solid.revolve",
+        name="Lens clearance",
+        sketch="Piglet optics",
+        axis={"origin": [-78.55, ey, ez], "dir": [1, 0, 0]},
+        angle=360,
+        **op("cut", "Cradle"),
+    )
+    block("Camera lock", "Key", "new", -70, -57.3, ey - 6.7, -0.3, ez - 6.45, ez + 6.45)
+    round_edges("Key lead-in", "Key", [[-70, ey - 6.7, ez]], 1.6)
+    cmd("appearance.assign", bodies=["Cradle"], color="#263249")
+    cmd("appearance.assign", bodies=["Key"], color="#4695dc")
+    cmd("body.print_face", body="Cradle", point=[-78.55, ey + 5.6, ez])
+    cmd("body.print_face", body="Key", point=[-57.3, ey, ez])
 
 
 def display():
@@ -704,8 +891,8 @@ def inside_audio():
         cyl(f"Spacer {i}", strap, "join", "Y", [x, seat + "-35.5", 0], 4.55, 30.5)
         cyl(f"Strap screw {i}", strap, "cut", "Y", [x, seat + "-36.5", 0], 1.8, 33)
         cyl(f"Strap pilot {i}", plate, "cut", "Y", [x, seat + "-6", 0], 1.3, 5.6)
-    cmd("body.print_face", body=plate, point=[0, 51, 25])
-    cmd("body.print_face", body=strap, point=[0, 15.5, 0])
+    cmd("body.print_face", body=plate, point=[0, D - 13, 25])
+    cmd("body.print_face", body=strap, point=[0, D - 48.5, 0])
     cmd("appearance.assign", bodies=[plate, strap], color="#506e93")
 
 
@@ -724,6 +911,7 @@ GLYPHS = {
     "V": ("0,0 1,0 1.5,3 2,0 3,0 2,5 1,5",),
     "G": ("0,0 3,0 3,1 1,1 1,4 2,4 2,3 1.5,3 1.5,2 3,2 3,5 0,5",),
     "F": ("0,0 3,0 3,1 1,1 1,2 3,2 3,3 1,3 1,5 0,5",),
+    "0": ("0,0 3,0 3,5 0,5", "1,1 1,4 2,4 2,1"),
     "3": ("0,0 3,0 3,5 0,5 0,4 2,4 2,3 0,3 0,2 2,2 2,1 0,1",),
     "4": ("0,0 1,0 1,2 2,2 2,0 3,0 3,5 2,5 2,3 0,3",),
     "5": ("0,0 3,0 3,1 1,1 1,2 3,2 3,5 0,5 0,4 2,4 2,3 0,3",),
@@ -779,15 +967,24 @@ def markings():
     engrave("Back", ["GF0668 SM66"], 1, "XZ", -0.2, (0, 52))
     engrave("Adapter", ["3968"], 1.2, "XZ", "Depth-18.2", (0, 31))
     engrave("Strap", ["3968"], 1.2, "XZ", "Depth-48.7", (0, 0))
+    if mini:
+        engrave("Cradle", ["OVREF", "5640"], 0.6, "XY", ez + 6.05, (-74.55, ey), 0.4)
+        return
     engrave("Cradle", ["OVREF", "5647"], 0.6, "XY", ez + 6.05, (-90.55, ey), 0.4)
 
 
 def build():
     form()
     character()
-    display()
+    if mini:
+        piglet_display()
+    else:
+        display()
     inside_audio()
-    camera()
+    if mini:
+        piglet_camera()
+    else:
+        camera()
     markings()
     for body in ["Display", "Back"]:
         cmd("body.print_face", body=body, point=[0, 0, -52])

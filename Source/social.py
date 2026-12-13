@@ -7,15 +7,12 @@ def arrange(camera, floor, fonts):
     scene = b.context.scene
     scene.render.resolution_y = scene.render.resolution_x // 2
     scene.render.image_settings.color_mode = "RGB"
-    camera.data.lens = 45.5
-    camera.data.shift_x = -0.225
-    camera.data.shift_y = -0.011
     surface = floor.node_tree.nodes["Principled BSDF"]
     surface.inputs["Base Color"].default_value = (0.006, 0.013, 0.05, 1)
     surface.inputs["Roughness"].default_value = 0.86
     surface.inputs["Specular IOR Level"].default_value = 0.08
     # Camera-space lettering remains sharp and does not light the product.
-    unit = camera.data.sensor_width / camera.data.lens * 2 / 1280
+    unit = camera.data.ortho_scale / 1280
 
     def paint(name, rgb):
         m = b.data.materials.new(name)
@@ -41,6 +38,7 @@ def arrange(camera, floor, fonts):
 
     def title(words, x, y, size, material, bold=True):
         data = b.data.curves.new(words, "FONT")
+        data.align_x = "CENTER"
         data.body, data.font, data.size = words, fonts[bold], size
         data.space_character = 0.945 if bold else 1
         add(data, material, x, y)
@@ -59,7 +57,12 @@ def arrange(camera, floor, fonts):
     pink = paint("Candy", (1, 0.152, 0.335))
     pale = paint("Mist", (0.64, 0.76, 1))
     amber = paint("Lightning", (1, 0.48, 0.018))
-    title("Lightning", 66, 253, 147, white)
-    title("Piggy", 64, 400, 180, pink)
-    bolt(426, 302, 1.04, amber)
-    title("3D Printable Bitcoin Piggy Bank", 74, 491, 40, pale, False)
+    title("Lightning", 512, 83, 92, white)
+    title("Piggy", 793, 83, 92, pink)
+    bolt(909, 23, 0.58, amber)
+    for x, name, screen in [
+        (359, "Classic v2", "4.3″   /   ESP32-P4"),
+        (892, "Classic v2 Piglet", "2″   /   ESP32-S3"),
+    ]:
+        title(name, x, 584, 45, white)
+        title(screen, x, 618, 25, pale, False)

@@ -73,15 +73,16 @@ def settings(data, profile):
     return "".join(f"; {k} = {v}\n" for k, v in cfg.items()).encode()
 
 
-def project(name, profile, led=False):
+def project(name, profile, led=False, piglet=False):
     if led and name != "Back":
         raise ValueError("The LED changes only the back")
     stem = "BackLED" if led else name
-    stock = ONE
+    stock = ROOT / "Piglet" if piglet else ONE
+    prefix = "Piglet" if piglet else "Piggy"
     variant = Path("Bolt")
-    out = ONE / variant
-    mesh = ROOT / ".vendor" / variant
-    with ZipFile(stock / "PrusaSlicer" / f"Piggy-{name}.3mf") as f:
+    out = stock / variant
+    mesh = ROOT / ".vendor" / ("Piglet/Bolt" if piglet else variant)
+    with ZipFile(stock / "PrusaSlicer" / f"{prefix}-{name}.3mf") as f:
         data = {n: f.read(n) for n in f.namelist()}
     data[CFG] = settings(data[CFG], profile)
     thumb = mesh / (stem + ".png")
@@ -89,7 +90,8 @@ def project(name, profile, led=False):
         data["Metadata/thumbnail.png"] = thumb.read_bytes()
     elif (out / (stem + ".3mf")).exists():
         with ZipFile(out / (stem + ".3mf")) as previous:
-            data["Metadata/thumbnail.png"] = previous.read("Metadata/thumbnail.png")
+            if "Metadata/thumbnail.png" in previous.namelist():
+                data["Metadata/thumbnail.png"] = previous.read("Metadata/thumbnail.png")
     tower = et.fromstring(data[TOWER])
     tower.attrib.update(position_x="90", position_y="172")
     data[TOWER] = et.tostring(tower, encoding="utf-8", xml_declaration=True)
@@ -144,7 +146,7 @@ def project(name, profile, led=False):
         vertices.extend(
             f'<vertex x="{x:.9g}" y="{y:.9g}" z="{z:.9g}"/>' for x, y, z in m.vertices
         )
-    xml = data[XML].decode().replace("Piggy-" + name, "Bolt-" + stem)
+    xml = data[XML].decode().replace(prefix + "-" + name, "Bolt-" + stem)
     xml = (
         xml.split("<vertices>")[0]
         + "<vertices>\n"
@@ -169,7 +171,7 @@ def project(name, profile, led=False):
         if name == "Back":
             block_engraving(staged)
         else:
-            block_inserts(staged)
+            block_inserts(staged, piglet)
         staged.replace(target)
     print(target, flush=True)
 
@@ -178,6 +180,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path)
     parser.add_argument("--led", action="store_true", help="Build only the LED back")
+    parser.add_argument("--piglet", action="store_true")
     args = parser.parse_args()
+    if args.led and args.piglet:
+        parser.error("Piglet uses the black grille-side pupil")
     for shell in ["Back"] if args.led else ["Display", "Back"]:
-        project(shell, args.profile.read_text(), args.led)
+        project(shell, args.profile.read_text(), args.led, args.piglet)

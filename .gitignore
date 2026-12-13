@@ -17,3 +17,7 @@ __pycache__/
 !One/Bolt/Display.3mf
 !One/Bolt/Back.3mf
 !One/Bolt/BackLED.3mf
+
+!Piglet/PrusaSlicer/Piglet-*.3mf
+!Piglet/Bolt/Display.3mf
+!Piglet/Bolt/Back.3mf

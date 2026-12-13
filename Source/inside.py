@@ -6,7 +6,9 @@ from pathlib import Path
 import bpy as b
 
 
-def arrange(root, camera, shells, view, ink, metal, fonts, mat, cube, light, aim):
+def arrange(
+    root, camera, shells, view, ink, metal, fonts, mat, cube, light, aim, piglet=False
+):
     scene = b.context.scene
     for obj in list(scene.objects):
         if obj != camera:
@@ -118,11 +120,12 @@ def arrange(root, camera, shells, view, ink, metal, fonts, mat, cube, light, aim
             light((x + 63, -155, -40), 30, 118, (0.66, 0.81, 1), (x, 42, 0))
         # The cradle enters from the seam at this slot. The pupil is around
         # the corner, so it cannot be seen from the direction of this view.
-        label(192, 63, 7.3, "Camera entry", white)
+        arrow = 174 if piglet else 190
+        label(arrow + 2, 63, 7.3, "OV5640 entry" if piglet else "Camera entry", white)
         for a, end in [
-            ((190, 56), (190, 37)),
-            ((186, 41), (190, 37)),
-            ((194, 41), (190, 37)),
+            ((arrow, 56), (arrow, 37)),
+            ((arrow - 4, 41), (arrow, 37)),
+            ((arrow + 4, 41), (arrow, 37)),
         ]:
             dx, dz = end[0] - a[0], end[1] - a[1]
             for y, width, colour in [(-4, 1.7, ring), (-6, 0.9, mint)]:

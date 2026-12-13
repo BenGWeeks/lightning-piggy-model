@@ -1,4 +1,6 @@
-# Building Lightning Piggy
+# Building Lightning Piggy Classic v2
+
+This guide covers the **4.3-inch ESP32-P4**. Use the [Classic v2 Piglet guide](Piglet/) for the 2-inch S3, its mounting screws and audio wiring.
 
 Every pig needs the [CAB0909 extension and two socket trays](One/USB.md). Choose the [single-colour shells](One/PrusaSlicer/) or [MMU pair](One/Bolt/) with pink in slot 1 and yellow in slot 2. Keep both yellow regions in the back project. Clear all 22 vents on the raised and two-colour grilles, or 24 on the standard grille.
 

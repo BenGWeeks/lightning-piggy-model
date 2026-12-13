@@ -8,7 +8,7 @@ import numpy as np
 import trimesh as tm
 from panel_route import Z
 
-ROOT = Path(__file__).resolve().parents[1] / "One"
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def project(path):
@@ -18,7 +18,7 @@ def project(path):
         vertices = np.array(
             [[float(v.attrib[k]) for k in "xyz"] for v in obj.find("{*}vertices")]
         )
-        if np.ptp(vertices[:, 0]) < 200:
+        if np.ptp(vertices[:, 0]) < 160:
             continue
         faces = np.array(
             [
@@ -33,9 +33,11 @@ def check(mesh, path):
     # The slicer and SolidCraft translate the STL in the bed plane. Recover
     # the assembly datum from the rump and soles. Back is flipped for print.
     lo, hi = mesh.bounds
-    assert abs(hi[0] - lo[0] - 207) < 0.01 and abs(lo[2]) < 0.001, path
-    display = hi[2] < 63
-    bottom = lo[1] + 71 if display else hi[1] - 71
+    mini = path.is_relative_to(ROOT / "Piglet")
+    length, sole, seam = (169, 63, 56.8) if mini else (207, 71, 63)
+    assert abs(hi[0] - lo[0] - length) < 0.01 and abs(lo[2]) < 0.001, path
+    display = hi[2] < seam
+    bottom = lo[1] + sole if display else hi[1] - sole
     center = bottom + (Z if display else -Z)
     # Cast from the seam towards the tray roof, the throat and the R4 bend.
     # A jacket-only outlet would hit plastic within the first few millimetres.
@@ -60,15 +62,20 @@ def check(mesh, path):
     )
 
 
-if __name__ == "__main__":
-    for path in sorted(ROOT.rglob("*.stl")):
+def verify(folder):
+    for path in sorted(folder.rglob("*.stl")):
         mesh = tm.load(path, process=False)
-        if mesh.extents[0] > 200:
+        if mesh.extents[0] > 160:
             check(mesh, path)
-    for path in sorted(ROOT.rglob("*.3mf")):
+    for path in sorted(folder.rglob("*.3mf")):
         count = 0
         for mesh in project(path):
             check(mesh, path)
             count += 1
         if "Display" in path.name or "Back" in path.name:
             assert count == 1, path
+
+
+if __name__ == "__main__":
+    for folder in ("Piglet", "One"):
+        verify(ROOT / folder)
