@@ -21,6 +21,16 @@ def settings(file):
     return file.read_text()
 
 
+def sole_recess(points, sole_y):
+    """The shallow strokes print sideways. Keep support out of the letters only."""
+    depths = [abs(y - sole_y) for _, y, _ in points]
+    return (
+        all(18 < z < 40 for _, _, z in points)
+        and abs(max(depths) - 0.6) < 0.001
+        and all(d < 0.001 or abs(d - 0.6) < 0.001 for d in depths)
+    )
+
+
 def block_inserts(target, piglet=False):
     """Block blind M4 pockets and isolated first-layer pads on seam-down displays."""
     model = "3D/3dmodel.model"
@@ -35,6 +45,7 @@ def block_inserts(target, piglet=False):
     # Single-colour exports recenter the mesh. MMU volumes use assembly X/Z.
     dx = min(x for x, _, _ in verts) + (77 if piglet else 108)
     dy = min(y for _, y, _ in verts) + (55 if piglet else 71)
+    sole_y = dy - (55 if piglet else 71)
     hits = set()
     ribs = set()
     eye = False
@@ -42,6 +53,9 @@ def block_inserts(target, piglet=False):
         if b"<triangle " not in line:
             continue
         pts = [verts[int(j)] for j in line.split(b'"')[1:6:2]]
+        if sole_recess(pts, sole_y):
+            lines[i] = line.replace(b"/>", b' slic3rpe:custom_supports="8"/>')
+            continue
         # At 35 degrees the eye lip and ribs can leave detached first-layer
         # support pads. Limit the paint to those faces, clear of the camera bay.
         x0, y0, height = (sum(coord) / 3 for coord in zip(*pts))
@@ -110,6 +124,9 @@ def block_engraving(target):
                     xmax - (68 if mini else 99),
                     max(v[1] for v in vertices) - (55 if mini else 71),
                 )
+            if sole_recess(corners, datum[1] + (55 if mini else 71)):
+                lines[i] = line.replace(b"/>", b' slic3rpe:custom_supports="8"/>')
+                continue
             # Block the 3.2 mm roof only. Support under each annular
             # post face and the rest of the bay stays active.
             if all(abs(h - amp.SEAT - amp.DEPTH) < 0.001 for _, _, h in corners):
@@ -324,7 +341,7 @@ if __name__ == "__main__":
     parser.add_argument("--piglet", action="store_true")
     args = parser.parse_args()
     if args.piglet and args.led:
-        parser.error("The LED back is only available for Classic v2 Daddy")
+        parser.error("The LED back is only available for P3 ROBOTECHY — Daddy")
     generate(
         args.cli,
         args.source,

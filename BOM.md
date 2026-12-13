@@ -1,12 +1,12 @@
 # Bill of materials
 
-For one [Classic v2 Daddy](README.md) with the 4.3-inch P4, get the common parts, **one speaker option** and **a choice for each eye**. The [exploded view](Renders/One-assembly.png) shows the 66 mm build with the optional camera parts below it.
+For one [P3 ROBOTECHY — Daddy](README.md) with the 4.3-inch P4, get the common parts, **one speaker option** and **a choice for each eye**. The [exploded view](Renders/One-assembly.png) shows the 66 mm build with the optional camera parts below it.
 
 [UK shopping tables](#where-to-buy-in-the-uk) · [Fasteners and inserts](#fasteners-and-inserts) · [Build guide](BUILD.md)
 
-## Classic v2 Piglet
+## P1 ROBOTECHY — Piglet
 
-For the **2-inch ESP32-S3**, start with the [Piglet print list](Piglet/#print-list) and [exploded view](Renders/One-piglet-assembly.png). The Classic v2 Daddy tables below describe the 4.3-inch P4. Only carry over the following items.
+For the **2-inch ESP32-S3**, start with the [Piglet print list](Piglet/#print-list) and [exploded view](Renders/One-piglet-assembly.png). The P3 ROBOTECHY — Daddy tables below describe the 4.3-inch P4. Only carry over the following items.
 
 | Qty | Piglet part | Selection and fit |
 |---:|---|---|
@@ -166,7 +166,7 @@ The GF0668 CAD rim spans Ø60–64 mm and the shell opening is Ø60.2 mm. The Ad
 
 ## 66 mm direct mount
 
-Choose **one** 8 Ω driver. Both use the onboard amplifier and the same wiring on Classic v2 Daddy. On Piglet, connect either driver to the external amplifier. The power rating describes what the driver can handle. Loudness at a given volume setting depends on sensitivity and the enclosure. No comparable sensitivity measurement was available for the Amazon driver.
+Choose **one** 8 Ω driver. Both use the onboard amplifier and the same wiring on P3 ROBOTECHY — Daddy. On Piglet, connect either driver to the external amplifier. The power rating describes what the driver can handle. Loudness at a given volume setting depends on sensitivity and the enclosure. No comparable sensitivity measurement was available for the Amazon driver.
 
 | Qty | Item | Fit and wiring |
 |---:|---|---|

@@ -150,11 +150,11 @@ for name, part in [
     )
     compare_surface(name, part, m)
 # Match the shared prints by geometry. The two shells change volume order.
-classic = sorted(read(root / "One/Piggy.step").Solids(), key=lambda p: -p.Volume())
-classic[5:7] = sorted(classic[5:7], key=lambda part: part.Center().z)
+daddy = sorted(read(root / "One/Piggy.step").Solids(), key=lambda p: -p.Volume())
+daddy[5:7] = sorted(daddy[5:7], key=lambda part: part.Center().z)
 for i, part in [(2, adapter), (4, strap), (5, lower), (6, upper)]:
     shift = (0, -15, 0) if i in (2, 4) else (-31, 0, 0)
-    reference = classic[i].translate(shift)
+    reference = daddy[i].translate(shift)
     error = reference.Volume() + part.Volume() - 2 * reference.intersect(part).Volume()
     print("Shared part", i, "difference", error, flush=True)
     assert abs(error) < 0.01

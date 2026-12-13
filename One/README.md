@@ -1,4 +1,6 @@
-# Lightning Piggy Classic v2 Daddy
+# Lightning Piggy P3 ROBOTECHY — Daddy
+
+Both halves have [engraved soles](../Renders/One-soles.png). The front foot reads `P3 ROBOTECHY` and the rear foot reads `DADDY V1.0`. The lettering is recessed 0.6 mm so the feet sit flat.
 
 [SolidCraft 0.61](Piggy.sc) · [STEP for SolidWorks](Piggy.step) · [Print STLs](Print/) · [PLA projects](PrusaSlicer/) · [Build guide](../BUILD.md)
 

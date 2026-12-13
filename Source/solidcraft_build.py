@@ -39,7 +39,9 @@ parser.add_argument(
     help="Space the vents around the full mascot outline for MMU printing",
 )
 parser.add_argument(
-    "--piglet", action="store_true", help="Classic v2 Piglet with ESP32-S3-Touch-LCD-2"
+    "--piglet",
+    action="store_true",
+    help="P1 ROBOTECHY — Piglet with ESP32-S3-Touch-LCD-2",
 )
 parser.add_argument(
     "--yingayou", action="store_true", help="Standalone YINGAYOU-106 tray"
@@ -997,6 +999,19 @@ def inside_audio():
 # Simple closed outlines keep the part IDs editable without a font install.
 # Coordinates run left to right, top to bottom on a 3 x 5 grid.
 GLYPHS = {
+    "B": (
+        "0,0 2.4,0 3,0.6 3,2.1 2.6,2.5 3,2.9 3,4.4 2.4,5 0,5",
+        "1,1 1,2 2,2 2,1",
+        "1,3 1,4 2,4 2,3",
+    ),
+    "C": ("0,0 3,0 3,1 1,1 1,4 3,4 3,5 0,5",),
+    "H": ("0,0 1,0 1,2 2,2 2,0 3,0 3,5 2,5 2,3 1,3 1,5 0,5",),
+    "I": ("0,0 3,0 3,1 2,1 2,4 3,4 3,5 0,5 0,4 1,4 1,1 0,1",),
+    "L": ("0,0 1,0 1,4 3,4 3,5 0,5",),
+    "P": ("0,0 3,0 3,3 1,3 1,5 0,5", "1,1 1,2 2,2 2,1"),
+    "T": ("0,0 3,0 3,1 2,1 2,5 1,5 1,1 0,1",),
+    "Y": ("0,0 1,0 1,1.6 1.5,2.1 2,1.6 2,0 3,0 3,2 2,3 2,5 1,5 1,3 0,2",),
+    ".": ("1,4 2,4 2,5 1,5",),
     "S": ("0,0 3,0 3,1 1,1 1,2 3,2 3,5 0,5 0,4 2,4 2,3 0,3",),
     "M": ("0,0 1,0 2,1.6 3,0 4,0 4,5 3,5 3,1.8 2,3.4 1,1.8 1,5 0,5",),
     " ": (),
@@ -1034,13 +1049,15 @@ STENCIL = {
 }
 
 
-def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
+def engrave(body, rows, pitch, plane, offset, centre, depth=0.6, *, sole=False):
     title = body + " " + "".join(rows)
     sketch(title + " outline", plane, offset)
     for j, row in enumerate(rows):
         for i, letter in enumerate(row):
             glyphs = (
-                STENCIL if body in ("Back", "Strap") and letter in STENCIL else GLYPHS
+                STENCIL
+                if not sole and body in ("Back", "Strap") and letter in STENCIL
+                else GLYPHS
             )
             for loop in glyphs[letter]:
                 points = []
@@ -1053,7 +1070,10 @@ def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
                         u += 0.3 if i >= 2 else -0.3
                     v = (6 * j + y - (6 * len(rows) - 1) / 2) * pitch
                     a, b = centre
-                    if body == "Tray106":
+                    if sole:
+                        # Looking up at the soles with the snout on the left.
+                        points.append([a + u, b + v])
+                    elif body == "Tray106":
                         points.append([a + u, b - v])
                     elif plane == "XY":
                         points.append([a + v, b + u])
@@ -1063,7 +1083,27 @@ def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
     extrude(title, body, "cut", depth + 0.2)
 
 
+def sole_marks():
+    # Version belongs to the printable enclosure, independent of the board generation.
+    model = metadata["case_code"]
+    name = metadata["case_name"].upper()
+    version = "V" + metadata["case_version"]
+    for body, side in (("Display", -1), ("Back", 1)):
+        for x, rows in ((-1.25, [model, "ROBOTECHY"]), (1.25, [name, version])):
+            engrave(
+                body,
+                rows,
+                F * 0.04,
+                "XY",
+                -H - 3.2,
+                (F * x, side * F * 1.25),
+                depth=0.6,
+                sole=True,
+            )
+
+
 def markings():
+    sole_marks()
     # XZ looks into the open shell. Avoid the gasket, screw seats and strap pad.
     engrave("Back", ["GF0668 SM66"], 1, "XZ", -0.2, (0, 47 if mini else 52))
     engrave("Adapter", ["3968"], 1.2, "XZ", "Depth-18.2", (0, 31))

@@ -21,8 +21,8 @@ Use the trays and trial below with CAB0909. The [yellow bolts](Bolt/) and [LED v
 |---|---|---:|---:|
 | [Tray](PrusaSlicer/Piggy-Tray.3mf) | Two identical pieces, open side up, supports off | 4.65 g | 27 min |
 | [Trial](PrusaSlicer/Piggy-Trial.3mf) | Both sides of the rear pocket, seam down | 14.70 g | 1 h 17 min |
-| [Display](PrusaSlicer/Piggy-Display.3mf) | Screen half | 234.26 g | 13 h 06 min |
-| [Back](PrusaSlicer/Piggy-Back.3mf) | Grille half | 283.08 g | 16 h 05 min |
+| [Display](PrusaSlicer/Piggy-Display.3mf) | Screen half | 234.44 g | 13 h 11 min |
+| [Back](PrusaSlicer/Piggy-Back.3mf) | Grille half | 283.18 g | 16 h 09 min |
 
 These are PrusaSlicer 2.9.4 estimates for MK3S+ with a 0.4 mm nozzle, 0.20 mm layers, three walls and 10% infill. Open each as a project at 100%. The sample and shells use snug supports from the bed. Remove supports from the seam and clear the corners. Reuse the trays in the finished pig if they fit.
 

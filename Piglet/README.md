@@ -1,6 +1,8 @@
-# Classic v2 Piglet
+# P1 ROBOTECHY — Piglet
 
-[SolidCraft](Piglet.sc) · [STEP for SolidWorks](Piglet.step) · [STLs](Print/) · [PLA projects](PrusaSlicer/) · [Two-colour files](Bolt/) · [Shopping list](../BOM.md#classic-v2-piglet)
+Both halves have [engraved soles](../Renders/One-soles.png). The front foot reads `P1 ROBOTECHY` and the rear foot reads `PIGLET V1.0`. The lettering is recessed 0.6 mm so the feet sit flat.
+
+[SolidCraft](Piglet.sc) · [STEP for SolidWorks](Piglet.step) · [STLs](Print/) · [PLA projects](PrusaSlicer/) · [Two-colour files](Bolt/) · [Shopping list](../BOM.md#p1-robotechy--piglet)
 
 | Display side | Speaker side |
 |---|---|
@@ -8,7 +10,7 @@
 
 **Prototype for the [Waveshare ESP32-S3-Touch-LCD-2-C, SKU 29668](https://www.waveshare.com/esp32-s3-touch-lcd-2.htm?sku=29668).** The screen graphic is illustrative. This release covers the enclosure. Firmware, camera extension, audio and a physical build still need testing. Start with two black pupils.
 
-The shell measures **145 × 97.6 × 114.0 mm** from snout to rump, display to grille and soles to ear tips. It is 30% shorter than the [4.3-inch Classic v2 Daddy](../One/). The ears stand taller relative to the body, the eye domes are 41 mm across and the pupils retain the full 10 mm openings. The two halves mate only with each other.
+The shell measures **145 × 97.6 × 114.0 mm** from snout to rump, display to grille and soles to ear tips. It is 30% shorter than the [4.3-inch P3 ROBOTECHY — Daddy](../One/). The ears stand taller relative to the body, the eye domes are 41 mm across and the pupils retain the full 10 mm openings. The two halves mate only with each other.
 
 ## Packing the Piglet
 
@@ -28,11 +30,11 @@ Use the 145 mm shells and matching short key together. The revised amplifier bac
 
 Open each 3MF as a **project** at 100%. The single-colour plates use an Original Prusa MK3S/+, 0.4 mm nozzle, PLA and 0.20 mm layers. Shells print seam down with three walls, 10% infill and snug supports from the bed. Check the supports around the bezel and eye in preview. Keep the saved layout when slicing the combined project.
 
-**One MK3S+ print with Pimoroni trays** · [Piglet-PLA.3mf](PrusaSlicer/Piglet-PLA.3mf) · **280.40 g · 19 h 27 min** in PrusaSlicer 2.9.4. This eight-piece plate covers the 66 mm build. Choose two pupils or one pupil and the camera cradle and key during assembly. Paint the pupils black or print them separately in black PLA. For the 40 mm speaker, also print the adapter and strap below.
+**One MK3S+ print with Pimoroni trays** · [Piglet-PLA.3mf](PrusaSlicer/Piglet-PLA.3mf) · **280.80 g · 19 h 34 min** in PrusaSlicer 2.9.4. This eight-piece plate covers the 66 mm build. Choose two pupils or one pupil and the camera cradle and key during assembly. Paint the pupils black or print them separately in black PLA. For the 40 mm speaker, also print the adapter and strap below.
 
 [![Both shells seam down, two pupils, two USB trays, a sliding key and a camera cradle on the MK3S+ bed](../Renders/One-piglet-plate.png)](../Renders/One-piglet-plate.png)
 
-**Amazon USB-C option** · [Piglet-PLA-106.3mf](PrusaSlicer/Piglet-PLA-106.3mf) uses the [YINGAYOU-106 trays and longer cable route](../One/USB106.md). Allow **280.32 g and 19 h 27 min**. Both 66 mm plates use the same shells. With the 106 cable and a 40 mm driver, print the adapter and [Strap106](../One/PrusaSlicer/Piggy-Strap106.3mf) in place of the standard strap.
+**Amazon USB-C option** · [Piglet-PLA-106.3mf](PrusaSlicer/Piglet-PLA-106.3mf) uses the [YINGAYOU-106 trays and longer cable route](../One/USB106.md). Allow **280.72 g and 19 h 35 min**. Both 66 mm plates use the same shells. With the 106 cable and a 40 mm driver, print the adapter and [Strap106](../One/PrusaSlicer/Piggy-Strap106.3mf) in place of the standard strap.
 
 ### Individual plates
 
@@ -40,18 +42,18 @@ Use these projects to print parts separately or in different colours.
 
 | Quantity | Project | PrusaSlicer 2.9.4 estimate |
 |---|---|---:|
-| 1 | [Display](PrusaSlicer/Piglet-Display.3mf) | 132 g · 8 h 35 min |
-| 1 | [Back with integral grille](PrusaSlicer/Piglet-Back.3mf) | 141 g · 10 h 06 min |
+| 1 | [Display](PrusaSlicer/Piglet-Display.3mf) | 132.39 g · 8 h 39 min |
+| 1 | [Back with integral grille](PrusaSlicer/Piglet-Back.3mf) | 141.17 g · 10 h 09 min |
 | 1 plate | [Both USB trays](../One/PrusaSlicer/Piggy-Tray.3mf) | 4.65 g · 27 min |
 | 2, or 1 with camera | [Black pupil](../One/PrusaSlicer/Piggy-Pupil.3mf) | Print one per eye without a lens |
 | 1 each for 40 mm only | [Adapter](../One/PrusaSlicer/Piggy-Adapter.3mf) and [strap](../One/PrusaSlicer/Piggy-Strap.3mf) | Reuse the shared prints |
 | 1 each for camera only | [OV5640 cradle](PrusaSlicer/Piglet-Cradle.3mf) and [key](PrusaSlicer/Piglet-Key.3mf) | 3.20 g · 23 min combined |
 
-For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Display.3mf) and [MMU3 back](Bolt/Back.3mf). Allow roughly 300 g of PLA and 22 hours including purges. Load pink in slot 1 and yellow in slot 2. Keep the two yellow islands on the back together. If using the [split STLs](Bolt/), import both colours of each half as a single multipart object with a shared origin. The single-colour option has a smooth forehead and a lightning silhouette in the vents.
+For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Display.3mf) and [MMU3 back](Bolt/Back.3mf). Allow 303 g of PLA and 21 h 45 min including purges. Load pink in slot 1 and yellow in slot 2. Keep the two yellow islands on the back together. If using the [split STLs](Bolt/), import both colours of each half as a single multipart object with a shared origin. The single-colour option has a smooth forehead and a lightning silhouette in the vents.
 
 ## Assembly
 
-[![Exploded Classic v2 Piglet with GF0668, amplifier, USB trays, brass inserts, S3 display and enlarged OV5640 parts](../Renders/One-piglet-assembly.png)](../Renders/One-piglet-assembly.png)
+[![Exploded P1 ROBOTECHY — Piglet with GF0668, amplifier, USB trays, brass inserts, S3 display and enlarged OV5640 parts](../Renders/One-piglet-assembly.png)](../Renders/One-piglet-assembly.png)
 
 The diagram shows the 66 mm build. The optional eye parts below it are enlarged four times. The USB moulding and speaker leads are illustrative. See the steps below for the gasket, insert installation, power and signal wiring, and camera extension.
 
@@ -138,6 +140,7 @@ For Blender, also prepare the [Daddy render assets](../One/#hardware-and-renders
     python Source/studio.py piglet-plate 1200 5
     python Source/studio.py family 2000 8
     python Source/studio.py social 1280 6
+    python Source/soles.py
     mkdir -p "$work/thumbs"
     PIGGY_PIGLET=1 PIGGY_THUMBNAILS="$work/thumbs" python Source/studio.py beds 640 3
     PIGGY_PIGLET=1 PIGGY_THUMBNAILS="$PWD/.vendor/Piglet/Bolt" python Source/studio.py bolt 500 3

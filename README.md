@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://www.lightningpiggy.com/">Lightning Piggy</a> ·
-  <a href="One/">Classic v2 Daddy</a> ·
-  <a href="Piglet/">Classic v2 Piglet</a> ·
+  <a href="One/">P3 ROBOTECHY — Daddy</a> ·
+  <a href="Piglet/">P1 ROBOTECHY — Piglet</a> ·
   <a href="BOM.md">Bill of materials</a> ·
   <a href="BOM.md#where-to-buy-in-the-uk">UK suppliers</a> ·
   <a href="BUILD.md#optional-camera">Camera eye</a> ·
@@ -15,26 +15,32 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-[![Lightning Piggy • Classic v2 Daddy with a 4.3-inch ESP32-P4 and Classic v2 Piglet with a 2-inch ESP32-S3, shown at the same scale](Renders/One-family.png)](Renders/One-family.png)
+[![Lightning Piggy • P3 ROBOTECHY — Daddy with a 4.3-inch ESP32-P4 and P1 ROBOTECHY — Piglet with a 2-inch ESP32-S3, shown at the same scale](Renders/One-family.png)](Renders/One-family.png)
 
 Choose your [Lightning Piggy](https://www.lightningpiggy.com/) by screen size. Both pigs have curved feet, an integrated speaker grille and a detachable pink USB-C tail. The Piglet has taller ears relative to its body and keeps the full-size pupils.
 
 | Model | Waveshare display | Snout to rump × width × height | Files |
 |---|---|---|---|
-| [Classic v2 Daddy](One/) | ESP32-P4 · 4.3″ | 207 × 126 × 144 mm | [PLA projects](One/PrusaSlicer/) · [Build guide](BUILD.md) |
-| [Classic v2 Piglet](Piglet/) | ESP32-S3 · 2″ | 145 × 98 × 114 mm | [One MK3S+ plate](Piglet/PrusaSlicer/Piglet-PLA.3mf) · [Prototype guide](Piglet/#assembly) |
+| [P3 ROBOTECHY — Daddy](One/) | ESP32-P4 · 4.3″ | 207 × 126 × 144 mm | [PLA projects](One/PrusaSlicer/) · [Build guide](BUILD.md) |
+| [P1 ROBOTECHY — Piglet](Piglet/) | ESP32-S3 · 2″ | 145 × 98 × 114 mm | [One MK3S+ plate](Piglet/PrusaSlicer/Piglet-PLA.3mf) · [Prototype guide](Piglet/#assembly) |
 
-The **Piglet** takes up 46% less desk space, measured by the enclosing rectangle without the cable. It accepts the same 66 mm and 40 mm speakers. Sound requires an external amplifier on the S3. The [Piglet shopping list](BOM.md#classic-v2-piglet) covers the different display screws, amplifier and optional OV5640 eye.
+Both cases are **v1.0**. Turn either half over with the snout on the left. The front sole identifies the model and maker, and the rear sole shows the name and case version. The 0.6 mm recesses print in the shell colour. The preview uses darker shading to show the cuts.
+
+[![Soles of P3 Daddy and P1 Piglet with the model, ROBOTECHY, nickname and V1.0 on each half](Renders/One-soles.png)](Renders/One-soles.png)
+
+See the [Lightning Piggy case guide](https://lightningpiggy.com/build/cases/) for other enclosures. P2 is reserved for the 3.5″ ESP32-S3. The original Classic uses a different board.
+
+The **Piglet** takes up 46% less desk space, measured by the enclosing rectangle without the cable. It accepts the same 66 mm and 40 mm speakers. Sound requires an external amplifier on the S3. The [Piglet shopping list](BOM.md#p1-robotechy--piglet) covers the different display screws, amplifier and optional OV5640 eye.
 
 Choose the standard **Pimoroni CAB0909** or the [YINGAYOU-106 trial mount](One/USB106.md) for the Amazon UK 30 cm cable. Both fit the same shell pocket. The pink tail unplugs at the pig. Two printed trays hold the socket when the case closes. Check the [socket trial](One/USB.md) before printing the shells. The fit still needs testing with the real extension and your external plug.
 
-## Classic v2 Piglet
+## P1 ROBOTECHY — Piglet
 
-[![Classic v2 Piglet exploded assembly with the 66 mm speaker, I²S amplifier and optional OV5640 eye](Renders/One-piglet-assembly.png)](Renders/One-piglet-assembly.png)
+[![P1 ROBOTECHY — Piglet exploded assembly with the 66 mm speaker, I²S amplifier and optional OV5640 eye](Renders/One-piglet-assembly.png)](Renders/One-piglet-assembly.png)
 
-The [standard single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 27 min and 280 g** for the 66 mm build. The 40 mm driver needs a separate [adapter and strap](BUILD.md#40-mm-adapter-mount). See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
+The [standard single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 34 min and 281 g** for the 66 mm build. The 40 mm driver needs a separate [adapter and strap](BUILD.md#40-mm-adapter-mount). See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
 
-## Classic v2 Daddy
+## P3 ROBOTECHY — Daddy
 
 The following plates, wiring and exploded view cover the **4.3-inch P4**. For the 2-inch S3, use the [Piglet guide](Piglet/).
 
@@ -125,7 +131,7 @@ The top row shows the two-colour back with a black pupil. The enlarged rows show
 
 The display half has four short, sloping ribs for [M2.5 × 6 mm countersunk screws](BUILD.md#display-and-tail). The four brass inserts take the longer M4 screws that join the case.
 
-Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **522 g and 29 h 38 min** for the standard pair or **539 g and 31 h 24 min** for the display and seven-part LED plate. These estimates exclude test pieces.
+Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **522 g and 29 h 46 min** for the standard pair or **539 g and 31 h 35 min** for the display and seven-part LED plate. These estimates exclude test pieces.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

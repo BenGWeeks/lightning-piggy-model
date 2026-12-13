@@ -1,6 +1,6 @@
-# Building Lightning Piggy Classic v2 Daddy
+# Building Lightning Piggy P3 ROBOTECHY — Daddy
 
-This guide covers the **4.3-inch ESP32-P4**. Use the [Classic v2 Piglet guide](Piglet/) for the 2-inch S3, its mounting screws and audio wiring.
+This guide covers the **4.3-inch ESP32-P4**. Use the [P1 ROBOTECHY — Piglet guide](Piglet/) for the 2-inch S3, its mounting screws and audio wiring.
 
 Choose one extension and its matching trays, either [CAB0909](One/USB.md) or [YINGAYOU-106](One/USB106.md). Piglet with a 40 mm driver and the 106 cable also needs [Strap106](One/PrusaSlicer/Piggy-Strap106.3mf). Choose the [single-colour shells](One/PrusaSlicer/) or [MMU pair](One/Bolt/) with pink in slot 1 and yellow in slot 2. Keep both yellow regions in the back project. Clear all 22 vents on the raised and two-colour grilles, or 24 on the standard grille.
 

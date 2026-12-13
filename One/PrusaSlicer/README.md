@@ -16,9 +16,9 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 | [Strap106](Piggy-Strap106.3mf) | Piglet with the 106 cable and a 40 mm speaker only | 4.32 g | 35 min |
 | [Trial](Piggy-Trial.3mf) | [Test the extension](../USB.md) with the two trays | 14.70 g | 1 h 17 min |
 | [Eye](Piggy-Eye.3mf) | Optional fit test for the camera channel and key | 20.1 g | 1 h 36 min |
-| [Display](Piggy-Display.3mf) | Single colour | 234.26 g | 13 h 06 min |
-| [Back](Piggy-Back.3mf) | Standard grille | 283.08 g | 16 h 05 min |
-| [LED back kit](../LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) | Replaces Back and includes the open eye, cap, LED key, both camera cradles and camera key | 299.61 g | 17 h 51 min |
+| [Display](Piggy-Display.3mf) | Single colour | 234.44 g | 13 h 11 min |
+| [Back](Piggy-Back.3mf) | Standard grille | 283.18 g | 16 h 09 min |
+| [LED back kit](../LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) | Replaces Back and includes the open eye, cap, LED key, both camera cradles and camera key | 299.80 g | 17 h 57 min |
 | [Eyes and speaker](Piggy-Eyes-Speaker.3mf) | Two spare pupils, 40 mm adapter and strap | 20.03 g | 1 h 40 min |
 | [Adapter](Piggy-Adapter.3mf) | 40 mm speaker only | 15.16 g | 1 h 03 min |
 | [Strap](Piggy-Strap.3mf) | 40 mm speaker only | 4.41 g | 34 min |
@@ -29,9 +29,11 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 
 Use the revised adapter and strap together with six RX-M3x5.7 inserts. The adapter, strap and seat trial use three walls.
 
-The standard display, back and two trays take about **522 g and 29 h 38 min** including supports. The trays print together, open sides up. Use them to test the socket before printing the shells.
+The standard display, back and two trays take about **522 g and 29 h 46 min** including supports. The trays print together, open sides up. Use them to test the socket before printing the shells.
 
 Both shells use build-plate-only snug supports at 35°, 6 mm spacing, two interface layers and 0.2 mm contact distance. The USB and eye samples retain 4 mm spacing. Print one [camera cradle](../../BUILD.md#choose-the-cradle) and the common key without supports. Use the flared opening on the bed for the cradle and the broad flat rear face for the key. Check the camera bay, elbow, speaker shoulder and underside of the grille in preview. Remove material through the open seam and clear the vents. Clear the tray pockets and outlet before trial assembly. The eye sample needs support removal from the seam side, especially at the key channel. The remaining projects slice without supports. The USB and joint trials each use a 4 mm brim. Remove the brim before testing the fit.
+
+Both cases print on the seam, with the foot lettering facing sideways. The projects block supports in the 0.6 mm recesses. Keep the project’s painted supports when slicing.
 
 ### Support comparison
 

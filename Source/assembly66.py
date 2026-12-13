@@ -199,6 +199,7 @@ def arrange(camera, shells, screen, lead, driver, fonts, metal, ink):
             screw(x, 4, z, 1.5, 10, -1)
 
     pos, write, link, label = callouts(camera, fonts)
+    write(0, 196, "P3 ROBOTECHY — Daddy    /    4.3-inch ESP32-P4")
     label(33, -78, "Speaker lead", "Two wires to SPK", (10, -72, -14))
     label(276, 111, "SPK  /  H4", "2-pin · 1.25 mm", (34.246, -445.67, 23.1))
     label(-354, 111, "Shell screws", "4 × M4 × 50 mm", (-35, 484, 37))

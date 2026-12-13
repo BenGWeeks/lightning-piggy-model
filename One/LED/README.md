@@ -16,8 +16,8 @@ For [yellow bolts](../Bolt/#add-the-red-eye), use the MMU3 display and LED back 
 |---|---|---:|---:|
 | Start here | [Eye trial](PrusaSlicer/Piggy-Trial.3mf) | 29.17 g | 2 h 04 min |
 | Printed diffuser only | [RedEye](PrusaSlicer/Piggy-RedEye.3mf) | 1.06 g | 11 min |
-| Raised lightning bolt, open pupil | [Back and six small parts](PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) | 299.61 g | 17 h 51 min |
-| Standard grille, LED pocket | [Back](PrusaSlicer/Piggy-Back.3mf) | 287.77 g | 16 h 39 min |
+| Raised lightning bolt, open pupil | [Back and six small parts](PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) | 299.80 g | 17 h 57 min |
+| Standard grille, LED pocket | [Back](PrusaSlicer/Piggy-Back.3mf) | 287.95 g | 16 h 45 min |
 
 Estimates cover each named project alone. Open at 100% in PrusaSlicer 2.9.4 with PLA, a 0.4 mm nozzle and 0.20 mm layers. The insert prints flange down without supports. The trial and backs print seam down with snug supports. Clear the side passage, roof and wire channel before assembly. The trial includes the seat and first bend only. Check extrusion and light transmission with your actual filament and hardened nozzle.
 

@@ -129,7 +129,7 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
     scene.collection.objects.link(b.data.objects.new(cord.name, cord))
     for part in set(scene.objects) - start:
         part.location.z -= 29
-    write(0, 158, "Classic v2 Piglet    /    2-inch ESP32-S3")
+    write(0, 158, "P1 ROBOTECHY — Piglet    /    2-inch ESP32-S3")
     label(-345, 89, "Shell screws", "4 × M4 × 50 mm", (-35, 484, 35.5))
     label(-257, 107, "Back half", "Integral grille", (0, 338, 20))
     label(-159, 111, "Speaker inserts", "4 × M3 × 5.7 mm", (HALF, 166, HALF))

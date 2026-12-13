@@ -41,6 +41,20 @@ def check(mesh, path):
     display = hi[2] < seam
     bottom = lo[1] + sole if display else hi[1] - sole
     center = bottom + (Z if display else -Z)
+    # Check both v1.0 engravings on each half, including mixed and MMU plates.
+    # Project the triangles 0.6 mm inside the sole onto XZ. Their areas in
+    # mm² distinguish the two model codes and the two nickname/version pairs.
+    sole_y = lo[1] if display else hi[1]
+    floors = mesh.triangles[
+        np.all(abs(abs(mesh.triangles[:, :, 1] - sole_y) - 0.6) < 0.001, axis=1)
+    ]
+    expected = (64.766, 48.807) if mini else (125.065, 88.853)
+    foot = 19 if mini else 26
+    for side, area in zip((-1, 1), expected):
+        x = hi[0] - (68 if mini else 99) + side * 1.25 * foot
+        mark = floors[np.all(abs(floors[:, :, 0] - x) < 0.72 * foot, axis=1)]
+        assert abs(tm.triangles.area(mark).sum() - area) < 0.02, (path, x)
+        assert np.all(abs(mark[:, :, 2] - 1.25 * foot) < 0.23 * foot), path
     # Cast from the seam towards the tray roof, the throat and the R4 bend.
     # A jacket-only outlet would hit plastic within the first few millimetres.
     probes = [(89, 0, 17.25), (89, 8, 17.25), (96, 0, 9), (96, 4.7, 7.4)]
