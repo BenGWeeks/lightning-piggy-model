@@ -42,10 +42,10 @@ PrusaSlicer 2.9.4 estimates include support material and purging on an MK3S+ MMU
 | Tail and half | Pink | Yellow | Tool changes | Normal mode |
 |---|---:|---:|---:|---:|
 | Detachable display | 240.03 g | 9.25 g | 74 | 15 h 09 min |
-| Detachable back | 295.85 g | 12.88 g | 81 | 18 h 57 min |
-| Detachable LED back | 300.86 g | 13.17 g | 81 | 19 h 38 min |
+| Detachable back | 296.09 g | 12.70 g | 81 | 18 h 56 min |
+| Detachable LED back | 301.33 g | 13.05 g | 81 | 19 h 40 min |
 
-With the LED pocket, the two shells use **563.3 g and 34 h 47 min** for a detachable tail. Add about 1.06 g and 11 minutes for the diffuser. The LED back passed the STEP insertion and sampled wire checks. It sliced with a 1.99 mm minimum skirt-to-tower path clearance. No physical prints have been checked.
+With the LED pocket, the two shells use **563.7 g and 34 h 49 min** for a detachable tail. Add about 1.06 g and 11 minutes for the diffuser. The LED back passed the STEP insertion and sampled wire checks. It sliced with a 1.99 mm minimum skirt-to-tower path clearance. No physical prints have been checked.
 
 Without the LED pocket, allow about **558.0 g and 34 h 06 min** for the detachable shells, before small parts. Each display wipe tower uses about 14.6 g of the total. Estimates are rounded independently.
 

@@ -886,17 +886,41 @@ def inside_audio():
         for a, b in intervals:
             cmd("sketch.slot.center_to_center", p0=[a, z], p1=[b, z], width="SlotWidth")
     extrude("Through vents", back, "cut", "GrilleWeb+3")
+    # Opening the left edge into the speaker well gives both leads a straight
+    # exit. The posts project from the floor towards the seam.
+    import amplifier as amp
+
+    param("AmpSeat", amp.SEAT)
+    param("AmpPost", amp.POST)
+    param("AmpPilot", amp.PILOT)
     box(
-        "Optional amplifier pocket",
+        "MAX98357A bay and wire exit",
         back,
         "cut",
-        [37, -1, -27 if mini else -28],
-        24 if mini else 29,
-        13,
-        24 if mini else 25,
+        [35, -1, -25.2],
+        26.5,
+        "AmpSeat+AmpPost+1",
+        20.4,
     )
-    for i, x in enumerate([44.15, 56.85] if mini else [46.15, 58.85], 1):
-        cyl(f"Optional amp pilot {i}", back, "cut", "Y", [x, 11, -8.49], 0.85, 8)
+    for i, z in enumerate(amp.CENTRES, 1):
+        cyl(
+            f"Amplifier standoff {i}",
+            back,
+            "join",
+            "Y",
+            [amp.X, "AmpSeat", z],
+            amp.RADIUS,
+            "AmpPost+0.5",
+        )
+        cyl(
+            f"M2 heat insert {i}",
+            back,
+            "cut",
+            "Y",
+            [amp.X, "AmpSeat-1", z],
+            "AmpPilot",
+            amp.DEPTH + 1,
+        )
     # Optional 40 mm driver. Four identical fixing positions, plus a
     # magnet strap with a footprint clear of the 40 mm frame.
     plate = "Adapter"

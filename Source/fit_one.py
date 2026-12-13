@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+import amplifier
 import cadquery as q
 from lead import plug
 from pig import Y, box, mounts
@@ -25,9 +26,7 @@ rear, face, plate, key, strap, _, _, cradle = sorted(
 )
 gf = step(args.gf0668).rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 49.5, 0))
 sm = step(args.adafruit3968).rotate((0, 0, 0), (1, 0, 0), 90).translate((0, 44.5, 0))
-amp = (
-    step(args.adafruit3006).rotate((0, 0, 0), (1, 0, 0), 90).translate((43.61, 9, -25))
-)
+amp = amplifier.orient(step(args.adafruit3006))
 # The studio uses the same assembly coordinates as the clearance checks.
 for name, driver in [("GF0668", gf), ("3968", sm)]:
     driver.exportStl(
@@ -106,9 +105,9 @@ for x in (-35, 35):
         ]:
             assert part.isInside((x + radius + 0.005, y, z))
             assert not part.isInside((x + radius - 0.005, y, z))
-for x in (46.15, 58.85):
-    check(rear, Y(x, -14, -8.49, 19, 2.4).val(), "amp driver")
-    check(amp, Y(x, -10, -8.49, 24, 1).val(), "amp screw")
+for z in amplifier.CENTRES:
+    check(rear, Y(amplifier.X, -14, z, 29, 2.25).val(), "amp driver")
+    check(amp, Y(amplifier.X, 10, z, 10, 1).val(), "amp screw")
 check(face, box(-86.8, -31.395, 4.5, 4.4, 15, 13).val(), "current coupler")
 # Bound the 3.5-inch reference head and lens. See camera_reference.py for
 # the exact supplier shape and check_eye.py for the assembly sweeps.

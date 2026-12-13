@@ -133,6 +133,7 @@ Run the following from the repository root. The export reads [Piggy.sc](Piggy.sc
     python Source/eye_trial.py
     python Source/panel_trial.py
     python Source/check_panel.py
+    python Source/amp_trial.py
     python Source/seat_trial.py
     python Source/joint_trial.py
     mkdir -p /tmp/piggy-slices
@@ -149,8 +150,15 @@ For hardware tests, obtain the [66 mm driver](https://www.sameskydevices.com/pro
     python Source/check_camera_leads.py --board
     python Source/fit_one.py GF0668.step 3968.step 3006.step Waveshare.stp
 
+For the [amplifier pocket](../BUILD.md#amplifier-mount), download the [Ruthex insert STEP](https://cdn.shopify.com/s/files/1/0567/7019/9760/files/ruthex_RX-M2x4.step?v=1621264078). Run the following before rendering either model. It also exports the two local hardware meshes for the interior views.
+
+    python Source/check_amplifier.py --board 3006.step --insert ruthex_RX-M2x4.step
+
+The holes are 12.7 mm apart. Each Ø6.4 mm post rises 3.2 mm above the pocket floor. The Ø3.2 mm bore extends 5.6 mm from the seat. With a 1.57 mm PCB, a 6 mm screw reaches 4.43 mm into the bore, leaving 1.17 mm to the bottom. The [check](../Source/check_amplifier.py) uses the supplier PCB, an 8 × 8 × 12 mm terminal gauge, a 12 mm pin-row envelope and a 9 mm straight speaker lead exit. The board model omits the terminal. Test the [sample](PrusaSlicer/Piggy-Amp.3mf) before fitting hardware.
+
 The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded and optic views also require the [reference extraction](#camera-comparison) for the local camera mesh. For the social preview and exploded diagram, generate the local [bolt meshes](Bolt/#rebuild) first. The feature view also needs the LED back mesh and extracted reference camera. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
 
+    python Source/studio.py amp 1250 4
     python Source/studio.py front 1770 10
     python Source/studio.py pupils 1000 5
     python Source/studio.py optic 1000 5

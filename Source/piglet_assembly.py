@@ -3,6 +3,7 @@
 import math
 
 import bpy as b
+from amp_studio import terminal
 from assembly66 import callouts, shell_hardware
 from mathutils import Matrix, Vector
 
@@ -43,7 +44,8 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
     mesh(root / ".vendor/One/GF0668.stl", graphite).location.y = 63
     mesh(
         root / ".vendor/One/Amplifier.stl", mat("Amplifier", (0.5, 0.10, 0.69))
-    ).location = (-2, 75, -48)
+    ).location = (0, 68, -48)
+    terminal((0, 68, -48), mat, cube, steel, ink)
 
     def cone(x, y, z, bottom, top, length):
         b.ops.mesh.primitive_cone_add(
@@ -77,7 +79,7 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
             (41, 95, sign * 6 - 6),
             (44 + sign, 79, -25),
             (46 + sign, 73, -45),
-            (50 + sign * 2, 83, -59),
+            (42, 79, -63 + sign * 1.75),
         ]
         line.bezier_points.add(len(points) - 1)
         for point, xyz in zip(line.bezier_points, points, strict=True):

@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import amplifier
 import cadquery as cq
 import numpy as np
 import trimesh as tm
@@ -180,9 +181,9 @@ for x in (-26.1, 26.1):
         clear(back, Y(x, -1, z, 36.9, 3.1).val(), "speaker driver")
 # The amplifier must clear both the back and the speaker. The tightest
 # corner of its pocket still needs a closed outer wall at the centre seam.
-amp = box(50.5, 7.7, -15.475, 17.78, 2.6, 19.05).val()
-for component in (back, adapter, strap):
-    clear(component, amp, "amplifier")
+for name, gauge in amplifier.gauges().items():
+    for component in (back, display, adapter, strap, lower, upper):
+        clear(component, gauge, "amplifier " + name)
 for y in (0.1, 6, 12):
     assert back.isInside((62.3, y, -27.6))
 for x in (-20.89, 21.31):

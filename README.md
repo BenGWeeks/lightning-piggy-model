@@ -32,7 +32,7 @@ Every build uses the **Pimoroni CAB0909 USB-C extension**. The pink tail unplugs
 
 [![Classic v2 Piglet exploded assembly with the 66 mm speaker, I²S amplifier and optional OV5640 eye](Renders/One-piglet-assembly.png)](Renders/One-piglet-assembly.png)
 
-The [single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 21 min and 280 g** for the 66 mm build. The 40 mm driver needs a separate adapter and strap. See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
+The [single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 22 min and 280 g** for the 66 mm build. The 40 mm driver needs a separate adapter and strap. See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
 
 ## Classic v2 Daddy
 
@@ -71,6 +71,8 @@ The grille is part of the back. All speakers load from the open centre seam. Fou
 | **Same Sky GF0668 · 66 mm** | Four mounting ears attach to the internal shoulder. Uses the board amplifier. | None |
 | **Sourcing Map · 66 mm** | [Amazon UK alternative](BOM.md#66-mm-direct-mount) on the same four screws. Test the [seat](One/PrusaSlicer/Piggy-Seat.3mf) first. | None |
 | **Adafruit 3968 · 40 mm** | An adapter uses the same four pilots. A padded strap holds the magnet. Requires its own amplifier. | [Adapter and strap](One/PrusaSlicer/) |
+
+[Test the amplifier mount](One/PrusaSlicer/Piggy-Amp.3mf) before printing Piglet or the 40 mm Daddy build. Both use [two M2 brass inserts and printed standoffs](BUILD.md#amplifier-mount).
 
 The back is marked **GF0668 SM66** for direct mounting. The **3968** adapter and strap fit that same back. The [exploded view](Renders/One-assembly.png) shows the 66 mm speaker wired to SPK / H4. The 40 mm speaker uses the separate amplifier and leaves SPK empty.
 
@@ -112,7 +114,7 @@ The top row shows the two-colour back with a black pupil. The enlarged rows show
 
 The display half has four short, sloping ribs for [M2.5 × 6 mm countersunk screws](BUILD.md#display-and-tail). The four brass inserts take the longer M4 screws that join the case.
 
-Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **521 g and 29 h 31 min** for the standard pair or **538 g and 31 h 22 min** for the display and seven-part LED plate. These estimates exclude test pieces.
+Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **521 g and 29 h 32 min** for the standard pair or **538 g and 31 h 24 min** for the display and seven-part LED plate. These estimates exclude test pieces.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

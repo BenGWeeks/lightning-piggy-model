@@ -82,6 +82,7 @@ def arrange(
             "Eye",
             "CradleWide",
             "Pupil",
+            "Amp",
         )
         if thumb_dir
         else ("Display", "Back")

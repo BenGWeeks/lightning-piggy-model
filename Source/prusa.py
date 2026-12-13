@@ -6,6 +6,8 @@ import tempfile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import amplifier as amp
+
 root = Path(__file__).resolve().parents[1] / "One"
 config = "Metadata/Slic3r_PE.config"
 thumb = "Metadata/thumbnail.png"
@@ -85,18 +87,40 @@ def block_inserts(target, piglet=False):
 
 
 def block_engraving(target):
-    """Paint only the speaker ID letter floors as support blockers in PrusaSlicer."""
+    """Keep supports out of the speaker lettering and M2 heat-set bores."""
     model = "3D/3dmodel.model"
     with ZipFile(target) as z:
         files = {key: z.read(key) for key in z.namelist()}
     vertices = []
     marked = 0
+    seats = set()
+    datum = None
     lines = files[model].splitlines(keepends=True)
     for i, line in enumerate(lines):
         if b"<vertex " in line:
             vertices.append(tuple(map(float, line.split(b'"')[1:6:2])))
         if b"<triangle " in line:
             corners = [vertices[int(j)] for j in line.split(b'"')[1:6:2]]
+            if datum is None:
+                xmax = max(v[0] for v in vertices)
+                mini = xmax - min(v[0] for v in vertices) < 160
+                datum = (
+                    xmax - (68 if mini else 99),
+                    max(v[1] for v in vertices) - (55 if mini else 71),
+                )
+            # Block the 3.2 mm roof only. Support under each annular
+            # post face and the rest of the bay stays active.
+            if all(abs(h - amp.SEAT - amp.DEPTH) < 0.001 for _, _, h in corners):
+                for centre in amp.CENTRES:
+                    if all(
+                        (x - datum[0] - amp.X) ** 2 + (y - datum[1] + centre) ** 2
+                        < (amp.PILOT + 0.01) ** 2
+                        for x, y, _ in corners
+                    ):
+                        seats.add(centre)
+                        lines[i] = line.replace(
+                            b"/>", b' slic3rpe:custom_supports="8"/>'
+                        )
             # Back.stl is seam-down. The 0.6 mm-deep lettering lies above
             # the speaker bay, outside its 42 mm radius.
             if all(
@@ -105,6 +129,8 @@ def block_engraving(target):
             ):
                 lines[i] = line.replace(b"/>", b' slic3rpe:custom_supports="8"/>')
                 marked += 1
+    if len(seats) != 2:
+        raise ValueError(f"Check amplifier pocket blockers {seats}")
     if not marked:
         raise ValueError("Check speaker ID location and 3MF coordinates")
     files[model] = b"".join(lines)
@@ -130,6 +156,7 @@ def generate(cli, source, slices, images, only=None, led=False, piglet=False):
         "Cradle",
         "Key",
         "Seat",
+        "Amp",
         "Joint",
         "Eye",
         "CradleWide",
@@ -157,7 +184,7 @@ def generate(cli, source, slices, images, only=None, led=False, piglet=False):
             if name in ("Key", "Cradle", "CradleWide", "Strap", "Adapter", "Tray")
             else "#FF779C",
             "perimeters": "3"
-            if name in ("Display", "Back", "Joint", "Trial", "Eye", "Tray")
+            if name in ("Display", "Back", "Joint", "Trial", "Eye", "Tray", "Amp")
             else "2",
             "print_settings_id": "Piggy 0.20mm @MK3 - 10% - "
             + ("snug" if supports else "no supports"),

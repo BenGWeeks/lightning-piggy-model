@@ -38,6 +38,20 @@ The **GF0668 SM66** marking identifies the shared 66 mm seat. SM66 is our short 
 
 The [exploded assembly](Renders/One-assembly.png) shows the two-wire lead for the **66 mm** driver. The wire spans the gaps between exploded parts. Measure the route inside the assembled case and leave a service loop. The supplied model represents the H4 housing, and the mating plug and cable are illustrative.
 
+### Amplifier mount
+
+**Use this mount for either Piglet speaker and for Daddy with the 40 mm driver.** Daddy with a 66 mm driver uses its onboard amplifier. Leave the two small posts empty in that build. The four M4 shell inserts are separate.
+
+[![Two heat-set inserts, M2 screws through the Adafruit PCB and the speaker wire exit](Renders/One-amp.png)](Renders/One-amp.png)
+
+1. **Try the [pocket sample](One/PrusaSlicer/Piggy-Amp.3mf) first.** Print at 100%. Its open face points up. The full shell prints seam down, so check the two post faces again after removing supports. Older backs with two small pilot holes and no posts need the revised back for this mount. Keep your existing display half of the same size and USB version.
+2. **Set the inserts before installing electronics.** With the grille down, fit two [Ruthex RX-M2x4 inserts](BOM.md#amplifier-fasteners) into the Ø3.2 mm bores on the raised posts. Use a narrow insertion tip, keep the inserts square and stop flush with the post faces. Let the plastic cool. Check that both posts support the board evenly.
+3. **Prepare the leads off the mount.** Direct-solder flexible power and I²S leads to the pin row. Keep solder tails below the 3.2 mm gap underneath the board. Attach the speaker pair to the green terminal with the board free, observing polarity. Leave enough slack to lower the driver into place.
+4. **Mount the board.** Point the green terminal towards the speaker opening and the components towards the display. Run the pair through the open side of the pocket. Fit two M2 × 6 mm pan-head machine screws directly through the PCB into the brass. Turn each in by hand. Stop if a screw bottoms out or the board flexes. The posts provide the spacing.
+5. **Check closure.** Keep wires clear of the cone, gasket, USB trays and screw paths. Lay a straightedge across the seam to check terminal and wire height. Close the halves by hand before tightening. Verify the actual header and lead bends if you use plug-in connectors.
+
+Adafruit’s [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3006%20MAX98357) predates the [pre-soldered terminal block](https://www.adafruit.com/product/3006). The green block in the render is illustrative. The pocket provides 13.63 mm from the PCB face to the seam. A 12 mm high test block leaves 1.63 mm. Physical fit and wire bends still need testing.
+
 ### 66 mm direct mount
 
 **Amazon trial** — [Sourcing Map B07LGHBLXX](https://www.amazon.co.uk/dp/B07LGHBLXX) lists 52 mm hole spacing. Verify this in both directions. The pilots are 0.14 mm off each nominal hole centre on a centred 52 mm square. Test all four screws together in the [seat sample](One/PrusaSlicer/Piggy-Seat.3mf). Check that the heads bear on metal, the corners drop freely into the reliefs and the terminals and insulated wires clear the wall. The sample omits the grille. Check the moving surround against the Ø60.2 mm throat and the full cone travel in the final shell.
@@ -50,11 +64,11 @@ Measure from the fixed front rim to each ear. Add that setback to the compressed
 
 ### 40 mm adapter mount
 
-1. Fit the [adapter](One/Print/Adapter.stl) against the same seat using four **3 × 12 mm** screws. The raised locating ring faces you. The two extra pilots lie horizontally. Check that the flat face seals against the shoulder.
+1. Install the [amplifier](#amplifier-mount) and route the speaker pair first. Fit the [adapter](One/Print/Adapter.stl) against the same seat using four **3 × 12 mm** screws. The raised locating ring faces you. The two extra pilots lie horizontally. Check that the flat face seals against the shoulder.
 2. Place a thin gasket on the fixed rim and insert the [3968](https://www.adafruit.com/product/3968) into the 41.3 mm pocket. Route its leads clear of the two strap posts.
 3. Lay a compliant pad against the magnet, clear of any vent. The strap leaves **25 mm** from the nominal driver front to its inner surface. Measure the actual assembly before fitting the pad. The 25 mm STEP leaves no nominal gap. A 21 mm driver leaves 4 mm and the [listed 20 mm version](https://www.adafruit.com/product/3968) leaves 5 mm before tolerances. For the deeper part use equal spacers under both posts to allow a compressible pad and check screw engagement. Avoid clamping the magnet hard.
 4. Fasten the [strap](One/Print/Strap.stl) with two **3 × 35 mm** screws through its posts. The 30.5 mm posts leave 4.5 mm nominal engagement before adding spacers. Subtract the spacer thickness from that figure and test the stack on the adapter. Check the driver stays centred without rocking or stressing the frame.
-5. Fit the MAX98357A on 3 mm insulating spacers with two M2 × 10 mm screws in the rectangular bay. Its components face the display. Confirm connector height and wiring clearance. Wire it as described below.
+5. Check the leads run freely beside the adapter. Connect the amplifier to the board as described below.
 
 ### 40 mm amplifier wiring
 

@@ -4,6 +4,8 @@ import math
 from pathlib import Path
 
 import bpy as b
+from amp_studio import terminal
+from amplifier import CENTRES, PCB, SEAT, X
 
 
 def arrange(
@@ -65,6 +67,24 @@ def arrange(
         for angle in (0.24, 1.81):
             cube((x, y - 2.44, z), (r * 1.3, 0.12, 0.72), ink).rotation_euler.y = angle
 
+    if view == "amp":
+        from amp_studio import demo
+
+        return demo(
+            root,
+            camera,
+            aim,
+            mesh,
+            label,
+            mat,
+            cube,
+            screw,
+            metal,
+            ink,
+            white,
+            mint,
+            light,
+        )
     if view == "inside":
         from assembly66 import brass_insert
 
@@ -95,11 +115,14 @@ def arrange(
                 centre,
                 -93,
                 7.2,
-                "Screws enter from the grille side"
+                "2 × M2 brass inserts for the amplifier"
                 if x < 0
                 else "Ø5.8 × 6 mm pockets before insertion",
                 white,
             )
+            if x < 0:
+                for z in CENTRES:
+                    mesh("One/M2.stl", (x + X, SEAT, z), brass)
             for dx in (-35, 35):
                 for z in (-35.5, 35.5) if piglet else (-37, 37):
                     if x > 0:
@@ -163,10 +186,10 @@ def arrange(
             if not piglet:
                 cube((x, 19.5, 0), (13, 2, 8), rubber, 0.6)
         if piglet or not direct:
-            amp_x = x - 2 if piglet else x
-            mesh("One/Amplifier.stl", (amp_x, 0, 0), copper)
-            for dx in (46.15, 58.85):
-                screw(amp_x + dx, 7.43, -8.49, 1.85)
+            mesh("One/Amplifier.stl", (x, 0, 0), copper)
+            terminal((x, 0, 0), mat, cube, metal, ink)
+            for z in CENTRES:
+                screw(x + X, SEAT - PCB, z, 1.85)
         label(
             x - 3,
             74 if piglet else 92,

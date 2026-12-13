@@ -4,6 +4,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
+import amplifier as amp
 import numpy as np
 import trimesh as tm
 from panel_route import Z
@@ -54,6 +55,21 @@ def check(mesh, path):
                 offset,
                 hit,
             )
+    if not display:
+        # Check the blind bore, annular seat and pocket floor in every
+        # released back, including the MMU and mixed-part projects.
+        x = hi[0] - (68 if mini else 99) + amp.X
+        for z in amp.CENTRES:
+            for offset, depth in [(0, amp.DEPTH), (2.4, 0), (3.8, amp.POST)]:
+                hit, _, _ = mesh.ray.intersects_location(
+                    [[x + offset, bottom - z, -1]], [[0, 0, 1]], multiple_hits=False
+                )
+                assert len(hit) == 1 and abs(hit[0, 2] - amp.SEAT - depth) < 0.05, (
+                    path,
+                    z,
+                    offset,
+                    hit,
+                )
     print(
         path.relative_to(ROOT),
         "display" if display else "back",

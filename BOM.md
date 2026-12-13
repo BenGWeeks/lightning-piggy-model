@@ -12,7 +12,7 @@ For the **2-inch ESP32-S3**, start with the [Piglet print list](Piglet/#print-li
 | 4 | [M2 × 4 mm countersunk machine screws](https://www.amazon.co.uk/s?k=M2+x+4mm+DIN+965+countersunk+machine+screws) | Amazon UK search only. Prototype assumes 90°, Ø4 mm head and 4 mm overall. Verify thread, usable depth and head size on one post before fitting the display. |
 | 1 set | [Shell hardware and power](#shared-hardware) | Use the four M4 × 50 screws, four brass inserts, Pimoroni CAB0909, USB-C lead, supply and optional clip. Skip the P4 display and its M2.5 screws. |
 | 1 | [66 mm driver](#66-mm-direct-mount) or [40 mm driver](#40-mm-adapter-mount) | Use the corresponding gaskets, washers, speaker and strap fasteners. Skip the P4 GH harness. Connect the driver pair to the amplifier output. |
-| 1 set | [Adafruit 3006](https://www.adafruit.com/product/3006) for **either** speaker size | Include two M2 × 10 thread-forming screws, two 3 mm insulating spacers, five insulated power and I²S leads, paired speaker wire and heat shrink. See [UK sources](#where-to-buy-in-the-uk). Check S3 pins and power before wiring. |
+| 1 set | [Adafruit 3006](https://www.adafruit.com/product/3006) for **either** speaker size | Include one set of [amplifier fasteners](#amplifier-fasteners), five insulated power and I²S leads, paired speaker wire and heat shrink. See [UK sources](#where-to-buy-in-the-uk). Check S3 pins and power before wiring. |
 | 1 set | Pink and black PLA, optional yellow PLA, adhesive and [tools](#tools-and-consumables) | Print two black pupils for the first build. |
 | Optional | OV5640 from the 2-C kit, thin insulating tape, compliant pad and compatible 24-way extension and coupler | [Check the flex first](Piglet/#optional-camera). A working extension pair has yet to be confirmed. Omit the P4 camera accessories and LED parts. |
 
@@ -40,7 +40,7 @@ On the **Classic v2 Daddy**, the **66 mm Same Sky** has a manufacturer model and
 
 AVOLT and Same Sky provide the cable and speaker specifications. [Robotechy’s original kit](https://robotechy.com/products/lightning-piggy) is the reference for the case fasteners. No separate orders from those three are needed.
 
-**Amazon UK search terms** for remaining workshop items are [foam gasket sheet](https://www.amazon.co.uk/s?k=soft+foam+gasket+sheet), [USB cable clips](https://www.amazon.co.uk/s?k=4mm+cable+clips), [thread-forming screws for plastic](https://www.amazon.co.uk/s?k=thread+forming+screws+for+plastic) and [insulating spacers](https://www.amazon.co.uk/s?k=M2+3mm+nylon+spacers). Use the sizes and quantities for your chosen speaker below. Cut pads and washers to the required **compressed** thickness. These searches do not establish fit or stock.
+**Amazon UK search terms** for remaining workshop items are [foam gasket sheet](https://www.amazon.co.uk/s?k=soft+foam+gasket+sheet), [USB cable clips](https://www.amazon.co.uk/s?k=4mm+cable+clips), [thread-forming screws for plastic](https://www.amazon.co.uk/s?k=thread+forming+screws+for+plastic) and [amplifier hardware](#amplifier-fasteners). Use the sizes and quantities for your chosen speaker below. Cut pads and washers to the required **compressed** thickness. These searches do not establish fit or stock.
 
 **Still to source separately or check in hand** · The exact Waveshare kit, the [66 mm driver and GH harness](#66-mm-direct-mount), the CAB0909 and external lead, and the optional [camera and extension](One/Camera.md). No complete basket from the four preferred suppliers has been verified. A product listing alone cannot confirm a mechanical fit.
 
@@ -102,14 +102,23 @@ Buy a complete pigtail **or** make one using one [JST GHR-02V-S housing](https:/
 | Qty | Item | Fit and wiring |
 |---:|---|---|
 | 1 | [Adafruit 3968](https://www.adafruit.com/product/3968) | 4 Ω, 5 W. Use the attached pair of approximately 90 mm wires to the amplifier. Allow two insulated extensions and heat shrink if needed. |
-| 1 | [Adafruit 3006 MAX98357A](https://www.adafruit.com/product/3006) | Current version includes the speaker terminal block and optional header. Verify clearance before fitting the header. Leave SPK empty. |
+| 1 | [Adafruit 3006 MAX98357A](https://www.adafruit.com/product/3006) | Current version includes the speaker terminal block and optional header. Direct-solder the signal leads or check the connector and wire height. On Daddy leave SPK empty. |
 | 1 set | Five insulated leads with terminations to suit the selected board connections | Power, ground, BCLK, LRC and DIN. [Confirm the I²S pins and power budget](BUILD.md#40-mm-amplifier-wiring) before buying a finished loom. |
 | 4 | 3 × 12 mm thread-forming screws | Adapter to shell. Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
 | 2 | 3 × 35 mm thread-forming screws | Strap to adapter. Heads up to Ø6.2 mm. Check length and head coverage on the actual frame. |
-| 2 each | M2 × 10 mm thread-forming screws and 3 mm insulating spacers | Amplifier mounts. |
+| 1 set | [Amplifier fasteners](#amplifier-fasteners) | Count once per amplifier. |
 | 1 | Soft rim gasket | Ø35.2 mm inside, Ø39.6 mm outside, about 1.5 mm compressed. |
 | 1 | Compliant magnet pad | Adafruit lists 20 mm height. The reference STEP is 25 mm deep. Measure the driver and strap gap first. Keep any vent clear. |
 | 2 if needed | Matching strap spacer washers | For a 25 mm deep driver, provide room for the pad and check screw engagement. |
+
+## Amplifier fasteners
+
+Use one set for **Piglet with either speaker** or **Daddy with the 40 mm speaker**. The [two printed posts](BUILD.md#amplifier-mount) replace the loose spacers. The links below are Amazon UK searches. Confirm the listed dimensions before ordering.
+
+| Qty | Item | Fit |
+|---:|---|---|
+| 2 | [Ruthex RX-M2x4 brass heat-set inserts](https://www.amazon.co.uk/s?k=ruthex+RX-M2x4) | M2 × 0.4 thread, Ø3.6 × 4 mm body. Check the [manufacturer’s dimensions and STEP](https://www.ruthex.de/en/products/ruthex-gewindeeinsatz-m2-70-stuck-rx-m2x4-messing-gewindebuchsen). Allow two spare inserts for the [test print](One/PrusaSlicer/Piggy-Amp.3mf). |
+| 2 | [M2 × 6 mm Phillips pan-head machine screws](https://www.amazon.co.uk/s?k=M2+x+6mm+DIN+7985+pan+head+machine+screws) | M2 × 0.4, 6 mm under the head, head up to Ø4 × 1.7 mm. Check with the amplifier PCB before tightening. |
 
 ## Optional red LED eye
 
