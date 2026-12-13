@@ -36,6 +36,7 @@ if (
         "beds",
         "inside",
         "amp",
+        "adapter",
         "speakers",
         "social",
         "family",
@@ -493,7 +494,7 @@ if view == "assembly":
     from camera_detail import detail
 
     detail(o, *assembly_coords, mat, cube, light, ink)
-if view in ("inside", "speakers", "amp"):
+if view in ("inside", "speakers", "amp", "adapter"):
     from inside import arrange
 
     arrange(

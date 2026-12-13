@@ -8,7 +8,7 @@ import amplifier
 import cadquery as cq
 import numpy as np
 import trimesh as tm
-from check_speakers import swept_frame
+from check_speakers import check_mount, swept_frame
 from led_parts import read, root
 from pig import Y, box
 from vtkmodules.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray
@@ -172,6 +172,20 @@ for x in [-35, 35]:
         clear(back, Y(x, 0, z, 38, 2).val(), "M4 shank")
         assert back.isInside((x + 4.5, 39.95, z))
 # Same 66 mm gauge and same 40 mm adapter as Daddy, 15 mm further in.
+check_mount(back, adapter, strap, 36)
+# Worst observed trial shift within the trays. Check the solid neck as
+# well as the flexible jacket sampled in piglet_route.py.
+neck = box(34.5, 0, 8.598, 9, 8, 8).val()
+assert neck.distance(strap) > 1
+assert neck.translate((-0.73, 0, -0.4)).distance(strap) > 0.35
+# A 1.8 mm spacer still leaves 5.7 mm of engagement. Check the
+# shifted strap and the full sweep of a 2.5 mm tall screw head.
+shifted = strap.translate((0, -1.8, 0))
+for obstacle in (display, back, lower, upper):
+    clear(obstacle, shifted, "spaced strap")
+assert neck.translate((-0.73, 0, -0.4)).distance(shifted) > 0.35
+for x in (-28, 28):
+    clear(display, Y(x, -3.8, 0, 4.3, 3.1).val(), "strap head")
 clear(back, swept_frame().translate((0, -15, 0)), "66 mm speaker envelope")
 for part in (adapter, strap):
     clear(back, part, "40 mm hardware")

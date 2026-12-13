@@ -28,7 +28,7 @@ Use the 145 mm shells and matching short key together. The revised amplifier bac
 
 Open each 3MF as a **project** at 100%. The single-colour plates use an Original Prusa MK3S/+, 0.4 mm nozzle, PLA and 0.20 mm layers. Shells print seam down with three walls, 10% infill and snug supports from the bed. Check the supports around the bezel and eye in preview. Keep the saved layout when slicing the combined project.
 
-**One MK3S+ print** · [Piglet-PLA.3mf](PrusaSlicer/Piglet-PLA.3mf) · **279.76 g · 19 h 22 min** in PrusaSlicer 2.9.4. This eight-piece plate covers the 66 mm build. Choose two pupils or one pupil and the camera cradle and key during assembly. Paint the pupils black or print them separately in black PLA. For the 40 mm speaker, also print the adapter and strap below.
+**One MK3S+ print** · [Piglet-PLA.3mf](PrusaSlicer/Piglet-PLA.3mf) · **280.40 g · 19 h 27 min** in PrusaSlicer 2.9.4. This eight-piece plate covers the 66 mm build. Choose two pupils or one pupil and the camera cradle and key during assembly. Paint the pupils black or print them separately in black PLA. For the 40 mm speaker, also print the adapter and strap below.
 
 [![Both shells seam down, two pupils, two USB trays, a sliding key and a camera cradle on the MK3S+ bed](../Renders/One-piglet-plate.png)](../Renders/One-piglet-plate.png)
 
@@ -39,7 +39,7 @@ Use these projects to print parts separately or in different colours.
 | Quantity | Project | PrusaSlicer 2.9.4 estimate |
 |---|---|---:|
 | 1 | [Display](PrusaSlicer/Piglet-Display.3mf) | 132 g · 8 h 35 min |
-| 1 | [Back with integral grille](PrusaSlicer/Piglet-Back.3mf) | 140 g · 10 h 00 min |
+| 1 | [Back with integral grille](PrusaSlicer/Piglet-Back.3mf) | 141 g · 10 h 06 min |
 | 1 plate | [Both USB trays](../One/PrusaSlicer/Piggy-Tray.3mf) | 4.65 g · 27 min |
 | 2, or 1 with camera | [Black pupil](../One/PrusaSlicer/Piggy-Pupil.3mf) | Print one per eye without a lens |
 | 1 each for 40 mm only | [Adapter](../One/PrusaSlicer/Piggy-Adapter.3mf) and [strap](../One/PrusaSlicer/Piggy-Strap.3mf) | Reuse the shared prints |
@@ -51,15 +51,15 @@ For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Di
 
 [![Exploded Classic v2 Piglet with GF0668, amplifier, USB trays, brass inserts, S3 display and enlarged OV5640 parts](../Renders/One-piglet-assembly.png)](../Renders/One-piglet-assembly.png)
 
-The diagram shows the 66 mm build. The optional eye parts below it are enlarged four times. The USB moulding and speaker leads are illustrative. See the steps below for the gasket, M2 amplifier inserts, power and signal wiring, and camera extension.
+The diagram shows the 66 mm build. The optional eye parts below it are enlarged four times. The USB moulding and speaker leads are illustrative. See the steps below for the gasket, insert installation, power and signal wiring, and camera extension.
 
 [![Piglet mating faces with the back on the left and the display, brass inserts and OV5640 slot on the right](../Renders/One-piglet-inside.png)](../Renders/One-piglet-inside.png)
 
 1. **Test the interfaces.** Print the [shell joint](../One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](../One/PrusaSlicer/Piggy-Seat.3mf) and [split USB sample](../One/USB.md). Check the CAB0909 flange, elbow direction and external plug insertion on real parts. Confirm the screen, amp and optional camera work on the bench.
-2. **Prepare the shells.** Remove support, clear all 22 vents and check both seam planes meet without rocking. Fit [four M4 inserts](../BUILD.md#shell-inserts) flush in the display half. The Ø5.8 × 6 mm pockets continue into screw-tip reliefs. Fit Ø9.6 × 4 mm black pupils level with each lip using small dots of flexible adhesive on the sides. Keep the display-side eye clear for a camera.
+2. **Prepare the shells.** Remove support, clear all 22 vents and check both seam planes meet without rocking. Fit [four M4 inserts](../BUILD.md#shell-inserts) flush in the display half. The Ø5.8 × 6 mm pockets continue into screw-tip reliefs. Before installing electronics, [fit four M3 speaker inserts](../BUILD.md#speaker-inserts) in the back, plus two in the adapter for the 40 mm option. Fit two M2 inserts in the amplifier posts. Fit Ø9.6 × 4 mm black pupils level with each lip using small dots of flexible adhesive on the sides. Keep the display-side eye clear for a camera.
 3. **Fit the display from outside.** With the snout on your left, orient the USB-C socket towards the tail. The 58.8 × 37.1 mm cover has a nominal 0.45 mm perimeter gap. Support the frame and start all four M2 × 4 mm countersunk screws from the seam. The post pattern is 42.2 × 29 mm. Check that the 90° heads sit flush, the nominal 1.7 mm protrusion engages the threads and no screw bottoms out. Tighten gently in diagonal pairs. Stop if glass lifts or a rib spreads.
 4. **Fit the optional camera** before the power lead covers the wiring bay. Follow the [camera checks](#optional-camera) below.
-5. **Fit the [amplifier and inserts](../BUILD.md#amplifier-mount) before the speaker.** Point the terminal towards the speaker well and route the leads through the open edge. Use the shared [66 mm hardware](../BUILD.md#66-mm-direct-mount) for Same Sky GF0668 or the trial Sourcing Map SM66. For Adafruit 3968 use the [40 mm adapter and strap](../BUILD.md#40-mm-adapter-mount). Check gasket compression and cone travel. The 25 mm reference speaker leaves zero space for a magnet pad. Add equal spacer washers under the posts for that depth and verify screw engagement. Measure the real driver first.
+5. **Fit the [amplifier](../BUILD.md#amplifier-mount) before the speaker.** Point the terminal towards the speaker well and route the leads through the open edge. Use the shared [66 mm hardware](../BUILD.md#66-mm-direct-mount) for Same Sky GF0668 or the trial Sourcing Map SM66. For Adafruit 3968 use the [40 mm adapter and strap](../BUILD.md#40-mm-adapter-mount). The shoulder is 36 mm from the seam. Use M3 × 10 mm screws for the 66 mm ears or M3 × 12 mm for the adapter and M3 × 35 mm for its strap. Check gasket compression and cone travel. The 25 mm reference speaker leaves zero space for a magnet pad. Add equal spacer washers under the posts for that depth and verify screw engagement. Measure the real driver first.
 6. **Connect sound.** Use the [MAX98357A](https://www.adafruit.com/product/3006) for both speaker options. Connect the driver pair to its two output terminals. Connect VIN and ground to a compatible supply with a common ground to the S3. Connect BCLK, LRC and DIN to three available S3 outputs configured for I²S clock, word select and data. Check the [board revision and schematic](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2), camera pin use, header clearance and supply capacity before soldering. The P4 H4 speaker harness and GPIO48 LED instructions apply only to the larger pig. No S3 pin assignment has been bench tested.
 7. **Route USB-C.** Insert the right-angle plug with power disconnected. Run a relaxed loop towards the snout in the bay behind the display, then return to the tail at the seam. [Capture the socket between the two trays](../One/USB.md#install) without the supplied panel screws. Check for pinched wires, full insertion both ways and strain on the board socket. Keep the speaker leads and camera ribbon clear of the loop and seam.
 8. **Close the shell.** Check the seam meets by hand. Start four M4 × 50 mm countersunk screws from the grille side. Tighten evenly without drawing a gap closed by force. Check all four feet, plug retention, touch response, audio and heat under load.
@@ -72,7 +72,7 @@ Print the [small amplifier trial](../One/PrusaSlicer/Piggy-Amp.3mf) to check the
 
 [![Internal mounts for the 66 mm Same Sky GF0668 and the 40 mm Adafruit 3968 with its adapter and strap](../Renders/One-piglet-speakers.png)](../Renders/One-piglet-speakers.png)
 
-Both options use the same grille half and a separate MAX98357A amplifier. Check the gasket and any spacers on the real hardware before tightening the strap.
+Both options use the same grille half and a separate MAX98357A amplifier. The [40 mm exploded view](../Renders/One-adapter.png) shows which inserts go into the adapter. Check the gasket and any spacers on the real hardware before tightening the strap.
 
 ## Optional camera
 
@@ -84,9 +84,9 @@ With power off, seat the camera in the black cradle, lens towards the snout and 
 
 ## Verification
 
-The STEP has eight solids. The checks rotate each STL reference to its print orientation and compare both surfaces to within 0.12 mm at mesh vertices. The camera check sweeps separate bounding boxes for the housing and flex through the entry slot and the entire 9 mm seating stroke. The two trays, adapter and strap match the Daddy parts after translation. The [fit check](../Source/check_piglet.py) tests the speaker envelope, pilots, shell screws, USB gauges, board parts, camera, cradle and key. The reference assembly comes from [Waveshare's 2-C archive](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2-C.rar). The supplier geometry stays local. STEP imports into SolidWorks as solids without feature history.
+The STEP has eight solids. The checks rotate each STL reference to its print orientation and compare both surfaces to within 0.12 mm at mesh vertices. The camera check sweeps separate bounding boxes for the housing and flex through the entry slot and the entire 9 mm seating stroke. The two trays, adapter and strap match the Daddy parts after translation. The [fit check](../Source/check_piglet.py) tests the speaker envelope, insert bores, shell screws, USB gauges, board parts, camera, cradle and key. The reference assembly comes from [Waveshare's 2-C archive](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2-C.rar). The supplier geometry stays local. STEP imports into SolidWorks as solids without feature history.
 
-The [USB route check](../Source/piglet_route.py) samples two example lengths of free jacket, 189 and 195 mm, at Ø5 mm with a minimum centreline radius of 15.6 mm. Both are assumptions for a nominal 25 cm extension. Measure the flexible length between mouldings. A full 250 mm of flexible jacket, simultaneous routing with the camera extension, and the actual socket and elbow still need checking. The [USB trial](../One/USB.md) checks the connector interface only. Make sure the moulded neck clears the speaker basket and the end of the strap when closing the halves.
+The [USB route check](../Source/piglet_route.py) samples two example lengths of free jacket, 189 and 195 mm, at Ø5 mm with a minimum centreline radius of 15.6 mm. Both are assumptions for a nominal 25 cm extension. Measure the flexible length between mouldings. Simultaneous routing with the camera extension and the actual socket and elbow still need checking. The [USB trial](../One/USB.md) checks the connector interface only. The revised horizontal strap clears the estimated neck even with the socket shifted 0.73 mm towards the snout and 0.40 mm down. A full 250 mm flexible section hits the display shell on the same loop. Check your actual lead and reroute any excess before closing.
 
 ## Rebuild
 

@@ -10,22 +10,24 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 |---|---|---:|---:|
 | [Joint](Piggy-Joint.3mf) | Test one M4 × 50 screw and one brass insert | 15.0 g | 1 h 28 min |
 | [Amp](Piggy-Amp.3mf) | Both M2 inserts, amplifier and terminal clearance | 5.82 g | 29 min |
-| [Seat](Piggy-Seat.3mf) | Test any speaker option and the four pilot holes | 20.2 g | 1 h 24 min |
+| [Seat](Piggy-Seat.3mf) | Test any speaker option and the four M3 insert pockets | 26.15 g | 1 h 46 min |
 | [Tray](Piggy-Tray.3mf) | Both halves of the socket holder, required | 4.65 g | 27 min |
 | [Trial](Piggy-Trial.3mf) | [Test the extension](../USB.md) with the two trays | 14.70 g | 1 h 17 min |
 | [Eye](Piggy-Eye.3mf) | Optional fit test for the camera channel and key | 20.1 g | 1 h 36 min |
 | [Display](Piggy-Display.3mf) | Single colour | 234.26 g | 13 h 06 min |
-| [Back](Piggy-Back.3mf) | Standard grille | 282.27 g | 15 h 59 min |
-| [LED back kit](../LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) | Replaces Back and includes the open eye, cap, LED key, both camera cradles and camera key | 299.33 g | 17 h 51 min |
-| [Eyes and speaker](Piggy-Eyes-Speaker.3mf) | Two spare pupils, 40 mm adapter and strap | 18.77 g | 1 h 35 min |
-| [Adapter](Piggy-Adapter.3mf) | 40 mm speaker only | 14.1 g | 55 min |
-| [Strap](Piggy-Strap.3mf) | 40 mm speaker only | 4.2 g | 37 min |
+| [Back](Piggy-Back.3mf) | Standard grille | 283.08 g | 16 h 05 min |
+| [LED back kit](../LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) | Replaces Back and includes the open eye, cap, LED key, both camera cradles and camera key | 299.61 g | 17 h 51 min |
+| [Eyes and speaker](Piggy-Eyes-Speaker.3mf) | Two spare pupils, 40 mm adapter and strap | 20.03 g | 1 h 40 min |
+| [Adapter](Piggy-Adapter.3mf) | 40 mm speaker only | 15.16 g | 1 h 03 min |
+| [Strap](Piggy-Strap.3mf) | 40 mm speaker only | 4.41 g | 34 min |
 | [Pupil](Piggy-Pupil.3mf) | One black insert, flat face down. Duplicate for two eyes without a camera. | 0.35 g | 3 min |
 | [Cradle](Piggy-Cradle.3mf) | OV REF for the 8.5 mm reference head | 0.8 g | 9 min |
 | [CradleWide](Piggy-CradleWide.3mf) | OV ADJ alternative with shims | 0.74 g | 8 min |
 | [Key](Piggy-Key.3mf) | Camera only | 3.0 g | 15 min |
 
-The standard display, back and two trays take about **521 g and 29 h 32 min** including supports. The trays print together, open sides up. Use them to test the socket before printing the shells.
+Use the revised adapter and strap together with six RX-M3x5.7 inserts. The adapter, strap and seat trial use three walls.
+
+The standard display, back and two trays take about **522 g and 29 h 38 min** including supports. The trays print together, open sides up. Use them to test the socket before printing the shells.
 
 Both shells use build-plate-only snug supports at 35°, 6 mm spacing, two interface layers and 0.2 mm contact distance. The USB and eye samples retain 4 mm spacing. Print one [camera cradle](../../BUILD.md#choose-the-cradle) and the common key without supports. Use the flared opening on the bed for the cradle and the broad flat rear face for the key. Check the camera bay, elbow, speaker shoulder and underside of the grille in preview. Remove material through the open seam and clear the vents. Clear the tray pockets and outlet before trial assembly. The eye sample needs support removal from the seam side, especially at the key channel. The remaining projects slice without supports. The USB and joint trials each use a 4 mm brim. Remove the brim before testing the fit.
 
@@ -35,7 +37,7 @@ The Display project blocks support on the shoulders and tips of the four blind M
 
 [![First-layer paths from the sliced display and seven-part LED back projects, with support in green](../../Renders/One-display-slice.png)](../../Renders/One-display-slice.png)
 
-The back projects block supports on the GF0668 SM66 lettering and on the blind ends of the two Ø3.2 mm amplifier bores. Keep support on the flat rings around the bores. The bare STL has no support settings. If slicing it yourself, block the engraving and the two bore roofs. The strap and back use open stencil digits so the centres stay attached on the first layer.
+The back projects block supports on the GF0668 SM66 lettering and on the blind ends of the four Ø4.1 mm speaker pockets and two Ø3.2 mm amplifier bores. Keep support on the flat rings around the bores. The bare STL has no support settings. If slicing it yourself, block the engraving and all six bore roofs. The strap and back use open stencil digits so the centres stay attached on the first layer.
 
 A spacing change from 4 mm to 6 mm kept the same dense contact paths in the comparison slices. The largest contact areas in the back sit below the speaker shoulder and grille. The pocket must pass an 82 mm adapter through an 84 mm opening. Adding an inward slope or ribs there would obstruct the assembly. Inspect the underside of the grille and the flat gasket seat after removing supports. If sparse supports wobble or the interface sags, retry with 4 mm spacing.
 

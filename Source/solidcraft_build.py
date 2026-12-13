@@ -5,6 +5,8 @@ import json
 import math
 from pathlib import Path
 
+import speaker_mount as speaker
+
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 # Accept the original command line for existing build scripts.
@@ -184,7 +186,7 @@ def character():
     param("FootScale", F)
     param("PupilRadius", 5)
     param("NostrilRadius", 4.6 if mini else 5.4)
-    param("Pilot", 1.3)
+    param("SpeakerBore", speaker.BORE)
     param("TailHeight", 8.598)
     tip = 1.205 if mini else 1.115
     cyl("Nose", "Snout", "new", "X", ["-LengthRadius-9", 0, 0], "SnoutRadius", 32)
@@ -833,7 +835,7 @@ def camera(wide=False):
 
 def inside_audio():
     # All seats are measured back from the same internal mounting plane.
-    param("FixingPitch", 52.2)
+    param("FixingPitch", speaker.PITCH)
     param("WellRadius", 42)
     param("EarSpan", 65)
     param("EarRound", 5)
@@ -854,7 +856,15 @@ def inside_audio():
     extrude("Frame clearance", back, "cut", seat + "+1")
     cyl("Cone clearance", back, "cut", "Y", [0, -1, 0], 30.1, "Depth-GrilleWeb+1")
     for i, (x, z) in enumerate(screws, 1):
-        cyl(f"Inside pilot {i}", back, "cut", "Y", [x, seat + "-1", z], "Pilot", 10)
+        cyl(
+            f"M3 speaker insert {i}",
+            back,
+            "cut",
+            "Y",
+            [x, seat + "-1", z],
+            "SpeakerBore/2",
+            speaker.DEPTH + 1,
+        )
     # Integral louvres leave the lightning silhouette in the parent wall.
     # Z is reversed in an XZ sketch, +X points left from the rear.
     sketch("Lightning grille", "XZ", "Depth-GrilleWeb-1")
@@ -933,9 +943,37 @@ def inside_audio():
     strap = "Strap"
     box("Magnet bridge", strap, "new", [-28, seat + "-35.5", -5], 56, 4, 10)
     for i, x in enumerate([-28, 28], 1):
-        cyl(f"Spacer {i}", strap, "join", "Y", [x, seat + "-35.5", 0], 4.55, 30.5)
+        # Move 3 mm of the old spacer onto the plate for the same M3
+        # insert. Retain the driver stack height and clear the USB neck.
+        cyl(
+            f"Spacer {i}",
+            strap,
+            "join",
+            "Y",
+            [x, seat + "-35.5", 0],
+            speaker.STRAP_RADIUS,
+            speaker.STRAP_LENGTH,
+        )
         cyl(f"Strap screw {i}", strap, "cut", "Y", [x, seat + "-36.5", 0], 1.8, 33)
-        cyl(f"Strap pilot {i}", plate, "cut", "Y", [x, seat + "-6", 0], 1.3, 5.6)
+        boss = seat + f"-{5 + speaker.ADAPTER_BOSS}"
+        cyl(
+            f"Strap boss {i}",
+            plate,
+            "join",
+            "Y",
+            [x, boss, 0],
+            4.55,
+            speaker.ADAPTER_BOSS + 0.5,
+        )
+        cyl(
+            f"M3 strap insert {i}",
+            plate,
+            "cut",
+            "Y",
+            [x, boss + "-1", 0],
+            "SpeakerBore/2",
+            7 + speaker.ADAPTER_BOSS,
+        )
     cmd("body.print_face", body=plate, point=[0, D - 13, 25])
     cmd("body.print_face", body=strap, point=[0, D - 48.5, 0])
     cmd("appearance.assign", bodies=[plate, strap], color="#506e93")

@@ -30,7 +30,7 @@ Open a copy of Piggy.sc. Use Parameters for dimensions and the Display side and 
 | Display side of joint | InsertBore 5.8, InsertDepth 6, TipBore 4.5 and TipDepth 20. Both depths start at the seam. |
 | Back side of joint | ShellClearance 4.75, HeadDiameter 8, HeadPlane 40 and ToolDiameter 10. The 90° countersink follows the two diameters. |
 | Camera | SensorWidth 9.1 sets the pocket width and top clearance. HeadDepth 2.07 sets the shoulder from the taped back. LensRadius 4 sets the narrow bore. Keep a bearing surface under each head corner. |
-| Speaker | WellRadius 42 plus a rounded square cut with EarSpan 65 and EarRound 5. FixingPitch 52.2 and GrilleWeb 4.5. Pilot 1.3 sets the radius of the four internal speaker pilots shared with the adapter. Its outside diameter, the pocket for the small driver and the strap are specific to this hardware. |
+| Speaker | WellRadius 42 plus a rounded square cut with EarSpan 65 and EarRound 5. FixingPitch 52.2 and GrilleWeb 4.5. SpeakerBore 4.1 sets the diameter of the four 9 mm deep M3 pockets and the two through holes in the adapter. Its outside diameter, the pocket for the small driver and the strap are specific to this hardware. |
 | Vents | SlotWidth 2.45 and SlotPitch 4.05. The Lightning grille sketch leaves the bolt in the wall. Check the webs after changing either value. |
 
 Recheck all purchased parts and cable paths after edits. The camera holder, coupler bay, amplifier, USB relief and trial cuts use the stock hardware coordinates.
@@ -154,11 +154,16 @@ For the [amplifier pocket](../BUILD.md#amplifier-mount), download the [Ruthex in
 
     python Source/check_amplifier.py --board 3006.step --insert ruthex_RX-M2x4.step
 
-The holes are 12.7 mm apart. Each Ø6.4 mm post rises 3.2 mm above the pocket floor. The Ø3.2 mm bore extends 5.6 mm from the seat. With a 1.57 mm PCB, a 6 mm screw reaches 4.43 mm into the bore, leaving 1.17 mm to the bottom. The [check](../Source/check_amplifier.py) uses the supplier PCB, an 8 × 8 × 12 mm terminal gauge, a 12 mm pin-row envelope and a 9 mm straight speaker lead exit. The board model omits the terminal. Test the [sample](PrusaSlicer/Piggy-Amp.3mf) before fitting hardware.
+Download the standard [Ruthex M3 × 5.7 STEP](https://cdn.shopify.com/s/files/1/0567/7019/9760/files/ruthex_RX-M3x5_7.stp?v=1621261355) for the speaker. This check verifies its envelope and exports the local M3 mesh used by the exploded and inside views.
+
+    python Source/check_speakers.py --insert ruthex_RX-M3x5_7.stp
+
+The two amplifier mounting holes are 12.7 mm apart. Each Ø6.4 mm post rises 3.2 mm above the pocket floor. The Ø3.2 mm bore extends 5.6 mm from the seat. With a 1.57 mm PCB, a 6 mm screw reaches 4.43 mm into the bore, leaving 1.17 mm to the bottom. The [check](../Source/check_amplifier.py) uses the supplier PCB, an 8 × 8 × 12 mm terminal gauge, a 12 mm pin-row envelope and a 9 mm straight speaker lead exit. The board model omits the terminal. Test the [sample](PrusaSlicer/Piggy-Amp.3mf) before fitting hardware.
 
 The board script prepares the Waveshare materials. The fit check exports both drivers and the amplifier in assembly coordinates. Run both commands and the mesh export above before rendering. The exploded and optic views also require the [reference extraction](#camera-comparison) for the local camera mesh. For the social preview and exploded diagram, generate the local [bolt meshes](Bolt/#rebuild) first. The feature view also needs the LED back mesh and extracted reference camera. Use a separate Python environment with `bpy==4.5.3` and Space Grotesk Medium and Bold in `/usr/share/fonts/truetype/space-grotesk/`. Adjust the font path in [studio.py](../Source/studio.py) on other platforms.
 
     python Source/studio.py amp 1250 4
+    python Source/studio.py adapter 2000 5
     python Source/studio.py front 1770 10
     python Source/studio.py pupils 1000 5
     python Source/studio.py optic 1000 5

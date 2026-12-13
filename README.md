@@ -32,7 +32,7 @@ Every build uses the **Pimoroni CAB0909 USB-C extension**. The pink tail unplugs
 
 [![Classic v2 Piglet exploded assembly with the 66 mm speaker, I²S amplifier and optional OV5640 eye](Renders/One-piglet-assembly.png)](Renders/One-piglet-assembly.png)
 
-The [single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 22 min and 280 g** for the 66 mm build. The 40 mm driver needs a separate adapter and strap. See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
+The [single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 27 min and 280 g** for the 66 mm build. The 40 mm driver needs a separate [adapter and strap](BUILD.md#40-mm-adapter-mount). See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
 
 ## Classic v2 Daddy
 
@@ -62,7 +62,7 @@ Allow **78% more desk space** for the rectangle around the shell, plus room for 
 
 [![Matching yellow bolt inside the speaker slots](Renders/One-grille.png)](One/Bolt/)
 
-The grille is part of the back. All speakers load from the open centre seam. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
+The grille is part of the back. All speakers load from the open centre seam. Both sizes use [four M3 brass inserts](BUILD.md#speaker-inserts) inside the speaker well. The 40 mm adapter takes two more for its strap. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
 
 [![Inside views of the 66 mm driver screwed directly into the shell and the 40 mm driver in its adapter](Renders/One-speakers.png)](BUILD.md#speaker-installation)
 
@@ -70,7 +70,7 @@ The grille is part of the back. All speakers load from the open centre seam. Fou
 |---|---|---|
 | **Same Sky GF0668 · 66 mm** | Four mounting ears attach to the internal shoulder. Uses the board amplifier. | None |
 | **Sourcing Map · 66 mm** | [Amazon UK alternative](BOM.md#66-mm-direct-mount) on the same four screws. Test the [seat](One/PrusaSlicer/Piggy-Seat.3mf) first. | None |
-| **Adafruit 3968 · 40 mm** | An adapter uses the same four pilots. A padded strap holds the magnet. Requires its own amplifier. | [Adapter and strap](One/PrusaSlicer/) |
+| **Adafruit 3968 · 40 mm** | An adapter uses the same four inserts. A padded strap holds the magnet. Requires its own amplifier. | [Adapter and strap](One/PrusaSlicer/) |
 
 [Test the amplifier mount](One/PrusaSlicer/Piggy-Amp.3mf) before printing Piglet or the 40 mm Daddy build. Both use [two M2 brass inserts and printed standoffs](BUILD.md#amplifier-mount).
 
@@ -104,6 +104,17 @@ The [open LED eye](One/LED/#open-pupil-and-lock) also accepts a diffused red LED
 |---|---|
 | [![Red indicator and black pupil](Renders/One-led.png)](One/LED/) | [![Red insert opposite the reference camera lens](Renders/One-led-camera.png)](One/LED/) |
 
+### Connecting both eyes on Daddy
+
+Disconnect power before fitting the ribbons or the two-pin LED plug. These use separate connectors on the [4.3-inch P4 board](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3#pinout-definition).
+
+| Eye | Connection | Before closing |
+|---|---|---|
+| Display side · OV5647 | Camera flex → 15-way, 0.5 mm coupler → approximately 102 mm ribbon → J1 | [Match the contact faces and pin order](One/Camera.md#extension-for-the-kit-camera). The extension pair still needs a streaming test. |
+| Grille side · red LED | J3 pin 39 (GPIO48) → 1 kΩ resistor → LED anode (+). LED cathode (−) → J3 pin 40 (GND). | [Check plug orientation](One/LED/#connect-to-the-board), keep GPIO48 free for the LED and leave slack to open the shell. |
+
+Piglet uses a [different 24-way OV5640 connection](Piglet/#optional-camera) and has no LED holder.
+
 ## Assembly
 
 [![Exploded assembly with the integral grille, internal 66 mm driver, two-wire lead to SPK, screws, brass inserts, cable, display shell, Waveshare board and enlarged camera and LED harness details](Renders/One-assembly.png)](Renders/One-assembly.png)
@@ -114,7 +125,7 @@ The top row shows the two-colour back with a black pupil. The enlarged rows show
 
 The display half has four short, sloping ribs for [M2.5 × 6 mm countersunk screws](BUILD.md#display-and-tail). The four brass inserts take the longer M4 screws that join the case.
 
-Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **521 g and 29 h 32 min** for the standard pair or **538 g and 31 h 24 min** for the display and seven-part LED plate. These estimates exclude test pieces.
+Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **522 g and 29 h 38 min** for the standard pair or **539 g and 31 h 24 min** for the display and seven-part LED plate. These estimates exclude test pieces.
 
 [![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
 

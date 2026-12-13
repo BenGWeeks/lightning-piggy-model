@@ -1,4 +1,4 @@
-"""Reject a mismatched USB socket in any printable shell, including multi-part plates."""
+"""Check USB sockets and heat-set mounts in the published STLs and PLA projects."""
 
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -6,20 +6,21 @@ from zipfile import ZipFile
 
 import amplifier as amp
 import numpy as np
+import speaker_mount as speaker
 import trimesh as tm
 from panel_route import Z
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def project(path):
+def project(path, min_width=140):
     with ZipFile(path) as archive:
         model = ET.fromstring(archive.read("3D/3dmodel.model"))
     for obj in model.findall(".//{*}mesh"):
         vertices = np.array(
             [[float(v.attrib[k]) for k in "xyz"] for v in obj.find("{*}vertices")]
         )
-        if np.ptp(vertices[:, 0]) < 140:
+        if np.ptp(vertices[:, 0]) < min_width:
             continue
         faces = np.array(
             [
@@ -58,7 +59,23 @@ def check(mesh, path):
     if not display:
         # Check the blind bore, annular seat and pocket floor in every
         # released back, including the MMU and mixed-part projects.
-        x = hi[0] - (68 if mini else 99) + amp.X
+        origin = hi[0] - (68 if mini else 99)
+        seat = 36 if mini else 51
+        for dx in (-speaker.HALF, speaker.HALF):
+            for dz in (-speaker.HALF, speaker.HALF):
+                for dr, depth in ((-0.05, speaker.DEPTH), (0.05, 0)):
+                    hit, _, _ = mesh.ray.intersects_location(
+                        [[origin + dx + speaker.BORE / 2 + dr, bottom - dz, -1]],
+                        [[0, 0, 1]],
+                        multiple_hits=False,
+                    )
+                    assert len(hit) == 1 and abs(hit[0, 2] - seat - depth) < 0.05, (
+                        path,
+                        dx,
+                        dz,
+                        hit,
+                    )
+        x = origin + amp.X
         for z in amp.CENTRES:
             for offset, depth in [(0, amp.DEPTH), (2.4, 0), (3.8, amp.POST)]:
                 hit, _, _ = mesh.ray.intersects_location(
@@ -78,6 +95,47 @@ def check(mesh, path):
     )
 
 
+def check_accessories():
+    """Reject an old 30.5 mm strap, a shallow trial or a plate with plastic pilots."""
+    folder = ROOT / "One"
+    for name, height in [
+        ("Seat", 16.4),
+        ("Adapter", 5 + speaker.ADAPTER_BOSS),
+        ("Strap", speaker.STRAP_LENGTH),
+    ]:
+        reference = tm.load(folder / "Print" / (name + ".stl"))
+        assert reference.is_volume and reference.body_count == 1
+        assert abs(reference.extents[2] - height) < 0.01, name
+        if name != "Strap":
+            # The STL exporter centres the mesh, with a small XY offset.
+            centres = (
+                [(x, 0) for x in (-28, 28)]
+                if name == "Adapter"
+                else [
+                    (x, z)
+                    for x in (-speaker.HALF, speaker.HALF)
+                    for z in (-speaker.HALF, speaker.HALF)
+                ]
+            )
+            for xy in centres:
+                radius = np.linalg.norm(
+                    reference.vertices[:, :2] - reference.bounds.mean(axis=0)[:2] - xy,
+                    axis=1,
+                ).min()
+                assert abs(radius - speaker.BORE / 2) < 0.01, (name, xy, radius)
+        for plate in [name] if name == "Seat" else [name, "Eyes-Speaker"]:
+            path = folder / "PrusaSlicer" / f"Piggy-{plate}.3mf"
+            matches = [
+                m
+                for m in project(path, 60)
+                if np.allclose(m.extents, reference.extents, atol=0.01)
+            ]
+            assert (
+                len(matches) == 1 and abs(matches[0].volume - reference.volume) < 0.05
+            ), (name, plate)
+        print(name, "matched print and plates", flush=True)
+
+
 def verify(folder):
     for path in sorted(folder.rglob("*.stl")):
         mesh = tm.load(path, process=False)
@@ -95,5 +153,6 @@ def verify(folder):
 
 
 if __name__ == "__main__":
+    check_accessories()
     for folder in ("Piglet", "One"):
         verify(ROOT / folder)

@@ -74,12 +74,13 @@ for x in [-26.1, 26.1]:
             check(obj, axis, n + " driver")
         check(gf, Y(x, -14, z, 62, 3.1).val(), "66 driver")
         check(gf, Y(x, -1, z, 50.5, 1.5).val(), "66 shank")
-        check(rear, Y(x, 51.01, z, 7.1, 1.29).val(), "GF pilot")
+        check(rear, Y(x, 51.01, z, 8.9, 2.04).val(), "speaker M3 bore")
 for x in (-28, 28):
     axis = Y(x, -14, 0, 29.49, 3.2).val()
     for obj, n in [(rear, "rear"), (sm, "40"), (amp, "amp"), (strap, "strap")]:
         check(obj, axis, n + " strap driver")
-    check(strap, Y(x, 15.49, 0, 30.52, 1.5).val(), "strap screw")
+    for part in (strap, plate, rear):
+        check(part, Y(x, 15.5, 0, 35, 1.5).val(), "M3 x 35 strap screw")
 for x in (-35, 35):
     for z in (-37, 37):
         check(rear, Y(x, 40.001, z, 30, 4.999).val(), "shell access")

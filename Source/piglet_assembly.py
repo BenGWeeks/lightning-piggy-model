@@ -4,8 +4,10 @@ import math
 
 import bpy as b
 from amp_studio import terminal
-from assembly66 import callouts, shell_hardware
+from amplifier import CENTRES, X
+from assembly66 import callouts, shell_hardware, speaker_inserts
 from mathutils import Matrix, Vector
+from speaker_mount import HALF
 
 
 def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
@@ -24,13 +26,14 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
     copper = mat("Flex", (0.92, 0.35, 0.04))
     blue = mat("Key", (0.06, 0.44, 0.87))
     slate = mat("Socket tray", (0.125, 0.24, 0.45))
-    for side, offset in (("Back", 233), ("Display", -234)):
+    for side, offset in (("Back", 289), ("Display", -234)):
         for name, paint in (("Pink", pink), ("Yellow", yellow)):
             mesh(base / "Bolt" / (side + name + ".stl"), paint).location.y = offset
     pupil = mesh(root / "One/Print/Pupil.stl", ink)
     pupil.rotation_euler.y = -math.pi / 2
-    pupil.location = (-116, 256, 22)
+    pupil.location = (-116, 312, 22)
     shell_hardware(True, ink, half_pitch=35.5)
+    speaker_inserts()
     for name, paint in (
         ("glass", glass),
         ("board", mat("S3 board", (0.024, 0.25, 0.21))),
@@ -58,6 +61,14 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
         )
         b.context.object.data.materials.append(steel)
 
+    for z in CENTRES:
+        mesh(root / ".vendor/One/M2.stl", b.data.materials["Brass"]).location = (
+            X,
+            112,
+            z - 48,
+        )
+        cone(X, 55, z - 48, 1, 1, 6)
+        cone(X, 51.2, z - 48, 1.9, 1.9, 1.6)
     for x in (-20.89, 21.31):
         for z in (-14.5, 14.5):
             cone(x, -80.5, z, 1, 1, 3)
@@ -119,18 +130,20 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
     for part in set(scene.objects) - start:
         part.location.z -= 29
     write(0, 158, "Classic v2 Piglet    /    2-inch ESP32-S3")
-    label(-345, 89, "Shell screws", "4 × M4 × 50 mm", (-35, 456, 35.5))
-    label(-207, 107, "Back half", "Integral grille", (0, 282, 20))
-    label(-79, 99, "66 mm speaker", "Same Sky GF0668", (0, 111, 22))
+    label(-345, 89, "Shell screws", "4 × M4 × 50 mm", (-35, 484, 35.5))
+    label(-257, 107, "Back half", "Integral grille", (0, 338, 20))
+    label(-159, 111, "Speaker inserts", "4 × M3 × 5.7 mm", (HALF, 166, HALF))
+    label(-66, 99, "66 mm speaker", "Same Sky GF0668", (0, 111, 22))
     label(21, 122, "Socket trays", "Two printed halves", (57, -85, 75))
     label(124, 127, "USB-C extension", "CAB0909", (12, -164, 56))
     label(224, 135, "Display half", "Camera eye", (-64, -257, 22))
     label(340, 127, "Waveshare 2-C", "2-inch touchscreen", (0, -440, 10))
-    label(-112, -126, "I²S amplifier", "MAX98357A", (50, 83, -63))
-    label(-144, 57, "Black pupil", "Grille side", (-117, 256, 22))
-    label(-20, -109, "Speaker screws", "4 × 3 × 10 mm", (26.1, 8, -26.1))
+    label(-198, -120, "Amp inserts", "2 × M2 × 4 mm", (X, 113, -69.35))
+    label(-105, -130, "MAX98357A", "2 × M2 × 6 screws", (X, 52, -69.35))
+    label(-196, 59, "Black pupil", "Grille side", (-116, 312, 22))
+    label(-20, -109, "Speaker screws", "4 × M3 × 10 mm", (26.1, 8, -26.1))
     label(88, -123, "Display screws", "4 × M2 × 4 mm", (-20.89, -78, -14.5))
-    label(186, -101, "Brass inserts", "4 × M4 · Ø6 × 6 mm", (-35, -150, -35.5))
+    label(186, -101, "Shell inserts", "4 × M4 · Ø6 × 6 mm", (-35, -150, -35.5))
 
     # Use the supplier camera and the actual short key in an enlarged detail.
     cube(pos(0, -157, 525), (755, 1, 1), slate).rotation_euler = camera.rotation_euler

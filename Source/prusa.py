@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import amplifier as amp
+import speaker_mount as speaker
 
 root = Path(__file__).resolve().parents[1] / "One"
 config = "Metadata/Slic3r_PE.config"
@@ -87,13 +88,14 @@ def block_inserts(target, piglet=False):
 
 
 def block_engraving(target):
-    """Keep supports out of the speaker lettering and M2 heat-set bores."""
+    """Keep supports out of the speaker lettering and M2/M3 heat-set bores."""
     model = "3D/3dmodel.model"
     with ZipFile(target) as z:
         files = {key: z.read(key) for key in z.namelist()}
     vertices = []
     marked = 0
     seats = set()
+    speaker_seats = set()
     datum = None
     lines = files[model].splitlines(keepends=True)
     for i, line in enumerate(lines):
@@ -121,6 +123,21 @@ def block_engraving(target):
                         lines[i] = line.replace(
                             b"/>", b' slic3rpe:custom_supports="8"/>'
                         )
+            # Leave the bearing face supported. Only block the four small
+            # roofs inside the blind M3 bores, on either size of back.
+            roof = (36 if mini else 51) + speaker.DEPTH
+            if all(abs(h - roof) < 0.001 for _, _, h in corners):
+                for dx in (-speaker.HALF, speaker.HALF):
+                    for dy in (-speaker.HALF, speaker.HALF):
+                        if all(
+                            (x - datum[0] - dx) ** 2 + (y - datum[1] - dy) ** 2
+                            < (speaker.BORE / 2 + 0.01) ** 2
+                            for x, y, _ in corners
+                        ):
+                            speaker_seats.add((dx, dy))
+                            lines[i] = line.replace(
+                                b"/>", b' slic3rpe:custom_supports="8"/>'
+                            )
             # Back.stl is seam-down. The 0.6 mm-deep lettering lies above
             # the speaker bay, outside its 42 mm radius.
             if all(
@@ -129,6 +146,8 @@ def block_engraving(target):
             ):
                 lines[i] = line.replace(b"/>", b' slic3rpe:custom_supports="8"/>')
                 marked += 1
+    if len(speaker_seats) != 4:
+        raise ValueError(f"Check M3 pocket blockers {speaker_seats}")
     if len(seats) != 2:
         raise ValueError(f"Check amplifier pocket blockers {seats}")
     if not marked:
@@ -184,7 +203,19 @@ def generate(cli, source, slices, images, only=None, led=False, piglet=False):
             if name in ("Key", "Cradle", "CradleWide", "Strap", "Adapter", "Tray")
             else "#FF779C",
             "perimeters": "3"
-            if name in ("Display", "Back", "Joint", "Trial", "Eye", "Tray", "Amp")
+            if name
+            in (
+                "Display",
+                "Back",
+                "Joint",
+                "Trial",
+                "Eye",
+                "Tray",
+                "Amp",
+                "Adapter",
+                "Seat",
+                "Strap",
+            )
             else "2",
             "print_settings_id": "Piggy 0.20mm @MK3 - 10% - "
             + ("snug" if supports else "no supports"),
