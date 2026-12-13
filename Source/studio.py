@@ -9,7 +9,7 @@ from pathlib import Path
 import bpy as b
 from mathutils import Matrix, Vector
 
-panel_views = ("panel", "socket", "capture", "connected", "trays")
+panel_views = ("panel", "socket", "capture", "connected", "trays", "trays106")
 root = Path(__file__).resolve().parents[1]
 view, width, samples = sys.argv[-3:]
 output_view = view
@@ -44,6 +44,9 @@ if (
         "piglet-back",
         "piglet-assembly",
         "piglet-plate",
+        "piglet-plate106",
+        "route106",
+        "piglet-route106",
     )
     and view not in panel_views
 ):
@@ -515,7 +518,11 @@ if view in panel_views:
     from panel_studio import arrange
 
     arrange(view, o, shells, light, aim)
-if view in ("beds", "piglet-plate"):
+if view in ("route106", "piglet-route106"):
+    from panel_studio import routing
+
+    routing(root, view == "piglet-route106", o, aim, light, cube, mat, ink, pink)
+if view in ("beds", "piglet-plate", "piglet-plate106"):
     from plates import arrange
 
     thumbnails = os.getenv("PIGGY_THUMBNAILS")
@@ -531,7 +538,7 @@ if view in ("beds", "piglet-plate"):
         bpyFont,
         thumbnails,
         led=bool(os.getenv("PIGGY_LED")),
-        combined=view == "piglet-plate",
+        combined=view if view.startswith("piglet-plate") else False,
     )
     if thumbnails:
         sys.exit(0)

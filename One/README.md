@@ -61,7 +61,7 @@ The original meshes show no separate fillet or chamfer at the pocket mouth, shou
 
 ## USB-C tail
 
-All shells capture the [CAB0909 extension](USB.md) in two identical trays. Print the pair once, then reuse them after testing the split socket sample. The supplier moulding is modelled from estimates.
+Use the [standard CAB0909 pair](USB.md) or the [YINGAYOU-106 alternative](USB106.md) in the same shell pocket. Print the pair once, then reuse them after testing the split socket sample. The supplier moulding is modelled from estimates.
 
 ## Verification
 

@@ -41,7 +41,14 @@ parser.add_argument(
 parser.add_argument(
     "--piglet", action="store_true", help="Classic v2 Piglet with ESP32-S3-Touch-LCD-2"
 )
+parser.add_argument(
+    "--yingayou", action="store_true", help="Standalone YINGAYOU-106 tray"
+)
 args = parser.parse_args()
+if args.yingayou and any(
+    (args.piglet, args.wide_cradle, args.pupil, args.finish_only, args.bolt_grille)
+):
+    parser.error("The 106 tray is a separate part shared by both sizes")
 mini = args.piglet
 if mini and not args.finish_only:
     args.bolt_grille = True
@@ -358,21 +365,25 @@ def shell_joints(fasteners):
             )
 
 
-def socket_tail():
-    """Two identical open trays, one turned over around the socket axis."""
+def tray_parameters(y106=False):
     for key, value in (
         ("SocketSetback", 4),
         ("WingSpan", 25.6),
-        ("WingHeight", 9.4),
-        ("WingDepth", 6.6),
+        ("WingHeight", 10.8 if y106 else 9.4),
+        ("WingDepth", 5.6 if y106 else 6.6),
         ("RootDepth", 2.5),
-        ("RootWidth", 19.4),
-        ("NeckWidth", 15.6),
-        ("NeckHeight", 10.8),
+        ("RootWidth", 18.4 if y106 else 19.4),
+        ("NeckWidth", 16.4 if y106 else 15.6),
+        ("NeckHeight", 11.4 if y106 else 10.8),
         ("PlugWidth", 18),
         ("PlugHeight", 11),
     ):
         param(key, value)
+
+
+def socket_tail():
+    """Two identical open trays, one turned over around the socket axis."""
+    tray_parameters()
     face = "LengthRadius-SocketSetback"
     sketch("Shroud outline", "YZ", face)
     cmd(
@@ -419,6 +430,10 @@ def socket_tail():
         16,
     )
 
+    open_trays(face, (("Lower", -8.5, 0.098), ("Upper", 0, 17.098)))
+
+
+def open_trays(face, bodies):
     def slot(body, name, start, length, w, h):
         box(
             body + " " + name,
@@ -432,7 +447,7 @@ def socket_tail():
 
     mouth = face + "-2.4"
     wing = mouth + "-WingDepth"
-    for tray, offset, bed in (("Lower", -8.5, 0.098), ("Upper", 0, 17.098)):
+    for tray, offset, bed in bodies:
         box(
             tray + " blank",
             tray,
@@ -995,6 +1010,7 @@ GLYPHS = {
     "G": ("0,0 3,0 3,1 1,1 1,4 2,4 2,3 1.5,3 1.5,2 3,2 3,5 0,5",),
     "F": ("0,0 3,0 3,1 1,1 1,2 3,2 3,3 1,3 1,5 0,5",),
     "0": ("0,0 3,0 3,5 0,5", "1,1 1,4 2,4 2,1"),
+    "1": ("0,1 1,0 2,0 2,4 3,4 3,5 0,5 0,4 1,4 1,1",),
     "3": ("0,0 3,0 3,5 0,5 0,4 2,4 2,3 0,3 0,2 2,2 2,1 0,1",),
     "4": ("0,0 1,0 1,2 2,2 2,0 3,0 3,5 2,5 2,3 0,3",),
     "5": ("0,0 3,0 3,1 1,1 1,2 3,2 3,5 0,5 0,4 2,4 2,3 0,3",),
@@ -1037,7 +1053,9 @@ def engrave(body, rows, pitch, plane, offset, centre, depth=0.6):
                         u += 0.3 if i >= 2 else -0.3
                     v = (6 * j + y - (6 * len(rows) - 1) / 2) * pitch
                     a, b = centre
-                    if plane == "XY":
+                    if body == "Tray106":
+                        points.append([a + u, b - v])
+                    elif plane == "XY":
                         points.append([a + v, b + u])
                     else:
                         points.append([a + u, -b + v])
@@ -1117,8 +1135,32 @@ def pupil():
     )
 
 
+def tray106():
+    # Same assembly datum as One/Tray.step. Piglet translates this part by -31 mm.
+    param("LengthRadius", L)
+    param("TailHeight", 8.598)
+    tray_parameters(y106=True)
+    open_trays("LengthRadius-SocketSetback", (("Tray106", -8.5, 0.098),))
+    engrave("Tray106", ["106"], 0.6, "XY", 7.998, (87.75, 14.9), 0.6)
+    cmd("browser.visibility", folder="sketches", visible=False)
+    cmd("body.print_faces")
+    cmd(
+        "view.set_home",
+        camera={
+            "target": [87.75, 0, 4],
+            "yaw": 0.65,
+            "pitch": 0.85,
+            "distance": 55,
+            "fov": 0.79,
+            "up": "z",
+        },
+    )
+
+
 if __name__ == "__main__":
-    if args.pupil:
+    if args.yingayou:
+        tray106()
+    elif args.pupil:
         pupil()
     else:
         if args.wide_cradle:

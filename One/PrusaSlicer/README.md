@@ -11,7 +11,9 @@ Open each 3MF **as a project** to load the settings. Verify your printer and mat
 | [Joint](Piggy-Joint.3mf) | Test one M4 × 50 screw and one brass insert | 15.0 g | 1 h 28 min |
 | [Amp](Piggy-Amp.3mf) | Both M2 inserts, amplifier and terminal clearance | 5.82 g | 29 min |
 | [Seat](Piggy-Seat.3mf) | Test any speaker option and the four M3 insert pockets | 26.15 g | 1 h 46 min |
-| [Tray](Piggy-Tray.3mf) | Both halves of the socket holder, required | 4.65 g | 27 min |
+| [Tray](Piggy-Tray.3mf) | Both halves for Pimoroni CAB0909 | 4.65 g | 27 min |
+| [Tray106](Piggy-Tray106.3mf) | Alternative [YINGAYOU-106 pair](../USB106.md) | 4.57 g | 27 min |
+| [Strap106](Piggy-Strap106.3mf) | Piglet with the 106 cable and a 40 mm speaker only | 4.32 g | 35 min |
 | [Trial](Piggy-Trial.3mf) | [Test the extension](../USB.md) with the two trays | 14.70 g | 1 h 17 min |
 | [Eye](Piggy-Eye.3mf) | Optional fit test for the camera channel and key | 20.1 g | 1 h 36 min |
 | [Display](Piggy-Display.3mf) | Single colour | 234.26 g | 13 h 06 min |

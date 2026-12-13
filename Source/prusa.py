@@ -170,6 +170,8 @@ def generate(cli, source, slices, images, only=None, led=False, piglet=False):
         "Back",
         "Trial",
         "Tray",
+        "Tray106",
+        "Strap106",
         "Adapter",
         "Strap",
         "Cradle",
@@ -200,7 +202,17 @@ def generate(cli, source, slices, images, only=None, led=False, piglet=False):
             else "#141720"
             if name == "Pupil"
             else "#394665"
-            if name in ("Key", "Cradle", "CradleWide", "Strap", "Adapter", "Tray")
+            if name
+            in (
+                "Key",
+                "Cradle",
+                "CradleWide",
+                "Strap",
+                "Adapter",
+                "Tray",
+                "Tray106",
+                "Strap106",
+            )
             else "#FF779C",
             "perimeters": "3"
             if name
@@ -211,6 +223,8 @@ def generate(cli, source, slices, images, only=None, led=False, piglet=False):
                 "Trial",
                 "Eye",
                 "Tray",
+                "Tray106",
+                "Strap106",
                 "Amp",
                 "Adapter",
                 "Seat",

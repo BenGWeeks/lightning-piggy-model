@@ -26,13 +26,13 @@ Choose your [Lightning Piggy](https://www.lightningpiggy.com/) by screen size. B
 
 The **Piglet** takes up 46% less desk space, measured by the enclosing rectangle without the cable. It accepts the same 66 mm and 40 mm speakers. Sound requires an external amplifier on the S3. The [Piglet shopping list](BOM.md#classic-v2-piglet) covers the different display screws, amplifier and optional OV5640 eye.
 
-Every build uses the **Pimoroni CAB0909 USB-C extension**. The pink tail unplugs at the pig. Two printed trays hold the socket when the case closes. Check the [socket trial](One/USB.md) before printing the shells. The fit still needs testing with the real extension and your external plug.
+Choose the standard **Pimoroni CAB0909** or the [YINGAYOU-106 trial mount](One/USB106.md) for the Amazon UK 30 cm cable. Both fit the same shell pocket. The pink tail unplugs at the pig. Two printed trays hold the socket when the case closes. Check the [socket trial](One/USB.md) before printing the shells. The fit still needs testing with the real extension and your external plug.
 
 ## Classic v2 Piglet
 
 [![Classic v2 Piglet exploded assembly with the 66 mm speaker, I²S amplifier and optional OV5640 eye](Renders/One-piglet-assembly.png)](Renders/One-piglet-assembly.png)
 
-The [single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 27 min and 280 g** for the 66 mm build. The 40 mm driver needs a separate [adapter and strap](BUILD.md#40-mm-adapter-mount). See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
+The [standard single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 27 min and 280 g** for the 66 mm build. The 40 mm driver needs a separate [adapter and strap](BUILD.md#40-mm-adapter-mount). See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
 
 ## Classic v2 Daddy
 

@@ -41,15 +41,15 @@ def arrange(
         "Strength"
     ].default_value = 0
     if combined:
-        from piglet_plate import PARTS
+        from piglet_plate import layout
 
         cube((0, 0, -2.5), (250, 210, 5), bed, 2)
         for k in range(-12, 13):
             cube((k * 10, 0, 0), (0.22, 202, 0.03), grid)
         for k in range(-10, 11):
             cube((0, k * 10, 0), (242, 0.22, 0.03), grid)
-        for name, x, y, rotate in PARTS:
-            folder = "One" if name in ("Tray", "Pupil") else "Piglet"
+        for name, x, y, rotate in layout(combined == "piglet-plate106"):
+            folder = "One" if name in ("Tray", "Tray106", "Pupil") else "Piglet"
             b.ops.wm.stl_import(filepath=str(root / folder / "Print" / (name + ".stl")))
             part = b.context.object
             centre = sum((Vector(v) for v in part.bound_box), Vector()) / 8
@@ -83,6 +83,8 @@ def arrange(
             "CradleWide",
             "Pupil",
             "Amp",
+            "Tray106",
+            "Strap106",
         )
         if thumb_dir
         else ("Display", "Back")

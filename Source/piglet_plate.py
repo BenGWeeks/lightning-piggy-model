@@ -1,5 +1,6 @@
 """Arrange both Piglet shells, socket trays and eye options for one MK3S+ PLA print."""
 
+import argparse
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -22,12 +23,20 @@ PARTS = [
 ]
 
 
-def build():
+def layout(yingayou=False):
+    return [
+        ("Tray106" if yingayou and name == "Tray" else name, x, y, r)
+        for name, x, y, r in PARTS
+    ]
+
+
+def build(yingayou=False):
+    title = TITLE + ("-106" if yingayou else "")
     config = ET.Element("config")
-    for i, (name, x, y, rotate) in enumerate(PARTS, 1):
+    for i, (name, x, y, rotate) in enumerate(layout(yingayou), 1):
         source = (
             ROOT / f"One/PrusaSlicer/Piggy-{name}.3mf"
-            if name in ("Pupil", "Tray")
+            if name in ("Pupil", "Tray", "Tray106")
             else OUT / f"Piglet-{name}.3mf"
         )
         with ZipFile(source) as archive:
@@ -43,7 +52,7 @@ def build():
                 )
                 for field in model.findall(ns + "metadata"):
                     if field.get("name") in ("Title", "Description"):
-                        field.text = TITLE
+                        field.text = title
         (obj,) = xml.find(ns + "resources")
         (item,) = xml.find(ns + "build")
         obj.set("id", str(i))
@@ -68,10 +77,14 @@ def build():
         config.append(meta)
     for path, tree in [(MODEL, model), (CFG, config)]:
         files[path] = ET.tostring(tree, encoding="utf-8", xml_declaration=True)
-    preview = ROOT / "Renders/One-piglet-plate.png"
+    preview = ROOT / (
+        "Renders/One-piglet-plate106.png"
+        if yingayou
+        else "Renders/One-piglet-plate.png"
+    )
     if preview.exists():
         files[THUMB] = preview.read_bytes()
-    target = OUT / (TITLE + ".3mf")
+    target = OUT / (title + ".3mf")
     with ZipFile(target, "w", ZIP_DEFLATED) as z:
         for key, data in files.items():
             z.writestr(key, data)
@@ -79,4 +92,6 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--yingayou", action="store_true")
+    build(parser.parse_args().yingayou)

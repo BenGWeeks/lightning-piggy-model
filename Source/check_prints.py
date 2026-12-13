@@ -146,7 +146,7 @@ def verify(folder):
         for mesh in project(path):
             check(mesh, path)
             count += 1
-        if path.name == "Piglet-PLA.3mf":
+        if path.name in ("Piglet-PLA.3mf", "Piglet-PLA-106.3mf"):
             assert count == 2, path
         elif "Display" in path.name or "Back" in path.name:
             assert count == 1, path
