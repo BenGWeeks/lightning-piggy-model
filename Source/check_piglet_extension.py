@@ -7,6 +7,7 @@ import cadquery as cq
 import numpy as np
 import trimesh as tm
 from led_parts import read, root
+from OCP.IFSelect import IFSelect_RetDone
 from piglet_board import eye_camera
 from piglet_route import route
 from route106 import jacket, obstacles
@@ -146,21 +147,25 @@ def main():
     if args.export:
         OUT.mkdir(exist_ok=True)
         step = OUT / "Cradle8.step"
-        insert.exportStep(str(step))
+        if insert.exportStep(str(step)) != IFSelect_RetDone:
+            raise RuntimeError(f"Failed to export {step}")
         restored = read(step)
-        assert restored.isValid() and abs(restored.Volume() - insert.Volume()) < 0.001
+        if not restored.isValid() or abs(restored.Volume() - insert.Volume()) >= 0.001:
+            raise ValueError(f"Invalid STEP round trip for {step}")
         bed = insert.translate(tuple(-v for v in CENTRE)).rotate(
             (0, 0, 0), (0, 1, 0), -90
         )
         stl = OUT / "Cradle8.stl"
-        assert bed.exportStl(
+        if not bed.exportStl(
             str(stl), tolerance=0.015, angularTolerance=0.06, relative=False
-        )
+        ):
+            raise RuntimeError(f"Failed to export {stl}")
         mesh = tm.load(stl)
         print("Print", mesh.bounds, mesh.volume)
-        assert (
+        if not (
             mesh.is_volume and mesh.body_count == 1 and abs(mesh.bounds[0, 2]) < 0.001
-        )
+        ):
+            raise ValueError(f"Expected a single solid on the print bed in {stl}")
 
 
 if __name__ == "__main__":

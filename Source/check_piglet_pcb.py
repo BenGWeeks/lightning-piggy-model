@@ -168,12 +168,12 @@ def main():
     display.apply_transform([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
     models = {"Display": display}
     if args.hardware:
-        for name, model in obstacles(True):
-            if name in ("bits", "headers", "board", "Key", "Back", "glass"):
-                # Only components on the approach side of the closed J1 model.
-                if name == "bits":
-                    model.update_faces(model.triangles[:, :, 0].max(1) < 8.143)
-                models[name] = model
+        required = {"bits", "headers", "board", "Key", "Back", "glass"}
+        for name, model in obstacles(True, only=required):
+            # Only components on the approach side of the closed J1 model.
+            if name == "bits":
+                model.update_faces(model.triangles[:, :, 0].max(1) < 8.143)
+            models[name] = model
     for length in [20, 24]:
         surface = ribbon(length)
         distances = np.linalg.norm(np.diff(surface, axis=0), axis=2).sum(0) + 7.101

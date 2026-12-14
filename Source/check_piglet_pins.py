@@ -22,6 +22,11 @@ AUDIO = (P2[7], P2[8], P2[9])  # BCLK, LRC, DIN
 V1_TRIAL = (P2[4], P1[6], P2[3])
 
 
+def expect(label, actual, expected):
+    if actual != expected:
+        raise ValueError(f"{label}: expected {expected}, found {actual}")
+
+
 def check_demo(path):
     with zipfile.ZipFile(path) as demo:
         for name in ("05_lvgl_camera/main/main.c", "09_lvgl_camera/09_lvgl_camera.ino"):
@@ -34,15 +39,25 @@ def check_demo(path):
                 demo.read(matches[0]).decode(),
                 flags=re.DOTALL,
             )
+            # Check definitions and active assignments, including the two SCCB lines.
+            # Require one of each so a second assignment cannot hide a remapped pin.
+            fields = {"SIOD": "sccb_sda", "SIOC": "sccb_scl"}
+            for i in range(len(D)):
+                fields[f"Y{i + 2}"] = f"d{i}"
             pins = {
-                k: int(v)
-                for k, v in re.findall(r"#define\s+(\w+)_GPIO_NUM\s+(\d+)", src)
+                **SIGNALS,
+                **{f"Y{i + 2}": gpio for i, gpio in enumerate(D)},
+                "RESET": -1,
             }
-            for i, gpio in enumerate(D):
-                assert pins[f"Y{i + 2}"] == gpio
-                assert re.search(rf"\.pin_d{i}\s*=\s*Y{i + 2}_GPIO_NUM\s*;", src)
-            for signal, gpio in SIGNALS.items():
-                assert pins[signal] == gpio
+            for signal, gpio in pins.items():
+                macro = f"{signal}_GPIO_NUM"
+                field = fields.get(signal, signal.lower())
+                values = re.findall(rf"(?m)^\s*#define\s+{macro}\s+([^\n]+)", src)
+                expect(f"{name} {macro}", [v.strip() for v in values], [str(gpio)])
+                assigned = re.findall(rf"\bconfig\.pin_{field}\s*=\s*([^;]+);", src)
+                expect(
+                    f"{name} config.pin_{field}", [v.strip() for v in assigned], [macro]
+                )
             print(name, "camera GPIOs match")
 
 
@@ -50,13 +65,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--demo", help="local Waveshare demo ZIP")
     args = parser.parse_args()
-    assert AUDIO == (15, 13, 11)
-    assert [D.index(pin) for pin in AUDIO] == [2, 1, 3]
+    expect("BCLK/LRC/DIN", AUDIO, (15, 13, 11))
+    expect("camera D2/D1/D3", (D[2], D[1], D[3]), AUDIO)
     print("Audio-only BCLK/LRC/DIN", AUDIO, "overlap camera D2/D1/D3")
     # Best case with UART0 released, preserving USB, touch and motion sensing.
     available = (set(P1) | set(P2)) - CAMERA - {None, 19, 20, 47, 48}
-    assert available == set(V1_TRIAL) == {18, 43, 44}
-    assert available - {18} == {43, 44}  # V2 CHG_DET
+    expect("free GPIOs on V1", available, {18, 43, 44})
+    expect("V1 trial wiring", V1_TRIAL, (44, 18, 43))
+    expect("free GPIOs on V2 with CHG_DET", available - {18}, {43, 44})
     print("Original board trial", V1_TRIAL, "V2 lacks a third free header GPIO")
     if args.demo:
         check_demo(args.demo)

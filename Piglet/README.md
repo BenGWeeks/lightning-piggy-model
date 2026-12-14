@@ -105,7 +105,13 @@ Both options use the same grille half and a separate MAX98357A amplifier. The [4
 
 The **eye opening** is shared. The Piglet uses the 2-C kit's OV5640 with its own cradle marked **OVREF 5640** and a shorter key. The S3 parallel camera connector differs from the 15-contact P4 CSI interface. The larger pig's OV5647 carriers, ribbon and LED holder are unsuitable here.
 
-**Disconnect power and release the five-way latch before installing the camera.** Follow the [extension, wiring and clearance checks](Camera/). The standard cradle holds the module upright. For the Adafruit 4524 trial, [print the 8° insert](Camera/Piglet-Cradle8.3mf) and retain the stock key. Test the short flex directly, then test the extension before closing the case. The first build can always use a second black pupil.
+**Disconnect power and unplug the five-way amplifier lead before installing the camera.** The camera and amplifier share GPIOs. Insulate the exposed contacts and disable I²S. Follow the [wiring and bench checks](Camera/#fit-and-test-in-this-order) to test the camera directly, verify all 24 connections and then test the extension. Disconnect power again before assembly.
+
+- **Stock upright cradle** — Use only with an extension you have checked for clearance. Seat the lens towards the snout with the flex down through the open edge. Tape the rigid sides clear of the glass. Guide the flex through the throat as you slide the carrier in from the seam, then move it about 9 mm towards the snout. Slide the key in behind it, rounded end first. Shim only the rigid housing if loose. Keep pressure off the lens, sensor and flex.
+- **Adafruit 4524** — Keep the stock shell and key. [Print the 8° cradle](Camera/Piglet-Cradle8.3mf) and follow the [angled installation steps](Camera/#fit-and-test-in-this-order). The extender fouls the shell in the upright position.
+- **Either Sourcing Map 24-pin PCB** — Use the [relieved display half and 8° cradle](Camera/PCB/) with the original key.
+
+Stop if the key binds. Check for clipped corners, focus and reliable streaming with the halves loosely together. For an audio build, use a second black pupil.
 
 ## Verification
 
