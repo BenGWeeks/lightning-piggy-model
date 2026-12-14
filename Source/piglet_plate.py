@@ -30,8 +30,10 @@ def layout(yingayou=False):
     ]
 
 
-def build(yingayou=False):
+def build(yingayou=False, pcb=None):
     title = TITLE + ("-106" if yingayou else "")
+    if pcb:
+        title += "-PCB"
     config = ET.Element("config")
     for i, (name, x, y, rotate) in enumerate(layout(yingayou), 1):
         source = (
@@ -39,6 +41,10 @@ def build(yingayou=False):
             if name in ("Pupil", "Tray", "Tray106")
             else OUT / f"Piglet-{name}.3mf"
         )
+        if pcb and name == "Display":
+            source = pcb / "Display-PCB.3mf"
+        if pcb and name == "Cradle":
+            source = pcb.parent / "Piglet-Cradle8.3mf"
         with ZipFile(source) as archive:
             xml = ET.fromstring(archive.read(MODEL))
             meta = ET.fromstring(archive.read(CFG)).find("object")
@@ -82,9 +88,9 @@ def build(yingayou=False):
         if yingayou
         else "Renders/One-piglet-plate.png"
     )
-    if preview.exists():
+    if not pcb and preview.exists():
         files[THUMB] = preview.read_bytes()
-    target = OUT / (title + ".3mf")
+    target = (pcb or OUT) / (title + ".3mf")
     with ZipFile(target, "w", ZIP_DEFLATED) as z:
         for key, data in files.items():
             z.writestr(key, data)

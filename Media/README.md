@@ -13,6 +13,8 @@ These JPEGs show the v1.0 enclosures for [Lightning Piggy](https://www.lightning
 | [![Piglet speaker grille](P1-Piglet-speaker.jpg)](P1-Piglet-speaker.jpg) | [![Daddy speaker grille with optional red LED eye](P3-Daddy-speaker.jpg)](P3-Daddy-speaker.jpg) |
 | [![Piglet exploded view with optional camera parts](P1-Piglet-exploded.jpg)](P1-Piglet-exploded.jpg) | [![Daddy exploded view with optional camera and LED parts](P3-Daddy-exploded.jpg)](P3-Daddy-exploded.jpg) |
 
+The [Piglet assembly](P1-Piglet-exploded.jpg) shows the display-side camera ribbon and the alternative five-way locking sound harness. The 8° cradle and ribbon are [trial parts](../Piglet/Camera/).
+
 ## Suggested caption
 
 Lightning Piggy comes in two sizes. Piglet has a 2-inch screen and Daddy has a 4.3-inch screen. Both 3D-printable cases have a lightning-bolt speaker grille and a detachable USB-C tail.

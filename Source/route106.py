@@ -77,41 +77,61 @@ def jacket(mini):
     return p
 
 
-def obstacles(mini):
+def obstacles(mini, *, only=None):
+    """Load only the requested obstacles, or the complete route by default."""
+
+    def selected(name):
+        return only is None or name in only
+
     folder = ASSETS / ("Piglet" if mini else "One")
 
     def load(name):
         return tm.load(name.with_suffix(".stl"), process=False)
 
     for key in ("Display", "Back", "Cradle", "Key", "Adapter"):
+        if not selected(key):
+            continue
         yield key, load(folder / key)
     for key in ("3968", "GF0668", "Amplifier"):
+        if not selected(key):
+            continue
         m = load(ASSETS / "One" / key)
         if mini and key != "Amplifier":
             m.apply_translation((0, -15, 0))
         yield key, m
     if mini:
         for key in ("bits", "headers", "board", "glass"):
+            if not selected(key):
+                continue
             m = load(folder / key)
             m.apply_transform(
                 [[0, -1, 0, -1.49], [0, 0, -1, -40.4], [1, 0, 0, 0], [0, 0, 0, 1]]
             )
             yield key, m
-        for x, z, w in [(15.45, 15.24, 5.38), (1.48, -15.24, 7.92)]:
-            yield (
-                "socket exit",
-                tm.creation.box((w, 23, 2.9)).apply_translation([x, -22.76, z]),
-            )
-        yield "camera", load(folder / "Camera")
+        if selected("S3 insulated wire exit"):
+            for x, z, w in [(15.45, 15.24, 5.38), (1.48, -15.24, 7.92)]:
+                yield (
+                    "S3 insulated wire exit",
+                    tm.creation.box((w, 23, 2.9)).apply_translation([x, -22.76, z]),
+                )
+        if selected("camera"):
+            yield "camera", load(folder / "Camera")
+        if not (selected("Strap106") or selected("spaced strap")):
+            return
         strap = load(ASSETS.parent / "One/Print/Strap106")
         strap.apply_transform(
             [[1, 0, 0, 0], [0, 0, 1, 0.5], [0, -1, 0, 0], [0, 0, 0, 1]]
         )
-        yield "Strap106", strap
-        yield "spaced strap", strap.copy().apply_translation([0, -1.8, 0])
+        if selected("Strap106"):
+            yield "Strap106", strap
+        if selected("spaced strap"):
+            yield "spaced strap", strap.copy().apply_translation([0, -1.8, 0])
     else:
-        yield "Strap", load(folder / "Strap")
+        if selected("Strap"):
+            yield "Strap", load(folder / "Strap")
         for key in ("glass", "pcb", "posts", "pins", "silver", "nylon", "chip"):
+            if not selected(key):
+                continue
             m = load(ASSETS / key)
             m.apply_transform(
                 [[0, 1, 0, 3], [0, 0, -1, -55], [-1, 0, 0, 0], [0, 0, 0, 1]]

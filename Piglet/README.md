@@ -30,6 +30,8 @@ Use the 145 mm shells and matching short key together. The revised amplifier bac
 
 Open each 3MF as a **project** at 100%. The single-colour plates use an Original Prusa MK3S/+, 0.4 mm nozzle, PLA and 0.20 mm layers. Shells print seam down with three walls, 10% infill and snug supports from the bed. Check the supports around the bezel and eye in preview. Keep the saved layout when slicing the combined project.
 
+**Camera PCB option** · Use the [alternate one-plate projects](Camera/PCB/) for either 24-pin Sourcing Map board. They include the relieved display half and the 8° cradle. The following stock plates suit the inline extender with a cradle change.
+
 **One MK3S+ print with Pimoroni trays** · [Piglet-PLA.3mf](PrusaSlicer/Piglet-PLA.3mf) · **280.80 g · 19 h 34 min** in PrusaSlicer 2.9.4. This eight-piece plate covers the 66 mm build. Choose two pupils or one pupil and the camera cradle and key during assembly. Paint the pupils black or print them separately in black PLA. For the 40 mm speaker, also print the adapter and strap below.
 
 [![Both shells seam down, two pupils, two USB trays, a sliding key and a camera cradle on the MK3S+ bed](../Renders/One-piglet-plate.png)](../Renders/One-piglet-plate.png)
@@ -47,7 +49,7 @@ Use these projects to print parts separately or in different colours.
 | 1 plate | [Both USB trays](../One/PrusaSlicer/Piggy-Tray.3mf) | 4.65 g · 27 min |
 | 2, or 1 with camera | [Black pupil](../One/PrusaSlicer/Piggy-Pupil.3mf) | Print one per eye without a lens |
 | 1 each for 40 mm only | [Adapter](../One/PrusaSlicer/Piggy-Adapter.3mf) and [strap](../One/PrusaSlicer/Piggy-Strap.3mf) | Reuse the shared prints |
-| 1 each for camera only | [OV5640 cradle](PrusaSlicer/Piglet-Cradle.3mf) and [key](PrusaSlicer/Piglet-Key.3mf) | 3.20 g · 23 min combined |
+| 1 each for camera only | [OV5640 cradle](PrusaSlicer/Piglet-Cradle.3mf) and [key](PrusaSlicer/Piglet-Key.3mf) | 3.20 g · 23 min combined. For ADA4524 substitute the [8° cradle](Camera/Piglet-Cradle8.3mf) and keep this key. |
 
 For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Display.3mf) and [MMU3 back](Bolt/Back.3mf). Allow 303 g of PLA and 21 h 45 min including purges. Load pink in slot 1 and yellow in slot 2. Keep the two yellow islands on the back together. If using the [split STLs](Bolt/), import both colours of each half as a single multipart object with a shared origin. The single-colour option has a smooth forehead and a lightning silhouette in the vents.
 
@@ -55,38 +57,45 @@ For **yellow bolts**, replace the first two projects with [MMU3 display](Bolt/Di
 
 [![Exploded P1 ROBOTECHY — Piglet with GF0668, amplifier, USB trays, brass inserts, S3 display and enlarged OV5640 parts](../Renders/One-piglet-assembly.png)](../Renders/One-piglet-assembly.png)
 
-The diagram shows the 66 mm build. The optional eye parts below it are enlarged four times. The USB moulding and speaker leads are illustrative. See the steps below for the gasket, insert installation, power and signal wiring, and camera extension.
+The 66 mm assembly shows the rim seal and four ear washers. The enlarged OV5640 detail uses the [8° trial cradle](Camera/). The lower diagrams show the display-side ribbon, the locking lead between the two halves and the USB tray choices. The amplifier model is the Adafruit 3006 reference. The wire colours, socket mouldings and coupler are illustrative. Use the tables for pin numbers. **Choose sound or camera before wiring.**
 
 [![Piglet mating faces with the back on the left and the display, brass inserts and OV5640 slot on the right](../Renders/One-piglet-inside.png)](../Renders/One-piglet-inside.png)
 
-1. **Test the interfaces.** Print the [shell joint](../One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](../One/PrusaSlicer/Piggy-Seat.3mf) and [split USB sample](../One/USB.md). Check the selected extension’s flange, elbow direction and external plug insertion on real parts. Confirm the screen, amp and optional camera work on the bench.
-2. **Prepare the shells.** Remove support, clear all 22 vents and check both seam planes meet without rocking. Fit [four M4 inserts](../BUILD.md#shell-inserts) flush in the display half. The Ø5.8 × 6 mm pockets continue into screw-tip reliefs. Before installing electronics, [fit four M3 speaker inserts](../BUILD.md#speaker-inserts) in the back, plus two in the adapter for the 40 mm option. Fit two M2 inserts in the amplifier posts. Fit Ø9.6 × 4 mm black pupils level with each lip using small dots of flexible adhesive on the sides. Keep the display-side eye clear for a camera.
+1. **Test the interfaces.** Print the [shell joint](../One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](../One/PrusaSlicer/Piggy-Seat.3mf) and [split USB sample](../One/USB.md). Check the selected extension’s flange, elbow direction and external plug insertion on real parts. Test the screen and one option at a time on the bench. For sound, [solder and insulate the leads](#amplifier-connection) before fitting either board.
+2. **Prepare the shells.** Remove support, clear all 22 vents and check both seam planes meet without rocking. Fit [four M4 inserts](../BUILD.md#shell-inserts) flush in the display half. The Ø5.8 × 6 mm pockets continue into screw-tip reliefs. Before installing electronics, [fit four M3 speaker inserts](../BUILD.md#speaker-inserts) in the back, plus two in the adapter for the 40 mm option. For sound, fit two M2 inserts in the amplifier posts. Fit Ø9.6 × 4 mm black pupils level with each lip using small dots of flexible adhesive on the sides. Keep the display-side eye clear for a camera.
 3. **Fit the display from outside.** With the snout on your left, orient the USB-C socket towards the tail. The 58.8 × 37.1 mm cover has a nominal 0.45 mm perimeter gap. Support the frame and start all four M2 × 4 mm countersunk screws from the seam. The post pattern is 42.2 × 29 mm. Check that the 90° heads sit flush, the nominal 1.7 mm protrusion engages the threads and no screw bottoms out. Tighten gently in diagonal pairs. Stop if glass lifts or a rib spreads.
 4. **Fit the optional camera** before the power lead covers the wiring bay. Follow the [camera checks](#optional-camera) below.
-5. **Fit the [amplifier](../BUILD.md#amplifier-mount) before the speaker.** Point the terminal towards the speaker well and route the leads through the open edge. Use the shared [66 mm hardware](../BUILD.md#66-mm-direct-mount) for Same Sky GF0668 or the trial Sourcing Map SM66. For Adafruit 3968 use the [40 mm adapter and strap](../BUILD.md#40-mm-adapter-mount). The shoulder is 36 mm from the seam. Use M3 × 10 mm screws for the 66 mm ears or M3 × 12 mm for the adapter and M3 × 35 mm for its strap. Check gasket compression and cone travel. The 25 mm reference speaker leaves zero space for a magnet pad. Add equal spacer washers under the posts for that depth and verify screw engagement. Measure the real driver first.
-6. **Connect sound.** Follow the [S3 amplifier wiring](#amplifier-connection) for either speaker. Leave the camera disconnected for the proposed audio test. The P4 H4 harness and GPIO48 LED instructions apply only to Daddy.
+5. **For sound, fit the [amplifier](../BUILD.md#amplifier-mount) before the speaker.** Point the terminal towards the speaker well and route the leads through the open edge. Use the shared [66 mm hardware](../BUILD.md#66-mm-direct-mount) for Same Sky GF0668 or the trial Sourcing Map SM66. For Adafruit 3968 use the [40 mm adapter and strap](../BUILD.md#40-mm-adapter-mount). The shoulder is 36 mm from the seam. Use M3 × 10 mm screws for the 66 mm ears or M3 × 12 mm for the adapter and M3 × 35 mm for its strap. Check gasket compression and cone travel. The 25 mm reference speaker leaves zero space for a magnet pad. Add equal spacer washers under the posts for that depth and verify screw engagement. Measure the real driver first.
+6. **Skip this connection for the camera.** Follow the [S3 amplifier wiring](#amplifier-connection) for either speaker. For sound, unplug the camera from J1 before applying power. The P4 H4 harness and GPIO48 LED instructions apply only to Daddy.
 7. **Route USB-C.** Insert the right-angle plug with power disconnected. Run a relaxed loop towards the snout in the bay behind the display, then return to the tail at the seam. [Capture the socket between the two trays](../One/USB.md#install) without the supplied panel screws. Check for pinched wires, full insertion both ways and strain on the board socket. Keep the speaker leads and camera ribbon clear of the loop and seam.
-8. **Close the shell.** Check the seam meets by hand. Start four M4 × 50 mm countersunk screws from the grille side. Tighten evenly without drawing a gap closed by force. Check all four feet, plug retention, touch response, audio and heat under load.
+8. **Close the shell.** Check the seam meets by hand. Start four M4 × 50 mm countersunk screws from the grille side. Tighten evenly without drawing a gap closed by force. Check all four feet, plug retention, touch response, your chosen function and heat under load.
 
 ### Amplifier connection
 
-Use **female 2.54 mm sockets** on Piglet’s two rows of male pins. The table uses the connector numbering in the [Waveshare V2 schematic](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2_V2.pdf). Check the [board markings](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2) and revision before wiring.
+For **sound**, the [prewired five-way locking pair](../BOM.md#electronics-and-power) is the one disconnect between halves. Solder the free ends to the boards. Leave the camera socket **J1 empty**. Disconnect USB and any battery before changing the wiring.
 
-| S3 connection | Adafruit 3006 | Check before use |
+Check the [Waveshare schematic](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2_V2.pdf), [board markings](https://docs.waveshare.com/ESP32-S3-Touch-LCD-2) and [amplifier pad labels](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts) against the parts in hand. The rows below are suggested wire assignments. The illustration groups signals for readability. Physical pad order and lead colours can differ.
+
+| Wire | Display half · Waveshare S3 | Grille half · MAX98357A |
 |---|---|---|
-| P1 pin 14 (5 V) and pin 13 (GND) | VIN and GND | Use a 1×2 socket and a separate power pair. Mark ground and verify polarity. Confirm USB supply headroom and contact ratings under load. Avoid the VBAT pin on P2. |
-| P2 pins 7, 8, 9 (GPIO15, GPIO13, GPIO11) | BCLK, LRC, DIN respectively | **Camera disconnected only.** These pins also carry OV5640 data D2, D1 and D3. Configure the I²S outputs in firmware before testing. |
-| Speaker + and − | Screw terminal + and − | Clamp the stripped wires separately. Keep both isolated from ground. |
+| 1 | P1 pin 14 · 5 V | VIN |
+| 2 | P1 pin 13 · GND | GND |
+| 3 | P2 pin 7 · GPIO15 | BCLK |
+| 4 | P2 pin 8 · GPIO13 | LRC / WS |
+| 5 | P2 pin 9 · GPIO11 | DIN |
 
-Keep the female ends of three [pre-wired jumpers](../BOM.md#electronics-and-power) for the signals, or solder a 1×3 socket to three wires. Trim to fit and solder all five inputs directly to the amplifier pads. Omit the loose header. This leaves the display removable without a crimp tool.
+1. **Match the leads.** Use one supplied pair. Put the recessed contacts on the powered display side. Latch the two housings together, trace each conductor end to end with a meter and label both ends. Check for shorts. Verify supply capacity and contact ratings. Keep clear of VBAT on P2.
+2. **Display half.** Dry-route the five 22 AWG wires. Leave enough slack to open the seam and release the latch. Slip heat shrink over each wire, solder to the existing male pin and insulate each joint separately. Support the wires so opening the case cannot pull on the pins. The inline connector mates only with its supplied partner.
+3. **Grille half.** Omit the loose header. Check that each stripped conductor fits its pad without force. Solder the five leads directly. Keep tails below the 3.2 mm standoff height. Solder the terminal block if supplied loose. Solder and sleeve a separate wire pair at the speaker tabs and clamp the other ends to the matching + and − terminals. Keep both outputs isolated from ground.
+4. **Close and test.** Verify continuity and polarity again with power off. Latch the harness, keep the bundle clear of the USB loop and speaker, then test at low volume with firmware configured for the pins above. To open, disconnect power and pull the housings apart by the latch. For camera use, isolate the loose display-side connector and disable I²S. The camera uses the [same three GPIOs](Camera/#why-sound-and-camera-are-separate).
 
-A CAD check with 15 mm socket bodies and 8 mm straight wire exits cleared the printed parts and both modelled USB routes. Test the actual plugs and wire bends before closing. **No bench test has confirmed this pin assignment or simultaneous camera and audio operation.** Leave P2 pins 7–9 free when fitting the camera.
+A [CAD check](../Source/check_piglet_extension.py) reserves a 30 × 11 × 20 mm box on the display side, just towards the snout from the centre. This leaves 3.34 mm to the nearest part in the standard STEP and over 4 mm to the simulated USB jackets. With local route106 meshes, add `--hardware` to check both speakers and the spaced 106 strap. The strap leaves 2.2 mm. The box is a trial allowance. Measure the latched housing and check wire bends, retention and slack before closing. No bench audio test has been performed.
 
 ### Speaker options
 
 [![Shared amplifier pocket with heat-set inserts and leads facing the driver](../Renders/One-amp.png)](../BUILD.md#amplifier-mount)
 
-Print the [small amplifier trial](../One/PrusaSlicer/Piggy-Amp.3mf) to check the terminal, insert fit and two M2 × 6 screws. The [amplifier check](../Source/check_amplifier.py) allows an 8 × 8 mm terminal footprint up to 12 mm high. Confirm dimensions on the actual board.
+Print the [small amplifier trial](../One/PrusaSlicer/Piggy-Amp.3mf) to check the terminal, insert fit and two M2 × 6 screws. The [amplifier check](../Source/check_amplifier.py) allows an 8 × 8 mm terminal footprint up to 12 mm high. For the BTFO alternative, check 12.7 mm mounting centres and the terminal with the block fitted. The seller gives the PCB outline only. Do this before fitting inserts in the full shell.
 
 [![Internal mounts for the 66 mm Same Sky GF0668 and the 40 mm Adafruit 3968 with its adapter and strap](../Renders/One-piglet-speakers.png)](../Renders/One-piglet-speakers.png)
 
@@ -96,9 +105,13 @@ Both options use the same grille half and a separate MAX98357A amplifier. The [4
 
 The **eye opening** is shared. The Piglet uses the 2-C kit's OV5640 with its own cradle marked **OVREF 5640** and a shorter key. The S3 parallel camera connector differs from the 15-contact P4 CSI interface. The larger pig's OV5647 carriers, ribbon and LED holder are unsuitable here.
 
-Test the camera directly first. The supplied short flex needs a compatible extension to reach the eye. Verify 24 contacts, pitch, flex thickness, exposed faces, pin 1 and continuity end to end using the [schematic](https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-2/ESP32-S3-Touch-LCD-2_V2.pdf) and your board. Check the coupler including latches in the bay below the eye. No complete extension has been verified.
+**Disconnect power and unplug the five-way amplifier lead before installing the camera.** The camera and amplifier share GPIOs. Insulate the exposed contacts and disable I²S. Follow the [wiring and bench checks](Camera/#fit-and-test-in-this-order) to test the camera directly, verify all 24 connections and then test the extension. Disconnect power again before assembly.
 
-With power off, seat the camera in the black cradle, lens towards the snout and flex exiting downwards through the open edge. Hold the sides with thin insulating tape clear of the glass. Feed the flex into the throat as you slide the carrier in from the seam. Shift the assembly about 9 mm towards the snout until it seats. Slide the key in behind it, rounded end first. Check for movement and size a soft shim to the measured gap at the rigid housing. Keep pressure off the sensor, lens and flex. Stop if the key binds. Test for clipped image corners, focus and reliable streaming with the case loosely closed.
+- **Stock upright cradle** — Use only with an extension you have checked for clearance. Seat the lens towards the snout with the flex down through the open edge. Tape the rigid sides clear of the glass. Guide the flex through the throat as you slide the carrier in from the seam, then move it about 9 mm towards the snout. Slide the key in behind it, rounded end first. Shim only the rigid housing if loose. Keep pressure off the lens, sensor and flex.
+- **Adafruit 4524** — Keep the stock shell and key. [Print the 8° cradle](Camera/Piglet-Cradle8.3mf) and follow the [angled installation steps](Camera/#fit-and-test-in-this-order). The extender fouls the shell in the upright position.
+- **Either Sourcing Map 24-pin PCB** — Use the [relieved display half and 8° cradle](Camera/PCB/) with the original key.
+
+Stop if the key binds. Check for clipped corners, focus and reliable streaming with the halves loosely together. For an audio build, use a second black pupil.
 
 ## Verification
 
@@ -130,13 +143,13 @@ For the supplier checks, extract the archive and set BOARD to the path of ESP32-
     python Source/piglet_board.py "$BOARD"
     python Source/check_piglet.py --board "$BOARD" --camera .vendor/Piglet/Camera.step
 
-For Blender, also prepare the [Daddy render assets](../One/#hardware-and-renders). Run these in the Blender Python environment. To refresh the project previews, pass the thumbnails directory as the value of the Prusa exporter’s --images option and rerun the MMU exporter. Run `python Source/piglet_plate.py --both` last to refresh both combined plates and their previews. Run `python Source/check_prints.py` to check the shells and painted supports against the individual projects.
+For the exploded view, retain [Cradle8.stl](Camera/Cradle8.stl) and generate the [106 tray meshes](../One/USB106.md) as well. For Blender, also prepare the [Daddy render assets](../One/#hardware-and-renders). Run these in the Blender Python environment. To refresh the project previews, pass the thumbnails directory as the value of the Prusa exporter’s --images option and rerun the MMU exporter. Run `python Source/piglet_plate.py --both` last to refresh both combined plates and their previews. Run `python Source/check_prints.py` to check the shells and painted supports against the individual projects.
 
     python Source/studio.py piglet 1500 7
     python Source/studio.py piglet-back 1500 8
     python Source/studio.py piglet-inside 1600 6
     python Source/studio.py piglet-speakers 1600 6
-    python Source/studio.py piglet-assembly 2400 8
+    python Source/studio.py piglet-assembly 2000 12
     python Source/studio.py piglet-plate 1200 5
     python Source/studio.py family 2000 8
     python Source/studio.py social 1280 6
