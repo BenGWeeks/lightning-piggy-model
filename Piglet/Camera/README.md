@@ -1,6 +1,8 @@
 # Piglet camera and sound trials
 
-For the first build, fit **two plain pupils and sound**. Disconnect USB and any battery before changing connections. For camera use, unplug the five-way lead, insulate the display-side contacts and disable I²S. The entire camera connection stays on the display side. The [stock one-plate projects](../#print-list) still print the original upright carrier. Both paths use the same shells and sliding key.
+For the first build, fit **two plain pupils and sound**. Disconnect USB and any battery before changing connections. For camera use, unplug the five-way lead, insulate the display-side contacts and disable I²S. The entire camera connection stays on the display side. The [stock one-plate projects](../#print-list) still print the original upright carrier. The inline extender and sound builds use the stock shells.
+
+**Using a two-socket PCB?** Print the [alternate display half and 8° cradle](PCB/) for either Sourcing Map board. Reuse the same back, sliding key and tail trays. The slim inline extender also fits this version.
 
 ## Camera insert for Adafruit 4524
 

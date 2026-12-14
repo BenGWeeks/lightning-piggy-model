@@ -30,6 +30,8 @@ Use the 145 mm shells and matching short key together. The revised amplifier bac
 
 Open each 3MF as a **project** at 100%. The single-colour plates use an Original Prusa MK3S/+, 0.4 mm nozzle, PLA and 0.20 mm layers. Shells print seam down with three walls, 10% infill and snug supports from the bed. Check the supports around the bezel and eye in preview. Keep the saved layout when slicing the combined project.
 
+**Camera PCB option** · Use the [alternate one-plate projects](Camera/PCB/) for either 24-pin Sourcing Map board. They include the relieved display half and the 8° cradle. The following stock plates suit the inline extender with a cradle change.
+
 **One MK3S+ print with Pimoroni trays** · [Piglet-PLA.3mf](PrusaSlicer/Piglet-PLA.3mf) · **280.80 g · 19 h 34 min** in PrusaSlicer 2.9.4. This eight-piece plate covers the 66 mm build. Choose two pupils or one pupil and the camera cradle and key during assembly. Paint the pupils black or print them separately in black PLA. For the 40 mm speaker, also print the adapter and strap below.
 
 [![Both shells seam down, two pupils, two USB trays, a sliding key and a camera cradle on the MK3S+ bed](../Renders/One-piglet-plate.png)](../Renders/One-piglet-plate.png)
