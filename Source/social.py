@@ -1,6 +1,7 @@
 """GitHub social preview. All layout measurements use a 1280 × 640 frame."""
 
 import bpy as b
+from flash import FLASH
 
 
 def arrange(camera, floor, fonts):
@@ -44,12 +45,11 @@ def arrange(camera, floor, fonts):
         add(data, material, x, y)
 
     def bolt(x, y, scale, material):
-        pts = [(20, 0), (60, 0), (35, 37), (59, 37), (6, 104), (20, 56), (0, 56)]
         mesh = b.data.meshes.new("Lightning")
         mesh.from_pydata(
-            [(u * scale, -v * scale, 0) for u, v in pts],
+            [(u * scale, v * scale, 0) for u, v in FLASH],
             [],
-            [list(reversed(range(len(pts))))],
+            [list(reversed(range(len(FLASH))))],
         )
         add(mesh, material, x, y)
 
@@ -59,7 +59,7 @@ def arrange(camera, floor, fonts):
     amber = paint("Lightning", (1, 0.48, 0.018))
     title("Lightning", 529, 83, 92, white)
     title("Piggy", 775, 83, 92, pink)
-    bolt(885, 23, 0.58, amber)
+    bolt(910, 53, 1.64, amber)
     for x, name, screen in [
         (359, "P3 ROBOTECHY — Daddy", "4.3″   /   ESP32-P4"),
         (892, "P1 ROBOTECHY — Piglet", "2″   /   ESP32-S3"),

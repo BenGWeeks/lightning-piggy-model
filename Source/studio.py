@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import bpy as b
+from flash import FLASH
 from mathutils import Matrix, Vector
 
 panel_views = ("panel", "socket", "capture", "connected", "trays", "trays106")
@@ -34,6 +35,7 @@ if (
         "led-camera",
         "assembly",
         "beds",
+        "led-beds",
         "inside",
         "amp",
         "adapter",
@@ -147,6 +149,11 @@ for name, rot in [("Display", 90), ("Back", -90)]:
         b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
         pink_name = "BackLEDPink" if lit_eye and name == "Back" else name + "Pink"
         b.ops.wm.stl_import(filepath=str(path / (pink_name + ".stl")))
+    elif view in ("led", "inside") and not piglet_inside and name == "Back":
+        # Undo led_parts.bed() so the raised grille sits in assembly coordinates.
+        b.ops.wm.stl_import(filepath=str(folder / "LED/Print/BackBolt.stl"))
+        b.context.object.rotation_euler.x = -math.pi / 2
+        b.ops.object.transform_apply(location=False, rotation=True, scale=False)
     else:
         b.ops.wm.stl_import(filepath=str(back_folder / (name + ".stl")))
     o = put(pink)
@@ -300,18 +307,8 @@ def poly(pts, m):
     o.data.materials.append(m)
 
 
-poly(
-    [
-        (-40, 23),
-        (-35, 23),
-        (-38.5, 18.3),
-        (-35, 18.3),
-        (-42, 11.6),
-        (-40, 16.6),
-        (-43, 16.6),
-    ],
-    amber,
-)
+# The screen icon, title artwork and printable inlays share the mascot outline.
+poly([(-39 + x * 0.302, 17.3 + z * 0.302) for x, z in FLASH], amber)
 text("Lightning Piggy", -31, 18, 7.4, white)
 for i in range(4):
     x = 33 + 2.55 * i
@@ -522,10 +519,10 @@ if view in ("route106", "piglet-route106"):
     from panel_studio import routing
 
     routing(root, view == "piglet-route106", o, aim, light, cube, mat, ink, pink)
-if view in ("beds", "piglet-plate", "piglet-plate106"):
+if view in ("beds", "led-beds", "piglet-plate", "piglet-plate106"):
     from plates import arrange
 
-    thumbnails = os.getenv("PIGGY_THUMBNAILS")
+    thumbnails = None if view == "led-beds" else os.getenv("PIGGY_THUMBNAILS")
     arrange(
         root,
         o,
@@ -538,6 +535,7 @@ if view in ("beds", "piglet-plate", "piglet-plate106"):
         bpyFont,
         thumbnails,
         led=bool(os.getenv("PIGGY_LED")),
+        raised_plate=view == "led-beds",
         combined=view if view.startswith("piglet-plate") else False,
     )
     if thumbnails:

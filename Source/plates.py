@@ -1,11 +1,42 @@
-"""Print layouts and PrusaSlicer thumbnails, one centred STL per MK3S plate."""
+"""Print layouts and PrusaSlicer thumbnails for the MK3S plates."""
 
 import math
 import os
 from pathlib import Path
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 
 import bpy as b
-from mathutils import Vector
+from mathutils import Matrix, Vector
+
+
+def project_parts(path, offset, paint):
+    """Render the saved 3MF meshes and placements, including rotated small parts."""
+    with ZipFile(path) as archive:
+        model = ET.fromstring(archive.read("3D/3dmodel.model"))
+    meshes = {o.get("id"): o.find("{*}mesh") for o in model.findall(".//{*}object")}
+    for item in model.find("{*}build"):
+        mesh = meshes[item.attrib["objectid"]]
+        data = b.data.meshes.new(path.stem)
+        data.from_pydata(
+            [
+                tuple(float(v.attrib[k]) for k in "xyz")
+                for v in mesh.find("{*}vertices")
+            ],
+            [],
+            [
+                tuple(int(t.attrib[k]) for k in ("v1", "v2", "v3"))
+                for t in mesh.find("{*}triangles")
+            ],
+        )
+        obj = b.data.objects.new(path.stem, data)
+        b.context.scene.collection.objects.link(obj)
+        transform = list(map(float, item.attrib["transform"].split()))
+        obj.matrix_world = Matrix([transform[i::3] for i in range(3)] + [[0, 0, 0, 1]])
+        obj.location += Vector((offset - 125, -105, 0))
+        data.materials.append(paint)
+        data.shade_smooth()
+        data.set_sharp_from_angle(angle=math.radians(32))
 
 
 def arrange(
@@ -21,6 +52,7 @@ def arrange(
     thumb_dir=None,
     led=False,
     combined=False,
+    raised_plate=False,
 ):
     scene = b.context.scene
     for obj in list(scene.objects):
@@ -104,15 +136,23 @@ def arrange(
             cube((x + k * 10, 0, 0), (0.22, 202, 0.03), grid)
         for k in range(-10, 11):
             cube((x, k * 10, 0), (242, 0.22, 0.03), grid)
-        b.ops.wm.stl_import(filepath=str(model / "Print" / (name + ".stl")))
-        part = b.context.object
-        centre = sum((Vector(v) for v in part.bound_box), Vector()) / 8
-        part.location = (x - centre.x, -centre.y, 0)
-        part.data.materials.append(
-            coral if (i == 2 and not led) or name in ("Pupil", "RedEye") else pink
-        )
-        b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
-        pieces.append((part, name, x))
+        if raised_plate:
+            if name == "Back":
+                name = "LED BACK + SIX PARTS"
+                path = model / "LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf"
+            else:
+                path = model / "PrusaSlicer/Piggy-Display.3mf"
+            project_parts(path, x, pink)
+        else:
+            b.ops.wm.stl_import(filepath=str(model / "Print" / (name + ".stl")))
+            part = b.context.object
+            centre = sum((Vector(v) for v in part.bound_box), Vector()) / 8
+            part.location = (x - centre.x, -centre.y, 0)
+            part.data.materials.append(
+                coral if (i == 2 and not led) or name in ("Pupil", "RedEye") else pink
+            )
+            b.ops.object.shade_smooth_by_angle(angle=math.radians(32))
+            pieces.append((part, name, x))
         label = b.data.curves.new(name, "FONT")
         label.body = f"0{i + 1}    {name.upper()}"
         label.align_x = "CENTER"
