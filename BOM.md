@@ -49,7 +49,7 @@ UK offers checked **13 December 2026**. **Prime** means the matching item showed
 
 ### Fasteners and inserts
 
-Quantities below cover one finished pig. For a trial set add one M4, four M3 and, if fitting an amplifier, two M2 inserts. **Keep the original screws on an older back with Ø2.6 mm pilots.** Only the revised back has Ø4.1 mm speaker pockets.
+Quantities below cover one finished pig. For a trial set add one M4, four M3 and, if fitting an amplifier, two M2 inserts. **Current Daddy and Piglet backs** have Ø4.1 mm speaker pockets for M3 brass inserts. Use machine screws for the speaker. If you have already printed a Daddy back with Ø2.6 mm holes, follow the [earlier print notes](#earlier-daddy-prints) instead.
 
 | Part | Amazon UK | The Pi Hut | Pimoroni | Adafruit | Selection and fit |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Quantities below cover one finished pig. For a trial set add one M4, four M3 and
 | Amplifier inserts × 2 | [PATIKIL M2](https://www.amazon.co.uk/dp/B0DJ8YMKNJ) £4.39 · **Prime** | — | — | — | **Trial** 4 mm long × Ø3.5, 0.1 mm smaller than Ruthex. Test pull-out and rotation on the [amp sample](One/PrusaSlicer/Piggy-Amp.3mf) before using the shell. |
 | Daddy display × 4 | [M2.5 × 6](https://www.amazon.co.uk/dp/B0FBMG9GWD) £3.99 · **Member** | — | — | — | DIN 965 Phillips, 6 mm overall including head. |
 | Piglet display × 4 | [Accu M2 × 4](https://www.amazon.co.uk/dp/B0CJFPVYBP) £4 · **Member** | — | — | — | DIN 965Z, Pozi drive. Confirm 4 mm overall, head diameter and depth in the actual standoff. |
-| 66 mm frame × 4 | [M3 × 10](https://www.amazon.co.uk/dp/B0FBMCQK5G) £3.69 · **Prime** | — | — | — | Phillips pan head, check actual ear and gasket stack. |
+| 66 mm frame × 4 | [M3 × 10](https://www.amazon.co.uk/dp/B0FBMCQK5G) £3.69 · **Prime** | — | — | — | Phillips pan-head machine screws into M3 inserts. Check actual ear and gasket stack. |
 | 40 mm adapter × 4 | [M3 × 12 brass](https://www.amazon.co.uk/dp/B0DKP69R8N) £4.59 · **Member** or [stainless](https://www.amazon.co.uk/dp/B076GKJVGY) £3.99 · Listed | — | — | — | DIN 7985 pan head, up to Ø6.2 mm. |
 | 40 mm strap × 2 | [M3 × 35](https://www.amazon.co.uk/dp/B0FBMD6CP1) £3.99 · **Prime** | — | — | — | Pan head. Add [0.5 mm steel washers](https://www.amazon.co.uk/dp/B0B49NZBH7) **Prime** under both posts only when needed. Keep spacers equal, at most 1.8 mm per side. |
 | Amplifier screws × 2 | [M2 × 6](https://www.amazon.co.uk/dp/B0FBMD7Y6G) £3.69 · **Prime** | — | — | — | Pan head, Ø3.7–4 mm. Check height ≤1.7 mm on the PCB. |
@@ -97,7 +97,13 @@ Quantities below cover one finished pig. For a trial set add one M4, four M3 and
 - **Pimoroni speakers** · No exact match found for Adafruit 3968 or Same Sky GF0668. The [40 mm mini speaker](https://shop.pimoroni.com/products/mini-speaker-4-3w?variant=2976551927818) has a square frame with 32.5 mm mounting centres. The [3-inch speaker](https://shop.pimoroni.com/products/3-speaker-4-3w?variant=380549926) has 60 mm centres. Neither fits the existing mounts directly.
 - **USB-C** · [Pimoroni](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) specifies a 250 mm extension. The [Amazon 300 mm flat cable](https://www.amazon.co.uk/dp/B0FQNPK1SQ) has different routing and unverified flange dimensions. The [YINGAYOU 300 mm cable](https://www.amazon.co.uk/dp/B0GF6GF366) shows a 25 × 10.2 × 5 mm flange. That is 0.8 mm taller than the [9.4 mm tray seat](One/USB.md#adjust-the-fit). Use the [separate 106 trays](One/USB106.md) and test the longer route. Skip the flat cable. Check [socket, elbow and both plug orientations](One/USB.md) with actual parts.
 - **Camera** · Test the included camera directly. The options above are leads for investigation. The sensor name and pin count alone cannot establish compatibility. Fit a second printed pupil until the extension passes a streaming test.
-- **Earlier prints** · The hardware above assumes the current [USB extension shells](One/USB.md). A direct cable exit cannot take the trays as printed. Retain the matching print revision.
+
+### Earlier Daddy prints
+
+Check the four speaker posts and tail opening independently. Skip this section for new prints.
+
+- **Ø2.6 mm speaker holes, 9 mm deep** · The [older 66 mm mount](https://github.com/BenGWeeks/lightning-piggy-model/blob/f7eb7f4c74abd8d558d142c57664dd253a3eb1da/BOM.md) takes four 3 × 10 mm thread-forming screws directly into plastic. Omit the speaker inserts and M3 machine screws for this back. [Black self-tapping pan-head screws](https://www.amazon.co.uk/dp/B0DJP24WLY) are a trial option. The pack contains 100 and the listed heads are Ø5.3 mm. Check that the head covers the frame hole, the tip projects less than 9 mm beyond the compressed washer and frame, and the screw grips a spare printed pilot before fitting. The shell joint still uses four M4 × 50 mm screws and M4 brass inserts.
+- **Fixed cable exit** · The [pink 2 m BASESAILOR right-angle USB-C lead](https://www.amazon.co.uk/dp/B0CRTWWKKM) is braided. Check the elbow and jacket in the [original trial piece](https://github.com/BenGWeeks/lightning-piggy-model/blob/f7eb7f4c74abd8d558d142c57664dd253a3eb1da/One/Print/Trial.stl) before assembly. The [split sleeve](https://github.com/BenGWeeks/lightning-piggy-model/blob/f7eb7f4c74abd8d558d142c57664dd253a3eb1da/BUILD.md#usb-c-strain-relief) uses 8 mm of [Ø4 mm ID × Ø8 mm OD silicone tubing](https://www.amazon.co.uk/dp/B0CXPTY8T3) for a nominal Ø4.2 mm jacket. Plug clearance and grip are unverified. The current [USB extension shells](One/USB.md) use the matching trays instead.
 
 ### Other suppliers and alternatives
 
