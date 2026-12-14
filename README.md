@@ -18,7 +18,7 @@
 
 [![Lightning Piggy • P3 ROBOTECHY — Daddy with a 4.3-inch ESP32-P4 and P1 ROBOTECHY — Piglet with a 2-inch ESP32-S3, shown at the same scale](Renders/One-family.png)](Renders/One-family.png)
 
-Choose your [Lightning Piggy](https://www.lightningpiggy.com/) by screen size. Both pigs have curved feet, an integrated speaker grille and a detachable pink USB-C tail. The Piglet has taller ears relative to its body and keeps the full-size pupils.
+Choose your [Lightning Piggy](https://www.lightningpiggy.com/) by screen size. Both pigs have curved feet, an integrated speaker grille and a detachable pink USB-C tail. The Piglet has taller ears relative to its body and keeps the full-size pupils. For the yellow forehead and grille bolts shown above, use the two-colour files for [Daddy](One/Bolt/) or [Piglet](Piglet/Bolt/).
 
 | Model | Waveshare display | Snout to rump × width × height | Files |
 |---|---|---|---|
@@ -69,9 +69,9 @@ Allow **78% more desk space** for the rectangle around the shell, plus room for 
 
 ## One back, two speaker sizes
 
-[![Matching yellow bolt inside the speaker slots](Renders/One-grille.png)](One/Bolt/)
+[![Daddy with matching yellow lightning bolts on the forehead and speaker grille](Renders/One-both.png)](One/Bolt/)
 
-The grille is part of the back. All speakers load from the open centre seam. Both sizes use [four M3 brass inserts](BUILD.md#speaker-inserts) inside the speaker well. The 40 mm adapter takes two more for its strap. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
+The grille is part of the back. The [two-colour shells](One/Bolt/) have flush yellow bolts. The [seven-part LED plate](One/LED/#choose-the-back-before-printing) has a raised pink bolt on the grille. All speakers load from the open centre seam. Both sizes use [four M3 brass inserts](BUILD.md#speaker-inserts) inside the speaker well. The 40 mm adapter takes two more for its strap. Four recessed M4 × 50 mm screws around the grille fasten the back to brass inserts in the display half. [See the joint in section](BUILD.md#shell-inserts).
 
 [![Inside views of the 66 mm driver screwed directly into the shell and the 40 mm driver in its adapter](Renders/One-speakers.png)](BUILD.md#speaker-installation)
 
@@ -109,9 +109,9 @@ For the build shown here, choose the [two-colour LED back and matching display](
 
 The [open LED eye](One/LED/#open-pupil-and-lock) also accepts a diffused red LED. Its printed holder leaves the light path open. Choose the LED back before printing. The [parts list](BOM.md#optional-red-led-eye) uses Adafruit for the electronics.
 
-| Black pupil opposite | Camera opposite |
+| Raised grille bolt and black pupil opposite | Camera opposite |
 |---|---|
-| [![Red indicator and black pupil](Renders/One-led.png)](One/LED/) | [![Red insert opposite the reference camera lens](Renders/One-led-camera.png)](One/LED/) |
+| [![Single-colour back with raised lightning bolt, red diffuser and black pupil](Renders/One-led.png)](One/LED/#choose-the-back-before-printing) | [![Red insert opposite the reference camera lens](Renders/One-led-camera.png)](One/LED/) |
 
 ### Connecting both eyes on Daddy
 
@@ -130,13 +130,15 @@ Piglet uses a [different 24-way OV5640 connection](Piglet/#optional-camera) and 
 
 The top row shows the two-colour back with a black pupil. The enlarged rows show the [display-side camera](BUILD.md#optional-camera) and the [grille-side LED and J3 connection](One/LED/#connect-to-the-board). For the LED, substitute the back with the internal wire channel.
 
-[![Grille-side screw passages on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
+[![Inside the raised-bolt LED back on the left and the display half with four brass inserts on the right](Renders/One-inside.png)](BUILD.md#shell-inserts)
 
 The display half has four short, sloping ribs for [M2.5 × 6 mm countersunk screws](BUILD.md#display-and-tail). The four brass inserts take the longer M4 screws that join the case.
 
 Start with the [shell joint](One/PrusaSlicer/Piggy-Joint.3mf), [speaker seat](One/PrusaSlicer/Piggy-Seat.3mf) and [socket trial](One/USB.md). Print each shell on its centre seam. With both trays, allow **522 g and 29 h 46 min** for the standard pair or **539 g and 31 h 35 min** for the display and seven-part LED plate. These estimates exclude test pieces.
 
-[![Two MK3S print plates with flat centre seams down](Renders/One-beds.png)](One/PrusaSlicer/)
+[![Daddy display plate and seven-part LED plate with the raised bolt, camera cradles, key and LED parts](Renders/One-led-beds.png)](Renders/One-led-beds.png)
+
+The [display plate](One/PrusaSlicer/Piggy-Display.3mf) and [seven-part LED plate](One/LED/PrusaSlicer/Piggy-USB-Back-LED-Camera-Bolt.3mf) are shown in print orientation. The grille bolt stands 0.6 mm above the back and prints in the shell colour. The [standard back](One/PrusaSlicer/) has a flat grille and a black pupil.
 
 **Prototype status** · The CAD and slicer checks are [documented here](One/#verification). The screen fitted a first print with this display seat. The extension, shell closure, screw grip, camera, stability, microphone pickup and audio still need physical tests. The screen graphics are illustrative.
 

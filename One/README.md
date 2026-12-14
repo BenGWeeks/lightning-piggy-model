@@ -45,7 +45,7 @@ With a 6 mm overall screw, the ideal Ø4.4–4.7 head gives 3.15–3.00 mm of no
 
 ## Shell joint geometry
 
-[![Screw passages on the back and installed brass inserts on the display half](../Renders/One-inside.png)](../BUILD.md#shell-inserts)
+[![Screw passages on the raised-bolt LED back and installed brass inserts on the display half](../Renders/One-inside.png)](../BUILD.md#shell-inserts)
 
 [![M4 shell joint section](../Renders/One-joint.svg)](../BUILD.md#shell-inserts)
 
@@ -166,7 +166,7 @@ The board script prepares the Waveshare materials. The fit check exports both dr
 
     python Source/studio.py amp 1250 4
     python Source/studio.py adapter 2000 5
-    python Source/studio.py front 1770 10
+    python Source/studio.py front 1770 8
     python Source/studio.py pupils 1000 5
     python Source/studio.py optic 1000 5
     python Source/studio.py family 2000 8
@@ -174,9 +174,16 @@ The board script prepares the Waveshare materials. The fit check exports both dr
     python Source/studio.py feature 1840 10
     python Source/studio.py back 1770 10
     python Source/studio.py assembly 2400 8
-    python Source/studio.py inside 2400 8
+    python Source/studio.py inside 2048 6
     python Source/studio.py speakers 2048 8
     python Source/studio.py beds 1420 6
+    python Source/studio.py led-beds 1640 7
+    python Source/studio.py led 1380 8
+    python Source/studio.py connected 1230 7
+    python Source/studio.py bolt 1600 9
+    python Source/studio.py plain 1600 7
+
+The [raised-bolt print preview](../Renders/One-led-beds.png) reads the meshes and placements from the display and seven-part LED 3MF projects. The LED and inside views use [BackBolt.stl](LED/Print/BackBolt.stl) in assembly orientation. The banner and display icon use the [same outline](../Source/flash.py) as the two-colour inlays.
 
 The [social preview](../Renders/One-social.png) and README image need the [Piglet render assets](../Piglet/#rebuild) as well. Both use the same camera-facing lettering from [social.py](../Source/social.py). When the design changes, render the 1280 × 640 PNG and upload it under **Settings → Social preview** on GitHub. Keep it under 1 MB.
 
