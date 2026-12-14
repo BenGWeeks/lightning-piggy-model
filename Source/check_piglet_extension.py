@@ -1,4 +1,4 @@
-"""Build the optional Piglet 8° insert and check ADA4524 trial envelopes (mm)."""
+"""Build the optional Piglet 8° insert and check camera and harness clearances (mm)."""
 
 import argparse
 from pathlib import Path
@@ -9,7 +9,7 @@ import trimesh as tm
 from led_parts import read, root
 from piglet_board import eye_camera
 from piglet_route import route
-from route106 import jacket
+from route106 import jacket, obstacles
 
 OUT = root / "Piglet/Camera"
 CENTRE = (-68.05, -23, 22)
@@ -66,6 +66,11 @@ def insertion_sweep(part, display, name):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--camera", type=Path, help="local Waveshare Camera.step")
+    parser.add_argument(
+        "--hardware",
+        action="store_true",
+        help="check harness against local route106 meshes",
+    )
     parser.add_argument("--export", action="store_true")
     args = parser.parse_args()
     parts = read(root / "Piglet/Piglet.step").Solids()
@@ -79,7 +84,12 @@ def main():
     insert = cradle(stock)
     parts[parts.index(stock)] = insert
     if args.camera:
-        camera = roll(eye_camera(args.camera))
+        sensor = eye_camera(args.camera)
+        # Check the rigid tongue before rolling it into the cradle.
+        tip = min(sensor.Faces(), key=lambda f: f.Center().z).BoundingBox()
+        print("Camera flex tip width and thickness (mm)", tip.ylen, tip.xlen)
+        assert np.allclose([tip.ylen, tip.xlen], [12.5, 0.30], atol=0.001)
+        camera = roll(sensor)
         for part in [insert, key, display]:
             assert camera.intersect(part).Volume() < 0.001
         for z, h in [(0, 15.3), (15.3, 17)]:
@@ -103,6 +113,26 @@ def main():
         ("CAB long", route(-28.313)),
         ("106", jacket(True)),
     ]
+    # Alternative sound build. Reserve a loose inline connector on the display
+    # side of the seam. This gauge excludes the wire bends and board joints.
+    connector = cq.Solid.makeBox(30, 11, 20, (-27, -14.5, -2))
+    clearance = min(p.distance(connector) for p in parts)
+    print("Audio plug gauge to printed parts (mm)", round(clearance, 2))
+    assert clearance > 3
+    if args.hardware:
+        lo, hi = bounds(connector)
+        # The display shell wraps the box and is checked as a solid above.
+        for label, mesh in obstacles(True):
+            if label == "Display":
+                continue
+            a, b = mesh.bounds
+            gap = np.linalg.norm(np.maximum(0, np.maximum(a - hi, lo - b)))
+            print("Audio plug gauge", label, "box gap (mm)", round(gap, 2))
+            assert gap > 2
+    for label, path in paths:
+        gap = cable_gap(connector, path)
+        print("Audio plug gauge", label, "USB gap lower bound (mm)", round(gap, 2))
+        assert gap > 4
     for name, solid in [("closed", closed), ("open", opened), ("exit", exit_box)]:
         gap = min(part.distance(solid) for part in parts)
         print(name, "minimum printed part gap", round(gap, 3))

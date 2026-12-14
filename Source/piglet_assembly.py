@@ -34,6 +34,7 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
     pupil.location = (-116, 312, 22)
     shell_hardware(True, ink, half_pitch=35.5)
     speaker_inserts()
+    display_parts = []
     for name, paint in (
         ("glass", glass),
         ("board", mat("S3 board", (0.024, 0.25, 0.21))),
@@ -41,6 +42,7 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
         ("bits", graphite),
     ):
         obj = mesh(base / (name + ".stl"), paint)
+        display_parts.append(obj)
         obj.matrix_world = Matrix(
             ((0, -1, 0, -1.49), (0, 0, -1, -440.4), (1, 0, 0, 0), (0, 0, 0, 1))
         )
@@ -150,7 +152,7 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
     write(
         0,
         -179,
-        "Camera only    /    OV5640 eye at 4×    ·    Leave amplifier unplugged",
+        "Camera only    /    OV5640 eye at 4×    ·    Unplug the five-way lead",
     )
     for part, paint, centre, x, title, sub in (
         ("Key", blue, (-53, -15, 22), -244, "Sliding key", "Install last"),
@@ -213,57 +215,76 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
     # Face-on schematic, deliberately separate from the four-times camera detail.
     cream = mat("Ribbon", (0.82, 0.85, 0.94), 0.4, 0.2)
     gold = mat("Finger", (1, 0.55, 0.07), 0.4, 0.3)
-    block(-337, -321, 32, 52, slate)
-    for x in (-350, -324):
-        block(x, -321, 9, 52, cream, 997)
-        block(x, -321, 6, 36, graphite, 994)
-    block(-224, -321, 130, 32, cream)
+    write(-245, -302, "Display half    /    Camera to J1")
+    write(-245, -320, "Short flex   ·   Adafruit 4524   ·   Type A", True)
+    write(-245, -337, "Trial only. Check tip thickness and pin order.", True)
+    # Show the 18.3 x 10.3 coupler and full 100 x 12.5 ribbon at 2x.
+    block(-99, -318, 20.6, 36.6, slate)
+    for x in (-107, -91):
+        block(x, -318, 5, 36.6, cream, 997)
+        block(x, -318, 3, 25, graphite, 994)
+    block(32, -318, 200, 25, cream)
     for side in (-1, 1):
         for pin in range(24):
-            block(-224 + side * 57, -321 + (pin - 11.5) * 1.28, 15, 0.8, gold, 997)
-    write(94, -304, "Adafruit 4524 + 24-way Type A ribbon    /    Trial parts")
-    write(
-        94,
-        -322,
-        "Use the 8° insert for clearance. The standard cradle holds the camera upright.",
-        True,
-    )
-    write(
-        94,
-        -338,
-        "Check fit, contact faces and pin order before powering the camera.",
-        True,
-    )
+            block(32 + side * 96, -318 + (pin - 11.5), 8, 0.65, gold, 997)
+    write(32, -342, "100 × 12.5 mm    /    Same-side contacts", True)
+    for original in display_parts:
+        copy = original.copy()
+        scene.collection.objects.link(copy)
+        copy.matrix_world = (
+            Matrix.Translation(pos(165, -318, 1300))
+            @ Matrix.Scale(1.2, 4)
+            @ Matrix.Translation((0, 400, 0))
+            @ original.matrix_world
+        )
+    write(308, -309, "J1 on Waveshare 2-C")
+    write(308, -326, "24 pins   ·   0.5 mm pitch", True)
 
     block(0, -361, 755, 1, slate)
-    write(0, -382, "Sound only    /    Disconnect the camera from J1")
-    # Diagram of the two removable plugs. Wire colours are illustrative.
-    block(-167, -437, 63, 65, b.data.materials["Amplifier"])
-    block(-147, -437, 18, 35, blue, 997)
-    for y in (-444, -430):
-        block(-147, y, 9, 9, steel, 994)
-        block(-147, y, 6, 1, graphite, 991)
-    for i, paint in enumerate((red, steel, yellow, blue, cream)):
-        y = -413 - 12 * i
-        block(-340, y, 38, 11, slate)
-        block(-258, y, 134, 4, paint, 996)
-        block(-191, y, 6, 6, steel, 993)
-    write(123, -414, "P1   ·   14 / 13     →     VIN / GND")
-    write(123, -436, "P2   ·   7 / 8 / 9     →     BCLK / LRC / DIN")
-    write(
-        123,
-        -458,
-        "2.54 mm female sockets at the S3    ·    Solder at the amplifier",
-        True,
-    )
+    write(0, -380, "Sound only    /    Unplug the camera at J1 before powering up")
+    # Signal order, not physical pad order. Show the harness separated at its latch.
+    block(-264, -433, 58, 63, b.data.materials["Amplifier"])
+    block(-280, -433, 21, 35, b.data.materials["S3 board"], 997)
+    for y in (-440, -426):
+        block(-280, y, 10, 10, steel, 994)
+        block(-280, y, 7, 1, graphite, 991)
+    block(239, -433, 23, 65, b.data.materials["S3 board"])
+    for x in (-50, 50):
+        block(x, -433, 54, 62, graphite)
+        block(x, -433, 43, 57, slate, 997)
+    block(-34, -399, 52, 5, steel, 993)
+    block(-10, -402, 5, 6, steel, 991)
+    block(40, -400, 13, 5, slate)
+    for i, (paint, pad, pin) in enumerate(
+        (
+            (red, "VIN", "P1.14    5 V"),
+            (steel, "GND", "P1.13    GND"),
+            (yellow, "BCLK", "P2.7      GPIO15"),
+            (blue, "LRC", "P2.8      GPIO13"),
+            (cream, "DIN", "P2.9      GPIO11"),
+        )
+    ):
+        y = -411 - 11 * i
+        write(-332, y, pad, True)
+        write(318, y, pin, True)
+        for side in (-1, 1):
+            block(side * 158, y, 164, 4, paint, 996)
+            block(side * 210, y, 39, 7, graphite, 994)
+            block(side * 240, y, 7, 7, steel, 991)
+            block(side * 52, y, 37, 7, graphite, 994)
+        block(-18, y, 14, 3, gold, 993)
+        block(23, y, 7, 7, ink, 993)
+    write(-257, -482, "Grille half   ·   Solder to MAX98357A pads", True)
+    write(0, -482, "5-way lock    /    22 AWG")
+    write(257, -482, "Display half   ·   Solder and sleeve S3 pins", True)
 
-    block(0, -484, 755, 1, slate)
-    write(0, -506, "USB-C tail    /    Choose one extension and its matching trays")
+    block(0, -502, 755, 1, slate)
+    write(0, -524, "USB-C tail    /    Choose one extension and its matching trays")
     for folder, x, centre, title, detail in (
         (base, -326, 58.6, "Pimoroni CAB0909", "250 mm   ·   Standard trays"),
         (root / ".vendor/Tray106", 55, 85.8, "YINGAYOU-106", "300 mm   ·   106 trays"),
     ):
-        origin = pos(x, -550, 1300) - 1.8 * Vector((centre, 0, 8.598))
+        origin = pos(x, -568, 1300) - 1.8 * Vector((centre, 0, 8.598))
         parts = set(scene.objects)
         for name, dz in (("Lower", -9), ("Upper", 9)):
             mesh(folder / (name + ".stl"), slate).location.z = dz
@@ -276,5 +297,5 @@ def arrange(root, camera, fonts, mesh, mat, cube, ink, glass, pink, rubber):
         for part in set(scene.objects) - parts:
             part.scale *= 1.8
             part.location = origin + 1.8 * part.location
-        write(x + 166, -541, title)
-        write(x + 166, -560, detail, True)
+        write(x + 166, -559, title)
+        write(x + 166, -578, detail, True)

@@ -99,7 +99,7 @@ def obstacles(mini):
             yield key, m
         for x, z, w in [(15.45, 15.24, 5.38), (1.48, -15.24, 7.92)]:
             yield (
-                "socket exit",
+                "S3 insulated wire exit",
                 tm.creation.box((w, 23, 2.9)).apply_translation([x, -22.76, z]),
             )
         yield "camera", load(folder / "Camera")

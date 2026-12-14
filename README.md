@@ -39,7 +39,7 @@ Choose the standard **Pimoroni CAB0909** or the [YINGAYOU-106 trial mount](One/U
 
 [![P1 ROBOTECHY — Piglet exploded assembly with the 66 mm speaker, I²S amplifier and optional OV5640 eye](Renders/One-piglet-assembly.png)](Renders/One-piglet-assembly.png)
 
-**Choose sound or camera for the first build.** The amplifier signals share camera pins. For the [OV5640 trial](Piglet/Camera/), print the [8° cradle](Piglet/Camera/Piglet-Cradle8.3mf) separately and reuse the original key. The shell files are unchanged.
+**Choose sound or camera for the first build.** The [soldered five-wire harness](Piglet/#amplifier-connection) unplugs at one latch between the halves. The camera ribbon stays on the display side. The two options share three signal pins. For the [OV5640 trial](Piglet/Camera/), print the [8° cradle](Piglet/Camera/Piglet-Cradle8.3mf) separately and reuse the original key. The shell files are unchanged.
 
 The [standard single-colour PLA project](Piglet/PrusaSlicer/Piglet-PLA.3mf) fits both shells, both USB trays, two pupils and the camera cradle and key on one MK3S+ plate. Allow **19 h 34 min and 281 g** for the 66 mm build. The 40 mm driver needs a separate [adapter and strap](BUILD.md#40-mm-adapter-mount). See the [speaker side](Renders/One-piglet-back.png), [both mounting options](Renders/One-piglet-speakers.png) and [Piglet print list](Piglet/#print-list) for the two-colour version and individual parts.
 
